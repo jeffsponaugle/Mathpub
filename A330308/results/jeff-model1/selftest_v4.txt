@@ -1,0 +1,31 @@
+# arithmetic
+  ok   crt10 reconstructs x mod 10^18
+  ok   Montgomery multiplication mod 5^27
+  ok   Faulhaber sums mod 2^64 and mod 5^27
+  ok   valuations of residue pairs
+# p^p kernels (current: scalar)
+  ok   scalar kernel = reference on 256 primes (2 .. 1.8e19)
+  (no AVX-512 IFMA on this CPU: IFMA kernel not tested)
+  ok   reference 5^5 = 3125
+  ok   reference 11^11 = 285311670611
+# reference path to 2500000000 (single thread)
+  121443371 primes, 38.4 s
+  ok   reference reproduces A174106 a(1..8), finds no a(9) below 2500000000
+  ok   reference reproduces A174862 a(1..8), finds no a(9) below 2500000000
+  ok   reference reproduces A330308 a(1..7), finds no a(8) below 2500000000
+  ok   reference reproduces A330309 a(1..9), finds no a(10) below 2500000000
+# scan against the reference path
+  ok   chunk 10000000: prime count and all four sums at 2500000000 agree (1.2 s)
+  ok   chunk 10000000: records identical to the reference (report records)
+  ok   chunk 77777777: prime count and all four sums at 2500000000 agree (1.7 s)
+  ok   chunk 77777777: records identical to the reference (report v >= 4)
+  ok   all 48514 primes with v >= 4 found, counts per valuation = reference
+# resume: [0, 1e9] then [1e9+1, 2500000000] from the checkpoint
+  ok   resumed scan ends with the same sums and records
+# Lucy-Hedgehog
+  ok   lucy(2500000000) = reference: pi and S1, S2, S3 mod 10^18 (0.0 s)
+  ok   lucy: 10^8 divides S2(2389799983)
+  ok   lucy: 10^10 divides S1(87424229843)
+  ok   lucy: 10^11 divides S3(549120448879)
+  ok   lucy: pi(10^12) = 37607912018
+# selftest passed (0 failures, 52.0 s)
