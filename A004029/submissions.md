@@ -1,18 +1,22 @@
 # OEIS submissions — space-group counts (A004029 family)
 
 Results of the dimension 1–6 recount in this directory (see README.md),
-checked against the live OEIS entries as of **2026-10-04**.
+checked against the live OEIS entries and their edit histories as of
+**2026-10-12**. No edits are pending on any of these entries.
 
 ## Status summary
 
-| Sequence | Definition | OEIS last term | Our result | Status |
+| Sequence | Definition | OEIS now | Our result | Status |
 |---|---|---|---|---|
-| [A395859](https://oeis.org/A395859) | enantiomorphic pairs among n-dim space groups | a(5) = 79; comment "7045 <= a(6) <= 7052" | **a(6) = 7052** | 📝 to submit |
-| [A006227](https://oeis.org/A006227) | n-dim space groups incl. enantiomorphs | a(5) = 222097 | **a(6) = 28934967** | 📝 to submit |
-| [A307288](https://oeis.org/A307288) | arithmetic classes incl. enantiomorphs | a(5) = 6079 | **a(6) = 85338** | 📝 to submit |
-| [A004029](https://oeis.org/A004029) | n-dim space groups | a(6) = 28927915 | all terms re-verified; **a(7) ≥ 12540299110** (and a(n) ≥ A000273(n)) | 📝 comment |
-| [A000273](https://oeis.org/A000273) | unlabeled simple digraphs | — | crystallographic interpretation | 📝 comment |
-| A006227 / A395859 / A004027 / A004028 | 7-dim terms | unknown | a(7) ≥ 12540769790 / 470680 / 1431317 / 38074 | 📝 comments (optional) |
+| [A395859](https://oeis.org/A395859) | enantiomorphic pairs among n-dim space groups | a(6) = 7052 (rev. #25, approved Oct 06 2026) | a(6) = 7052 | ✅ submitted & accepted; ⚠️ follow-up: obsolete "7045 <= a(6) <= 7052" comment still in the entry |
+| [A006227](https://oeis.org/A006227) | n-dim space groups incl. enantiomorphs | a(6) = 28934967 (rev. #92, approved Oct 06 2026) | a(6) = 28934967 | ✅ submitted & accepted |
+| [A307288](https://oeis.org/A307288) | arithmetic classes incl. enantiomorphs | a(6) = 85338 (rev. #15, approved Oct 10 2026) | a(6) = 85338 | ✅ submitted & accepted |
+| [A004029](https://oeis.org/A004029) | n-dim space groups | a(6) = 28927915 (unchanged since May 2026) | all terms re-verified; **a(7) ≥ 12540299110** (and a(n) ≥ A000273(n)) | 📝 comment, not yet submitted |
+| [A000273](https://oeis.org/A000273) | unlabeled simple digraphs | unchanged since Jul 2026 | crystallographic interpretation | 📝 comment, not yet submitted |
+| A006227 / A395859 / A004027 / A004028 | 7-dim terms | unknown | a(7) ≥ 12540769790 / 470680 / 1431317 / 38074 | 📝 comments (optional), not yet submitted |
+
+Still open from the accepted edits: A395859 carries the obsolete comment
+"7045 <= a(6) <= 7052." (section 1).
 
 All dims 0–5 values of A004027, A004029, A006227, A395859 and A307288 are
 reproduced exactly, and all 7103 six-dimensional geometric classes match
@@ -20,56 +24,78 @@ CARAT's stored Z-class and affine-class counts. Without a public link, the
 "computed by" credits rest on the description alone. Consider pushing this
 directory to GitHub and adding it as a `%H` link to each edit.
 
-## 1. A395859 — a(6) = 7052
+## 1. A395859 — a(6) = 7052 ✅ accepted
 
-**Data:** `0, 0, 0, 11, 111, 79, 7052`
+Live since Oct 06 2026 (submitted Oct 05; formatting by Michel Marcus,
+approved by Sean A. Irvine):
 
-**Remove** the comment `7045 <= a(6) <= 7052.` and **add**:
+> %S 0,0,0,11,111,79,7052
+>
+> %C a(6) = 7052, computed for all 85308 arithmetic classes of the corrected
+> CARAT tables, with the cohomology H^1(G, Q^6/Z^6) and the normalizer action
+> computed independently of CARAT. - _Jeff Sponaugle_, Oct 05 2026
+>
+> %E a(6) confirmed by _Jeff Sponaugle_, Oct 05 2026
+
+### Follow-up edit: remove the obsolete bound
+
+The entry still has the comment `7045 <= a(6) <= 7052.`, which the data now
+supersedes. Suggested edit: **delete it**, and optionally replace it with the
+explanation of where the range came from:
 
 > %C The CARAT tables used by Souvignier (2003) to obtain a(6) = 7052 listed
 > the geometric class of the hyperoctahedral group (order 46080 = 2^6*6!)
 > twice. That duplicate accounts for the 7 extra affine classes in
 > A114268(6) - A004029(6). The point group contains reflections, so none of
-> those 7 classes is enantiomorphic and a(6) = 7052 stands. - _Jeff Sponaugle_, Oct 04 2026
+> those 7 classes is enantiomorphic and a(6) = 7052 stands. - _Jeff Sponaugle_, Oct 09 2026
 
-> %E a(6) = 7052 confirmed by _Jeff Sponaugle_, Oct 04 2026: recomputed for
-> all 85308 arithmetic classes of the corrected CARAT tables, with the
-> cohomology H^1(G, Q^6/Z^6) and the normalizer action computed independently
-> of CARAT.
+Justification for the editors: *"The bound is superseded by a(6) = 7052 in
+the data. Diffing CARAT 2.0 (2003) against CARAT 2.1 shows the only removed
+geometric class is group.7477 (family 6-1, order 46080, 3 Z-classes, 7
+affine classes), a copy of max.22 = W(B6). Its generators include a
+coordinate swap (det -1), so the 7 duplicate types are achiral."*
 
-One-line justification for the editors: *"Diffing CARAT 2.0 (2003) against
-CARAT 2.1 shows the only removed geometric class is group.7477 (family 6-1,
-order 46080, 3 Z-classes, 7 affine classes), a copy of max.22 = W(B6). Its
-generators include a coordinate swap (det -1), so the 7 duplicate types are
-achiral."*
+(For the record: the discussion note on the Oct 05 submission says "an
+independent tool for the normalizer". Strictly, the independent program
+recomputed the cohomology and the normalizer's *action*; the normalizers
+themselves came from CARAT, computed two ways. The published comment is
+worded accurately.)
 
-## 2. A006227 — a(6) = 28934967
+## 2. A006227 — a(6) = 28934967 ✅ accepted
 
-**Data:** `1, 2, 17, 230, 4894, 222097, 28934967`
+Live since Oct 06 2026 (approved by Alois P. Heinz):
 
+> %S 1,2,17,230,4894,222097,28934967
+>
 > %F a(n) = A004029(n) + A395859(n).
+>
+> %E a(6) from _Jeff Sponaugle_, Oct 06 2026
 
-> %E a(6) = 28934967 from _Jeff Sponaugle_, Oct 04 2026: counted directly over
-> all 85308 arithmetic classes of the corrected CARAT tables, as the orbits of
-> N cap SL_6(Z) on H^1(G, Q^6/Z^6), where N is the normalizer of G in GL_6(Z);
-> this equals A004029(6) + A395859(6) = 28927915 + 7052. (Souvignier's 2003
-> total 28934974 = 28927922 + 7052 was based on the old CARAT tables, which
-> double-counted 7 achiral affine classes.)
+Nothing more to do. The older extension line ("a(6) should not be
+extracted from that paper because it uses the old incorrect CARAT data for
+d=6", Zabolotskii 2015) remains; it is historical and still true.
 
-## 3. A307288 — a(6) = 85338
+## 3. A307288 — a(6) = 85338 ✅ accepted
 
-**Data:** `1, 2, 13, 73, 780, 6079, 85338`
+Live since Oct 10 2026 (submitted Oct 10, reviewed by Michel Marcus,
+approved by Michael De Vlieger):
 
-> %C a(n) = A004027(n) + (number of arithmetic classes whose normalizer in
-> GL_n(Z) lies in SL_n(Z)). For odd n, -I has determinant -1, so
-> a(n) = A004027(n). - _Jeff Sponaugle_, Oct 04 2026
+> %S 1,2,13,73,780,6079,85338
+>
+> %E a(6) from _Jeff Sponaugle_, Oct 10 2026
 
-> %E a(6) = 85338 from _Jeff Sponaugle_, Oct 04 2026: 30 of the 85308
-> six-dimensional arithmetic classes split into enantiomorphic pairs. This
-> agrees with Souvignier (2003), Table 2, which lists 85311 (+30) arithmetic
-> classes using the old CARAT tables; the 3 extra classes come from the
-> duplicated hyperoctahedral geometric class (see A395859), which contains
-> reflections and so is achiral.
+The submission's discussion note gave the method (a class differs from its
+mirror image exactly when every integral matrix mapping its point group to
+itself has determinant +1, checked for all 85308 classes) and the
+reconciliation with Souvignier's Table 2 (85311 (+30) on the old tables).
+The drafted %C formula and %H link were not included in the entry.
+
+Optional follow-up (low priority), if you want the method recorded in the
+entry itself:
+
+> %C a(n) = A004027(n) + (number of arithmetic classes that differ from their
+> mirror image). In odd dimensions there are none, so a(n) = A004027(n).
+> - _Jeff Sponaugle_, Oct 12 2026
 
 > %H B. Souvignier, <a href="https://doi.org/10.1107/S0108767303004161">Enantiomorphism of crystallographic groups in higher dimensions with results in dimensions up to 6</a>, Acta Cryst., A59 (2003), 210-220.
 
@@ -77,7 +103,8 @@ Supporting detail (not for the entry): Souvignier's remarks name the three
 geometric classes in which every arithmetic class is enantiomorphic,
 C2 x S5, PSL(2,7) and C2 x PSL(2,7). In our run these are group.7457
 (order 240), group.7621 (168) and group.7624 (336), with 3/3, 2/2 and 2/2
-chiral arithmetic classes.
+chiral arithmetic classes. His Table 1 also gives 710 (+70) in dimension 4,
+matching A307288(4) = 780.
 
 ## 4. A004029 — comments (lower bounds for a(7))
 

@@ -19,24 +19,148 @@ It runs on the CPU (all cores), on Apple GPUs through Metal and on NVIDIA GPUs t
 can split a search across several machines. Results and the search log are in [`results/`](results/); see
 [RESULTS.md](RESULTS.md) for the full list.
 
-### Results so far
+### Results so far (Oct 10 2026)
 
-| sequence | before | now (exhaustive) | new |
+**New terms.** All verified independently; the new primes are proven (Pocklington certificates,
+`tools/certify.py`). All of them are now in the OEIS.
+
+| sequence | OEIS before (Sep 2026) | now (exhaustive search) | OEIS |
 |---|---|---|---|
-| A393014 primes, bases 2 & 9 | a(9) = 2.07·10³³ | **no a(10) below 9⁴⁹ ≈ 5.7·10⁴⁶** | bound |
-| A259385 all, bases 2 & 9 | b-file to 2.7·10³¹ (69 terms) | complete below 9⁴⁹ (97 terms) | 28 terms |
-| A046478 primes, bases 9 & 10 | 8 terms, to 1.4·10¹² | **a(9) = 314419338131817706717607718131833914413**; a(10) > 10⁴⁴ | 1 term |
-| A029965 all, bases 9 & 10 | to 5.5·10¹⁷ (66 terms) | complete below 10⁴⁴ (139 terms) | 73 terms |
-| A046479 primes, bases 10 & 11 | 9 terms, a(10) > 10³⁶ | **a(10) = 1926434676726841632361486276764346291, a(11) = 333884947479382241444142283974749488333**; a(12) > 11³⁸ ≈ 3.7·10³⁹ | 2 terms |
-| A046473 primes, bases 3 & 10 | a(8) > 10³² | a(8) > 10⁴⁰ | bound |
-| A007633 all, bases 3 & 10 | to 3.4·10³³ (99 terms) | complete below 10⁴⁰ (117 terms) | 18 terms |
-| A046477 primes, bases 8 & 10 | a(11) > 10³⁴ | a(11) > 10⁴⁴ (being re-run after the base-8 filter fix) | bound |
-| A046472 primes, bases 2 & 10 | 6 terms | no new prime among the 183 known A007632 terms (to 10⁵⁵) | — |
-| A060792 all, bases 2 & 3 | 17 terms (since 2014), a(18) > 3⁹³ | **a(18) = 93814833782752683486286194707262031368542962943489**; complete below 3¹⁰⁵ | 1 term |
-| A046476 primes, bases 7 & 10 | a(9) = 9.7·10²⁸ | a(10) > 10⁴² | bound |
-| A029964 all, bases 7 & 10 | to 9.1·10¹⁸ (65 terms) | complete below 10⁴² (140 terms) | 75 terms |
+| A060792 numbers palindromic in bases 2 & 3 | 17 terms (unchanged since 2014); a(18) > 3⁹³ | **a(18)–a(21)**, e.g. a(21) = 30622032620764000016137033607275848398941862554899405817; complete below 3¹¹⁷ ≈ 6.7·10⁵⁵ | b-file 1..21 installed Oct 08 2026 |
+| A046478 primes, bases 9 & 10 | 8 terms (up to 1.4·10¹²) | **a(9) = 314419338131817706717607718131833914413**; a(10) > 10⁵¹ | a(9) published Oct 06 2026 |
+| A046479 primes, bases 10 & 11 | 9 terms; a(10) > 10³⁶ | **a(10) = 1926434676726841632361486276764346291, a(11) = 333884947479382241444142283974749488333**; a(12) > 11⁵⁰ ≈ 1.2·10⁵² | a(10)–a(11) published Oct 03 2026 |
+| A046480 primes, bases 10 & 12 | 8 terms (up to 7.1·10⁸) | **a(9) = 12306732288267618624875457842681676288223760321**; a(10) > 12⁴⁹ ≈ 7.6·10⁵² | a(9) published Oct 03 2026 |
 
-(Longer searches are still running; RESULTS.md is regenerated from the logs by `tools/report.py`.)
+**New search bounds** (no further term below the bound; all published as bound comments, Oct 11–14 2026):
+
+| sequence | bases | terms | next term, if any, is above | previous bound |
+|---|---|---|---|---|
+| A393014 | 2, 9 | 9 | 9⁵⁵ ≈ 3.0·10⁵² | — (largest term 2.1·10³³) |
+| A046472 | 2, 10 | 6 | 10⁵⁵ | — |
+| A046473 | 3, 10 | 7 | 10⁴⁹ | 10³² |
+| A046474 | 4, 10 | 8 | 10⁵⁵ | — |
+| A046475 | 6, 10 | 9 | 10⁵⁵ | — |
+| A046476 | 7, 10 | 9 | 10⁴⁷ | — |
+| A046477 | 8, 10 | 10 | 10⁵⁵ | 10³⁴ |
+| A046481 | 10, 13 | 10 | 13⁴³ ≈ 7.9·10⁴⁷ | — |
+| A046482 | 10, 14 | 8 | 14⁴⁶ ≈ 5.3·10⁵² | — |
+| A046483 | 10, 15 | 7 | 15⁵¹ ≈ 9.6·10⁵⁹ | — |
+| A046484 | 10, 16 | 13 | 10⁵¹ | — |
+
+A046478 (a(10) > 10⁵¹), A046479 (a(12) > 11⁵⁰), A046480 (a(10) > 12⁴⁹) and A060792 (a(22) > 3¹¹⁷) have
+published bound comments too. Skipping the lengths that parity rules out makes most of these bounds
+stronger without more searching; see *Next steps*.
+
+**Extended b-files.** 39 sequences "numbers palindromic in bases b₁ and b₂" are complete to bounds
+between 10⁴⁰ and 10⁶⁰, with 3,230 terms more than the OEIS lists. For example A259385 (bases 2, 9)
+goes from 69 to 101 terms (all below 9⁵⁵), A029966 (10, 11) from 95 to 185, and A250408 (10, 20)
+from 85 to 222. Every term already in the OEIS below each bound was found again, none missing.
+The per-sequence list is in [submissions.md](submissions.md) (section 3) and [RESULTS.md](RESULTS.md).
+
+## Next steps
+
+### 1. OEIS submissions
+
+[submissions.md](submissions.md) holds the proposed edits in OEIS format. Regenerate it after
+every search or OEIS change:
+
+```bash
+python3 tools/submissions.py --refresh   # re-fetch entries + revision histories, then regenerate
+```
+
+`--refresh` reads each entry and its revision history and color-codes every proposed edit:
+🟢 published, 🟡 awaiting review, 🔴 still to do, ⚪ optional. The file opens with a status summary and
+two at-a-glance tables. As of Oct 19 2026:
+
+* 🟢 **Published:** all 8 new terms, all 15 bound comments (Oct 11–14), the A060792 b-file and the
+  A046472 credit fix.
+* 🔴 **Family consistency edits** (section 2b): cross-references, keyword `more` and full-name credits
+  that A046472, A046478, A046479, A046480 and A046484 lack but their siblings have.
+* 🔴 **39 b-files** (section 3): upload `results/bfiles/bNNNNNN.txt`, then replace the `%H` line.
+* ⚪ **Stronger bounds by parity** (section 2c, recommended): an even-length palindrome in base b is a
+  multiple of b+1, so the searches prove more than the published comments say. For example, A393014
+  goes to a(10) > 2^178 instead of 9^55, and A046481 to a(11) > 10^50 instead of 13^43. Make each
+  update one edit together with that entry's 2b lines.
+* 🟡 **A060792 has an edit by others under review** (Richard Jones, Jason Yuen, since Oct 15). It
+  proposes the parity bound a(22) > 2^188, which an editor has checked. It also says a(21) was on
+  Patrick De Geest's website months before our search found it. Leave A060792 alone until that
+  edit is resolved; the OEIS keeps one open draft per sequence.
+* ⚪ **19 possible new sequences** (section 4): primes palindromic in two bases that have no OEIS
+  entry yet (none existed on Oct 10 2026).
+* ⚪ Publish dbpal (e.g. on GitHub) and add a `%H` link to it, at least in A393014.
+
+### 2. Next searches
+
+Ranked by the chance of a new term per GPU-hour. Costs are in hours of one DGX Spark. They come from
+`dbpal plan`, scaled by the logged time of the last length with the same parity on the same pair.
+The chances come from `tools/stats.py`'s heuristic, scaled to what the searches have found so far.
+
+| target | lengths | cost (Spark-h) | chance of a new term |
+|---|---|---|---|
+| A046483 primes, bases 10 & 15 | 52–55 (to 15⁵⁵) | ~9 | ~11% |
+| A046480 primes, bases 10 & 12 | 50–51 (to 12⁵¹) | ~40 | ~12% |
+| A046477 primes, bases 8 & 10 | 56–57 (to 10⁵⁷) | ~50 | ~9% |
+| A046473 primes, bases 3 & 10 | 50–51 (to 10⁵¹) | ~30 | ~5% |
+| A046476 primes, bases 7 & 10 | 48–51 (to 10⁵¹) | ~31 | ~5% |
+| A060792 bases 2 & 3 (a(25)) | 121, then 123 (to 3¹²³) | ~50 per length (after the Oct 2026 speed-up) | ~25–35% per length |
+| A046479 primes, bases 10 & 11 | 51 (to 11⁵¹) | ~130–160 | ~11% |
+| A393014 primes, bases 2 & 9 | 56–57 (to 9⁵⁷) | ~120 | ~3% |
+
+The first five together come to about 160 Spark-hours, roughly 3 days on two Sparks, with a ~36%
+chance of at least one new prime.
+
+**A060792 (Oct 20 2026).** Richard Jones's draft lists a(22)–a(24), all of base-3 length 119. So
+a(25) has length 121 or more, and these lengths need `dbpal4`. After the GPU changes described
+under *How it works*, length 121 takes about 13 h on the Studio, the M5 Pro and both Sparks
+together. It is running in 64 parts with `tools/runq.sh` and plan `v2 k=31 khi=14 h1=11 r0=1 r=20
+tp=24 w=1 Qr=1048576` (`--mem 24`). Before it started, the new code re-found a(18) by a full run of
+length 105 (Metal) and a(20) in length 113 parts (Metal and CUDA, 3- and 4-limb builds).
+
+Caveats:
+
+* The planner's estimates for non-coprime pairs (table method) can be badly low at large sizes.
+  Even lengths are hard to predict, because how much of their range can be skipped varies.
+  Measure the first part or length before committing to a long queue.
+* Rerank with the current log before choosing a target: `tools/stats.py` gives the expected
+  counts, `dbpal plan` the cost growth.
+
+### 3. Running a campaign on several machines
+
+How the Sep–Oct 2026 searches were run, on a Mac Studio (Metal) and two DGX Sparks (CUDA, GB10):
+
+* **Split lengths:** `campaign.py run ... --part i/n`. Only coprime pairs can be split (the
+  class-partitioned method); dbpal refuses `--part` for lengths that use the table method, so
+  those run whole on one machine. Parts combine only if every machine uses the same plan.
+  Check that `./dbpal plan -b B1,B2 --Lmin L --Lmax L --part 0/n` prints the same on each machine
+  first.
+* **Claims:** `campaign.py` logs a claim before starting a part. Other machines skip parts
+  claimed in the last 12 hours, so give each machine a different starting offset into the parts.
+  To move a claimed part to another machine, run its exact `dbpal search` command there by hand;
+  `campaign.py` would skip it until the claim expires.
+* **Sync:** one machine acts as the hub. Every minute it pulls each worker's results and log
+  (`python3 tools/merge_remote.py user@host`) and pushes the merged log back
+  (`bash tools/push_log.sh user@host hubname`). That way every machine sees the others' claims and
+  finished parts.
+* **Pair ownership:** `results/remote_pairs.txt` lists pairs that belong to another machine, and
+  campaigns skip those pairs. Comment out stale lines.
+* **Large lengths:** lengths beyond about 10⁵⁴ run on `dbpal4` (4 limbs) automatically.
+* **Part queues (Oct 2026):** for a single long length, `tools/runq.sh` runs parts from a queue
+  file per machine (`results/<tag>.queue`, one part number per line). Rebalance by moving lines
+  between machines' queue files, and stop after the current part with `touch results/<tag>.stop`.
+  A new dbpal binary can be swapped in between parts as long as the plan is unchanged; parts with
+  the same plan combine whatever binary produced them. With `--part`, `--mem` replaces the fixed
+  12 GB planning budget, so give every machine the same value.
+* **Relative speed:**
+  * A Spark is 1.3–1.6× an M4 Max on coprime pairs with base 10, about 0.9× on the table method,
+    and 0.55× on bases 2 & 3.
+  * The M2 Ultra Studio equals a Spark on bases 2 & 3, but is only about 0.35× on base-10 pairs:
+    Apple GPUs lack a native 64-bit integer multiply.
+  * Give base-2 pairs to the Macs and base-10 pairs to the Sparks.
+  * After the Oct 2026 GPU changes, length 121 of bases 2 & 3 (`dbpal4`, seconds per 1/64 of the
+    length) takes: M4 Max ~1660, Spark ~2330, M5 Pro ~2660, M2 Ultra Studio ~2500. Before the
+    changes, length 119 (a third less work) took 2282 s on the M4 Max.
+  * The M2 Ultra is slower with the slot table (~4460 s per part), so it runs with
+    `DBPAL_V2SLOTS=0`. Measure each new machine both ways.
 
 ## Quick start
 
@@ -55,9 +179,9 @@ python3 tools/stats.py results/b2_9.tsv          # found vs. heuristically expec
 python3 tools/site.py                            # results/site/index.html (shareable page)
 ```
 
-**Several machines.** `--part i/n` searches only every n-th prefix (v1) or batch (v2) of each
-length; a length counts as complete when all n parts are logged. With a copy of the repository on
-another Mac:
+**Several machines.** `--part i/n` searches only every n-th batch of each length (class-partitioned
+method only, so coprime bases); a length counts as complete when all n parts are logged with the
+same plan. With a copy of the repository on another machine (details in *Next steps* §3 above):
 
 ```bash
 python3 tools/campaign.py run --bases 2,9 --below 9^51 --part 0/2          # here
@@ -104,8 +228,29 @@ one base. Large `N` would need a table of size `N^(1/4)`, so dbpal has two varia
   solution can be computed from both sides: `c = V(B1) + V(B2)` and
   `c = rev_r(top r digits fixed by A_hi) − C_hi − C_lo (mod Q^r)`. Both sides are therefore
   enumerated class by class through small lookup tables. Each batch of classes gets its own
-  small, cache-resident bucket table, so time stays `≈ N^(1/4)` and memory drops to `≈ N^(1/8)`.
+  bucket table, so time stays `≈ N^(1/4)` and memory drops to `≈ N^(1/8)`.
   For bases 2,9 at `N ≈ 10^46` this is ~40 min instead of ~65 h.
+
+  **GPU pipeline (Oct 2026).** At the largest sizes the work is bounded by random memory
+  reads, so the GPU engines are organised around them. Measured on bases 2 & 3 at length 119, this
+  pipeline roughly halved the time per length.
+  * *Table build in two passes.* Pass 1 appends each middle of a batch to one of a few thousand
+    fixed-capacity regions (a run of buckets). Pass 2 sorts each region by bucket in threadgroup
+    memory and writes it out. Writes are sequential instead of random, and there is no count pass.
+  * *Slot table.* Every bucket is one aligned 64-byte line of 8 entries, so a probe costs exactly
+    one random line. Apple GPUs fetch random data by line: about 2.5·10⁹ lines/s on an M4 Max
+    (`tools/gpu_randread.mm`). Fuller buckets continue in an overflow area.
+  * *Window coordinates.* A node is handled through the top 63 base-Q digits of its interval plus
+    its low limb, from one 64-bit add each, instead of full multi-limb arithmetic. The interval is
+    widened by one unit at most, which can add a probe but never lose one. This removes most of
+    the cost of the 4-limb build needed beyond 10⁵⁴.
+  * *Stage-1 test from a small table.* A candidate's leading middle digits are checked from a
+    16-bit table of their top-window values (`recB1t`) instead of full numbers.
+  * *Balanced work.* Each SIMD group deals its pieces' nodes evenly over its 32 lanes.
+
+  A region or overflow area that overflows makes that batch rebuild the old way. `selftest2`
+  checks all paths against brute force, and the test-only variables `DBPAL_V2RCAP`, `DBPAL_V2FAST`,
+  `DBPAL_V2SLOTS`, `DBPAL_V2WIN` and `DBPAL_V2OVFCAP` switch each path off or force its overflow.
 
 **Bases with a common factor** (2 & 10, 8 & 10, 10 & 15, …): `N mod P^k` is fixed by `C` and
 `N mod Q^s` by `rev(T)`, and the two must agree modulo `gcd(P^k, Q^s)`. That check prunes the
@@ -151,6 +296,9 @@ survivors are tested fully in a separate pass, which avoids divergence.
     tools/oeis.py       OEIS fetch / family catalog / comparison
     tools/verify.py     independent verifier;  tools/campaign.py  resumable searches
     tools/report.py, bfile.py, stats.py, site.py   RESULTS.md, b-files, statistics, results page
+    tools/submissions.py, certify.py               submissions.md (OEIS edits, status from the
+                                                   revision histories), Pocklington certificates
     tools/merge_remote.py, push_log.sh             multi-machine campaigns
+    submissions.md      proposed OEIS edits (regenerated; see Next steps)
     tests/              run_all.sh (make test), cmp_engines.sh, oeis_families.py, limbs.py
     results/            b<B1>_<B2>.tsv results, search_log.jsonl (certified search bounds), bfiles/

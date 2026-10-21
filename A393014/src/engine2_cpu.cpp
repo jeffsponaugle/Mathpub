@@ -13,6 +13,7 @@ struct CpuSink2 {
   const Plan2* p2;
   std::vector<NumQ>* found;
   const NumQ* recB1;
+  const u32* recB1t;
   void overflow() { over++; }
   void candidate(NumQ C, u64 idxB) {
     const Params& p = p2->base.prm;
@@ -53,7 +54,7 @@ RunStats run_cpu2(const Plan2& p2, int threads, std::vector<NumQ>& found) {
       std::vector<u32> offs(nBuckets + 1);
       std::vector<u64> ents;
       std::vector<NumQ> local;
-      CpuSink2 sink{0, 0, 0, 0, &p2, &local, p2.recB1.data()};
+      CpuSink2 sink{0, 0, 0, 0, &p2, &local, p2.recB1.data(), p2.recB1t.data()};
       u64 nodes = 0;
       for (;;) {
         u64 j = next.fetch_add(1);
@@ -92,7 +93,8 @@ RunStats run_cpu2(const Plan2& p2, int threads, std::vector<NumQ>& found) {
             for (u32 i = rg[2 * part]; i < rg[2 * part + 1]; i++) {
               NumQ C = nq_add(pc.C, p2.aloC[i], p.rho);
               nodes++;
-              v2_node(C, pc.a, pc.b, pc.seg, c0, p, p2.base.revtab.data(), offs.data(), ents.data(), sink);
+              v2_node(C, pc.a, pc.b, pc.seg, c0, p, p2.base.revtab.data(), V2Tab{offs.data(), nullptr, nullptr, nullptr, nullptr, nullptr, 0, 0, 0, 0, 0, 0},
+                      ents.data(), sink);
             }
         }
       }

@@ -1,36 +1,67 @@
-// extend1.cpp -- build (n+1)-dimensional finite unimodular groups that have a
-// one-dimensional rational constituent from n-dimensional Q-class
-// representatives, and fingerprint them.
+// extend1.cpp -- one dimension up: build the (n+1)-dimensional finite
+// unimodular groups that have a one-dimensional rational constituent, and
+// fingerprint finite matrix groups up to Q- and Z-equivalence.
 //
-// For a finite G <= GL_n(Z) with generators g_1..g_k it writes
-//   <id>__T       generators g_i (+) 1                    (trivial on e_{n+1})
-//   <id>__C       generators g_i (+) 1  and  I (+) -1     (G x C_2)
-//   <id>__X<bits> generators g_i (+) chi(g_i)             (each nontrivial
-//                                                          chi: G -> {+-1})
-// Every finite subgroup of GL_{n+1}(Q) with a one-dimensional rational
-// constituent is Q-conjugate to one of these, for a suitable Q-class
-// representative G: the constituent is a character chi of order <= 2, and
-// the group is either the graph of chi on its image in GL_n(Q), or that
-// image times C_2.
+// PURPOSE
+//   Used for the dimension-7 lower bounds: every 7-dimensional point group
+//   whose rational representation has a one-dimensional constituent is built
+//   from CARAT's complete catalog of 6-dimensional Q-classes, and
+//   fingerprints remove the duplicates.  The same code run from 5 to 6
+//   dimensions reproduces exactly the 3620 catalog Q-classes of that kind.
 //
-// Fingerprint, an invariant of the Q-class (= isomorphism class of the group
-// together with its rational character): |G|; the sorted multiset, over
-// conjugacy classes, of (class size, element order, tr(g), ..., tr(g^dim)),
-// each extended by the same data for the classes of g^2, g^3, g^5, g^7
-// (power maps); and the sorted multiset, over the sign characters chi, of
-// (multiplicity of chi in the representation, profile of ker chi).
-// Q-equivalent groups always have equal fingerprints, so keeping one group
-// per fingerprint never counts a Q-class twice (it may merge distinct ones,
-// which only makes a lower bound weaker).
+// CONSTRUCTION (mode -o)
+//   For a finite G <= GL_n(Z) with generators g_1..g_k it writes
+//     <id>__T        generators g_i (+) 1                  (trivial on e_{n+1})
+//     <id>__C        generators g_i (+) 1  and  I (+) -1   (G x C_2)
+//     <id>__X<bits>  generators g_i (+) chi(g_i)           (one file for each
+//                                                           nontrivial
+//                                                           chi: G -> {+-1})
+//   where <bits> lists chi(g_i) = -1 as 1.  Why this covers everything: a
+//   one-dimensional rational constituent of a finite group is a character
+//   chi of order at most 2, so V = V' (+) chi.  If G' is the image of the
+//   group in GL(V'), the group is either the graph {(g, chi(g))} of a
+//   character of G' (types T and X) or G' x C_2 (type C), since the kernel of
+//   the projection to G' has order at most 2.  Taking G' over all Q-class
+//   representatives of dimension n gives every such Q-class of dimension n+1,
+//   usually several times.
 //
-// usage: extend1 -o outdir file...    construct and fingerprint the extensions
-//        extend1 -f file...           fingerprint the given groups only
-//        extend1 -z file...           Z-class fingerprint (adds GL_n(Z)-conjugacy
-//                                     invariants: elementary divisors of g-1, g+1,
-//                                     the norm of <g> per class, coinvariants of
-//                                     L and L^*); equal for Z-equivalent groups
-// output: name \t |G| \t fingerprint-hash \t has1d \t #classes
-//         (has1d = the group has a 1-dim rational constituent)
+// FINGERPRINTS (modes -f and -z)
+//   Q-level (-f, and in -o for the new groups): |G| and two sorted multisets,
+//     (a) over conjugacy classes: (class size, element order,
+//         tr(g), tr(g^2), ..., tr(g^dim)), each extended by the same data
+//         for the classes of g^2, g^3, g^5, g^7 (power maps);
+//     (b) over the sign characters chi: (multiplicity of chi in the
+//         representation, the multiset (a) restricted to ker chi).
+//     These depend only on the abstract group with its rational character,
+//     so Q-equivalent groups have equal fingerprints.  Distinct fingerprints
+//     therefore certify distinct Q-classes; equal ones may still be distinct
+//     (they never were in dimensions 5 and 6: all 955 and 7103 catalog
+//     classes have different fingerprints).
+//   Z-level (-z): additionally, per class, the elementary divisors of
+//     g - 1, g + 1 and of the norm 1 + g + ... + g^(ord-1), and the
+//     elementary divisors of the coinvariants of the lattice and of its dual.
+//     All are invariant under conjugation in GL_n(Z), so different Z-level
+//     fingerprints certify different Z-classes.  Classes in the same genus
+//     can still agree, which is why look-alikes go to CARAT's Z_equiv.
+//   The canonical text of a fingerprint is hashed to 128 bits (two FNV-1a
+//   hashes); a hash collision could only merge classes, which keeps lower
+//   bounds valid.
+//
+// USAGE
+//   extend1 -o outdir file...   construct, write and fingerprint extensions
+//   extend1 -f file...          Q-level fingerprint of each group
+//   extend1 -z file...          Z-level fingerprint of each group
+// OUTPUT, one line per constructed or given group (one write per line):
+//   name  |G|  fingerprint  has1d  #conjugacy-classes
+//   has1d = 1 if the group has a one-dimensional rational constituent.
+// FAILURE MODES: errors in one file (unreadable input, entries outside 16
+//   bits, more than 5,000,000 elements, SNF overflow, non-integral character
+//   multiplicity) are printed to stderr and the file is skipped; the exit
+//   status is still 0.  Groups with more than 20 generators would get no
+//   sign characters (never the case for catalog groups).
+//
+// BUILD
+//   make extend1    (C++17, GMP/gmpxx for carat_io.hpp)
 
 #include "carat_io.hpp"
 
@@ -38,6 +69,8 @@
 
 using std::unordered_map;
 
+// factor_string -- CARAT's group-order line, e.g. "2^7 * 3^1 = 384".
+// CARAT's QtoZ requires the order of the group in the file.
 static string factor_string(unsigned long long n)
 {
     string s;
@@ -52,6 +85,12 @@ static string factor_string(unsigned long long n)
     return s + " = " + std::to_string(n);
 }
 
+// Group -- a finite matrix group with all its elements.
+//   n       dimension;  gens  generators
+//   elts    all elements, in breadth-first order (elts[0] = identity)
+//   index   key_of(matrix) -> position in elts
+//   parent, pgen  breadth-first tree: elts[e] = elts[parent[e]] * gens[pgen[e]]
+//   next    next[e*k + i] = index of elts[e] * gens[i] (the Cayley graph)
 struct Group {
     int n = 0;
     vector<IMat> gens;
@@ -61,6 +100,10 @@ struct Group {
     vector<int> next;          // next[e*k + i] = index of elts[e] * gens[i]
 };
 
+// enumerate -- fill elts, index, parent, pgen and next of G from G.gens by
+// breadth-first closure under right multiplication by the generators.
+// Failure modes: fail() if an entry leaves 16 bits ("entries too large") or
+// the group exceeds 5,000,000 elements (too large, or not finite).
 static void enumerate(Group &G, const string &file)
 {
     IMat I;
@@ -93,7 +136,11 @@ static void enumerate(Group &G, const string &file)
     }
 }
 
-// all homomorphisms G -> {+-1}, as sign vectors on the generators
+// sign_characters -- all homomorphisms chi: G -> {+1,-1}, each given by its
+// values on the generators (a vector of k signs; the first one returned is
+// the trivial character).  Each of the 2^k sign patterns is spread along the
+// breadth-first tree and kept if it is consistent on every Cayley-graph edge.
+// Cost O(2^k |G| k).  Returns nothing if k > 20 (not used in practice).
 static vector<vector<int>> sign_characters(const Group &G)
 {
     vector<vector<int>> res;
@@ -114,6 +161,7 @@ static vector<vector<int>> sign_characters(const Group &G)
     return res;
 }
 
+// trace -- sum of the diagonal entries.
 static long long trace(const IMat &A)
 {
     long long t = 0;
@@ -121,19 +169,28 @@ static long long trace(const IMat &A)
     return t;
 }
 
+// FP -- result of fingerprint(): 32 hex digits, the number of conjugacy
+// classes, and whether the group has a one-dimensional rational constituent.
 struct FP {
     string hash;
     int nclasses;
     bool has1d;
 };
 
+// fnv -- 64-bit FNV-1a hash of s, starting from the offset basis h.
 static uint64_t fnv(const string &s, uint64_t h)
 {
     for (unsigned char c : s) { h ^= c; h *= 1099511628211ULL; }
     return h;
 }
 
-// elementary divisors of a small integer matrix, as "d1.d2...dr/rank"
+// snf_string -- elementary divisors of a small integer matrix, written as
+// "d1.d2.(...).dr./r" (r = rank), for use in fingerprints.
+//   A     R x C integer matrix (copied)
+//   file  for error messages
+// Smith normal form by elimination in 64-bit integers with 128-bit
+// intermediates.  Failure mode: fail() ("SNF overflow") if an entry would
+// exceed 2^61 in absolute value.
 static string snf_string(vector<vector<long long>> A, const string &file)
 {
     const long long LIM = 1LL << 61;
@@ -197,6 +254,7 @@ static string snf_string(vector<vector<long long>> A, const string &file)
     return s + "/" + std::to_string(d.size());
 }
 
+// rows_of -- A + diag * I as a vector of rows (for snf_string).
 static vector<vector<long long>> rows_of(const IMat &A, long long diag)
 {
     vector<vector<long long>> M(A.r, vector<long long>(A.c));
@@ -205,6 +263,20 @@ static vector<vector<long long>> rows_of(const IMat &A, long long diag)
     return M;
 }
 
+// fingerprint -- the Q-level (zlevel = false) or Z-level (zlevel = true)
+// fingerprint of an enumerated group, as described in the file header.
+//   G     group with elements, tree and Cayley graph (enumerate())
+//   file  for error messages
+// Steps: conjugacy classes by closing each element under conjugation by the
+// generators; per class the invariant string (size, order, traces of powers)
+// and its power-map extension; with zlevel the elementary divisors of g - 1,
+// g + 1 and of the norm of <g>; the sign characters with their multiplicity
+// <chi, trace> (also sets has1d) and kernel profile; with zlevel the
+// coinvariants of L and of its dual.  The sorted pieces are concatenated and
+// hashed.
+// Cost O(|G| k) matrix products plus O(#classes * n) for the powers.
+// Failure modes: fail() if a character multiplicity is not an integer
+// (impossible for a genuine group) or an SNF overflows.
 static FP fingerprint(Group &G, const string &file, bool zlevel = false)
 {
     size_t N = G.elts.size();
@@ -315,6 +387,9 @@ static FP fingerprint(Group &G, const string &file, bool zlevel = false)
     return f;
 }
 
+// write_group -- write generators and order in CARAT's bravais_TYP format
+// ("#g<k>", one full matrix per generator, then the order line).
+// Failure mode: fail() if the file cannot be created.
 static void write_group(const string &path, const vector<IMat> &gens, size_t order)
 {
     FILE *f = fopen(path.c_str(), "w");
@@ -331,6 +406,8 @@ static void write_group(const string &path, const vector<IMat> &gens, size_t ord
     fclose(f);
 }
 
+// extend -- the block matrix g (+) (last): one more row and column, with
+// `last` (+1 or -1) as the new diagonal entry.
 static IMat extend(const IMat &g, int last)
 {
     IMat h;
@@ -342,6 +419,10 @@ static IMat extend(const IMat &g, int last)
     return h;
 }
 
+// ident -- short, file-name-safe id of a catalog file:
+// ".../dir.<family>/ordnung.<o>/<type>/<name>" -> "<family>__<name>", with
+// ; , and apostrophe in the family replaced by s, c and p ("x" if the path
+// has no family directory).
 static string ident(const string &path)
 {
     // .../dir.<family>/ordnung.<o>/<type>/<name>  ->  <family>__<name>
@@ -356,6 +437,9 @@ static string ident(const string &path)
     return fam + "__" + name;
 }
 
+// main -- parse -o/-f/-z and process every file; see USAGE and OUTPUT in the
+// file header.  Exit status 1 on a usage error, otherwise 0 (per-file errors
+// go to stderr).
 int main(int argc, char **argv)
 {
     // one write() per line: several processes may share this stdout

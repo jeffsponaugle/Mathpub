@@ -1,0 +1,12 @@
+# A263541 new terms beyond the draft's a(32) = 49500622350, from the 2026-10-14/15 run.
+# n  a(n)  q = prime(prime(a(n)))  chunk  verification
+33 164421480676 146035538225431 v1-730 CPU run (primesieve), chunk counts checked vs primecount
+34 554501279758 535787070315281 v1-2678 CPU run
+35 600417116280 583285865726539 v1-2916 CPU run
+36 944344125648 945685331459927 v1-4728 CPU run
+37 1092272071619 1104436161758473 v1-5522 CPU run
+38 1906783347689 1999731694442243 v1-9998 CPU run
+39 1929076131960 2024638012835419 v1-10123 CPU run
+40 2476022836634 2640935598130369 v1-13204 CPU run; chunk re-run on CUDA (spark2), Metal (M4 Max, M2 Ultra, M5 Pro): identical SUM + hit
+41 3011593767766 3252772116236299 v1-16263 CPU (spark1); chunk re-run on Metal (M4 Max): identical SUM + hit
+42 3635990471985 3974605588865189 v2-19154 CUDA (spark1g); chunk re-run on Metal (M4 Max) and CPU: identical SUM + hit

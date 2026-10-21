@@ -1,0 +1,29 @@
+A298951 search   2026-10-21 10:34:00
+
+phase 1  [2.0000e+14, 1.1259e+15)  cpu,gpu
+   done to 1125899906842624 (1.1259e+15, 100.0%)   assigned to 1.1259e+15   primecount verified to 1.1259e+15 ok
+   primes done 2.7213e+13 of ~2.7130e+13   complete
+phase 2  [1.1259e+15, 1.0000e+16)  gpu (bulk)
+   done to 7172390000000000 (7.1724e+15, 68.6%)   assigned to 1.0000e+16   primecount verified to 7.1541e+15 ok
+   primes done 1.6898e+14 of ~2.4477e+14   ETA 4236.7 h (Thu Apr 15 23:18)
+phase 5  [0.0000e+00, 2.0000e+14)  cpu
+   done to 200000000000000 (2.0000e+14, 100.0%)   assigned to 2.0000e+14   primecount verified to 2.0000e+14 ok
+   primes done 6.2704e+12 of ~6.2042e+12   complete
+phase 3  recheck [2.0000e+14, 1.1259e+15): gpu units on cpu   dealt 732 blocks (~2.08e+13 primes)
+   units computed by both cpu and gpu: 70787 of 92590   mismatches: 0
+phase 4  recheck [2.0000e+14, 1.1259e+15): cpu units on gpu   dealt 247 blocks (~6.43e+12 primes)
+   units computed by both cpu and gpu: 70787 of 92590   mismatches: 0   ETA 4609.0 h (Sat May 01 11:33)
+phase 6  recheck [0.0000e+00, 2.0000e+14): cpu units on gpu   dealt 200 blocks (~6.27e+12 primes)
+   units computed by both cpu and gpu: 0 of 20000   mismatches: 0   ETA 4996.0 h (Mon May 17 14:36)
+
+units done 718356   fleet 106.3M/s
+  local     40.0M/s  queued   0.0 h  last unit 183226s ago  RETIRED 
+  m5        53.0M/s  queued   0.0 h  last unit 183226s ago  
+  studio    48.0M/s  queued   0.0 h  last unit 183226s ago  
+  spark1g    2.5M/s  queued 4996.0 h  last unit 81223s ago  PAUSED 
+  spark2g    2.8M/s  queued 4424.3 h  last unit 81223s ago  PAUSED 
+
+hits: 0 NEW, 69 of the 69 known terms re-found
+near misses |A| <= 100: 1762
+
+alerts: 0

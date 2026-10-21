@@ -1,27 +1,50 @@
 #!/usr/bin/env python3
-"""Independent exact check of one Z-class: H^1(G, Q^n/Z^n), the action of the
-normalizer on it, and the number of space-group types (affine and
-orientation-preserving).  Shares no code with CARAT; only reads a CARAT
-bravais_TYP file (generators + normalizer generators).
+"""Independent exact check of one Z-class, in pure Python.
 
-  t: cocycle values on the generators, t in Q^(n*k).
-  t(g) for every g in G is T_g t, built along a BFS tree of the Cayley graph;
-  every non-tree edge gives the constraint (T_g + g E_i - T_{g g_i}) t in Z^n.
-  H^1 = {t : C t integral} / (ker C + Z^(nk)) = (+) Z/S_jj  (SNF of C).
-  n in N acts by (n.t)(g_i) = n t(n^-1 g_i n).
+The third implementation of the space-group count, kept small and literal so
+that it can arbitrate when the C/C++ programs disagree (it did, for the ten
+six-dimensional Z-classes where CARAT's on-the-fly presentation gives a wrong
+H^1).  It shares no code with CARAT or with zverify.cpp: it only reads a CARAT
+bravais_TYP file (generators of G and of its normalizer N in GL_n(Z)).
 
-usage: verify_zclass.py file [file...]
+Method (the same mathematics as zverify.cpp, in exact rational arithmetic):
+  t: the values of a cocycle on the k generators, t in Q^(n*k).
+  t(g) = T_g t for every g in G, built along a breadth-first tree of the
+  Cayley graph; every non-tree edge g -> g g_i gives the condition
+  (T_g + g E_i - T_{g g_i}) t in Z^n.
+  H^1 = {t : C t integral} / (ker C + Z^(nk)) = (+)_j Z/S_jj  (Smith form of C).
+  An element x of N acts by (x.t)(g_i) = x t(x^-1 g_i x).
+  Orbits of N on H^1 and on H^1 x {+1,-1} are found by explicit search.
+
+usage:  verify_zclass.py file [file...]
+output: per file "path: |G|=.. H^1=Z/2xZ/6.. normalizer gens=.. affine=..
+        proper=.. pairs=..", then the action matrix and sign of every
+        generator.
+Limits: Python speed; fine for groups with up to a few thousand elements and
+|H^1| up to about 10^5.  Errors raise exceptions (see the functions).
 """
 import sys
 from fractions import Fraction
 
 
 def parse_bravais(path):
+    """Read a CARAT bravais_TYP file.
+
+    Returns a dict with keys 'g' (generators), 'f' (forms), 'z' (centerings),
+    'n' (normalizer generators) and 'c' (centralizer generators), each a list of
+    matrices given as tuples of tuples of Fractions.  Matrix headers "n", "rxc",
+    "nx0" (symmetric, lower triangle), "nd1" (diagonal), "nd0" (scalar) and an
+    optional "/k" denominator are understood; '%' starts a comment.
+    Raises IndexError if the file ends early and ValueError if a matrix has the
+    wrong number of entries.
+    """
     toks = open(path).read().split('\n')
     lines = [l.split('%')[0].rstrip() for l in toks]
     pos = 0
 
     def nextline():
+        """Next non-blank line (comments already removed); advances pos.
+        """
         nonlocal pos
         while pos < len(lines) and lines[pos].strip() == '':
             pos += 1
@@ -40,6 +63,8 @@ def parse_bravais(path):
         pos -= 1
     # remaining numbers stream, read matrices one by one
     def read_matrix():
+        """Read one matrix (size line, then its entries) as a tuple of tuples.
+        """
         head = nextline().strip()
         kgv = 1
         if '/' in head:
@@ -60,6 +85,8 @@ def parse_bravais(path):
             scalar = (c == 0)
         M = [[Fraction(0)] * cols for _ in range(rows)]
         def nums(cnt):
+            """Read exactly cnt numbers, possibly spread over several lines.
+            """
             out = []
             nonlocal pos
             while len(out) < cnt:
@@ -92,11 +119,18 @@ def parse_bravais(path):
 
 
 def mul(A, B):
+    """Matrix product of two matrices given as sequences of rows.
+    """
     n, m, p = len(A), len(B), len(B[0])
     return tuple(tuple(sum(A[i][k] * B[k][j] for k in range(m)) for j in range(p)) for i in range(n))
 
 
 def inv_unimodular(A):
+    """Exact inverse of a square matrix by Gauss-Jordan elimination over Q.
+
+    Returns a tuple of tuples of Fractions (integral when A is unimodular).
+    Raises StopIteration if A is singular.
+    """
     n = len(A)
     M = [list(map(Fraction, r)) + [Fraction(int(i == j)) for j in range(n)] for i, r in enumerate(A)]
     for c in range(n):
@@ -112,6 +146,8 @@ def inv_unimodular(A):
 
 
 def det(A):
+    """Exact determinant by Gaussian elimination over Q (returns a Fraction or 0).
+    """
     n = len(A)
     M = [list(map(Fraction, r)) for r in A]
     d = Fraction(1)
@@ -130,7 +166,15 @@ def det(A):
 
 
 def row_lattice_basis(rows, ncols):
-    """Integer row reduction (Hermite) -> basis of the row lattice."""
+    """Basis of the integer lattice spanned by the given rows.
+
+    rows   iterable of integer rows (zero rows are ignored)
+    ncols  number of columns
+    Works column by column: all rows with a nonzero entry in the current
+    column are combined by Euclid's algorithm into one pivot row (unimodular
+    row operations, so the lattice is unchanged); the others then have 0
+    there.  Returns the pivot rows, an echelon basis of the row lattice.
+    """
     rows = [list(r) for r in rows if any(r)]
     basis = []
     col = 0
@@ -157,18 +201,29 @@ def row_lattice_basis(rows, ncols):
 
 
 def snf_with_V(W, ncols):
-    """Return (diag, V) with U W V = diag (V unimodular, ncols x ncols)."""
+    """Smith normal form with the column transformation.
+
+    W      list of integer rows (a lattice basis)
+    ncols  number of columns
+    Returns (diag, V): the nonzero elementary divisors d_1 | d_2 | ... and a
+    unimodular ncols x ncols matrix V with U W V = diag(d) for some
+    unimodular U.  Row operations are not recorded, because the condition
+    "W t integral" does not change under them.
+    """
     A = [list(r) for r in W]
     R = len(A)
     V = [[int(i == j) for j in range(ncols)] for i in range(ncols)]
 
     def colop_swap(i, j):
+        """Swap columns i and j of A and of V.
+        """
         for r in A:
             r[i], r[j] = r[j], r[i]
         for r in V:
             r[i], r[j] = r[j], r[i]
 
     def colop_add(dst, src, f):  # col dst += f * col src
+        """Add f times column src to column dst, in A and in V."""
         for r in A:
             r[dst] += f * r[src]
         for r in V:
@@ -239,6 +294,14 @@ def snf_with_V(W, ncols):
 
 
 def analyze(path, verbose=True):
+    """Count the space-group types of the Z-class in a CARAT file.
+
+    path     CARAT bravais_TYP file with generators and normalizer generators
+    verbose  print the result line and the action of every generator
+    Returns (affine, proper): the numbers of N-orbits on H^1 and on
+    H^1 x {+1,-1}.  Raises RuntimeError if a normalizer element does not
+    normalize G or its action is not consistent with the Smith coordinates.
+    """
     M = parse_bravais(path)
     gens = [tuple(tuple(int(x) for x in r) for r in g) for g in M['g']]
     norms = [tuple(tuple(int(x) for x in r) for r in g) for g in M['n'] + M['c']]
@@ -284,6 +347,9 @@ def analyze(path, verbose=True):
                 raise RuntimeError('normalizer element does not normalize G')
 
     def action(nm):
+        """Action of the normalizer element nm on H^1, as a matrix acting on
+        coordinate columns: column c is the image of the c-th basis element.
+        """
         ninv = inv_unimodular(nm)
         # A_n: nk x nk, block row i = n * T_{n^-1 g_i n}
         A = []
@@ -325,6 +391,8 @@ def analyze(path, verbose=True):
         size *= d
 
     def decode(v):
+        """Mixed-radix integer -> coordinate vector of H^1.
+        """
         x = []
         for d in mods:
             x.append(v % d)
@@ -332,6 +400,8 @@ def analyze(path, verbose=True):
         return x
 
     def encode(x):
+        """Coordinate vector of H^1 -> mixed-radix integer (reducing modulo the d_j).
+        """
         v, rad = 0, 1
         for xi, d in zip(x, mods):
             v += (xi % d) * rad

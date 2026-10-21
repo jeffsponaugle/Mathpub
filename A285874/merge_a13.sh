@@ -4,6 +4,12 @@
 # mathg. Retries every 10 minutes; a partial final line in a file still being written is
 # ignored by the reader. The merge re-verifies every entry and stops on any conflict.
 # Start:  setsid nohup ./merge_a13.sh > runs/merge_a13.out 2>&1 < /dev/null &
+#
+# Output:  runs/merge_a13.last holds the latest merge attempt. When it contains the result
+#          or a CONFLICT, it is appended to runs/norooks_d13_seed1.log and the script ends.
+# Failure modes: scp failures are ignored, so the merge uses whatever copy it has. It
+#          loops forever if the parts never cover every task. A CONFLICT ends the loop
+#          without a result, for inspection.
 cd ~/src/math/A285874 || exit 1
 while true; do
   scp -q -o BatchMode=yes jbs@10.1.30.21:src/math/A285874/runs/norooks_d13_seed1.mathb.ckpt runs/

@@ -1,51 +1,52 @@
 # OEIS submission: A285873–A285878
 
-Proposed edits from this project, as of **Oct 03 2026**. Each sequence is a separate edit on
-oeis.org: sign in, choose **Edit** on the sequence, change the **Data** field, add the
-**%E** line, and paste the explanation into the edit's discussion box. Replace
-`_<your OEIS name>_` with your OEIS user name in the usual `_First Last_` form.
+All six edits are **approved and live** in OEIS. This file was last checked against the
+published entries and their revision histories on **Oct 12 2026**. Every published term
+matches our verified values, and none of the six entries has pending changes.
 
-**Ready** means two independent computations agree: different Zobrist hash keys, different
-task decompositions, and usually different machines. **Pending** means one computation has
-finished and its confirming run is queued or in progress.
+Every term we added was computed twice independently, with different Zobrist hash keys,
+different task decompositions, and usually different machines.
 
 ## Summary
 
-| Sequence | Change | Terms | Status |
+| Sequence | Change | Live revision | Approved |
 |---|---|---|---|
-| [A285874](https://oeis.org/A285874) no rooks | extend | a(10)–a(13) | **ready** |
-| [A285877](https://oeis.org/A285877) no pawns | **correct** | a(6), a(7) | **ready**: three independent programs agree, including Stockfish 19 |
-| [A285877](https://oeis.org/A285877) no pawns | extend | a(8)–a(10) | **ready** |
-| [A285878](https://oeis.org/A285878) pawns and king | extend | a(11)–a(13) | **ready** |
-| [A285875](https://oeis.org/A285875) no knights | extend | a(10)–a(12) | **ready** |
-| [A285873](https://oeis.org/A285873) no queens | extend | a(10)–a(12) | **ready** |
-| [A285876](https://oeis.org/A285876) no bishops | extend | a(10)–a(12) | **ready** |
+| [A285874](https://oeis.org/A285874) no rooks | a(10)–a(13) added | #16 | Oct 06 2026, Alois P. Heinz |
+| [A285877](https://oeis.org/A285877) no pawns | a(6), a(7) **corrected**; a(8)–a(10) added | #9 | Oct 06 2026, Sean A. Irvine |
+| [A285878](https://oeis.org/A285878) pawns and king | a(11)–a(13) added | #14 | Oct 06 2026, Alois P. Heinz |
+| [A285873](https://oeis.org/A285873) no queens | a(10)–a(12) added | #18 | Oct 07 2026, Michael De Vlieger |
+| [A285875](https://oeis.org/A285875) no knights | a(10)–a(12) added | #16 | Oct 07 2026, Michael De Vlieger |
+| [A285876](https://oeis.org/A285876) no bishops | a(10)–a(12) added | #14 | Oct 07 2026, Michael De Vlieger |
 
-All existing OEIS terms of these six sequences are reproduced exactly, except A285877
-a(6) and a(7).
+A285873, A285875 and A285876 were also reviewed by Andrew Howroyd and Amiram Eldar.
+
+Changes the editors made on top of ours:
+
+- **A285877:** Sean A. Irvine, who created all six sequences, approved the correction
+  himself. He added the comment
+  `Chesspresso-0.9.2 contains a bug leading to incorrect results for n>=6.` and removed the
+  TM mark from the Chesspresso link.
+- **A285873, A285875, A285876:** Michel Marcus changed the link text to "Chesspresso (TM)".
+
+The optional %C comment drafted for A285874 was not submitted (see
+[Possible follow-up edits](#possible-follow-up-edits-not-submitted)).
 
 ---
 
 ## A285874 — chess games after n plies, starting without rooks
 
-Ready now:
+Published as revision #16, approved Oct 06 2026 by Alois P. Heinz:
 
 ```
-DATA  1, 20, 400, 8702, 188473, 4505624, 106770421, 2770746488, 71151220765,
-      1969755500063, 53938077183794, 1568917594686774, 45144112430506979,
-      1363086189786054605
-
-%C A285874 a(0)-a(9) were confirmed and a(10)-a(13) computed with a perft program that uses
-   a transposition table. Each new term was computed twice independently, with different hash
-   keys and different subdivisions of the game tree, and the results agreed.
-   - _<your OEIS name>_, Oct 06 2026
-
-%E A285874 a(10)-a(13) from _<your OEIS name>_, Oct 04 2026
+%S A285874 1,20,400,8702,188473,4505624,106770421,2770746488,71151220765,
+%T A285874 1969755500063,53938077183794,1568917594686774,45144112430506979,
+%U A285874 1363086189786054605
+%E A285874 a(9) from _Sean A. Irvine_, May 04 2017
+%E A285874 a(10)-a(13) from _Jeff Sponaugle_, Oct 06 2026
 ```
 
-The %C line is optional but recommended: the entry's existing comment says the initial terms
-came from the Chesspresso engine, so this one says where the new terms came from. In the OEIS
-editor a comment is a single line; the wrapping above is only for readability.
+The edit's discussion note said the earlier terms were reproduced and a(13) was verified
+twice, on two architectures.
 
 | n | a(n) | run 1 | run 2 |
 |---|---|---|---|
@@ -65,32 +66,26 @@ editor a comment is a single line; the wrapping above is only for readability.
 
 ## A285877 — chess games after n plies, starting without pawns (**correction**)
 
-```
-DATA  1, 50, 2125, 96062, 4200525, 191462298, 8509434052, 390020558283,
-      17528222547068, 806635564568344, 36538968387272899
+Published as revision #9, approved Oct 06 2026 by Sean A. Irvine. The %C line is his:
 
-%E A285877 a(6)-a(7) corrected and a(8)-a(10) added by _<your OEIS name>_, Oct 03 2026
+```
+%S A285877 1,50,2125,96062,4200525,191462298,8509434052,390020558283,
+%T A285877 17528222547068,806635564568344,36538968387272899
+%C A285877 Chesspresso-0.9.2 contains a bug leading to incorrect results for n>=6. - _Sean A. Irvine_, Oct 06 2026
+%E A285877 a(6)-a(7) corrected, a(8)-a(10) extended by _Jeff Sponaugle_, Oct 06 2026
 ```
 
-| n | OEIS now | corrected | difference |
+| n | before Oct 06 2026 | published now | change |
 |---|---|---|---|
-| 6 | 8509434855 | **8509434052** | OEIS is 803 too high |
-| 7 | 390020597683 | **390020558283** | OEIS is 39400 too high |
+| 6 | 8509434855 | **8509434052** | 803 lower |
+| 7 | 390020597683 | **390020558283** | 39400 lower |
 | 8 | — | 17528222547068 | new |
 | 9 | — | 806635564568344 | new (three runs, ARM and x86) |
 | 10 | — | 36538968387272899 | new (ARM and x86) |
 
-### Discussion text to paste with this edit
-
-> a(6) and a(7) were too large. They were computed with the Chesspresso library, which has
-> a castling bug. Its castling-rights update is an if/else-if chain, so after 1. Rxh8
-> (rook from h1 to h8) it clears only White's kingside right, and Black keeps its own even
-> though its h8 rook was captured. It also allows castling without checking that the rook
-> is present, e.g. 1. Rxh8 Nf6 2. Rh1 Ba3 3. Ra2 O-O. Chesspresso itself reproduces the old
-> a(6), and a program imitating only this bug reproduces the old a(5)-a(7). The corrected
-> values were confirmed with Stockfish 19 and with two other independent programs, with
-> identical counts after every first move. Stockfish's "go perft 6" gives 8509434052, and
-> its perft 6 after each of White's 50 first moves totals 390020558283.
+The edit's discussion note described the two independent programs, the reproduction of the
+old values with Chesspresso, the castling bug that creates an extra black rook, and the
+Stockfish confirmation.
 
 ### Evidence
 
@@ -114,7 +109,7 @@ the two programs written for this project.
    not a separate error.
 4. **The old values come from a bug in Chesspresso, the library they were computed with.**
    - **It reproduces the old numbers.** Running Chesspresso from its author's repository
-     with the same calls as the original computation gives 8509434855, as OEIS does.
+     with the same calls as the original computation gives 8509434855, as OEIS had.
    - **All 803 extra games start 1.Rxh8.** Chesspresso updates castling rights with an
      `else if` chain, so only one corner square is checked per move. For h1→h8 it removes
      White's kingside right and never reaches the test that should remove Black's, whose
@@ -126,9 +121,9 @@ the two programs written for this project.
    - **The bug only shows up when a whole file is empty.** A rook can only travel straight
      from one corner to the opposite one along an empty file, which is why the bug is
      invisible in the variants that keep their pawns.
-   - **Imitating this one bug reproduces OEIS exactly.** Our program with just this
-     behaviour added gives OEIS's a(5) = 191462298, a(6) = 8509434855 and
-     a(7) = 390020597683. Files are in `chesspresso/` (`perft_cpbug.cpp`, per-move counts).
+   - **Imitating this one bug reproduces the old values exactly.** Our program with just this
+     behaviour added gives a(5) = 191462298, a(6) = 8509434855 and a(7) = 390020597683.
+     Files are in `chesspresso/` (`perft_cpbug.cpp`, per-move counts).
 5. **Stockfish 19 confirms both values.** `position fen rnbqkbnr/8/8/8/8/8/8/RNBQKBNR w KQkq - 0 1`
    then `go perft 6` prints `Nodes searched: 8509434052` (35 s). `perft 6` from each of the 50
    positions after White's first move totals 390020558283 = a(7). Stockfish's per-first-move
@@ -137,52 +132,50 @@ the two programs written for this project.
 
 ## A285878 — pawns and king
 
-Ready now:
+Published as revision #14, approved Oct 06 2026 by Alois P. Heinz:
 
 ```
-DATA  1, 18, 324, 5658, 98766, 1683597, 28677387, 479763588, 8014917042,
-      132060434889, 2170519816231, 35270612954472, 570918858679054, 9146467706177090
-
-%E A285878 a(11)-a(13) from _<your OEIS name>_, Oct 03 2026
+%S A285878 1,18,324,5658,98766,1683597,28677387,479763588,8014917042,
+%T A285878 132060434889,2170519816231,35270612954472,570918858679054,
+%U A285878 9146467706177090
+%E A285878 a(10) from _Sean A. Irvine_, May 04 2017
+%E A285878 a(11)-a(13) from _Jeff Sponaugle_, Oct 06 2026
 ```
 
 a(13) was confirmed on two machines: run 1 on the Mac Studio, run 2 on the M5 Pro.
 
 ## A285875 — no knights
 
-Ready now:
+Published as revision #16, approved Oct 07 2026 by Michael De Vlieger:
 
 ```
-DATA  1, 18, 324, 6572, 132640, 3030492, 68633066, 1733220521, 43321058602,
-      1182486223832, 31936882857782, 924460957058722, 26485630391196432
-
-%E A285875 a(10)-a(12) from _<your OEIS name>_, Oct 03 2026
+%S A285875 1,18,324,6572,132640,3030492,68633066,1733220521,43321058602,
+%T A285875 1182486223832,31936882857782,924460957058722,26485630391196432
+%E A285875 a(10)-a(12) from _Jeff Sponaugle_, Oct 07 2026
 ```
 
 a(12) was confirmed on two machines: run 1 on the Mac Studio (81 min), run 2 on the M5 Pro.
 
 ## A285873 — no queens
 
-Ready now:
+Published as revision #18, approved Oct 07 2026 by Michael De Vlieger:
 
 ```
-DATA  1, 21, 441, 9872, 220447, 5247292, 124278971, 3113440755, 77520962327,
-      2024021927610, 52504446988449, 1417924743230683, 38045182847789814
-
-%E A285873 a(10)-a(12) from _<your OEIS name>_, Oct 03 2026
+%S A285873 1,21,441,9872,220447,5247292,124278971,3113440755,77520962327,
+%T A285873 2024021927610,52504446988449,1417924743230683,38045182847789814
+%E A285873 a(10)-a(12) from _Jeff Sponaugle_, Oct 07 2026
 ```
 
 All three new terms fit the sequence's comment that A285873(n) ≤ A048987(n) for n ≥ 7.
 
 ## A285876 — no bishops
 
-Ready now:
+Published as revision #14, approved Oct 07 2026 by Michael De Vlieger:
 
 ```
-DATA  1, 22, 484, 11248, 260904, 6434922, 158069690, 4126252938, 107097735673,
-      2940365284820, 80165663096785, 2297455042438951, 65331730056646121
-
-%E A285876 a(10)-a(12) from _<your OEIS name>_, Oct 03 2026
+%S A285876 1,22,484,11248,260904,6434922,158069690,4126252938,107097735673,
+%T A285876 2940365284820,80165663096785,2297455042438951,65331730056646121
+%E A285876 a(10)-a(12) from _Jeff Sponaugle_, Oct 07 2026
 ```
 
 All three new terms still exceed A048987, as the sequence's comment anticipates for small n.
@@ -191,7 +184,30 @@ a(12) was confirmed on two architectures: run 1 on mathd (x86, g++) and run 2 on
 
 ---
 
-## Method note to paste into each edit's discussion
+## Possible follow-up edits (not submitted)
+
+1. **A method comment on A285874.** The entry's only comment on its terms still says they
+   were computed with Chesspresso. In the OEIS editor this is a single line:
+
+   ```
+   %C A285874 a(0)-a(9) were confirmed and a(10)-a(13) computed with a perft program that uses a transposition table. Each new term was computed twice independently, with different hash keys and different subdivisions of the game tree, and the results agreed. - _Jeff Sponaugle_, Oct 09 2026
+   ```
+
+   The same wording fits A285873, A285875, A285876 (a(10)–a(12)) and A285878 (a(11)–a(13)).
+   Use the date of the edit.
+2. **A link to the code**, if you publish it (for example on GitHub):
+   `%H A285874 Jeff Sponaugle, <a href="...">C++ perft program and logs</a>`, and likewise
+   for the other sequences.
+3. **Nothing to correct in the other sequences.** Sean A. Irvine's comment covers only
+   A285877. In the variants that keep their pawns, the Chesspresso bug changes no term up to
+   a(9). It would first change a(10): too high by 132 in A285873, 34,881 in A285875 and
+   9,176 in A285876. Their published a(10)–a(12) come from our program, so they are correct.
+   A285874 and A285878 have no castling, so the bug cannot occur there. A comment saying
+   this is optional.
+4. **More terms.** A285877 a(11) would take about a day on the cluster, including the
+   verification run, and a(12) about a month.
+
+### Method note for future edit discussions
 
 > Computed with a perft program written for this purpose. It uses a bitboard legal-move
 > generator with bulk counting at the leaves. The unique positions at a split ply are
@@ -199,13 +215,7 @@ a(12) was confirmed on two architectures: run 1 on mathd (x86, g++) and run 2 on
 > using a transposition table keyed by two independent 64-bit Zobrist keys. Every new term
 > was computed twice with independent hash keys and different split plies, and both results
 > agree. The program reproduces A048987 through a(9), the Chess Programming Wiki perft
-> positions, and every existing term of A285873-A285878 except A285877 a(6)-a(7), which are
-> corrected here. The corrected a(6) and a(7) were confirmed independently with Stockfish 19
-> (go perft) and with a second, unrelated program, with identical counts for every first move.
-
-If you publish the code, for example on GitHub, add a link line:
-`%H A285874 <your name>, <a href="...">C++ perft program and logs</a>` (likewise for the
-other sequences).
+> positions, and every term of A285873-A285878.
 
 ## Appendix: no-pawn perft(6) by first move
 

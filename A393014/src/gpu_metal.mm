@@ -4,6 +4,7 @@
 #import <Metal/Metal.h>
 
 #include <chrono>
+#include <cstdlib>
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -26,7 +27,8 @@ struct KArgs {
 
 struct Pipelines {
   id<MTLComputePipelineState> search, prep, check;
-  id<MTLComputePipelineState> v2zero, v2bgen, scanLocal, scanBlocks, scanAdd, v2agen, v2indirect, v2check;
+  id<MTLComputePipelineState> v2zero, v2bgen, scanLocal, scanBlocks, scanAdd, v2agen, v2indirect, v2check, v2agen2;
+  id<MTLComputePipelineState> v2rzero, v2bpart, v2rscan, v2bsort, v2agenw, v2bsortSlots;
 };
 
 struct GpuEngine {
@@ -58,14 +60,21 @@ static id<MTLComputePipelineState> make_pso(id<MTLDevice> dev, id<MTLLibrary> li
 }
 
 // Constants of this search baked into the kernel source.
+// DBPAL_V2PROF: stage profiling (1 = build only, 2 = count pass only, 3..5 = partial probe kernels)
+static int v2prof() {
+  static const int v = std::getenv("DBPAL_V2PROF") ? std::atoi(std::getenv("DBPAL_V2PROF")) : 0;
+  return v;
+}
+
 static std::string spec_prelude(const Params& p) {
   char buf[768];
   snprintf(buf, sizeof buf,
            "#define SPEC_Q %u\n#define SPEC_P %u\n#define SPEC_C %u\n#define SPEC_RHO %lluull\n#define SPEC_QBITS %u\n"
            "#define SPEC_GMODE %u\n#define SPEC_T %u\n#define SPEC_UEFF %u\n#define SPEC_NSEG %u\n#define SPEC_REVR %u\n"
-           "#define SPEC_R %u\n#define SPEC_TP %u\n#define SPEC_V2U %u\n#define SPEC_R0 %u\n",
+           "#define SPEC_R %u\n#define SPEC_TP %u\n#define SPEC_V2U %u\n#define SPEC_R0 %u\n#define SPEC_V2CB %u\n"
+           "#define SPEC_PROF %u\n",
            p.Q, p.P, p.c, (unsigned long long)p.rho, p.qbits, p.gmode, p.t, p.ueff, p.nseg, p.revR, p.r, p.tp, p.v2u,
-           p.r0);
+           p.r0, p.v2cb, v2prof() >= 3 ? (unsigned)v2prof() : 0u);
   return buf;
 }
 
@@ -80,7 +89,10 @@ static Pipelines& pipelines_for(GpuEngine* g, const Params& p) {
                make_pso(g->dev, lib, "v2_bgen"),      make_pso(g->dev, lib, "scan_local"),
                make_pso(g->dev, lib, "scan_blocks"),  make_pso(g->dev, lib, "scan_add"),
                make_pso(g->dev, lib, "v2_agen"),      make_pso(g->dev, lib, "v2_indirect"),
-               make_pso(g->dev, lib, "v2_check")};
+               make_pso(g->dev, lib, "v2_check"),     make_pso(g->dev, lib, "v2_agen2"),
+               make_pso(g->dev, lib, "v2_rzero"),     make_pso(g->dev, lib, "v2_bpart"),
+               make_pso(g->dev, lib, "v2_rscan"),     make_pso(g->dev, lib, "v2_bsort"),
+               make_pso(g->dev, lib, "v2_agenw"),     make_pso(g->dev, lib, "v2_bsort_slots")};
   if (g->verbose)
     fprintf(stderr, "    compiled specialised kernels in %.2fs\n",
             std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count());
@@ -363,7 +375,7 @@ RunStats run_gpu(GpuEngine* g, const Plan& pl, int threads, std::vector<NumQ>& f
 // =============================================================================================
 struct V2Args {
   uint64_t c0;
-  uint32_t ww, nBuckets, nB1, subB, nPieces, subA, hitCap, candCap, nBlocks, pad;
+  uint32_t ww, nBuckets, nB1, subB, nPieces, subA, hitCap, candCap, nBlocks, nAlo, nReg, regional, ovfCap, pad3;
 };
 
 template <class T>
@@ -383,6 +395,10 @@ RunStats run_gpu2(GpuEngine* g, const Plan2& p2, int threads, std::vector<NumQ>&
     const u64 nm = mine.size();
     const uint32_t nBuckets = (uint32_t)(w * p.qpow[p.tp]);
     const uint32_t nBlocks = (nBuckets + 2 + 1023) / 1024;
+    // region build (pass 1 into regions of Q^v2j buckets, pass 2 sorts each region on chip)
+    const bool useReg = p.v2rcap > 0;
+    const bool useSlots = useReg && p.v2slots;
+    const uint32_t nReg = useReg ? (uint32_t)((nBuckets + p.qpow[p.v2j] - 1) / p.qpow[p.v2j]) : 0;
     // exact size of every batch table (so the entry buffer can never overflow)
     std::vector<u64> bcount(nm, 0);
     {
@@ -407,6 +423,10 @@ RunStats run_gpu2(GpuEngine* g, const Plan2& p2, int threads, std::vector<NumQ>&
     }
     u64 maxEnts = 1;
     for (u64 c : bcount) maxEnts = std::max(maxEnts, c);
+    // slot table overflow area: buckets beyond V2_SLOTK entries (~1% of the entries at ~4 per bucket)
+    uint32_t ovfCap = (uint32_t)std::min<u64>(0xffffffffull, std::max<u64>(4096, maxEnts / 16));
+    if (const char* e = std::getenv("DBPAL_V2OVFCAP")) ovfCap = (uint32_t)std::max(1, std::atoi(e));
+  // (DBPAL_V2OVFCAP: tests only -- a tiny overflow area forces the rebuild path)
     // static data
     id<MTLBuffer> paramsBuf = buffer_with(g->dev, &p, sizeof(Params));
     id<MTLBuffer> revBuf = vec_buffer(g->dev, p2.base.revtab);
@@ -416,8 +436,19 @@ RunStats run_gpu2(GpuEngine* g, const Plan2& p2, int threads, std::vector<NumQ>&
     id<MTLBuffer> ahiRbBuf = vec_buffer(g->dev, ahiRb);
     id<MTLBuffer> aloCBuf = vec_buffer(g->dev, p2.aloC);
     id<MTLBuffer> aloOffsBuf = vec_buffer(g->dev, p2.aloOffs);
+    // window path (piece-major outer kernel; needs the fast stage-1 test): DBPAL_V2WIN=0 disables
+    static const bool winEnv = !std::getenv("DBPAL_V2WIN") || std::atoi(std::getenv("DBPAL_V2WIN")) != 0;
+    const bool useWin = winEnv && p.v2fast && !p2.aloMajor && p2.ahiW.size() == p2.ahi.size() && !p2.aloLo.empty();
+    id<MTLBuffer> ahiWBuf = useWin ? vec_buffer(g->dev, p2.ahiW) : nil;
+    id<MTLBuffer> aloWBuf = useWin ? vec_buffer(g->dev, p2.aloW) : nil;
+    id<MTLBuffer> aloLoBuf = useWin ? vec_buffer(g->dev, p2.aloLo) : nil;
+    // A_lo-major outer kernel (pieces sorted by class base, CSR pieceOffs): no per-batch piece scan
+    const bool aloMajor = p2.aloMajor && p2.pieceOffs.size() == Qr + 1;
+    id<MTLBuffer> pieceOffsBuf = aloMajor ? vec_buffer(g->dev, p2.pieceOffs) : nil;
+    const uint32_t nAloU = (uint32_t)p2.aloC.size();
     id<MTLBuffer> b1VBuf = vec_buffer(g->dev, p2.b1V);
     id<MTLBuffer> recB1Buf = vec_buffer(g->dev, p2.recB1);
+    id<MTLBuffer> recB1tBuf = vec_buffer(g->dev, p2.recB1t);
     id<MTLBuffer> b2VBuf = vec_buffer(g->dev, p2.b2V);
     id<MTLBuffer> b2IdxBuf = vec_buffer(g->dev, p2.b2Idx);
     id<MTLBuffer> b2OffsBuf = vec_buffer(g->dev, p2.b2Offs);
@@ -425,13 +456,24 @@ RunStats run_gpu2(GpuEngine* g, const Plan2& p2, int threads, std::vector<NumQ>&
     id<MTLBuffer> cenWBuf = vec_buffer(g->dev, p2.base.cenW);
     const uint32_t hitCap = 4096, candCap = 1u << 24;
     const uint32_t nPieces = (uint32_t)p2.ahi.size();
-    const uint32_t subB = (uint32_t)std::max<u64>(1, (65536 + p.nB1 - 1) / p.nB1);
-    const uint32_t subA = (uint32_t)std::max<u64>(1, (65536 + nPieces - 1) / nPieces);
+    // B-side threads per batch: >= DBPAL_SUBB_THREADS (default 65536) b1 x sub-thread pairs
+  static const u64 subBThreads = std::getenv("DBPAL_SUBB_THREADS") ? std::strtoull(std::getenv("DBPAL_SUBB_THREADS"), nullptr, 10) : 65536;
+  const uint32_t subB = (uint32_t)std::max<u64>(1, (subBThreads + p.nB1 - 1) / p.nB1);
+    const uint32_t subA = aloMajor ? (uint32_t)std::max<u64>(1, (65536 + nAloU - 1) / std::max<u32>(nAloU, 1))
+                                   : (uint32_t)std::max<u64>(1, (65536 + nPieces - 1) / nPieces);
+    if (verbose) {
+      id<MTLComputePipelineState> ok = aloMajor ? pso.v2agen2 : useWin ? pso.v2agenw : pso.v2agen;
+      fprintf(stderr, "    outer kernel: %s (%u pieces, %u lower parts; max %lu threads/threadgroup, %lu B threadgroup memory)\n",
+              aloMajor ? "A_lo-major" : useWin ? "piece-major, window path" : "piece-major", nPieces, nAloU,
+              (unsigned long)ok.maxTotalThreadsPerThreadgroup, (unsigned long)ok.staticThreadgroupMemoryLength);
+      fprintf(stderr, "    build kernels: bpart max %lu, bsort max %lu threads/threadgroup\n",
+              (unsigned long)pso.v2bpart.maxTotalThreadsPerThreadgroup, (unsigned long)pso.v2bsort.maxTotalThreadsPerThreadgroup);
+    }
     // batches per command buffer: ~2^28 nodes
     double nodesPerBatch = (double)p2.nA / (double)nb;
     u64 G = (u64)std::max(1.0, std::min(256.0, std::floor((double)(1u << 25) / std::max(nodesPerBatch, 1.0))));
     struct Slot2 {
-      id<MTLBuffer> A, blk, ents, cbuf, counters, hits, ind;
+      id<MTLBuffer> A, blk, ents, cbuf, counters, hits, ind, regCount, regBase, regBuf, regBkt, off16, mask8, slots, ovf;
       id<MTLCommandBuffer> cb;
       u64 j0 = 0, j1 = 0;  // batches (indices into `mine`) of the command buffer in flight
     };
@@ -445,18 +487,39 @@ RunStats run_gpu2(GpuEngine* g, const Plan2& p2, int threads, std::vector<NumQ>&
       s.counters = shared_buffer(g->dev, 16 * 4);
       s.hits = shared_buffer(g->dev, (size_t)hitCap * sizeof(NumQ));
       s.ind = shared_buffer(g->dev, 16);
+      s.regCount = s.regBase = s.regBuf = s.regBkt = s.off16 = s.mask8 = s.slots = s.ovf = nil;
+      if (useReg) {
+        s.regCount = [g->dev newBufferWithLength:(size_t)nReg * 4 options:MTLResourceStorageModePrivate];
+        s.regBase = [g->dev newBufferWithLength:(size_t)nReg * 4 options:MTLResourceStorageModePrivate];
+        s.regBuf = [g->dev newBufferWithLength:(size_t)nReg * p.v2rcap * 8 options:MTLResourceStorageModePrivate];
+        s.regBkt = [g->dev newBufferWithLength:(size_t)nReg * p.v2rcap * 2 options:MTLResourceStorageModePrivate];
+        s.off16 = [g->dev newBufferWithLength:(size_t)nReg * (p.qpow[p.v2j] + 1) * 2 options:MTLResourceStorageModePrivate];
+        s.mask8 = [g->dev newBufferWithLength:std::max<size_t>(nBuckets, 16) options:MTLResourceStorageModePrivate];
+        if (useSlots) {
+          s.slots = [g->dev newBufferWithLength:(size_t)nReg * p.qpow[p.v2j] * V2_SLOTK * 8 options:MTLResourceStorageModePrivate];
+          s.ovf = [g->dev newBufferWithLength:(size_t)ovfCap * 8 options:MTLResourceStorageModePrivate];
+          if (!s.slots || !s.ovf) throw std::runtime_error("Metal buffer allocation failed (slot table)");
+        }
+        if (!s.regCount || !s.regBase || !s.regBuf || !s.regBkt || !s.off16 || !s.mask8) throw std::runtime_error("Metal buffer allocation failed (region build)");
+      }
       s.cb = nil;
     }
+    u64 legacyBatches = 0;  // batches rebuilt the old way after a region overflow
     u64 prefPass = 0;
     // A command buffer that runs too long on a machine driving a display is killed by macOS
     // ("Impacting Interactivity").  Command buffers are therefore sized from measured GPU time,
     // and a failed one is re-run synchronously in smaller pieces (results of a failed buffer are
     // discarded, so nothing is counted twice).
     double lastTimePerBatch = 0;
-    auto harvest = [&](Slot2& s) -> bool {
-      if (!s.cb) return true;
+    // 0 = done, 1 = the command buffer failed, 2 = a region overflowed (results discarded in both cases)
+    auto harvest = [&](Slot2& s) -> int {
+      if (!s.cb) return 0;
       [s.cb waitUntilCompleted];
       bool ok = s.cb.status != MTLCommandBufferStatusError;
+      if (ok && ((const uint32_t*)s.counters.contents)[7]) {
+        s.cb = nil;
+        return 2;
+      }
       if (ok) {
         const uint32_t* c = (const uint32_t*)s.counters.contents;
         if (c[0] > hitCap) throw std::runtime_error("GPU hit buffer overflow");
@@ -475,12 +538,12 @@ RunStats run_gpu2(GpuEngine* g, const Plan2& p2, int threads, std::vector<NumQ>&
                 e ? e.localizedDescription.UTF8String : "?", (unsigned long long)(s.j1 - s.j0));
       }
       s.cb = nil;
-      return ok;
+      return ok ? 0 : 1;
     };
     auto grid1 = [](id<MTLComputeCommandEncoder> enc, NSUInteger n) {
       [enc dispatchThreads:MTLSizeMake(std::max<NSUInteger>(n, 1), 1, 1) threadsPerThreadgroup:MTLSizeMake(256, 1, 1)];
     };
-    auto encode_batch = [&](id<MTLComputeCommandEncoder> enc, Slot2& s, u64 bi) {
+    auto encode_batch = [&](id<MTLComputeCommandEncoder> enc, Slot2& s, u64 bi, bool legacy) {
       V2Args va{};
       va.c0 = bi * w;
       va.ww = (uint32_t)std::min(w, Qr - va.c0);
@@ -492,7 +555,71 @@ RunStats run_gpu2(GpuEngine* g, const Plan2& p2, int threads, std::vector<NumQ>&
       va.hitCap = hitCap;
       va.candCap = candCap;
       va.nBlocks = nBlocks;
+      va.nAlo = nAloU;
+      va.nReg = nReg;
+      va.regional = (useReg && !legacy) ? 1 : 0;
+      va.ovfCap = ovfCap;
       uint32_t zero = 0, one = 1;
+      // profiling (DBPAL_V2PROF): 2 = count pass / pass 1 only, 1 = build the table but no probes
+      const int prof = v2prof();
+      if (useReg && !legacy) {
+        // 1. clear the region counts and the deferred-candidate count
+        [enc setComputePipelineState:pso.v2rzero];
+        [enc setBuffer:s.regCount offset:0 atIndex:0];
+        [enc setBytes:&va length:sizeof va atIndex:1];
+        [enc setBuffer:s.counters offset:0 atIndex:2];
+        grid1(enc, nReg);
+        // 2. pass 1: middles into their regions
+        [enc setComputePipelineState:pso.v2bpart];
+        [enc setBuffer:paramsBuf offset:0 atIndex:0];
+        [enc setBytes:&va length:sizeof va atIndex:1];
+        [enc setBuffer:b1VBuf offset:0 atIndex:2];
+        [enc setBuffer:b2VBuf offset:0 atIndex:3];
+        [enc setBuffer:b2IdxBuf offset:0 atIndex:4];
+        [enc setBuffer:b2OffsBuf offset:0 atIndex:5];
+        [enc setBuffer:s.regCount offset:0 atIndex:6];
+        [enc setBuffer:s.regBuf offset:0 atIndex:7];
+        [enc setBuffer:s.counters offset:0 atIndex:8];
+        [enc setBuffer:s.regBkt offset:0 atIndex:9];
+        [enc dispatchThreads:MTLSizeMake(p.nB1, subB, 1)
+            threadsPerThreadgroup:MTLSizeMake(std::min<u32>(256, p.nB1), 1, 1)];
+        if (prof == 2) return;
+        if (useSlots) {
+          // 3+4. pass 2 into the slot table
+          [enc setComputePipelineState:pso.v2bsortSlots];
+          [enc setBuffer:paramsBuf offset:0 atIndex:0];
+          [enc setBytes:&va length:sizeof va atIndex:1];
+          [enc setBuffer:s.regCount offset:0 atIndex:2];
+          [enc setBuffer:s.regBuf offset:0 atIndex:4];
+          [enc setBuffer:s.slots offset:0 atIndex:5];
+          [enc setBuffer:s.ovf offset:0 atIndex:6];
+          [enc setBuffer:s.regBkt offset:0 atIndex:7];
+          [enc setBuffer:s.counters offset:0 atIndex:8];
+          [enc dispatchThreadgroups:MTLSizeMake(nReg, 1, 1) threadsPerThreadgroup:MTLSizeMake(256, 1, 1)];
+        } else {
+        // 3. region starts
+        [enc setComputePipelineState:pso.v2rscan];
+        [enc setBuffer:paramsBuf offset:0 atIndex:0];
+        [enc setBytes:&va length:sizeof va atIndex:1];
+        [enc setBuffer:s.regCount offset:0 atIndex:2];
+        [enc setBuffer:s.regBase offset:0 atIndex:3];
+        [enc setBuffer:s.A offset:0 atIndex:4];
+        [enc dispatchThreadgroups:MTLSizeMake(1, 1, 1) threadsPerThreadgroup:MTLSizeMake(1024, 1, 1)];
+        // 4. pass 2: sort each region by bucket on chip, write the table
+        [enc setComputePipelineState:pso.v2bsort];
+        [enc setBuffer:paramsBuf offset:0 atIndex:0];
+        [enc setBytes:&va length:sizeof va atIndex:1];
+        [enc setBuffer:s.regCount offset:0 atIndex:2];
+        [enc setBuffer:s.regBase offset:0 atIndex:3];
+        [enc setBuffer:s.regBuf offset:0 atIndex:4];
+        [enc setBuffer:s.off16 offset:0 atIndex:5];
+        [enc setBuffer:s.ents offset:0 atIndex:6];
+        [enc setBuffer:s.regBkt offset:0 atIndex:7];
+        [enc setBuffer:s.mask8 offset:0 atIndex:8];
+        [enc dispatchThreadgroups:MTLSizeMake(nReg, 1, 1) threadsPerThreadgroup:MTLSizeMake(256, 1, 1)];
+        }
+        if (prof == 1) return;
+      } else {
       // 1. clear the bucket counters and the deferred-candidate count
       [enc setComputePipelineState:pso.v2zero];
       [enc setBuffer:s.A offset:0 atIndex:0];
@@ -530,15 +657,18 @@ RunStats run_gpu2(GpuEngine* g, const Plan2& p2, int threads, std::vector<NumQ>&
       [enc setBuffer:s.blk offset:0 atIndex:1];
       [enc setBytes:&va length:sizeof va atIndex:2];
       grid1(enc, nBuckets + 2);
+      if (prof == 2) return;
       // 4. scatter middles
       bgen(&one);
+      if (prof == 1) return;
+      }
       // 5. outer parts of the same classes: probe
-      [enc setComputePipelineState:pso.v2agen];
+      [enc setComputePipelineState:aloMajor ? pso.v2agen2 : useWin ? pso.v2agenw : pso.v2agen];
       [enc setBuffer:paramsBuf offset:0 atIndex:0];
       [enc setBytes:&va length:sizeof va atIndex:1];
       [enc setBuffer:ahiBuf offset:0 atIndex:2];
       [enc setBuffer:aloCBuf offset:0 atIndex:3];
-      [enc setBuffer:aloOffsBuf offset:0 atIndex:4];
+      [enc setBuffer:aloMajor ? pieceOffsBuf : aloOffsBuf offset:0 atIndex:4];
       [enc setBuffer:s.A offset:0 atIndex:5];
       [enc setBuffer:s.ents offset:0 atIndex:6];
       [enc setBuffer:revBuf offset:0 atIndex:7];
@@ -549,7 +679,21 @@ RunStats run_gpu2(GpuEngine* g, const Plan2& p2, int threads, std::vector<NumQ>&
       [enc setBuffer:s.hits offset:0 atIndex:12];
       [enc setBuffer:cenWBuf offset:0 atIndex:14];
       [enc setBuffer:ahiRbBuf offset:0 atIndex:15];
-      [enc dispatchThreads:MTLSizeMake(nPieces, subA, 1) threadsPerThreadgroup:MTLSizeMake(std::min<u32>(256, nPieces), 1, 1)];
+      [enc setBuffer:recB1tBuf offset:0 atIndex:16];
+      [enc setBuffer:(useReg ? s.regBase : s.A) offset:0 atIndex:17];
+      [enc setBuffer:(useReg ? s.off16 : s.A) offset:0 atIndex:18];
+      [enc setBuffer:(useReg ? s.mask8 : s.A) offset:0 atIndex:22];
+      [enc setBuffer:(useSlots ? s.slots : s.A) offset:0 atIndex:23];
+      [enc setBuffer:(useSlots ? s.ovf : s.A) offset:0 atIndex:24];
+      if (useWin) {
+        [enc setBuffer:ahiWBuf offset:0 atIndex:19];
+        [enc setBuffer:aloWBuf offset:0 atIndex:20];
+        [enc setBuffer:aloLoBuf offset:0 atIndex:21];
+      }
+      if (aloMajor)
+        [enc dispatchThreads:MTLSizeMake(nAloU, subA, 1) threadsPerThreadgroup:MTLSizeMake(std::min<u32>(256, nAloU), 1, 1)];
+      else
+        [enc dispatchThreadgroups:MTLSizeMake((nPieces + 255) / 256, subA, 1) threadsPerThreadgroup:MTLSizeMake(256, 1, 1)];
       // 6. deferred full tests (bindings 0..12 are still those of v2_agen)
       [enc setComputePipelineState:pso.v2indirect];
       [enc setBuffer:s.counters offset:0 atIndex:8];
@@ -559,34 +703,39 @@ RunStats run_gpu2(GpuEngine* g, const Plan2& p2, int threads, std::vector<NumQ>&
       [enc setComputePipelineState:pso.v2check];
       [enc dispatchThreadgroupsWithIndirectBuffer:s.ind indirectBufferOffset:0 threadsPerThreadgroup:MTLSizeMake(256, 1, 1)];
     };
-    auto submit_range = [&](Slot2& s, u64 j0, u64 j1) {
+    auto submit_range = [&](Slot2& s, u64 j0, u64 j1, bool legacy) {
       memset(s.counters.contents, 0, 16 * 4);
       id<MTLCommandBuffer> cb = [g->queue commandBuffer];
       id<MTLComputeCommandEncoder> enc = [cb computeCommandEncoder];
-      for (u64 j = j0; j < j1; j++) encode_batch(enc, s, mine[j]);
+      for (u64 j = j0; j < j1; j++) encode_batch(enc, s, mine[j], legacy);
       [enc endEncoding];
       [cb commit];
       s.cb = cb;
       s.j0 = j0;
       s.j1 = j1;
     };
-    // synchronous re-run of [j0, j1) after a failure: halves until single batches, 3 tries each
-    std::function<void(Slot2&, u64, u64, int)> redo = [&](Slot2& s, u64 j0, u64 j1, int tries) {
-      submit_range(s, j0, j1);
-      if (harvest(s)) return;
+    // synchronous re-run of [j0, j1) after a failure or a region overflow: halves until single
+    // batches (3 tries each); a single batch whose region overflows is rebuilt the old way
+    std::function<void(Slot2&, u64, u64, int, bool)> redo = [&](Slot2& s, u64 j0, u64 j1, int tries, bool legacy) {
+      submit_range(s, j0, j1, legacy);
+      int rc = harvest(s);
+      if (rc == 0) return;
       if (j1 - j0 > 1) {
         u64 mid = j0 + (j1 - j0) / 2;
-        redo(s, j0, mid, 3);
-        redo(s, mid, j1, 3);
+        redo(s, j0, mid, 3, legacy);
+        redo(s, mid, j1, 3, legacy);
+      } else if (rc == 2) {
+        legacyBatches++;
+        redo(s, j0, j1, 3, true);
       } else if (tries > 1) {
-        redo(s, j0, j1, tries - 1);
+        redo(s, j0, j1, tries - 1, legacy);
       } else {
         throw std::runtime_error("GPU command buffer keeps failing on a single batch");
       }
     };
     auto settle = [&](Slot2& s) {
       u64 j0 = s.j0, j1 = s.j1;
-      if (!harvest(s)) redo(s, j0, j1, 3);
+      if (harvest(s)) redo(s, j0, j1, 3, false);
     };
     auto lastReport = std::chrono::steady_clock::now();
     int cur = 0;
@@ -597,7 +746,7 @@ RunStats run_gpu2(GpuEngine* g, const Plan2& p2, int threads, std::vector<NumQ>&
       if (lastTimePerBatch > 0)
         G = (u64)std::max(1.0, std::min(4096.0, targetSeconds / lastTimePerBatch));
       u64 b1 = std::min(nm, b0 + G);
-      submit_range(s, b0, b1);
+      submit_range(s, b0, b1, false);
       b0 = b1;
       cur = (cur + 1) % NS;
       auto now = std::chrono::steady_clock::now();
@@ -617,6 +766,9 @@ RunStats run_gpu2(GpuEngine* g, const Plan2& p2, int threads, std::vector<NumQ>&
                       "subB=%u subA=%u, %.3g candidates passed the prefilter  %.3g nodes/s\n",
               (unsigned long long)nb, (unsigned long long)G, (unsigned long long)maxEnts, nBuckets, subB, subA,
               (double)prefPass, st.nodes / std::max(st.seconds, 1e-9));
+    if (verbose && useReg)
+      fprintf(stderr, "    region build: %u regions of %llu buckets, capacity %u; %llu batches rebuilt after an overflow\n",
+              nReg, (unsigned long long)p.qpow[p.v2j], p.v2rcap, (unsigned long long)legacyBatches);
     return st;
   }
 }

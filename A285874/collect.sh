@@ -3,6 +3,19 @@
 # runs/results.txt for every job finished under at least two different seeds, listing
 # which machine ran each seed and whether all results agree. Logs directly in runs/
 # come from this machine (m4max).
+#
+# Usage:   ./collect.sh               (run on the laptop, which can reach every machine)
+# Inputs:  HOSTS, space-separated name=user@host pairs (default: the five machines below);
+#          the jobs_*.txt files, which list the variant and depth pairs to compare; the
+#          logs runs/<variant>_d<depth>_seed<seed>.log here and on each host.
+# Output:  copies of the hosts' logs in runs/<name>/; for each job with results from two or
+#          more different seeds, the line
+#            <date> <variant> a(<depth>) = <value> AGREE|MISMATCH [seed S@machine, ...]
+#          appended to runs/results.txt unless the same line is already there. A
+#          MISMATCH line also lists every value.
+# Failure modes: an unreachable host is skipped silently (scp errors are discarded), so
+#          its copies may be stale. Only the last result line of each log counts. Two runs
+#          with the same seed on different machines are listed but count as one seed.
 cd "$(dirname "$0")" || exit 1
 HOSTS=${HOSTS:-"m5pro=jbs@10.1.1.43 mathd=jbs@10.1.30.23 mathb=jbs@10.1.30.21 mathg=jbs@10.1.30.26 m2ultra=jeffsponauglejbs@10.1.10.6"}
 for hm in $HOSTS; do

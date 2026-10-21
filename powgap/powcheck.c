@@ -27,6 +27,14 @@
 /* number parsing and formatting (same as powgap)                       */
 /* ------------------------------------------------------------------ */
 
+/*
+ * parse_qty() -- parse a human-friendly unsigned quantity; identical to
+ * powgap.c's.  Strips commas/underscores/spaces, applies one K/M/B/G/T/P/E
+ * suffix, accepts decimal and scientific forms.
+ *
+ * In:    s string; out result location.
+ * Out:   0 and *out on success, -1 on malformed/negative/overflowing input.
+ */
 static int parse_qty(const char *s, uint64_t *out)
 {
     char buf[160];
@@ -69,6 +77,10 @@ static int parse_qty(const char *s, uint64_t *out)
     return 0;
 }
 
+/*
+ * fmt_u64() -- thousands separators; identical to powgap.c's.
+ * out must hold >= 27 bytes.
+ */
 static void fmt_u64(uint64_t v, char *out)      /* 1234567 -> 1,234,567 */
 {
     char t[24]; int n = snprintf(t, sizeof t, "%llu", (unsigned long long)v);
@@ -84,6 +96,11 @@ static void fmt_u64(uint64_t v, char *out)      /* 1234567 -> 1,234,567 */
 /* primality: deterministic Miller-Rabin for the full 64-bit range      */
 /* ------------------------------------------------------------------ */
 
+/*
+ * mulmod()/powmod()/is_prime_u64() -- primality kit, identical to
+ * powgap.c's: trial division by primes <= 251, then Miller-Rabin with the
+ * 7-base set that is deterministic for all n < 2^64.  m must be nonzero.
+ */
 static inline uint64_t mulmod(uint64_t a, uint64_t b, uint64_t m)
 { return (uint64_t)((__uint128_t)a * b % m); }
 
@@ -128,6 +145,14 @@ static int is_prime_u64(uint64_t n)
 }
 
 /* small factor for a friendlier "composite" message; 0 if none found */
+/*
+ * small_factor() -- find a small factor for a friendlier "composite"
+ * message: trial division by the primes <= 251, then odd d < 10^6.
+ *
+ * In:    n  known-composite number (also safe on primes).
+ * Out:   a nontrivial factor, or 0 if none below the search limit --
+ *        the caller then just says "composite".
+ */
 static uint64_t small_factor(uint64_t n)
 {
     for (size_t i = 0; i < NTRIALP; i++)
@@ -139,6 +164,19 @@ static uint64_t small_factor(uint64_t n)
 
 /* ------------------------------------------------------------------ */
 
+/*
+ * check() -- the whole job: walk the pattern p + (2^(k+1) - 2) for
+ * k = 0.., printing one line per member (value, expected gap, primality,
+ * any intervening primes that break consecutiveness), until the first
+ * composite member or MAXLEN; then a summary line in powgap's own
+ * "len N (consec M)" format so outputs are directly comparable.
+ *
+ * In:    p  candidate chain start.
+ * Out:   report to stdout.
+ * Fail:  cannot fail; stops cleanly if an offset would pass 2^64.
+ *        Cost is dominated by the intervening-prime scans (every odd in
+ *        gaps up to 2^24 in the worst case) -- instant in practice.
+ */
 static void check(uint64_t p)
 {
     char a[32], b[32];
@@ -198,6 +236,9 @@ static void check(uint64_t p)
                "  [powgap: len %d (consec %d)]\n", len, consec, len, consec);
 }
 
+/*
+ * usage() -- print the option summary to stderr.
+ */
 static void usage(const char *p)
 {
     fprintf(stderr,
@@ -211,6 +252,11 @@ static void usage(const char *p)
 "  1997   3,637,803,390,827   1.5T   6_824_897\n", p);
 }
 
+/*
+ * main() -- check() each argument in turn.
+ * Out:   exit 0, or 1 if any argument failed to parse (the rest are
+ *        still checked).
+ */
 int main(int argc, char **argv)
 {
     if (argc < 2) { usage(argv[0]); return 1; }

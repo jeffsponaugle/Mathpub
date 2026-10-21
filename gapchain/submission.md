@@ -1,11 +1,12 @@
 # OEIS submissions from the gapchain searches
 
 Everything the gapchain searches can contribute to the OEIS, with the text for
-each submission ready to paste. Checked against oeis.org on 2026-10-06.
+each submission ready to paste. Checked against oeis.org on 2026-10-12.
 
-The first six submissions are in the OEIS. The rest have not been submitted
-yet. Every value below was computed and cross-checked as described in its
-section, and [README.md](README.md) has the full search record behind each term.
+Items 1 to 6 are in the OEIS, and so are parts of items 7 to 9. The rest
+have not been submitted yet. Every value below was computed and cross-checked
+as described in its section. [SEARCH_LOG.md](SEARCH_LOG.md) has the full
+search record behind each term, and [README.md](README.md) summarizes it.
 
 ## At a glance
 
@@ -17,23 +18,23 @@ section, and [README.md](README.md) has the full search record behind each term.
 | 4 | A016045 | a(16), a(17) | Approved 2026-09-27 |
 | 5 | A349121 | New terms a(15)-a(17) | Approved 2026-10-06 |
 | 6 | A090870 | New terms a(15)-a(17) | Approved 2026-10-05 |
-| 7 | A349121 | Correct the PARI program, and the name's wording | Ready; run it in gp first |
-| 8 | A016045 | Comments, cross-references, a Python program | Ready |
-| 9 | A263049 | Comments, cross-references, a Python program | Ready |
+| 7 | A349121 | Correct the PARI program, and the name's wording | Program fix approved 2026-10-10; the name is still open |
+| 8 | A016045 | Comments, cross-references, a Python program | First comment and the program approved 2026-10-10; two comments and the cross-references still open |
+| 9 | A263049 | Comments, cross-references, a Python program | First comment and the program approved 2026-10-10; one comment and the cross-references still open |
 | 10 | New | Initial primes of 10 consecutive primes with gaps 2, 4, ..., 18 | Ready |
 | 11 | New | Initial primes of 10 consecutive primes with gaps 18, ..., 4, 2 | Ready |
 | 12 | 14 related entries | Cross-references back to A016045 and A263049 | Optional |
 | 13 | A016045, A263049 | The next terms, a(18) and a(17) | Needs new searches |
 
-Of what's left, items 10 and 11 add new sequences and item 7 fixes an error,
-so they matter most. Items 8 and 9 each fit in one edit of their entry.
+Of what's left, items 10 and 11 add new sequences, so they matter most. The
+rest of items 7, 8 and 9 fits in one more edit of each entry.
 
 ## Done: in the OEIS
 
-All six were submitted by Jeff Sponaugle. Revision numbers and times are
+All of these were submitted by Jeff Sponaugle. Revision numbers and times are
 from each entry's history, in US Eastern time.
 
-| Entry | Terms | Submitted | Approved |
+| Entry | Change | Submitted | Approved |
 | --- | --- | --- | --- |
 | A016045 | a(15) = 1397398433200922807 | revision 32, Sep 24 00:26 | revision 39, Sep 24 17:23, by Michael De Vlieger |
 | A263049 | a(15) = 253253149671986953 | revision 37, Sep 24 00:28 | revision 39, Sep 24 01:25, by Sean A. Irvine |
@@ -41,6 +42,9 @@ from each entry's history, in US Eastern time.
 | A016045 | a(16) = 254345176718302423991, a(17) = 307223174679659356577 | revision 40, Sep 27 20:20 | revision 43, Sep 27 23:30, by Michael De Vlieger |
 | A349121 | a(15)-a(17), the same values as A016045's | revision 48, Oct 04 14:13 | revision 51, Oct 06 00:07, by Sean A. Irvine |
 | A090870 | a(15) = 34287539062666038, a(16) = 5533761473972926789, a(17) = 6656852126755763340 | revision 16, Oct 04 16:11 | revision 19, Oct 05 08:32, by Michael De Vlieger |
+| A349121 | the PARI program fix (item 7) | revision 52, Oct 10 00:52 | revision 57, Oct 10 07:10, by Michael De Vlieger |
+| A016045 | the first comment of item 8, and the Python program | revision 44, Oct 10 01:05 | revision 47, Oct 10 07:18, by Michael De Vlieger |
+| A263049 | the first comment of item 9, and the Python program | revision 51, Oct 10 01:21 | revision 54, Oct 10 07:18, by Michael De Vlieger |
 
 The five chains, with the gaps on either side:
 
@@ -86,38 +90,22 @@ During A349121's review, David A. Corneth noted that the name's "but not for
 k>n" would be more precise as "but not for k=n+1". Jeff Sponaugle agreed in the
 discussion. Item 7 can make that change.
 
-## 7. A349121: correct the PARI program and the name
+Michel Marcus reviewed the three edits of Oct 10. On A349121 he also changed
+the program's signature to read "_Michel Marcus_, Nov 09 2021; corrected by
+_Jeff Sponaugle_, Oct 10 2026".
 
-One edit to [A349121](https://oeis.org/A349121). As of revision 51, which
-added the new terms, neither has changed.
+## 7. A349121: the name
 
-The entry's PARI program computes A016045, not A349121. `isok()` checks that p
-is followed by at least n gaps 2, 4, ..., 2n, but not that the chain stops
-there. So it gives a(6) = 128981 instead of 665111.
+The program fix was approved in revision 57 on 2026-10-10. The entry's PARI
+program had computed A016045, not A349121: `isok()` checked that p is
+followed by at least n gaps 2, 4, ..., 2n, but not that the chain stops
+there, so it gave a(6) = 128981 instead of 665111. The fix made the last
+statement of `isok()` check that the next gap is not 2n+2. (No PARI/GP was
+available here, so the fix was tested as an exact Python transcription: the
+old program gave 3, 5, 17, 347, 13901, 128981, 128981 for n = 1..7, the fixed
+one 3, 5, 17, 347, 13901, 665111, 128981.)
 
-Now:
-
-```
-(PARI) isok(p, n) = my(q=p); for (k=1, n, my(r = p+k+k^2); if (nextprime(q+1) != r, return (0)); q=r); return(1);
-a(n) = my(p=2); while (!isok(p, n), p=nextprime(p+1)); p; \\ _Michel Marcus_, Nov 09 2021
-```
-
-Proposed: the last statement of `isok()` returns whether the next gap is
-something other than 2n+2. After the loop, q is the chain's last prime,
-p + n + n^2.
-
-```
-(PARI) isok(p, n) = my(q=p); for (k=1, n, my(r = p+k+k^2); if (nextprime(q+1) != r, return (0)); q=r); nextprime(q+1) != p+(n+1)+(n+1)^2;
-a(n) = my(p=2); while (!isok(p, n), p=nextprime(p+1)); p; \\ _Michel Marcus_, Nov 09 2021
-```
-
-**Testing:** no PARI/GP was available, so both versions were tested as exact
-Python transcriptions with sympy. The current program gives 3, 5, 17, 347,
-13901, 128981, 128981 for n = 1..7. The corrected one gives 3, 5, 17, 347,
-13901, 665111, 128981, matching the entry's data. **Run the corrected version in
-gp before submitting.** Keep Michel Marcus's signature, and explain the change in
-the discussion. The entry's Mathematica program already checks the stop and is
-fine.
+What remains is the name. One edit to [A349121](https://oeis.org/A349121):
 
 **NAME**, with David A. Corneth's wording from the review of revision 50:
 
@@ -127,44 +115,28 @@ a(n) is the smallest prime p, such that p + k + k^2 are consecutive primes for 0
 
 A note for the discussion:
 
-> Corrected the PARI program: isok() did not check that the chain stops, so it
-> returned A016045(n), e.g. 128981 for n = 6. Also changed "but not for k>n" to
-> "but not for k = n+1" in the name, as David A. Corneth suggested in the review
-> of revision 50.
+> Changed "but not for k>n" to "but not for k = n+1" in the name, as David A.
+> Corneth suggested in the review of revision 50. Checking k = n+1 is enough:
+> a chain that stops there can't continue for any larger k.
 
-## 8. A016045: comments, cross-references and a Python program
+## 8. A016045: comments and cross-references
 
-One edit to [A016045](https://oeis.org/A016045). The entry has no comments and
-no programs yet. Its only cross-reference is A263049.
+Revision 47 (2026-10-10) added the first comment drafted here, on when
+a(n) = a(n+1), and the Python program, which reproduces a(1)-a(8) with sympy
+1.12 in about 4 minutes. One more edit to
+[A016045](https://oeis.org/A016045) can add the rest. Its only
+cross-reference is still A263049.
 
-**COMMENTS:**
+**COMMENTS** still to add:
 
 ```
-a(n) <= a(n+1), with equality exactly when the chain for a(n) continues with a gap of 2n+2, as for a(6) = a(7) = 128981. - _Jeff Sponaugle_, Oct 06 2026
+The chains for a(15), a(16) and a(17) are followed by gaps of 60, 36 and 30, so each stops after exactly n gaps, and these are also terms of A349121. - _Jeff Sponaugle_, Oct 12 2026
 
-The chains for a(15), a(16) and a(17) are followed by gaps of 60, 36 and 30, so each stops after exactly n gaps, and these are also terms of A349121. - _Jeff Sponaugle_, Oct 06 2026
-
-a(n) is the first term of the sequence of initial primes of n+1 consecutive primes with gaps 2, 4, ..., 2n: A022004 (n = 2), A078847 (n = 3), A190814 (n = 4), A190817 (n = 5), A190819 (n = 6), A190838 (n = 7) and A281448 (n = 8). - _Jeff Sponaugle_, Oct 06 2026
+a(n) is the first term of the sequence of initial primes of n+1 consecutive primes with gaps 2, 4, ..., 2n: A022004 (n = 2), A078847 (n = 3), A190814 (n = 4), A190817 (n = 5), A190819 (n = 6), A190838 (n = 7) and A281448 (n = 8). - _Jeff Sponaugle_, Oct 12 2026
 ```
 
 If the new sequence in item 10 is accepted, add "and A?????? (n = 9)" to the
 last comment.
-
-**PROG:**
-
-```
-(Python)
-from collections import deque
-from sympy import nextprime
-def A016045(n):
-    d, p = deque([2], maxlen=n+1), 2
-    while True:
-        p = nextprime(p); d.append(p)
-        if len(d) > n and all(d[i+1]-d[i] == 2*i+2 for i in range(n)): return d[0]
-print([A016045(n) for n in range(1, 9)]) # _Jeff Sponaugle_, Oct 06 2026
-```
-
-Tested with sympy 1.12: it reproduces a(1)-a(8) exactly, in about 4 minutes.
 
 **CROSSREFS**, replacing "Cf. A263049.":
 
@@ -179,37 +151,22 @@ differences rise by 2 from any first gap) and
 [A084299](https://oeis.org/A084299) also cite A016045. They could be added too,
 but they're further from it.
 
-## 9. A263049: comments, cross-references and a Python program
+## 9. A263049: comment and cross-references
 
-One edit to [A263049](https://oeis.org/A263049). It already has the a(16)
-comment from revision 40. Its only cross-reference is A016045.
+Revision 54 (2026-10-10) added the first comment drafted here,
+a(n) >= a(n-1) - 2n, and the Python program, which reproduces a(1)-a(8) with
+sympy 1.12 in about 1 minute. One more edit to
+[A263049](https://oeis.org/A263049) can add the rest. Its only
+cross-reference is still A016045.
 
-**COMMENTS:**
-
-```
-a(n) >= a(n-1) - 2n, because the pattern for a(n) has the pattern for a(n-1) starting at its second prime. Equality holds exactly when the prime before a(n-1) is a(n-1) - 2n, as for a(10) = a(9) - 20 and a(15) = a(14) - 30. So the sequence is not monotonic. - _Jeff Sponaugle_, Oct 06 2026
-
-a(n) is the first term of the sequence of initial primes of n+1 consecutive primes with gaps 2n, ..., 4, 2: A022005 (n = 2), A078855 (n = 3), A289907 (n = 4), A286891 (n = 5), A290161 (n = 6), A290162 (n = 7) and A290264 (n = 8). - _Jeff Sponaugle_, Oct 06 2026
-```
-
-The inequality could go in FORMULA instead, as "a(n) >= a(n-1) - 2n.", with the
-rest kept as a comment.
-
-**PROG:**
+**COMMENTS** still to add:
 
 ```
-(Python)
-from collections import deque
-from sympy import nextprime
-def A263049(n):
-    d, p = deque([2], maxlen=n+1), 2
-    while True:
-        p = nextprime(p); d.append(p)
-        if len(d) > n and all(d[i+1]-d[i] == 2*(n-i) for i in range(n)): return d[0]
-print([A263049(n) for n in range(1, 9)]) # _Jeff Sponaugle_, Oct 06 2026
+a(n) is the first term of the sequence of initial primes of n+1 consecutive primes with gaps 2n, ..., 4, 2: A022005 (n = 2), A078855 (n = 3), A289907 (n = 4), A286891 (n = 5), A290161 (n = 6), A290162 (n = 7) and A290264 (n = 8). - _Jeff Sponaugle_, Oct 12 2026
 ```
 
-Tested with sympy 1.12: it reproduces a(1)-a(8) exactly, in about 1 minute.
+If the new sequence in item 11 is accepted, add "and A?????? (n = 9)" to
+this comment.
 
 **CROSSREFS**, replacing "Cf. A016045.":
 
@@ -256,7 +213,7 @@ a(1) = 2426256797: the ten consecutive primes 2426256797, 2426256799, 2426256803
 Cf. A016045, A078847, A190814, A190817, A190819, A190838, A281448.
 ```
 
-**KEYWORD:** nonn. **AUTHOR:** _Jeff Sponaugle_, Oct 06 2026
+**KEYWORD:** nonn. **AUTHOR:** _Jeff Sponaugle_, Oct 12 2026
 
 **Data and checks:** `gapchain_ps --length 10 --end 1e13`, which enumerates the
 actual primes with primesieve, finds 185 terms below 10¹³. Below 10¹²,
@@ -496,7 +453,7 @@ a(1) = 245333233: the ten consecutive primes 245333233, 245333251, 245333267, 24
 Cf. A263049, A078855, A289907, A286891, A290161, A290162, A290264.
 ```
 
-**KEYWORD:** nonn. **AUTHOR:** _Jeff Sponaugle_, Oct 06 2026
+**KEYWORD:** nonn. **AUTHOR:** _Jeff Sponaugle_, Oct 12 2026
 
 **Data and checks:** `gapchain_ps --length 10 --end 1e13 --gaps dec` finds
 208 terms below 10¹³. Below 10¹², `gapsieve --length 10 --gaps dec`
@@ -766,14 +723,13 @@ A090870 (A016045's next term) and the comments above.
 - Edit an entry from its page while logged in. Put each change in its own field
   (DATA, COMMENTS, PROG, CROSSREFS, EXTENSIONS), and explain it in the discussion
   box. Then set the edit to "proposed".
-- Use one edit per entry: item 7 is one A349121 edit, and items 8 and 9 are
-  one edit each.
+- Use one edit per entry: what's left of items 7, 8 and 9 is one edit each.
 - New sequences are submitted from the OEIS "Contribute" page.
 - From the A263049 discussion: an author b-file is only needed when the terms
   don't fit in DATA. Items 7 to 9 need none. For items 10 and 11, a b-file is
   optional.
-- Signatures in comments and programs take the form `_Jeff Sponaugle_, Oct 06
-  2026`. The drafts here use 2026-10-06; change it to the date of the edit.
+- Signatures in comments and programs take the form `_Jeff Sponaugle_, Oct 12
+  2026`. The drafts here use 2026-10-12; change it to the date of the edit.
 - To answer an editor's comment on a draft under review, add a discussion
   comment rather than editing the draft. An edit sends a reviewed draft back to
   "editing", as the A349121 history shows for an earlier edit in 2021.

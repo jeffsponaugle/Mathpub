@@ -6,13 +6,14 @@ palindromic with exactly n digits in more than one base.**
 Examples: a(2) = 8, which is `22` in base 3 and `11` in base 7. a(4) = 624,
 which is `4444` in base 5 and `1551` in base 7.
 
-The OEIS entry (as of this writing) lists terms through a(17). The author's
+The original OEIS entry listed terms only through a(17). The author's
 2012 comment says he was stuck "waiting on the doubly 18-palindrome" — a(18)
 was unknown — while already knowing a 19-digit candidate that could not be
 added until a(18) was found. This tool was written to compute the missing
-terms — **and it has: the sequence now extends through a(37)** (full table
-in §4; a(32) is sealed, and a(36), the one remaining gap, is in its final
-search stages), including
+terms — **and it has: the sequence is now complete through a(37), with no
+gaps** (full table in §4; a(36), the last and hardest, was found 2026-10-08,
+and the OEIS b-file has carried all 37 terms since 2026-10-10),
+including
 a(18) (open since 2009) and terms past 10^46 — far beyond 128-bit
 arithmetic. Along the way came a structural theorem (§1.3) explaining why
 even-indexed terms are so much harder than odd ones, a meet-in-the-middle
@@ -400,8 +401,8 @@ a(16)=530386561769238496 (13,15)    a(17)=1939137135947326 (8,9)
 | 33 | 43490338130756441081401879246988772601 | 14, 15 | **new, proven** |
 | 34 | 3807947712122126639487215545482127957525027225 | 22, 24 | **new, proven** |
 | 35 | 955983290720152593554829802352458678189 | 13, 14 | **new, proven** |
-| 36 | *(in search)* | — | stages 23–28 certified empty, so a(36) > 29³⁵ ≈ 1.53×10⁵¹ (§6) |
-| 37 | 2405399997091326396338729111112302450399341 | 14, 15 | **new, proven** (publication gated on a(36) — OEIS needs consecutive terms) |
+| 36 | 1951104520748921451743461278568954273594457313724620 | 27, 29 | **new, proven** (found 2026-10-08 in stage 29; confirmed on two GPU architectures, §6) |
+| 37 | 2405399997091326396338729111112302450399341 | 14, 15 | **new, proven** |
 
 Every "proven" term carries an exhaustive minimality certificate (logged
 stage-by-stage) and an independent from-scratch base-conversion
@@ -683,15 +684,34 @@ or start mid-stage. Keep every run's log: the stage banners and final
 `done:`/`no ... found below` lines are the exhaustiveness certificates.
 Campaign state lives in a per-target ledger (see `a32-ledger.md`).
 
-## 6. Current search status: a(36) endgame
+## 6. The a(36) campaign (complete)
 
-As of 2026-10-07 (a(32) was found, sealed and recorded — see §4; this
-section tracks the one remaining gap):
+**a(36) = 1951104520748921451743461278568954273594457313724620**, a 36-digit
+palindrome in bases 27 and 29 (ffh8ppqp5aha72njh11hjn27aha5pqpp8hff and
+181a61bk9iof7crc3pp3crc7foi9kb16a181). Found 2026-10-08 in stage 29, the
+last gap; the sequence now runs a(1)–a(37) without gaps. It is the most
+expensive term in the project's history (~900T MITM steps) and, at ~170
+bits, the largest.
 
-- **a(36) is the only unresolved term below a(38)**: stages 23–28 of its
-  campaign are **all certified empty**, putting **a(36) > 29³⁵ ≈
-  1.53×10⁵¹** (~170 bits), the most expensive single term in the project's
-  history (~650T MITM steps certified so far).
+- **Found** by CUDA worker v6 on atom2 (table part 1/2 of stage 29) after
+  116,733,721,444,352 yh, as that part's first match.
+- **Minimality**:
+  - stages ≤ 22 have no allowed base pair for n = 36 (only adjacent bases,
+    which the even-n theorem excludes);
+  - stages 23–28 are certified empty (below);
+  - in stage 29 the other table half (atom1, part 0/2) swept past the
+    match, to 130,338,835,660,800 yh, with no match, so nothing smaller
+    exists in either half. Every pair with b2 ≥ 30 has values ≥ 30³⁵ > a(36).
+- **Verified**:
+  - Python: a 36-digit palindrome in bases 27 and 29 and in no other base
+    from 2 to 400; divisible by 28 and 30 as the even-n theorem requires.
+  - Re-derived on a second GPU architecture: the Studio's Metal worker
+    (Apple M2 Ultra, table depth t=6 instead of 7) found the same value in a
+    5,001-yh window just below it, in 6 s.
+- **Odds**: the outlook model below gave stage 29 a 19.5% chance of holding
+  a(36), the single most likely stage after 28.
+
+The campaign history follows.
 - **Stage 27 ((25,27) pair, 142T steps): certified empty** 2026-09-30
   05:28. It ran as a two-Spark pincer at t=7 with capped-offset tables
   (`-J 300000000`), ~650 M/s per Spark:
@@ -719,8 +739,9 @@ section tracks the one remaining gap):
     29³⁵. The final segment swept exactly 121,257,247,349,677 yh.
   - Both halves were paused 2026-09-30 08:05 and resumed 2026-10-06 17:15
     at their exact counters; no match anywhere.
-- **Stage 29 ((27,29) pair, 511T steps per pass) in flight since
-  2026-10-07 ~16:30**, using CUDA worker v6 (`a171740c_v6.cu`). Its t=7
+- **Stage 29 ((27,29) pair, 511T steps per pass): held a(36).** It ran from
+  2026-10-07 ~16:30 to 2026-10-08, using CUDA worker v6 (`a171740c_v6.cu`).
+  Speed alternated by region between 0.56 and 2.29 G/s per part. Its t=7
   table, 29⁷ = 1.72×10¹⁰ entries (138 GB), does not fit a Spark, so v6
   adds two changes:
   - **Table split** (`-Y k/K`): build only part k of K of the yl table. K
@@ -741,22 +762,15 @@ section tracks the one remaining gap):
   A match found by one part is minimal once the other part has swept past
   it. Each part's certificate carries a "TABLE PART k/K ONLY" note; both
   are needed to certify the stage.
-- **Outlook** (model of expected solutions per stage, calibrated against the
-  known even terms n = 18–34, which it over-predicts by ~1.4×), given stages
-  ≤ 28 are empty:
-  - 19.5% chance a(36) is in stage 29;
-  - 29% cumulative through stage 30, 46% through stage 31, 54% through
-    stage 32;
-  - on two Sparks, stages 29–31 take roughly 2 weeks to 2 months in total.
-    Each needs multi-pass tables, because its t=7 table outgrows a Spark:
-    stage 29's 138 GB table exceeds a Spark's 121 GB, so it needs splitting
-    across two passes or denser entry packing;
-  - past stage 33 (two partner bases per stage) the current method needs
-    years.
+- **Outlook before stage 29** (model of expected solutions per stage,
+  calibrated against the known even terms n = 18–34, which it over-predicts
+  by ~1.4×), given stages ≤ 28 were empty:
+  - 19.5% chance for stage 29, where it was found;
+  - 29% cumulative through stage 30, 46% through stage 31;
+  - past stage 33 the method would have needed years.
 
-  The Jetson Orin Nano holds
-  a(39) stage 16 (odd, banked-term duty) but runs it at only ~14 M/s
-  at t=7, so the stage goes back to a faster GPU when one frees up.
+  The Jetson Orin Nano's a(39) stage-16 run, a low-priority placeholder at
+  ~14 M/s, stays paused at 51% (resume point in the project notes).
 - **The stage-26 fight produced two permanent tool upgrades**: the
   *mega-bucket fix* (degenerate shared-factor pairs create buckets of
   millions of entries; sorted buckets + binary search turned observed
@@ -846,7 +860,7 @@ bounded a(5) only at 1.24×10¹⁷.
   - a(21) = 1053360³ = 1168773800173056000, with 21 bases
   - a(22) = 1441440³ = 2994950912937984000, with 22 bases
 
-  The search continues toward a(23).
+  The a(23) search is paused; a(23) ≤ 1965600³, which has 23 bases.
 - **A171702** (3-digit palindromes in ≥ n bases): from 100 terms to 223,
   exhaustive to 10¹².
 - **Two OEIS data errors**: A171701's a(41) is 20160 (not 30160), and

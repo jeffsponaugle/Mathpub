@@ -4,8 +4,22 @@
  * move generation, legality tested by making each move and scanning for attacks on the
  * king. No bulk counting, no hashing. Slow but easy to audit.
  *
- * Usage: naive "<FEN>" depth [split]   (split: print per-move counts at ply 1)
- * Build: clang -O3 -o naive naive.c -lpthread
+ * It gave the independent per-first-move counts that confirmed the corrected A285877 a(6)
+ * and a(7) (runs/nopawns_d6_divide_naive.txt, runs/nopawns_d7_divide_naive.txt).
+ *
+ * Usage: naive "<FEN>" depth [threads]
+ *   Prints "<move>: <count>" for every legal first move, the count being perft(depth - 1)
+ *   after that move, in generation order, then "total: <perft(depth)>". threads defaults
+ *   to 8. Each first move is one task, and the worker threads share them.
+ * Build: clang -O3 -o naive naive.c -lpthread   (build.sh builds it too)
+ *
+ * Board: the 0x88 layout. A square is 16 * rank + file, with rank and file 0..7: a1 = 0x00,
+ * h1 = 0x07, a8 = 0x70, h8 = 0x77. A square s is on the board exactly when (s & 0x88) == 0,
+ * so walking off any edge is detected without edge tables. Each square holds 0 (empty) or
+ * color | type, with color WHITE = 0x08 or BLACK = 0x10 and type P..K = 1..6.
+ *
+ * Limits, none of which matter for its use here: 64-bit counts, and the FEN is trusted
+ * (see parseFen).
  */
 #include <pthread.h>
 #include <stdint.h>
@@ -13,13 +27,15 @@
 #include <stdlib.h>
 #include <string.h>
 
+/* Piece types; a square holds color | type, or EMPTY. */
 enum { EMPTY = 0, P = 1, N, B, R, Q, K };
 #define WHITE 0x08
 #define BLACK 0x10
-#define COLOR(x) ((x) & 0x18)
-#define TYPE(x) ((x) & 0x07)
-#define ONBOARD(s) (!((s) & 0x88))
+#define COLOR(x) ((x) & 0x18)      /* WHITE, BLACK, or 0 for an empty square */
+#define TYPE(x) ((x) & 0x07)       /* P..K, or EMPTY */
+#define ONBOARD(s) (!((s) & 0x88)) /* true for the 64 real squares */
 
+/* A position. sq[] is the 0x88 board; only the ONBOARD squares are used. */
 typedef struct {
   uint8_t sq[128];
   int stm;       /* WHITE or BLACK */
@@ -28,13 +44,26 @@ typedef struct {
   int king[2];   /* [0] white, [1] black */
 } Board;
 
+/* A move. promo is the promotion piece type, or 0. Castling is stored as the king's move,
+ * and make() moves the rook. */
 typedef struct { int from, to, promo, flags; } Mv; /* flags: 1 ep, 2 castle, 4 double */
 
+/* 0x88 direction offsets: KN knight jumps, KG king steps, DG diagonals, OR orthogonals.
+ * +1 is one file toward the h-file, +16 one rank up. */
 static const int KN[8] = {33, 31, 18, 14, -33, -31, -18, -14};
 static const int KG[8] = {1, -1, 16, -16, 17, 15, -17, -15};
 static const int DG[4] = {17, 15, -17, -15};
 static const int OR[4] = {1, -1, 16, -16};
 
+/* attacked(b, s, by)
+ *   Purpose: tells whether square s is attacked by a piece of color `by`.
+ *   Inputs:  b, the board; s, an on-board square; by, WHITE or BLACK.
+ *   Returns: 1 if some piece of that color attacks s, else 0. It looks for pawns one rank
+ *            behind s (from the attacker's side), knights and the king a step away, and
+ *            sliders along each ray up to the first piece.
+ *   Used for legality (is the mover's king attacked after the move?) and for castling.
+ *   Failure modes: none for a consistent board.
+ */
 static int attacked(const Board* b, int s, int by) {
   int i, t;
   int pd = by == WHITE ? -16 : 16; /* attacking pawn sits one rank "behind" s from its own view */
@@ -65,11 +94,31 @@ static int attacked(const Board* b, int s, int by) {
   return 0;
 }
 
+/* addMove(list, n, from, to, promo, flags)
+ *   Purpose: stores a move in list[n].
+ *   Returns: n + 1, the new number of moves.
+ *   Failure modes: no bounds check. Callers pass 256-entry lists, far more than the
+ *            positions used here produce (the most legal moves in any position is 218).
+ */
 static int addMove(Mv* list, int n, int from, int to, int promo, int flags) {
   list[n].from = from; list[n].to = to; list[n].promo = promo; list[n].flags = flags;
   return n + 1;
 }
 
+/* genPseudo(b, list)
+ *   Purpose: lists the pseudo-legal moves of the side to move: moves that follow the
+ *            piece rules but may leave the mover's own king in check. perft() removes
+ *            those by making each move and testing the king.
+ *   Inputs:  b, the board; list, room for the moves.
+ *   Returns: the number of moves written to list.
+ *   Covers:  pawn pushes (single, and double from the start rank), captures, en passant
+ *            (onto b->ep) and promotions to Q, R, B and N; knight and king steps; slider
+ *            rays; castling. Castling is checked completely here: the right, the king on
+ *            its home square and not in check, the rook actually on its corner, empty
+ *            squares between them, and no attack on the squares the king crosses or lands on.
+ *   Failure modes: no bounds check on list (see addMove). An en passant square with no
+ *            enemy pawn behind it would give a bogus capture; parseFen does not check that.
+ */
 static int genPseudo(const Board* b, Mv* list) {
   int n = 0, s, i, t, us = b->stm, them = us ^ 0x18;
   int up = us == WHITE ? 16 : -16;
@@ -140,6 +189,13 @@ static int genPseudo(const Board* b, Mv* list) {
   return n;
 }
 
+/* clearRights(b, s)
+ *   Purpose: removes the castling rights lost by a move from or to square s. e1 clears
+ *            both White rights, h1 White's kingside right, a1 its queenside right, and
+ *            likewise e8, h8 and a8 for Black.
+ *   make() calls it for both squares of every move, so a rook capturing on the opposite
+ *   corner (1.Rxh8) clears both sides' rights. Chesspresso's bug is clearing only one.
+ */
 static void clearRights(Board* b, int s) {
   if (s == 0x04) b->castle &= ~3;
   if (s == 0x74) b->castle &= ~12;
@@ -149,6 +205,14 @@ static void clearRights(Board* b, int s) {
   if (s == 0x70) b->castle &= ~8;
 }
 
+/* make(b, m)
+ *   Purpose: plays move m on board b in place. Moves the piece (or places the promoted
+ *            piece), removes a pawn captured en passant, moves the rook when castling, and
+ *            updates the king square, castling rights, en passant square and side to move.
+ *   Inputs:  b; m, a move generated by genPseudo(b).
+ *   There is no unmake: callers copy the board first. Failure modes: the move is not
+ *   validated.
+ */
 static void make(Board* b, const Mv* m) {
   int us = b->stm, pc = b->sq[m->from];
   b->sq[m->to] = m->promo ? (us | m->promo) : pc;
@@ -165,6 +229,15 @@ static void make(Board* b, const Mv* m) {
   b->stm = us ^ 0x18;
 }
 
+/* perft(b, depth)
+ *   Purpose: counts the legal move sequences of `depth` plies from b, one leaf at a time.
+ *            Every pseudo-legal move is made on a copy of the board and kept only if the
+ *            mover's king is not attacked afterwards.
+ *   Inputs:  b; depth >= 1. A depth of 0 or less counts like 1.
+ *   Returns: perft(depth).
+ *   Failure modes: 64-bit overflow, far beyond the depths used. Stack use is about 4 KB
+ *            per ply.
+ */
 static uint64_t perft(const Board* b, int depth) {
   Mv list[256];
   int n = genPseudo(b, list), i;
@@ -178,6 +251,15 @@ static uint64_t perft(const Board* b, int depth) {
   return total;
 }
 
+/* parseFen(b, f)
+ *   Purpose: reads the first four FEN fields (piece placement, side to move, castling
+ *            rights, en passant square) into b. Move counters are ignored.
+ *   Returns: 1 on success, 0 for an unknown piece letter.
+ *   Failure modes: the FEN is otherwise trusted. A placement with more than 8 ranks or
+ *            files writes outside the board array, and a missing king leaves its square
+ *            at a1. Castling rights are taken as given (genPseudo checks the king and rook
+ *            anyway), and the en passant square is not checked against the position.
+ */
 static int parseFen(Board* b, const char* f) {
   int r = 7, file = 0;
   memset(b, 0, sizeof *b);
@@ -209,11 +291,18 @@ static int parseFen(Board* b, const char* f) {
   return 1;
 }
 
+/* Task: one legal first move, with the board after it, the depth left to count, the
+ * move itself (for printing) and the result. tasks[] holds them; nextTask, guarded by mu,
+ * is the next one to take. */
 typedef struct { Board b; int depth; uint64_t result; Mv m; } Task;
 static Task* tasks;
 static int ntasks, nextTask;
 static pthread_mutex_t mu = PTHREAD_MUTEX_INITIALIZER;
 
+/* worker(arg)
+ *   Purpose: thread body. Takes the next task under the mutex, computes its count, and
+ *            returns when no tasks are left. arg is unused.
+ */
 static void* worker(void* arg) {
   (void)arg;
   for (;;) {
@@ -225,6 +314,17 @@ static void* worker(void* arg) {
   }
 }
 
+/* main(argc, argv)
+ *   Usage:   naive FEN depth [threads]
+ *   Purpose: makes each legal first move, counts perft(depth - 1) after each on `threads`
+ *            threads, and prints "<move>: <count>" in generation order, then
+ *            "total: <perft(depth)>".
+ *   threads is capped at the number of first moves, since each first move is one task.
+ *   Exit status: 0 on success; 1 for missing arguments, an unparsable FEN, a depth or
+ *            thread count below 1 (including a non-number, which atoi turns into 0), or
+ *            a failed allocation or thread creation.
+ *   Failure modes: atoi reads only the leading digits, so "7x" is taken as 7.
+ */
 int main(int argc, char** argv) {
   Board root;
   if (argc < 3 || !parseFen(&root, argv[1])) {
@@ -232,9 +332,17 @@ int main(int argc, char** argv) {
     return 1;
   }
   int depth = atoi(argv[2]), threads = argc > 3 ? atoi(argv[3]) : 8, i;
+  if (depth < 1 || threads < 1) {
+    fprintf(stderr, "naive: depth and threads must be positive integers\n");
+    return 1;
+  }
   Mv list[256];
   int n = genPseudo(&root, list);
   tasks = calloc(256, sizeof *tasks);
+  if (!tasks) {
+    fprintf(stderr, "naive: out of memory\n");
+    return 1;
+  }
   for (i = 0; i < n; i++) {
     Board c = root;
     make(&c, &list[i]);
@@ -244,8 +352,13 @@ int main(int argc, char** argv) {
     tasks[ntasks].m = list[i];
     ntasks++;
   }
-  pthread_t th[64];
-  for (i = 0; i < threads; i++) pthread_create(&th[i], NULL, worker, NULL);
+  if (threads > ntasks) threads = ntasks; /* one task per first move; more threads would idle */
+  pthread_t th[256];                      /* ntasks <= 256, so this cannot overflow */
+  for (i = 0; i < threads; i++)
+    if (pthread_create(&th[i], NULL, worker, NULL) != 0) {
+      fprintf(stderr, "naive: cannot create thread %d\n", i + 1);
+      return 1;
+    }
   for (i = 0; i < threads; i++) pthread_join(th[i], NULL);
   uint64_t total = 0;
   for (i = 0; i < ntasks; i++) {

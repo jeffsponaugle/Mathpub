@@ -4,7 +4,8 @@ Searching for new terms of OEIS [A061955](https://oeis.org/A061955) and its
 cross-referenced families, using an O(b·log²n)-per-n evaluator instead of the O(n)
 direct computation used for the published data (most of which stops at 10^7, 2011).
 
-New terms and draft OEIS edits: **[submissions.md](submissions.md)**; b-files in `bfiles/`.
+New terms, what OEIS still needs, and the edits to make: **[submissions.md](submissions.md)**; b-files in `bfiles/`.
+Refresh it after OEIS changes with `./oeis_status.py --fetch && ./oeis_status.py`.
 
 **Result (Oct 4 2026):** all 96 reversed-digit sequences searched completely to 10^11, giving
 1,215 new terms. Every new term was confirmed by direct evaluation, and the search
@@ -86,7 +87,9 @@ family and base, versus about 10^10 operations for the direct method.
 | `work.sh`, `restart.sh` | a box's whole workload (own queue, then the pool), and how to (re)start it |
 | `jobs_base2_1e12.txt` | the shared pool: base-2 sequences over [1e11, 1e12) |
 | `validate.sh` | checks a build: brute2 vs concat (`res`, `resl`, `resv`) for all 144 sequences, n < N |
-| `collect.py` | pulls results from all machines, checks them against OEIS, verifies new terms, writes submissions.md |
+| `collect.py` | pulls results from all machines, checks them against OEIS, verifies new terms, writes `bfiles/` |
+| `oeis_status.py` | checks what OEIS shows now (`--fetch` downloads entries, revision histories, b-files) and writes submissions.md with a status per sequence: 🔴 not started, 🟡 partly done, 🔵 in review, 🟢 done |
+| `data/oeis_now/` | OEIS as last fetched by `oeis_status.py --fetch` (entries, histories, b-files) |
 | `jobs_<machine>_all.txt` | the queue each x86 box is running |
 | `data/oeis/` | the 144 OEIS entries (text format) the results are compared against |
 | `data/oeis_bfiles/` | the 4 existing OEIS b-files (A029512, A029515, A029518, A061951; Lars Blomberg, terms below 10^7) |

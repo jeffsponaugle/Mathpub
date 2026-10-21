@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <numeric>
 #include <stdexcept>
@@ -11,11 +12,11 @@
 
 static double dpow(double b, double e) { return std::pow(b, e); }
 
-// largest u with Q^u < 2^20 (check digits stored in a v2 entry)
-static u32 check_digits20(u32 Q) {
+// largest u with Q^u < 2^bits (check digits that fit the check field of a v2 entry)
+static u32 check_digits(u32 Q, u32 bits) {
   u64 v = 1;
   u32 u = 0;
-  while (v * Q < (1ull << 20)) {
+  while (v * Q < (1ull << bits)) {
     v *= Q;
     u++;
   }
@@ -64,7 +65,7 @@ Plan2 plan2_choose(const SearchOpts& o, const V2Opts& vo, u32 L) {
 
   struct Best {
     double cost = 1e300;
-    u32 k, khi, h1, r, tp;
+    u32 k, khi, h1, r, tp, cb;
     u64 w;
     double nA, nB, nb, batchE;
   } best;
@@ -74,7 +75,14 @@ Plan2 plan2_choose(const SearchOpts& o, const V2Opts& vo, u32 L) {
     double NC = (m % 2) ? (double)NCfull : 1.0;
     double nB = dpow(P, hm) * NC;
     double nA = nTop * dpow(P, k - 1);
-    if (nB > 1.7e13) continue;  // 44-bit entry index
+    // an entry holds the middle's index above a check field of cb bits: 20 while the index fits
+    // in 44 bits, narrower for larger |B| (down to 10, i.e. |B| < 2^54)
+    if (nB > 1.8e16) continue;
+    u32 idxBits = (u32)std::ceil(std::log2(std::max(nB, 2.0)));
+    // (bit 63 stays free: the slot table marks overflowing buckets with it)
+    u32 cb = std::min<u32>(20, 63 - idxBits);
+    if (const char* e = std::getenv("DBPAL_V2CB")) cb = std::max(1u, std::min(cb, (u32)std::atoi(e)));  // tests only
+    u32 v2uMax = check_digits(Q, cb);
     mpz_class Wk = (mpow(P, m) - 1) * mpow(P, k);
     int rtMax = std::min<int>((int)LQmin - (int)ndigits_base(Wk, Q), (int)c - 1) - (int)r0;
     if (rtMax < 2) continue;
@@ -109,26 +117,36 @@ Plan2 plan2_choose(const SearchOpts& o, const V2Opts& vo, u32 L) {
           double buckets = (double)w * dpow(Q, tp);
           if (buckets > 3.9e9) continue;
           double nPieces = nAhi * 1.5;
-          // batch tables: 3 in flight on the GPU, one per worker thread on the CPU
-          double tables = o.gpu ? 3.0 : (double)std::max(1, o.threads);
-          double memUse = nAlo * 32 + Qr * 8 + nB2 * 44 + nPieces * 112 + nB1 * 40 + tables * (batchE * 8 * 1.3 + buckets * 4);
+          // bytes in use: host data and (unified memory) its GPU copy -- A_lo 2 numbers, B2 2x12,
+          // pieces 2x(3 numbers + 16) + 8, B1 ~(number + 20) -- plus the batch tables: two GPU slots
+          // (table 8 B, region pass 9 B + 2 B per middle, 4 B per bucket, 256 MB deferred
+          // candidates) or one table per CPU worker
+          const double nq = (double)sizeof(NumQ);
+          double tables = o.gpu ? 2.0 : (double)std::max(1, o.threads);
+          double perTable = o.gpu ? batchE * 19.0 + buckets * 4 + 2.7e8 : batchE * 8.0 + buckets * 4;
+          double memUse = nAlo * 2 * nq + Qr * 12 + nB2 * 24 + nPieces * (2 * (3 * nq + 16) + 8) + nB1 * (nq + 20) +
+                          tables * perTable;
           if (memUse > memBudget) continue;
           // candidates (full tests): entries agreeing with a node on all s known digits
           double sAvg = 0.5 * (double)(LQmin + pp.seg[pp.nseg - 1].LQ) - std::log(Wk.get_d()) / std::log((double)Q) - 1.0;
           double bucketSize = batchE / std::max(1.0, buckets);
           double cands = nA * std::min(bucketSize, nB * std::pow((double)Q, -sAvg));
+          // a narrow check field lets more bucket entries through to the stage-1 test
+          double viaChk = nA * bucketSize * std::pow((double)Q, -std::min(sAvg - (double)(r0 + r + tp), (double)v2uMax));
+          cands = std::max(cands, viaChk);
           // cost model (seconds); constants calibrated on an M4 Max (GPU) / 14 threads (CPU)
           double batchBytes = batchE * 8 + buckets * 4;
           double cost;
           if (o.gpu) {
-            // measured (M4 Max, L=41..43): ~1 ns per node, ~0.45 ns per candidate (stage-1 prefilter
-            // inline + ~5% deferred full tests), ~0.6 ns per generated middle
-            double tNode = batchBytes <= 48e6 ? 0.8e-9 : batchBytes <= 512e6 ? 1.0e-9 : 1.4e-9;
-            tNode += 0.02e-9 * bucketSize;
-            // the stage-1 prefilter passes ~ a few * P^-h1 of the candidates (h1 leading middle digits)
+            // calibrated on an M4 Max (L=119: region build, balanced outer kernel, fast stage-1 test):
+            // ~0.26 ns per node (more once the batch table outgrows ~400 MB), ~0.12 ns per candidate
+            // plus the deferred full tests of those passing stage 1, ~0.31 ns per middle (two-pass
+            // build); per batch the outer kernel streams every A_hi piece (~0.5 ns each) and pass 1
+            // visits every b1 (~0.3 ns each)
+            double tNode = 0.26e-9 * (batchBytes <= 400e6 ? 1.0 : 1.0 + 0.15 * std::log2(batchBytes / 400e6));
             double pass = std::min(1.0, 4.0 * std::pow((double)P, -(double)h1));
-            double tCand = 0.35e-9 + pass * 1.5e-9;
-            cost = nA * tNode + cands * tCand + nB * 0.6e-9 + nb * ((nPieces + nB1) * 0.03e-9 + 60e-6 + buckets * 0.1e-9);
+            double tCand = 0.12e-9 + pass * 1.5e-9;
+            cost = nA * tNode + cands * tCand + nB * 0.31e-9 + nb * (nPieces * 0.5e-9 + nB1 * 0.3e-9 + 50e-6);
           } else {
             double thr = std::max(1, o.threads);
             double eff = std::min(1.0, nb / thr);  // batches are the unit of parallelism
@@ -137,7 +155,7 @@ Plan2 plan2_choose(const SearchOpts& o, const V2Opts& vo, u32 L) {
             cost = (nA * tNode + cands * (0.6e-9 + pass * 1.8e-9) * 14.0 / thr + nB * 3e-9 * 14.0 / thr +
                     nb * ((nPieces + nB1) * 0.4e-9 * 14.0 / thr + buckets * 0.5e-9 * 14.0 / thr)) / eff;
           }
-          if (cost < best.cost) best = {cost, k, khi, h1, (u32)r, (u32)tp, w, nA, nB, nb, batchE};
+          if (cost < best.cost) best = {cost, k, khi, h1, (u32)r, (u32)tp, cb, w, nA, nB, nb, batchE};
         }
       }
     }
@@ -166,7 +184,38 @@ Plan2 plan2_choose(const SearchOpts& o, const V2Opts& vo, u32 L) {
   p.nB1 = (u32)dpow(P, best.h1);
   p.nB2 = (u32)(dpow(P, p.hm - best.h1) * p.NC);
   p.w = (u32)best.w;
-  p.v2u = std::min(check_digits20(Q), c - r0 - best.r - best.tp);
+  p.v2cb = best.cb;
+  p.v2u = std::min(check_digits(Q, best.cb), c - r0 - best.r - best.tp);
+  // Region build (GPU): pass 1 appends each middle of a batch to its region (Q^j consecutive
+  // buckets, at most rcap middles), pass 2 sorts one region per threadgroup.  Regions of up to
+  // ~8000 middles (64 KB): few enough write streams for pass 1, cache resident for pass 2.
+  {
+    const double perBucket = best.batchE / ((double)best.w * dpow(Q, best.tp));
+    u32 j = 0, cap = 0;
+    for (u32 jj = 1;; jj++) {
+      double qj = dpow(Q, jj);
+      if (qj > (double)V2_QJMAX) break;
+      double avg = perBucket * qj;
+      if (jj > 1 && avg > 8192.0) break;
+      j = jj;
+      cap = (u32)std::ceil(avg + 7.0 * std::sqrt(avg) + 48.0);
+    }
+    if (const char* e = std::getenv("DBPAL_V2RCAP")) {  // tests only: 0 = old build, n = capacity n
+      int v = std::atoi(e);
+      cap = v <= 0 ? 0 : (u32)v;
+    }
+    if (cap == 0) j = 0;
+    p.v2j = j;
+    p.v2rcap = cap;
+    // bucket masks (built by the region pass 2): the low mq check digits, Q^mq <= 8
+    u32 mq = 0;
+    while (mq + 1 <= p.v2u && dpow(Q, mq + 1) <= 8.0) mq++;
+    if (const char* e = std::getenv("DBPAL_V2MASK")) mq = std::atoi(e) ? mq : 0;  // tests only
+    // slot table (GPU, region build): every bucket one 64-byte line of V2_SLOTK entries
+    p.v2slots = cap ? 1u : 0u;
+    if (const char* e = std::getenv("DBPAL_V2SLOTS")) p.v2slots = std::atoi(e) ? p.v2slots : 0;  // tests only
+    p.v2mq = (cap && !p.v2slots) ? mq : 0;  // a slot probe reads one line anyway: no masks
+  }
   p.nB2div = make_fastdiv(p.nB2);
   // B2 part of M * P^k is below P^(k + m - h1)
   p.Zb2 = to_numq(mpow(P, best.k + p.m - best.h1), p);
@@ -175,6 +224,14 @@ Plan2 plan2_choose(const SearchOpts& o, const V2Opts& vo, u32 L) {
   p2.nAlo = (u64)dpow(P, p.klo);
   p2.nBatches = (u64)best.nb;
   p2.estSeconds = best.cost;
+  {
+    double nPieces = 1.5 * (double)probe.topDigits.size() * dpow(P, best.khi - 1);
+    // the piece-major outer kernel deals its nodes evenly over the SIMD lanes; the A_lo-major one
+    // does not, and is used only when forced (tests)
+    (void)nPieces;
+    p2.aloMajor = false;
+    if (const char* e = std::getenv("DBPAL_ALOMAJOR")) p2.aloMajor = std::atoi(e) != 0;
+  }
   p2.batchEntriesEst = best.batchE;
   p2.ok = true;
   return p2;
@@ -253,6 +310,16 @@ void plan2_build(Plan2& p2, int threads) {
       add_hi(C);
     });
   }
+  // pieces sorted by class base Rr, with CSR offsets (A_lo-major outer kernel)
+  {
+    std::vector<u32> cnt(Qr + 1, 0);
+    for (const AhiPiece& pc : p2.ahi) cnt[pc.Rr + 1]++;
+    for (u64 i = 0; i < Qr; i++) cnt[i + 1] += cnt[i];
+    p2.pieceOffs = cnt;
+    std::vector<AhiPiece> sorted(p2.ahi.size());
+    for (const AhiPiece& pc : p2.ahi) sorted[cnt[pc.Rr]++] = pc;
+    p2.ahi.swap(sorted);
+  }
   // ---- A_lo CSR by C_lo mod Q^r -------------------------------------------------------------
   {
     std::vector<NumQ> all;
@@ -274,6 +341,36 @@ void plan2_build(Plan2& p2, int threads) {
     p2.aloC.assign(all.size(), NumQ{});
     for (auto& C : all) p2.aloC[cur[key(C)]++] = C;
   }
+  // ---- window path: segment constants, pieces and A_lo parts in window coordinates ----------
+  {
+    u32 slots = 0;
+    for (u32 si = 0; si < p.nseg; si++) {
+      SegInfo& sg = p.seg[si];
+      sg.wslot = sg.allowed ? slots++ : 0;
+      sg.wmax2 = sg.allowed ? nq_top(p.Wmax, sg.ia, sg.oa, p) + 2 : 0;
+    }
+    p2.ahiW.resize(p2.ahi.size());
+    for (size_t j = 0; j < p2.ahi.size(); j++) {
+      const AhiPiece& pc = p2.ahi[j];
+      const SegInfo& sg = p.seg[pc.seg];
+      AhiWin& w = p2.ahiW[j];
+      w.W = nq_top(pc.C, sg.ia, sg.oa, p);
+      w.lo = pc.C.l[0];
+      w.PL = nq_top(pc.a, sg.ia, sg.oa, p);
+      w.PH = nq_top(pc.b, sg.ia, sg.oa, p);
+      w.seg = pc.seg;
+      w.pad = 0;
+    }
+    const size_t n = p2.aloC.size();
+    p2.aloW.assign((size_t)std::max<u32>(slots, 1) * n, 0);
+    p2.aloLo.resize(n);
+    for (size_t i = 0; i < n; i++) {
+      p2.aloLo[i] = p2.aloC[i].l[0];
+      for (u32 si = 0; si < p.nseg; si++)
+        if (p.seg[si].allowed)
+          p2.aloW[(size_t)p.seg[si].wslot * n + i] = nq_top(p2.aloC[i], p.seg[si].ia, p.seg[si].oa, p);
+    }
+  }
   // ---- B1 / B2 ------------------------------------------------------------------------------
   {
     const u32 h1 = p.h1, hm = p.hm;
@@ -291,6 +388,31 @@ void plan2_build(Plan2& p2, int threads) {
       p2.b1V[idx] = V;
       p2.recB1[idx] = R;
     });
+    // fast stage-1 test: top-window values of the B1 parts and of Zb2 - 1 per allowed segment
+    p.v2fast = 1;
+    p2.recB1t.assign((size_t)p.nseg * p.nB1, 0);
+    NumQ Zm1 = nq_sub1(p.Zb2, p.rho);
+    for (u32 si = 0; si < p.nseg; si++) {
+      SegInfo& sg = p.seg[si];
+      sg.zt2 = 0;
+      if (!sg.allowed) continue;
+      u64 z = nq_top(Zm1, sg.ia, sg.oa, p);
+      if (z > 0xfffffff0ull) p.v2fast = 0;
+      sg.zt2 = (u32)std::min<u64>(z + 2, 0xffffffffull);
+      for (u32 b1 = 0; b1 < p.nB1; b1++) {
+        u64 v = nq_top(p2.recB1[b1], sg.ia, sg.oa, p);
+        if (v > 0xffffffffull) p.v2fast = 0;
+        p2.recB1t[(size_t)si * p.nB1 + b1] = (u32)v;
+      }
+    }
+    // values below 2^16 (the usual case): a u16 table, half the cache footprint
+    if (p.v2fast && *std::max_element(p2.recB1t.begin(), p2.recB1t.end()) < 65536u) {
+      std::vector<u32> packed((p2.recB1t.size() + 1) / 2, 0);
+      std::memcpy(packed.data(), std::vector<u16>(p2.recB1t.begin(), p2.recB1t.end()).data(), p2.recB1t.size() * 2);
+      p2.recB1t.swap(packed);
+      p.v2fast = 2;
+    }
+    if (const char* e = std::getenv("DBPAL_V2FAST")) p.v2fast = std::atoi(e) != 0 ? p.v2fast : 0;  // tests only
     std::vector<u64> V2(p.nB2);
     u32 h2 = hm - h1;
     enum_digits(h2, P, [&](u64 idx, const std::vector<u32>& d) {

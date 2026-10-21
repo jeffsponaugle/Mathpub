@@ -1,52 +1,105 @@
 /*
- * enantio.c -- count space-group types per geometric crystal class (Q-class),
- *              both up to affine conjugacy (A004029) and up to orientation-
- *              preserving affine conjugacy (A006227); the difference is the
- *              number of enantiomorphic pairs (A395859).
+ * enantio.c -- space-group counts per geometric crystal class, on top of CARAT
  *
- * Input: one or more CARAT bravais_TYP files, each a representative of a
- * Q-class (e.g. the files group.N / min.N / max.N of CARAT's Q-catalog).
+ * PURPOSE
+ *   For each geometric crystal class (Q-class) of finite subgroups of GL_n(Z),
+ *   count the space-group types it contains
+ *     - up to affine conjugacy                     ("affine", OEIS A004029),
+ *     - up to orientation-preserving conjugacy    ("proper", OEIS A006227);
+ *   the difference is the number of enantiomorphic pairs (OEIS A395859).
+ *   This is the first of the project's two counting programs.  It uses
+ *   CARAT's library for everything except the orbit counting.  The second
+ *   program, zverify.cpp, shares no code with CARAT and produces the numbers
+ *   reported in the README; the two agree except where CARAT's on-the-fly
+ *   presentation is wrong (KNOWN ISSUES).  enantio is also the tool that
+ *   splits Q-classes into Z-classes and writes them to disk for zverify
+ *   (option -k).
  *
- * For each Q-class:
- *   1. CARAT's q2z() splits it into Z-classes (arithmetic classes) and
- *      returns, for each representative G <= GL_n(Z), generators of the
- *      normalizer N = N_{GL_n(Z)}(G).
- *   2. A presentation of G and the cohomology group
- *      H = H^1(G, Q^n/Z^n) = Z/d_1 x ... x Z/d_m are computed with CARAT
- *      (Zassenhaus algorithm); normalop() gives the action of each
- *      normalizer generator on H as an m x m matrix.
- *   3. Space-group types in this Z-class  <->  N-orbits on H.
- *      Orientation-preserving types       <->  N+-orbits on H,
- *      N+ = N cap SL_n(Z).  We count N-orbits on H x {+1,-1}, where
- *      n.(x,s) = (n.x, det(n) s); these are in bijection with N+-orbits on
- *      H when N != N+, and number 2*(N-orbits) when N = N+ (then the whole
- *      arithmetic class is chiral).  Either way
- *          proper types  = #orbits on H x {+-1}
- *          pairs         = proper - affine.
- *   4. Orbits are counted either explicitly (BFS over H x {+-1}) when |H| is
- *      small, or with Burnside's lemma over the image of N in
- *      Aut(H) x {+-1}:
- *          #orbits(H)        = (1/|I|) sum_{(A,s) in I} |Fix(A)|
- *          #orbits(H x +-1)  = (1/|I|) sum_{(A,+1) in I} 2 |Fix(A)|
- *      where |Fix(A)| = |ker(A - 1)| is the product of the elementary
- *      divisors of [A - 1 | diag(d)].
+ * BACKGROUND
+ *   A space group R with translation lattice L = Z^n has point group
+ *   G = R/L <= GL_n(Z).  For a fixed G (an arithmetic class, or Z-class) the
+ *   space groups with point group G correspond to the elements of the finite
+ *   abelian group H = H^1(G, Q^n/Z^n), and two of them are affinely
+ *   equivalent iff they lie in one orbit of the normalizer N = N_{GL_n(Z)}(G)
+ *   acting on H (Zassenhaus).  Orientation-preserving equivalence uses
+ *   N+ = N cap SL_n(Z) instead.  Let N act on H x {+1,-1} by
+ *   n.(x, s) = (n.x, det(n) s).  The number of orbits equals #(N+-orbits on
+ *   H) if N != N+, and 2 #(N-orbits on H) if N = N+ (then the arithmetic
+ *   class itself is chiral); either way it is the number of
+ *   orientation-preserving types.  So, per Z-class,
+ *       affine = #orbits(N on H),   proper = #orbits(N on H x {+-1}),
+ *       pairs  = proper - affine,
+ *   and summing over the Z-classes of a Q-class gives the Q-class totals.
  *
- * Output (stdout), one tab-separated line per input file:
- *   file  Zclasses  affine  proper  pairs  improper_pointgroup  badZ  seconds
- * badZ = number of Z-classes where some normalizer generator's computed
- * action on H^1 is not an automorphism (counts there are unreliable).
+ * ALGORITHM (per Q-class)
+ *   1. q2z() (CARAT) splits the Q-class into Z-classes and returns, for each
+ *      representative G, generators of its normalizer N in GL_n(Z).
+ *   2. pres() (CARAT) computes a presentation of G; cohomology() (CARAT,
+ *      Zassenhaus algorithm) computes H = Z/d_1 x ... x Z/d_m with
+ *      d_i | d_{i+1}; normalop() (CARAT) gives each normalizer generator's
+ *      action on H as an m x m matrix acting on coordinate columns.
+ *   3. Orbits are counted by this file's own code: by breadth-first search
+ *      over H x {+-1} when |H| <= 2^16 (explicit_orbits), otherwise by
+ *      Burnside's lemma over the image of N in Aut(H) x {+-1} (burnside),
+ *      falling back to the explicit method up to 2^EXPLICIT_LOG2 elements.
  *
- * Options (letters chosen to avoid those read inside CARAT's library):
- *   -x=k   explicit enumeration when |H| <= 2^k        (default 22)
- *   -y=n   cap on |image of N| for Burnside            (default 3000000)
- *   -z     cross-check: run both methods when feasible and compare
- *   -m     minimal: skip Q-classes whose point group contains det -1
- *          elements (they contribute no enantiomorphs); prints affine = -1
- *   -w     write one line per Z-class to stderr
- *   -j     inputs are Z-class representatives (with normalizer), not Q-classes
- *   -e     dump H^1 and the normalizer action matrices to stderr
- *   -k     only split into Z-classes and write them to $ENANTIO_DUMP_DIR
- *   -b     only print CARAT's H^1(G,Q^n/Z^n) per Z-class (line "H <file> <Z> <d1xd2..>")
+ * INPUT
+ *   CARAT bravais_TYP files: Q-class representatives (the catalog files
+ *   group.N / min.N / max.N), or with -j Z-class representatives that
+ *   already carry normalizer generators.
+ *
+ * OUTPUT (stdout), one tab-separated line per input file
+ *   file  #Z-classes  affine  proper  pairs  improper  badZ  seconds
+ *   improper = 1 if the point group contains an element of determinant -1
+ *   (then every orbit is fixed by an orientation-reversing element and
+ *   pairs = 0).  badZ = number of Z-classes in which the action on H of
+ *   some normalizer generator, as computed by CARAT, is not an automorphism
+ *   of H; their counts are unreliable (KNOWN ISSUES).
+ *   With -w, one line per Z-class goes to stderr:
+ *   "Z  file  k  affine  proper  method=0|1|2  log2H=..  image=..  bad=..",
+ *   method 0 = trivial H, 1 = explicit, 2 = Burnside.
+ *
+ * OPTIONS (letters chosen to avoid those that CARAT's library reads itself)
+ *   -x=k  explicit-enumeration limit 2^k for the fallback (default 22)
+ *   -y=n  maximum size of the image of N in Aut(H) for Burnside (default
+ *         3000000); also capped so that the element store stays below ~768 MB
+ *   -z    cross-check: run both counting methods when feasible and compare;
+ *         also compares fixcount() with brute force for |H| <= 2^14
+ *   -m    skip Q-classes whose point group contains det -1 elements (they
+ *         have no enantiomorphs); prints -1 for their counts
+ *   -w    per-Z-class lines on stderr
+ *   -j    inputs are Z-class representatives with normalizers (no q2z)
+ *   -e    dump H and the normalizer action matrices to stderr (debugging)
+ *   -k    only split into Z-classes and write them to $ENANTIO_DUMP_DIR
+ *   -b    only print CARAT's H^1 per Z-class ("H  file  k  d1xd2x...")
+ *
+ * ENVIRONMENT
+ *   CARAT_DIR         CARAT installation; its tables are not needed by the
+ *                     library functions used here
+ *   ENANTIO_DUMP_DIR  if set, every Z-class representative (generators,
+ *                     forms and normalizer generators) is written to
+ *                     $ENANTIO_DUMP_DIR/<family>__<name>__Z<k>, with the
+ *                     characters ; , and apostrophe in the family replaced by
+ *                     s, c and p
+ *
+ * EXIT STATUS
+ *   0 success; 1 usage error; 2 fatal inconsistency (die()); 3 a Z-class too
+ *   large for both counting methods.  CARAT library routines may also exit
+ *   (usually with status 3) or crash on input they cannot handle, e.g. 1x1
+ *   groups (segmentation fault) or a few 7-dimensional groups ("matrix is
+ *   singular. Can't invert").
+ *
+ * KNOWN ISSUES (found with this program; see README)
+ *   For 10 of the 85308 six-dimensional Z-classes the presentation computed
+ *   on the fly makes cohomology() return a wrong H, sometimes too large and
+ *   sometimes too small; normalop() may then return non-automorphisms, which
+ *   check_aut() reports as BADGEN.  One of them (group.5428, Z-class 3)
+ *   changes a count (6 instead of 4).  With the catalog's stored
+ *   presentations CARAT gets all 10 right, and zverify.cpp, which needs no
+ *   presentation, does too.
+ *
+ * BUILD
+ *   make enantio      (links CARAT's libfunctions.a and GMP)
  */
 
 #include <typedef.h>
@@ -67,6 +120,11 @@
 
 typedef unsigned __int128 u128;
 
+/*
+ * Run-time options, set once in main() from the command line (see OPTIONS
+ * above).  EXPLICIT_LOG2 and MAX_IMAGE bound the two counting methods; the
+ * other variables are on/off flags for the output modes.
+ */
 static int EXPLICIT_LOG2 = 22;
 static long MAX_IMAGE = 3000000;
 static int CROSSCHECK = 0;
@@ -77,6 +135,9 @@ static int ZFILES = 0;
 static int DUMPONLY = 0;
 static int COHOONLY = 0;
 
+/*
+ * now -- wall-clock time in seconds (gettimeofday), for the timing column.
+ */
 static double now(void)
 {
     struct timeval tv;
@@ -84,12 +145,27 @@ static double now(void)
     return tv.tv_sec + 1e-6 * tv.tv_usec;
 }
 
+/*
+ * die -- report an unrecoverable inconsistency and terminate.
+ *   msg   what went wrong
+ *   file  input file being processed (may be NULL)
+ * Prints "enantio: FATAL: <msg> (<file>)" to stderr and exits with status 2;
+ * never returns.  Used for conditions under which a count would be wrong
+ * (non-unimodular matrices, Burnside sums not divisible, a mismatch between
+ * the two counting methods, out of memory, ...).
+ */
 static void die(const char *msg, const char *file)
 {
     fprintf(stderr, "enantio: FATAL: %s (%s)\n", msg, file ? file : "");
     exit(2);
 }
 
+/*
+ * u128str -- decimal string of an unsigned 128-bit integer.
+ *   x    value
+ *   buf  caller's buffer of at least 40 bytes (2^128 has 39 digits)
+ * Returns buf, NUL-terminated.  Needed because printf has no 128-bit format.
+ */
 static char *u128str(u128 x, char *buf)
 {
     char tmp[64];
@@ -101,7 +177,16 @@ static char *u128str(u128 x, char *buf)
     return buf;
 }
 
-/* determinant of a small integer matrix (Bareiss, exact) */
+/*
+ * det_ll -- exact determinant of a square integer matrix (CARAT matrix_TYP).
+ *   A  n x n matrix with n <= 16 (entries in A->array.SZ)
+ * Returns det(A); 0 for a singular matrix.
+ * Method: fraction-free Gaussian elimination (Bareiss), in which every
+ * division is exact; intermediate values are 128-bit.
+ * Failure modes: dies if A is not square or n > 16.  The result is
+ * truncated to 64 bits, which is irrelevant here: it is only used for
+ * matrices in GL_n(Z), whose determinant is +1 or -1.
+ */
 static long long det_ll(matrix_TYP *A)
 {
     int n = A->rows;
@@ -126,6 +211,11 @@ static long long det_ll(matrix_TYP *A)
     return sign * (long long)M[n - 1][n - 1];
 }
 
+/*
+ * det_sign -- determinant of a matrix in GL_n(Z): returns +1 or -1.
+ * Dies ("matrix is not unimodular") if |det A| != 1, which would mean that a
+ * point-group or normalizer generator does not lie in GL_n(Z).
+ */
 static int det_sign(matrix_TYP *A)
 {
     long long d = det_ll(A);
@@ -136,6 +226,15 @@ static int det_sign(matrix_TYP *A)
 /* ------------------------------------------------------------------------ */
 /* the cohomology group H = Z/d[0] x ... x Z/d[m-1], d[i] | d[i+1]           */
 
+/*
+ * H = H^1(G, Q^n/Z^n) is kept in Smith normal form,
+ *     H = Z/d[0] x ... x Z/d[m-1],   1 < d[0] | d[1] | ... | d[m-1].
+ * An element is a coordinate vector x with 0 <= x[i] < d[i].  An
+ * endomorphism is an m x m integer matrix A acting on columns,
+ *     (A x)[r] = sum_c A[r][c] x[c]  mod d[r],
+ * which is well defined iff d[r] divides A[r][c] * d[c] for all r, c.
+ * MAXM bounds the rank m (the largest rank in dimension 6 is 30).
+ */
 #define MAXM 96
 
 typedef struct {
@@ -145,7 +244,12 @@ typedef struct {
     double log2h;       /* log2 |H| */
 } hgrp;
 
-/* generators of the image of N in Aut(H) x {+-1} */
+/*
+ * genset -- generators of the image of N in Aut(H) x {+1,-1}: for each
+ * generator, its action A on H (m*m entries, row-major, reduced mod d[row])
+ * and its sign s = determinant of the normalizer element.  The matrices are
+ * heap-allocated and owned by the set (released by gs_free).
+ */
 typedef struct {
     int n;
     int cap;
@@ -153,6 +257,13 @@ typedef struct {
     int *s;             /* determinant sign */
 } genset;
 
+/*
+ * gs_has -- does the set already contain the pair (A, s)?
+ *   mm = m*m, the number of matrix entries.
+ * Linear scan.  Used to drop duplicate generators: normalizers often have
+ * dozens of generators that act identically on H, and every duplicate would
+ * slow down both counting methods.
+ */
 static int gs_has(const genset *g, const int *A, int s, int mm)
 {
     for (int i = 0; i < g->n; i++)
@@ -160,6 +271,10 @@ static int gs_has(const genset *g, const int *A, int s, int mm)
     return 0;
 }
 
+/*
+ * gs_add -- append the pair (A, s); the set takes ownership of A.
+ * The arrays grow by doubling.  realloc failure is not checked (a crash).
+ */
 static void gs_add(genset *g, int *A, int s)
 {
     if (g->n == g->cap) {
@@ -172,6 +287,7 @@ static void gs_add(genset *g, int *A, int s)
     g->n++;
 }
 
+/* gs_free -- release all matrices and the arrays of a genset. */
 static void gs_free(genset *g)
 {
     for (int i = 0; i < g->n; i++) free(g->A[i]);
@@ -179,7 +295,28 @@ static void gs_free(genset *g)
     free(g->s);
 }
 
-/* |ker(A - 1)| on H, as the lattice index [Z^m : (A-1)Z^m + diag(d)Z^m]   */
+/*
+ * fixcount -- number of fixed points of an endomorphism A of H,
+ *             |Fix(A)| = |ker(A - 1)|.
+ *   H  the group (moduli d[0..m-1], exponent L = d[m-1])
+ *   A  m*m action matrix, row-major, assumed well defined on H
+ * Returns |ker(A - 1)| as a 128-bit integer.
+ *
+ * Method: for an endomorphism of a finite group |ker| = |coker|, and
+ *     coker(A - 1) = Z^m / ((A - 1) Z^m + diag(d) Z^m),
+ * so the answer is the index of the lattice spanned by the columns of
+ * [A - 1 | diag(d)], the product of its elementary divisors.  The index is
+ * found by column-wise Hermite elimination, one row r at a time: all active
+ * columns with a nonzero entry in row r are combined (extended gcd) into a
+ * single pivot column, whose row-r entry a contributes the factor
+ * g = gcd(a, L).  Since L*e_k lies in the lattice for every k, all arithmetic
+ * is done mod L; the lattice vector Q = (-L/g) * pivot, which is 0 in row r
+ * but not necessarily below it, is appended as a new column so that no
+ * lattice vector is lost when the pivot column is retired.
+ * Cost O(m^3).  Called for every element of the image in burnside() and by
+ * check_aut().  Failure mode: more than 3m+1 columns would indicate a bug
+ * (dies).
+ */
 static u128 fixcount(const hgrp *H, const int *A)
 {
     int m = H->m;
@@ -272,7 +409,11 @@ static u128 fixcount(const hgrp *H, const int *A)
     return index;
 }
 
-/* brute force |ker(A-1)|, for cross-checking fixcount on small H */
+/*
+ * fixcount_brute -- |ker(A - 1)| by testing every element of H.
+ * Exponential in m.  Used only with -z, for |H| <= 2^14, to validate
+ * fixcount().
+ */
 static u128 fixcount_brute(const hgrp *H, const int *A)
 {
     int m = H->m;
@@ -295,8 +436,17 @@ static u128 fixcount_brute(const hgrp *H, const int *A)
     return cnt;
 }
 
-/* Is x -> A x an automorphism of H?  Well-defined: d_r | A[r][c] d_c.
-   Bijective: |ker A| = [Z^m : A Z^m + diag(d) Z^m] = 1. */
+/*
+ * check_aut -- is x -> A x an automorphism of H?
+ *   H    the group;  A  the m*m action matrix
+ *   why  buffer of at least 64 bytes; receives the reason when the answer
+ *        is no
+ * Returns 1 if A is well defined (d[r] | A[r][c] d[c] for all r, c) and
+ * bijective (|ker A| = 1, computed as fixcount() of A + 1), otherwise 0.
+ * Every normalizer element must act by an automorphism, so 0 exposes an
+ * error upstream (CARAT's cohomology()/normalop(); see KNOWN ISSUES).
+ * analyze_zclass() reports such generators as BADGEN.
+ */
 static int check_aut(const hgrp *H, const int *A, char *why)
 {
     int m = H->m;
@@ -321,6 +471,12 @@ static int check_aut(const hgrp *H, const int *A, char *why)
 /* ------------------------------------------------------------------------ */
 /* Burnside over the image I of N in Aut(H) x {+-1}                          */
 
+/*
+ * imgset -- the elements of the image I of N in Aut(H) x {+-1}, stored in
+ * flat arrays: element k is the matrix E[k*mm .. k*mm + mm - 1] (entries
+ * < 65536) with sign S[k].  tab is an open-addressing hash table of element
+ * indices (-1 = empty) whose size tabsize is a power of two >= 2 * cap.
+ */
 typedef struct {
     int m, mm;
     long n, cap;
@@ -330,6 +486,7 @@ typedef struct {
     long tabsize;
 } imgset;
 
+/* hash_elt -- FNV-1a style hash of an element (matrix entries and sign). */
 static uint64_t hash_elt(const uint16_t *e, int mm, int s)
 {
     uint64_t h = 1469598103934665603ULL ^ (uint64_t)(s + 2);
@@ -338,6 +495,12 @@ static uint64_t hash_elt(const uint16_t *e, int mm, int s)
     return h;
 }
 
+/*
+ * img_find_or_add -- look up the element (e, s); insert it if it is new.
+ * Returns its index and sets *added (0 = already present, 1 = inserted),
+ * or returns -1 without inserting when the store is full (I->n == I->cap);
+ * burnside() then gives up and the caller falls back to explicit_orbits().
+ */
 static long img_find_or_add(imgset *I, const uint16_t *e, int s, int *added)
 {
     uint64_t h = hash_elt(e, I->mm, s);
@@ -359,7 +522,25 @@ static long img_find_or_add(imgset *I, const uint16_t *e, int s, int *added)
     return I->n++;
 }
 
-/* returns 1 on success, 0 if the image is larger than MAX_IMAGE */
+/*
+ * burnside -- count orbits with Burnside's lemma over the image of N.
+ *   H        the group;  G  generators (A_j, s_j) of the image
+ *   orbH     out: number of N-orbits on H            (affine types)
+ *   orbHS    out: number of N-orbits on H x {+-1}    (orientation-preserving)
+ *   imgsize  out: |I|, or -1 if the image was too large
+ * Returns 1 on success, 0 if I has more elements than min(MAX_IMAGE, what
+ * fits in ~768 MB); the caller then falls back to explicit_orbits().
+ *
+ * Method: I is enumerated by closing {identity} under left multiplication
+ * by the generators (in a finite group the generated monoid is the group).
+ * Since I acts on H through the matrix and on {+-1} through the sign,
+ *     #orbits(H)         = (1/|I|) sum over (A,s) in I of |Fix(A)|,
+ *     #orbits(H x {+-1}) = (1/|I|) sum over (A,+1) in I of 2 |Fix(A)|,
+ * because an element with sign -1 fixes no point of H x {+-1}.
+ * Failure modes: dies if memory cannot be allocated, or if a sum is not
+ * divisible by |I| (impossible unless an action matrix is wrong).  With -z,
+ * fixcount() is also checked against brute force for |H| <= 2^14.
+ */
 static int burnside(const hgrp *H, const genset *G, u128 *orbH, u128 *orbHS, long *imgsize)
 {
     int m = H->m, mm = m * m;
@@ -428,6 +609,22 @@ static int burnside(const hgrp *H, const genset *G, u128 *orbH, u128 *orbHS, lon
 /* ------------------------------------------------------------------------ */
 /* explicit orbits on H x {+-1}                                              */
 
+/*
+ * explicit_orbits -- count orbits by breadth-first search.
+ *   H      the group;  G  generators (A_j, s_j)
+ *   orbH   out: number of N-orbits on H
+ *   orbHS  out: number of N-orbits on H x {+-1}
+ * A state (x, s) is encoded as 2*index(x) + (s < 0), where index(x) is the
+ * mixed-radix value of x; a bitset of 2|H| bits marks visited states.  Every
+ * unvisited (x, +1) starts a new orbit on H and on H x {+-1}.  If (x, -1) is
+ * still unvisited after that search, it starts a second, mirror-image orbit
+ * on H x {+-1}: this type splits into an enantiomorphic pair.  Applying the
+ * generators without their inverses suffices because the acting group is
+ * finite.
+ * Cost O(|H| * #generators * m^2) time; memory 2|H| bits plus the largest
+ * orbit.  Failure mode: dies if the bitset cannot be allocated (callers use
+ * this only for |H| <= 2^EXPLICIT_LOG2).
+ */
 static void explicit_orbits(const hgrp *H, const genset *G, u128 *orbH, u128 *orbHS)
 {
     int m = H->m;
@@ -491,6 +688,7 @@ static void explicit_orbits(const hgrp *H, const genset *G, u128 *orbH, u128 *or
 
 /* ------------------------------------------------------------------------ */
 
+/* zresult -- the result of analyze_zclass() for one Z-class. */
 typedef struct {
     u128 affine, proper;
     int improper_pg;    /* point group contains det -1 */
@@ -501,6 +699,40 @@ typedef struct {
     double log2h;
 } zresult;
 
+/*
+ * analyze_zclass -- count the space-group types of one arithmetic class.
+ *   Z      Z-class representative G <= GL_n(Z) with normalizer generators
+ *          (Z->normal, Z->cen), as returned by q2z() or read with -j
+ *   fname  input file name (for messages);  zno  Z-class number (from 1)
+ *   res    out: affine and proper counts, method, log2|H|, image size and
+ *          the number of generators whose action is not an automorphism
+ *
+ * Steps:
+ *   1. a presentation of G (CARAT get_base, strong_generators, pres);
+ *   2. H = H^1(G, Q^n/Z^n) with CARAT cohomology(): X[0] is a basis of
+ *      cocycles, X[1] the Smith form D (diagonal 1,..,1, d_1,..,d_m, 0,..,0),
+ *      X[2] the transformation that normalop() needs;
+ *   3. the action of every normalizer generator on H (CARAT normalop()),
+ *      checked with check_aut(), reduced, and de-duplicated; the generators
+ *      of G act trivially, but if one has det -1 the pair (identity, -1) is
+ *      added;
+ *   4. orbits counted explicitly if |H| <= 2^16, otherwise by Burnside,
+ *      otherwise explicitly up to 2^EXPLICIT_LOG2.
+ * If H is trivial there is exactly one type, the split extension; it splits
+ * into a mirror pair iff no element of N has det -1.
+ *
+ * Notes and failure modes:
+ *  - normalop() keeps static data computed on its first call and releases
+ *    it only when called with last argument TRUE, which is why the final
+ *    generator is passed i == nN - 1.
+ *  - A wrong presentation from pres() gives a wrong H (KNOWN ISSUES); such
+ *    cases usually show up as BADGEN lines (res->badgens > 0).
+ *  - Dies on unexpected structure (elementary divisor >= 65536, rank > MAXM,
+ *    Smith form not ordered by divisibility, non-unimodular matrices, a
+ *    mismatch between the methods with -z); exits with status 3 if H is too
+ *    large for both methods.
+ *  - With -b (COHOONLY) it only prints CARAT's H and returns zero counts.
+ */
 static void analyze_zclass(bravais_TYP *Z, const char *fname, int zno, zresult *res)
 {
     int i;
@@ -681,6 +913,22 @@ cleanup:   /* (COHOONLY jumps here before any normalop() call) */
     free_mat(relmat);
 }
 
+/*
+ * process_qclass -- handle one input file and print its summary line.
+ *   fname  path of a CARAT bravais_TYP file: a Q-class representative, or
+ *          with -j a Z-class representative carrying normalizer generators
+ * Reads the group and computes its form space and order if the file lacks
+ * them (q2z needs both), splits it into Z-classes with CARAT q2z() (unless
+ * -j), writes every Z-class to $ENANTIO_DUMP_DIR if that is set, analyses
+ * each Z-class (unless -k) and prints
+ *     file  #Z  affine  proper  pairs  improper  badZ  seconds.
+ * With -m, a Q-class containing det -1 elements is skipped (counts -1).
+ * Failure modes: CARAT's get_bravais()/q2z() exit or crash on input they
+ * cannot handle (q2z segfaults on 1x1 groups and fails on a few
+ * 7-dimensional groups); dies if a Z-class disagrees with its Q-class about
+ * containing det -1 elements.  q2z() returns an array of 2*no pointers whose
+ * second half holds flags, not groups; only the first half is freed.
+ */
 static void process_qclass(const char *fname)
 {
     double t0 = now();
@@ -778,6 +1026,12 @@ static void process_qclass(const char *fname)
     if (G) free_bravais(G);
 }
 
+/*
+ * main -- parse the options with CARAT's read_header(), which also sets the
+ * globals FILENAMES and FILEANZ that the library uses, then process every
+ * file in order.  Exit status 0 on success, 1 on a usage error (see also
+ * die() and the exit(3) in analyze_zclass()).
+ */
 int main(int argc, char **argv)
 {
     read_header(argc, argv);

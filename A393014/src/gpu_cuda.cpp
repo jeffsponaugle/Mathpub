@@ -41,12 +41,13 @@ struct KArgs {
 };
 struct V2Args {
   uint64_t c0;
-  uint32_t ww, nBuckets, nB1, subB, nPieces, subA, hitCap, candCap, nBlocks, pad;
+  uint32_t ww, nBuckets, nB1, subB, nPieces, subA, hitCap, candCap, nBlocks, nAlo, nReg, regional, ovfCap, pad3;
 };
 
 struct Kernels {
   CUmodule mod = nullptr;
   CUfunction search, check, v2zero, v2bgen, scanLocal, scanBlocks, scanAdd, v2agen, v2check, layout;
+  CUfunction v2rzero, v2bpart, v2rscan, v2bsort, v2agenw, v2bsortSlots;
   CUdeviceptr prm = 0;  // __constant__ Params c_prm
 };
 
@@ -78,10 +79,10 @@ void dalloc(CUdeviceptr* p, size_t n, bool big = false) {
 struct DBuf {
   CUdeviceptr p = 0;
   size_t n = 0;
-  void alloc(size_t bytes) {
+  void alloc(size_t bytes, bool big = false) {
     release();
     n = std::max<size_t>(bytes, 16);
-    dalloc(&p, n);
+    dalloc(&p, n, big);
   }
   void release() {
     if (p) cuMemFree(p);
@@ -123,9 +124,9 @@ static std::string spec_prelude(const Params& p) {
   snprintf(buf, sizeof buf,
            "#define SPEC_Q %u\n#define SPEC_P %u\n#define SPEC_C %u\n#define SPEC_RHO %lluull\n#define SPEC_QBITS %u\n"
            "#define SPEC_GMODE %u\n#define SPEC_T %u\n#define SPEC_UEFF %u\n#define SPEC_NSEG %u\n#define SPEC_REVR %u\n"
-           "#define SPEC_R %u\n#define SPEC_TP %u\n#define SPEC_V2U %u\n#define SPEC_R0 %u\n",
+           "#define SPEC_R %u\n#define SPEC_TP %u\n#define SPEC_V2U %u\n#define SPEC_R0 %u\n#define SPEC_V2CB %u\n",
            p.Q, p.P, p.c, (unsigned long long)p.rho, p.qbits, p.gmode, p.t, p.ueff, p.nseg, p.revR, p.r, p.tp, p.v2u,
-           p.r0);
+           p.r0, p.v2cb);
   return buf;
 }
 
@@ -200,6 +201,12 @@ static Kernels& kernels_for(GpuEngine* g, const std::string& pre) {
   k.scanAdd = fn("scan_add");
   k.v2agen = fn("v2_agen");
   k.v2check = fn("v2_check");
+  k.v2rzero = fn("v2_rzero");
+  k.v2bpart = fn("v2_bpart");
+  k.v2rscan = fn("v2_rscan");
+  k.v2bsort = fn("v2_bsort");
+  k.v2agenw = fn("v2_agenw");
+  k.v2bsortSlots = fn("v2_bsort_slots");
   k.layout = fn("layout_check");
   size_t sz = 0;
   CK(cuModuleGetGlobal(&k.prm, &sz, k.mod, "c_prm"));
@@ -478,6 +485,12 @@ RunStats run_gpu2(GpuEngine* g, const Plan2& p2, int threads, std::vector<NumQ>&
   const u64 nm = mine.size();
   const uint32_t nBuckets = (uint32_t)(w * p.qpow[p.tp]);
   const uint32_t nBlocks = (nBuckets + 2 + 1023) / 1024;
+  // region build (pass 1 into regions of Q^v2j buckets, pass 2 sorts each region on chip)
+  const bool useReg = p.v2rcap > 0;
+  const bool useSlots = useReg && p.v2slots;
+  const uint32_t nReg = useReg ? (uint32_t)((nBuckets + p.qpow[p.v2j] - 1) / p.qpow[p.v2j]) : 0;
+  // profiling (DBPAL_V2PROF): 2 = count pass / pass 1 only, 1 = build the table but no probes
+  const int prof = std::getenv("DBPAL_V2PROF") ? std::atoi(std::getenv("DBPAL_V2PROF")) : 0;
   // exact size of every batch table (so the entry buffer can never overflow)
   std::vector<u64> bcount(nm, 0);
   {
@@ -502,8 +515,12 @@ RunStats run_gpu2(GpuEngine* g, const Plan2& p2, int threads, std::vector<NumQ>&
   }
   u64 maxEnts = 1;
   for (u64 c : bcount) maxEnts = std::max(maxEnts, c);
+  // slot table overflow area: buckets beyond V2_SLOTK entries (~1% of the entries at ~4 per bucket)
+  uint32_t ovfCap = (uint32_t)std::min<u64>(0xffffffffull, std::max<u64>(4096, maxEnts / 16));
+  if (const char* e = std::getenv("DBPAL_V2OVFCAP")) ovfCap = (uint32_t)std::max(1, std::atoi(e));
+  // (DBPAL_V2OVFCAP: tests only -- a tiny overflow area forces the rebuild path)
   // static data
-  DBuf revB, ahiB, ahiRbB, aloCB, aloOffsB, b1VB, recB1B, b2VB, b2IdxB, b2OffsB, midWB, cenWB;
+  DBuf revB, ahiB, ahiRbB, aloCB, aloOffsB, b1VB, recB1B, recB1tB, b2VB, b2IdxB, b2OffsB, midWB, cenWB;
   upload(revB, p2.base.revtab);
   upload(ahiB, p2.ahi);
   std::vector<u64> ahiRb(p2.ahi.size());  // class bases only: cheap per-batch screening of pieces
@@ -511,8 +528,19 @@ RunStats run_gpu2(GpuEngine* g, const Plan2& p2, int threads, std::vector<NumQ>&
   upload(ahiRbB, ahiRb);
   upload(aloCB, p2.aloC);
   upload(aloOffsB, p2.aloOffs);
+  // window path (needs the fast stage-1 test): DBPAL_V2WIN=0 disables
+  static const bool winEnv = !std::getenv("DBPAL_V2WIN") || std::atoi(std::getenv("DBPAL_V2WIN")) != 0;
+  const bool useWin = winEnv && p.v2fast && p2.ahiW.size() == p2.ahi.size() && !p2.aloLo.empty();
+  DBuf ahiWB, aloWB, aloLoB;
+  if (useWin) {
+    upload(ahiWB, p2.ahiW);
+    upload(aloWB, p2.aloW);
+    upload(aloLoB, p2.aloLo);
+  }
+  const uint32_t nAloU = (uint32_t)p2.aloC.size();
   upload(b1VB, p2.b1V);
   upload(recB1B, p2.recB1);
+  upload(recB1tB, p2.recB1t);
   upload(b2VB, p2.b2V);
   upload(b2IdxB, p2.b2Idx);
   upload(b2OffsB, p2.b2Offs);
@@ -520,14 +548,16 @@ RunStats run_gpu2(GpuEngine* g, const Plan2& p2, int threads, std::vector<NumQ>&
   upload(cenWB, p2.base.cenW);
   const uint32_t hitCap = 4096, candCap = 1u << 24;
   const uint32_t nPieces = (uint32_t)p2.ahi.size();
-  const uint32_t subB = (uint32_t)std::max<u64>(1, (65536 + p.nB1 - 1) / p.nB1);
+  // B-side threads per batch: >= DBPAL_SUBB_THREADS (default 65536) b1 x sub-thread pairs
+  static const u64 subBThreads = std::getenv("DBPAL_SUBB_THREADS") ? std::strtoull(std::getenv("DBPAL_SUBB_THREADS"), nullptr, 10) : 65536;
+  const uint32_t subB = (uint32_t)std::max<u64>(1, (subBThreads + p.nB1 - 1) / p.nB1);
   const uint32_t subA = (uint32_t)std::max<u64>(1, (65536 + nPieces - 1) / nPieces);
   const unsigned checkBlocks = (unsigned)std::max(1, 8 * g->sms);
 
   struct Slot2 {
     CUstream stream = nullptr;
     CUevent e0 = nullptr, e1 = nullptr;
-    DBuf A, blk, ents, cbuf, counters, hits;
+    DBuf A, blk, ents, cbuf, counters, hits, regCount, regBase, regBuf, regBkt, off16, slots, ovf;
     HBuf hcount;
     u64 j0 = 0, j1 = 0;  // batches (indices into `mine`) in flight
     bool busy = false;
@@ -540,19 +570,36 @@ RunStats run_gpu2(GpuEngine* g, const Plan2& p2, int threads, std::vector<NumQ>&
     CK(cuEventCreate(&s.e1, CU_EVENT_DEFAULT));
     s.A.alloc(((size_t)nBuckets + 2) * 4);
     s.blk.alloc((size_t)nBlocks * 4 + 16);
-    s.ents.alloc((size_t)maxEnts * 8);
+    // DBPAL_V2MANAGED=1: batch table in managed memory (large pages on an integrated GPU)
+    static const bool v2managed = std::getenv("DBPAL_V2MANAGED") && std::atoi(std::getenv("DBPAL_V2MANAGED")) != 0;
+    s.ents.alloc((size_t)maxEnts * 8, v2managed);
     s.cbuf.alloc((size_t)candCap * 16);
     s.counters.alloc(16 * 4);
     s.hits.alloc((size_t)hitCap * sizeof(NumQ));
     s.hcount.alloc(16 * 4);
+    if (useReg) {
+      s.regCount.alloc((size_t)nReg * 4);
+      s.regBase.alloc((size_t)nReg * 4);
+      s.regBuf.alloc((size_t)nReg * p.v2rcap * 8);
+      s.regBkt.alloc((size_t)nReg * p.v2rcap * 2);
+      s.off16.alloc((size_t)nReg * (p.qpow[p.v2j] + 1) * 2, v2managed);
+      if (useSlots) {
+        s.slots.alloc((size_t)nReg * p.qpow[p.v2j] * V2_SLOTK * 8, v2managed);
+        s.ovf.alloc((size_t)ovfCap * 8);
+      }
+    }
   }
+  u64 legacyBatches = 0;  // batches rebuilt the old way after a region overflow
   u64 prefPass = 0;
   double lastTimePerBatch = 0;
   std::vector<NumQ> hbuf(hitCap);
-  auto harvest = [&](Slot2& s) {
-    if (!s.busy) return;
+  // false: a region overflowed, the results of the submission are discarded
+  auto harvest = [&](Slot2& s) -> bool {
+    if (!s.busy) return true;
     CK(cuStreamSynchronize(s.stream));
+    s.busy = false;
     const uint32_t* c = (const uint32_t*)s.hcount.p;
+    if (c[7]) return false;
     if (c[0] > hitCap) throw std::runtime_error("GPU hit buffer overflow");
     if (c[0]) {
       CK(cuMemcpyDtoH(hbuf.data(), s.hits.p, c[0] * sizeof(NumQ)));
@@ -566,10 +613,10 @@ RunStats run_gpu2(GpuEngine* g, const Plan2& p2, int threads, std::vector<NumQ>&
     float ms = 0;
     if (cuEventElapsedTime(&ms, s.e0, s.e1) == CUDA_SUCCESS && ms > 0 && s.j1 > s.j0)
       lastTimePerBatch = 1e-3 * ms / (double)(s.j1 - s.j0);
-    s.busy = false;
+    return true;
   };
   uint32_t zero = 0, one = 1;
-  auto encode_batch = [&](Slot2& s, u64 bi, V2Args& va) {
+  auto encode_batch = [&](Slot2& s, u64 bi, V2Args& va, bool legacy) {
     va.c0 = bi * w;
     va.ww = (uint32_t)std::min(w, Qr - va.c0);
     va.nBuckets = nBuckets;
@@ -580,8 +627,28 @@ RunStats run_gpu2(GpuEngine* g, const Plan2& p2, int threads, std::vector<NumQ>&
     va.hitCap = hitCap;
     va.candCap = candCap;
     va.nBlocks = nBlocks;
-    va.pad = 0;
+    va.nAlo = nAloU;
+    va.nReg = nReg;
+    va.regional = (useReg && !legacy) ? 1 : 0;
+    va.ovfCap = ovfCap;
     // kernel arguments are copied at launch, so va may change for the next batch
+    if (useReg && !legacy) {
+      void* rz[] = {&s.regCount.p, &va, &s.counters.p};
+      launch(K.v2rzero, blocks_for(nReg), 256, s.stream, rz);  // 1. clear region counts + deferred count
+      void* rp[] = {&b1VB.p, &b2VB.p, &b2IdxB.p, &b2OffsB.p, &s.regCount.p, &s.regBuf.p, &s.regBkt.p, &s.counters.p, &va};
+      launch(K.v2bpart, blocks_for((u64)p.nB1 * subB), 256, s.stream, rp);  // 2. pass 1: middles into regions
+      if (prof == 2) return;
+      if (useSlots) {
+        void* rq[] = {&s.regCount.p, &s.regBuf.p, &s.regBkt.p, &s.slots.p, &s.ovf.p, &s.counters.p, &va};
+        launch(K.v2bsortSlots, nReg, 256, s.stream, rq);  // 3+4. pass 2 into the slot table
+      } else {
+        void* rs[] = {&s.regCount.p, &s.regBase.p, &s.A.p, &va};
+        launch(K.v2rscan, 1, 1024, s.stream, rs);  // 3. region starts
+        void* rb[] = {&s.regCount.p, &s.regBase.p, &s.regBuf.p, &s.regBkt.p, &s.off16.p, &s.ents.p, &va};
+        launch(K.v2bsort, nReg, 256, s.stream, rb);  // 4. pass 2: sort each region, write the table
+      }
+      if (prof == 1) return;
+    } else {
     void* az[] = {&s.A.p, &va, &s.counters.p};
     launch(K.v2zero, blocks_for(nBuckets + 2), 256, s.stream, az);  // 1. clear counts + deferred count
     void* ab0[] = {&b1VB.p, &b2VB.p, &b2IdxB.p, &b2OffsB.p, &s.A.p, &s.ents.p, &va, &zero};
@@ -592,24 +659,42 @@ RunStats run_gpu2(GpuEngine* g, const Plan2& p2, int threads, std::vector<NumQ>&
     launch(K.scanBlocks, 1, 1024, s.stream, as2);
     void* as3[] = {&s.A.p, &s.blk.p, &va};
     launch(K.scanAdd, blocks_for(nBuckets + 2), 256, s.stream, as3);
+    if (prof == 2) return;
     void* ab1[] = {&b1VB.p, &b2VB.p, &b2IdxB.p, &b2OffsB.p, &s.A.p, &s.ents.p, &va, &one};
     launch(K.v2bgen, blocks_for((u64)p.nB1 * subB), 256, s.stream, ab1);  // 4. scatter middles
+    if (prof == 1) return;
+    }
     void* aa[] = {&ahiB.p, &aloCB.p, &aloOffsB.p, &s.A.p, &s.ents.p, &revB.p, &s.counters.p, &s.cbuf.p,
-                  &recB1B.p, &midWB.p, &s.hits.p, &cenWB.p, &ahiRbB.p, &va};
-    launch(K.v2agen, blocks_for((u64)nPieces * subA), 256, s.stream, aa);  // 5. outer parts: probe
+                  &recB1B.p, &midWB.p, &s.hits.p, &cenWB.p, &ahiRbB.p, &recB1tB.p,
+                  useReg ? &s.regBase.p : &s.A.p, useReg ? &s.off16.p : &s.A.p,
+                  useSlots ? &s.slots.p : &s.A.p, useSlots ? &s.ovf.p : &s.A.p, &va};
+    void* aw[] = {&ahiB.p, &aloCB.p, &aloOffsB.p, &s.A.p, &s.ents.p, &revB.p, &s.counters.p, &s.cbuf.p,
+                  &recB1B.p, &midWB.p, &s.hits.p, &cenWB.p, &ahiRbB.p, &recB1tB.p,
+                  useReg ? &s.regBase.p : &s.A.p, useReg ? &s.off16.p : &s.A.p,
+                  useSlots ? &s.slots.p : &s.A.p, useSlots ? &s.ovf.p : &s.A.p, &ahiWB.p, &aloWB.p, &aloLoB.p, &va};
+    launch(useWin ? K.v2agenw : K.v2agen, (unsigned)(((u64)nPieces + 255) / 256 * subA), 256, s.stream,
+           useWin ? aw : aa);  // 5. outer parts: probe
     void* ac[] = {&ahiB.p, &aloCB.p, &revB.p, &s.counters.p, &s.cbuf.p, &recB1B.p, &midWB.p, &s.hits.p, &cenWB.p, &va};
     launch(K.v2check, checkBlocks, 256, s.stream, ac);  // 6. deferred full tests
   };
-  auto submit_range = [&](Slot2& s, u64 j0, u64 j1) {
+  auto submit_range = [&](Slot2& s, u64 j0, u64 j1, bool legacy) {
     CK(cuMemsetD32Async(s.counters.p, 0, 16, s.stream));
     CK(cuEventRecord(s.e0, s.stream));
     V2Args va{};
-    for (u64 j = j0; j < j1; j++) encode_batch(s, mine[j], va);
+    for (u64 j = j0; j < j1; j++) encode_batch(s, mine[j], va, legacy);
     CK(cuEventRecord(s.e1, s.stream));
     CK(cuMemcpyDtoHAsync(s.hcount.p, s.counters.p, 16 * 4, s.stream));
     s.j0 = j0;
     s.j1 = j1;
     s.busy = true;
+  };
+  // a submission with a region overflow is re-run with the old build (synchronously, same slot)
+  auto settle = [&](Slot2& s) {
+    u64 j0 = s.j0, j1 = s.j1;
+    if (harvest(s)) return;
+    legacyBatches += j1 - j0;
+    submit_range(s, j0, j1, true);
+    if (!harvest(s)) throw std::runtime_error("region overflow in the old build");
   };
   auto lastReport = std::chrono::steady_clock::now();
   int cur = 0;
@@ -617,10 +702,10 @@ RunStats run_gpu2(GpuEngine* g, const Plan2& p2, int threads, std::vector<NumQ>&
   u64 G = 1;  // batches per submission: measured, then sized for ~targetSeconds
   for (u64 b0 = 0; b0 < nm;) {
     Slot2& s = slots[cur];
-    harvest(s);
+    settle(s);
     if (lastTimePerBatch > 0) G = (u64)std::max(1.0, std::min(4096.0, targetSeconds / lastTimePerBatch));
     u64 b1 = std::min(nm, b0 + G);
-    submit_range(s, b0, b1);
+    submit_range(s, b0, b1, false);
     b0 = b1;
     cur = (cur + 1) % NS;
     auto now = std::chrono::steady_clock::now();
@@ -633,7 +718,7 @@ RunStats run_gpu2(GpuEngine* g, const Plan2& p2, int threads, std::vector<NumQ>&
       lastReport = now;
     }
   }
-  for (auto& s : slots) harvest(s);
+  for (auto& s : slots) settle(s);
   for (auto& s : slots) {
     cuEventDestroy(s.e0);
     cuEventDestroy(s.e1);
@@ -645,5 +730,9 @@ RunStats run_gpu2(GpuEngine* g, const Plan2& p2, int threads, std::vector<NumQ>&
                     "subB=%u subA=%u, %.3g candidates passed the prefilter  %.3g nodes/s\n",
             (unsigned long long)nb, (unsigned long long)G, (unsigned long long)maxEnts, nBuckets, subB, subA,
             (double)prefPass, st.nodes / std::max(st.seconds, 1e-9));
+  if (verbose) fprintf(stderr, "    outer kernel: piece-major%s\n", useWin ? ", window path" : "");
+  if (verbose && useReg)
+    fprintf(stderr, "    region build: %u regions of %llu buckets, capacity %u; %llu batches rebuilt after an overflow\n",
+            nReg, (unsigned long long)p.qpow[p.v2j], p.v2rcap, (unsigned long long)legacyBatches);
   return st;
 }

@@ -10,7 +10,7 @@
 
 static_assert(sizeof(FastDiv) == 16, "FastDiv layout");
 static_assert(sizeof(NumQ) == 8 * NLIMB, "NumQ layout");
-static_assert(sizeof(SegInfo) == 2 * sizeof(NumQ) + 32, "SegInfo layout");
+static_assert(sizeof(SegInfo) == 2 * sizeof(NumQ) + 48, "SegInfo layout");
 
 struct SearchOpts {
   u32 P = 9, Q = 2;          // P: palindrome base enumerated + tabulated, Q: base checked via top digits

@@ -1,13 +1,21 @@
 #!/bin/sh
-# Reproduce everything from scratch:
-#   1. build CARAT (C) and the two tools (enantio: C on top of CARAT;
-#      zverify: independent C++),
-#   2. split every Q-class of CARAT's catalog (dims 2..6) into Z-classes with
-#      normalizers (CARAT q2z, via `enantio -k`),
-#   3. count space-group types, proper types and enantiomorphic pairs for every
-#      Z-class with the independent checker zverify,
-#   4. print the per-dimension table and compare with the OEIS.
-# Takes about 3 minutes on a 14-core M4 Max.  J=<jobs> overrides parallelism.
+# run_all.sh -- reproduce the dimension 1-6 results from scratch.
+#
+#   1. build CARAT (C library and programs) and the project's tools
+#      (enantio: C on top of CARAT; zverify: independent C++);
+#   2. split every Q-class of CARAT's catalog (dimensions 2..6) into Z-classes
+#      with normalizer generators (CARAT q2z, via `enantio -k`), written to
+#      work/z<d>/;
+#   3. count space-group types, orientation-preserving types and
+#      enantiomorphic pairs for every Z-class with zverify
+#      (results/zverify_dim<d>.tsv);
+#   4. print the per-dimension table and compare it with the OEIS
+#      (scripts/summarize.py; exit status 1 on any mismatch).
+# Dimension 1 is entered by hand because CARAT's q2z crashes on 1x1 groups.
+#
+# Takes 2-3 minutes on a 14-core M4 Max.  J=<jobs> overrides the
+# parallelism.  Requires clang/clang++, GMP (Homebrew) and python3.
+# The work/ directory (about 500 MB of Z-class files) is rebuilt each time.
 set -e
 cd "$(dirname "$0")/.."
 ROOT=$PWD

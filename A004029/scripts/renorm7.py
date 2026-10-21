@@ -1,15 +1,24 @@
 #!/usr/bin/env python3
 """Normalizer cross-check for 7-dimensional Z-classes.
 
-For each listed Z-class file (path relative to OUTDIR, i.e. <qid>/<zfile>),
-recompute the normalizer from scratch with CARAT's standalone Normalizer,
-then count again with zverify using the union of both generating sets
-("A+B").  Both sets consist of verified normalizer elements, so the union
-can only be closer to the full normalizer: a smaller count would reveal an
-incomplete normalizer in the original run.
+Step 4 of the dimension-7 computation.  A normalizer that is missing
+elements makes zverify over-count, so for each listed Z-class (path relative
+to OUTDIR, i.e. <qid>/<zfile>):
+  1. recompute the normalizer from scratch with CARAT's standalone
+     Normalizer program (a different code path from q2z's);
+  2. count again with zverify on "A+B", i.e. with the union of the original
+     and the recomputed normalizer generators.
+Every generator is a verified normalizer element (zverify checks it), so the
+union generates a group at least as large as either: a smaller count would
+expose an incomplete normalizer in the original run.
 
-usage: renorm7.py LIST OUTDIR RESULTFILE [-j JOBS] [--limit S]
-output: zfile \t original-affine \t original-proper \t union-affine \t union-proper \t status
+usage:  renorm7.py LIST OUTDIR RESULTFILE [-j JOBS] [--limit SECONDS]
+output: one line per Z-class:
+        zfile  original-affine  original-proper  union-affine  union-proper  status
+        status = ok | normalizer-failed | zverify-failed: ... | timeout
+The recomputed normalizer is kept next to the Z-class as <zfile>.N2.
+Binaries: Normalizer and zverify_v2 (static builds) in the project root if
+present, else carat/bin/Normalizer and ./zverify.
 """
 import argparse
 import multiprocessing as mp
@@ -20,6 +29,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def find(name):
+    """Path of a binary: the project root first, then carat/bin; exits if absent.
+    """
     for c in (os.path.join(ROOT, name), os.path.join(ROOT, 'carat', 'bin', name)):
         if os.path.exists(c):
             return c
@@ -31,6 +42,11 @@ ZVERIFY = find('zverify_v2') if os.path.exists(os.path.join(ROOT, 'zverify_v2'))
 
 
 def work(args):
+    """Recompute and recount one Z-class (worker process).
+
+    args = (rel, outdir, limit).  Returns (rel, original [affine, proper],
+    union [affine, proper], status); the counts are None unless status is 'ok'.
+    """
     rel, outdir, limit = args
     d, z = os.path.split(os.path.join(outdir, rel))
     try:
@@ -49,6 +65,9 @@ def work(args):
 
 
 def main():
+    """Parse arguments and run the checks in parallel, writing one line per
+    Z-class as soon as it finishes.
+    """
     ap = argparse.ArgumentParser()
     ap.add_argument('list')
     ap.add_argument('outdir')

@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
-"""Combine the 7-dimensional run results (q_*.tsv / z_*.tsv) into the lower
-bounds, and list candidate duplicate Z-classes for a GL_7(Z)-conjugacy check.
+"""Progress summary of a running or finished dimension-7 run.
+
+Combines the q_*.tsv / z_*.tsv files (from run7.py) of the given result
+directories, keeping the first occurrence of each Q-class and Z-class (a
+Q-class run on two machines is counted once), and prints the numbers of
+Q-classes by status, Z-classes counted and failed, the affine and proper
+totals, the number of pairs, and the largest contributors.  Also writes the
+20000 largest Z-classes to results/z7_top.tsv (input for renorm7.py).
+The certified final numbers come from finalize7.py instead.
 
 usage: analyze7.py RESULTDIR [RESULTDIR...]
 """

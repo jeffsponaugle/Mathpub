@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""Final numbers of the 7-dimensional computation.
+"""Final numbers of the dimension-7 computation (step 5).
 
 Reads, from each given results directory:
-  q_*.tsv       per Q-class status (run7.py)
-  z_*.tsv       per Z-class counts (zverify via run7.py)
-  zdups_*.tsv   Z-classes to drop (zdedup7.py)
-  renorm_*.tsv  normalizer cross-check (renorm7.py)
-and prints the lower bounds for A004028(7), A004027(7), A004029(7),
-A006227(7) and A395859(7).
+  q_*.tsv       per Q-class status                (run7.py)
+  z_*.tsv       per Z-class counts                 (zverify via run7.py)
+  zdups_*.tsv   Z-classes to drop                 (zdedup7.py)
+  renorm_*.tsv  normalizer cross-check            (renorm7.py)
+A Z-class is counted only if its Q-class finished with status ok, zverify
+produced a valid line for it, and zdedup7 did not drop it.  Prints the
+excluded Q-classes, the totals, the coverage of the normalizer check, and the
+lower bounds for A004028(7), A004027(7), A004029(7), A006227(7) and
+A395859(7).  REPLIST is the list of distinct Q-classes (dedup_q7.py output);
+its length is the A004028 bound.
 
 usage: finalize7.py REPLIST RESULTDIR [RESULTDIR...]
 """

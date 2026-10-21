@@ -245,7 +245,7 @@ def page(pairs, highlights):
 <header class="lede">
   <span class="eyebrow">OEIS A393014 and relatives &middot; exhaustive search with dbpal</span>
   <h1>Numbers that read the same in two bases</h1>
-  <p>Every number below each bound was searched for palindromes in both bases at once, on Apple-silicon GPUs. Bounds are certified length by length in the search log, so a bound means no further term exists below it.</p>
+  <p>Every number below each bound was searched for palindromes in both bases at once, on Apple-silicon (Metal) and NVIDIA (CUDA) GPUs. Bounds are certified length by length in the search log, so a bound means no further term exists below it.</p>
 </header>
 {hl}
 <div class="facts" id="facts"></div>

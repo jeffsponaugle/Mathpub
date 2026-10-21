@@ -1,16 +1,27 @@
 #!/usr/bin/env python3
 """Split 7-dimensional Q-classes into Z-classes and count space groups.
 
-For every Q-class representative listed in REPLIST:
-  1. `enantio -k` (CARAT q2z) splits it into Z-classes with normalizers and
-     dumps them to OUT/<qid>/ ;
-  2. `zverify` counts space-group types (affine and orientation-preserving)
-     for each Z-class.
-Results are appended to RESULTS/q_<tag>.tsv (one line per Q-class) and
-RESULTS/z_<tag>.tsv (one line per Z-class, zverify format).  Q-classes that
-already appear in q_<tag>.tsv are skipped, so the run can be restarted.
+Step 2 of the dimension-7 computation.  For every Q-class representative
+listed in REPLIST (first column; paths relative to the current directory):
+  1. `enantio -k` (CARAT q2z) splits it into Z-classes with normalizer
+     generators and writes them to OUTDIR/<qid>/ ;
+  2. `zverify` counts the space-group types (affine and orientation-
+     preserving) of every Z-class.
+Q-classes run in parallel (multiprocessing, JOBS workers), each in its own
+processes, with time limits.
 
-usage: run7.py REPLIST OUTDIR RESULTSDIR TAG [-j JOBS] [--split-limit S] [--count-limit S]
+Results (appended, flushed after every Q-class):
+  RESULTS/q_<tag>.tsv  one line per Q-class:
+      qid  status  #Z  affine  proper  #bad  split-seconds  count-seconds
+      status = ok | rc<code> (enantio failed) | split-timeout
+      #bad   = Z-classes without a valid zverify line
+  RESULTS/z_<tag>.tsv  one zverify line per Z-class
+Restartable: Q-classes already listed in q_<tag>.tsv are skipped.
+If counting a Q-class's Z-classes times out as a batch, they are retried one
+by one, and a Z-class that still times out is recorded as "<file> TIMEOUT".
+
+usage: run7.py REPLIST OUTDIR RESULTSDIR TAG [-j JOBS]
+               [--split-limit SECONDS] [--count-limit SECONDS]
 """
 import argparse
 import multiprocessing as mp
@@ -22,6 +33,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def work(args):
+    """Process one Q-class (runs in a worker process).
+
+    args = (rep, outdir, split_limit, count_limit): the representative's file,
+    the dump directory, and the time limits in seconds.
+    Returns (qid, status, number of Z-class files, split seconds, count
+    seconds, zverify output lines).  Never raises for a failing Q-class: the
+    failure is reported in status, and an incomplete Q-class only lowers the
+    bound.
+    """
     rep, out, split_limit, count_limit = args
     qid = os.path.basename(rep)
     d = os.path.join(out, qid)
@@ -56,6 +76,9 @@ def work(args):
 
 
 def main():
+    """Parse arguments, skip finished Q-classes, run the pool, write the results
+    and print progress every 500 Q-classes.
+    """
     ap = argparse.ArgumentParser()
     ap.add_argument('replist')
     ap.add_argument('outdir')

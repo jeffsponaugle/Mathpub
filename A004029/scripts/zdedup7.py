@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
 """Certify that the Z-classes of each Q-class are pairwise non-conjugate.
 
-Input: a Z-fingerprint table (extend1 -z output: path \\t |G| \\t zfp ...),
-paths of the form OUTDIR/<qid>/<zfile>.  Z-classes of one Q-class with
-different fingerprints are certainly distinct (the fingerprint is a
-GL_n(Z)-conjugacy invariant).  Within each group of equal fingerprints every
-member is tested with CARAT's Z_equiv against the representatives found so
-far.  A member counts as new only if Z_equiv answers "not conjugated" for all
-of them; otherwise (conjugate, or any unclear answer) it is listed as a
-duplicate and must be dropped from the counts.
+Step 3 of the dimension-7 computation.  Input: a Z-fingerprint table
+(`extend1 -z` output: path, |G|, fingerprint, ...), whose paths have the form
+OUTDIR/<qid>/<zfile>.
 
-usage: zdedup7.py ZFPTABLE DUPFILE [-j JOBS] [--limit S]
-output DUPFILE: zfile \\t reason   (one line per Z-class to drop)
+Z-classes of one Q-class with different fingerprints are certainly distinct,
+because the fingerprint is invariant under conjugation in GL_n(Z).  Inside
+each group of equal fingerprints, every member is compared with CARAT's
+Z_equiv against the representatives accepted so far.  It is accepted as a
+new class only if Z_equiv answers "not conjugated" for all of them;
+otherwise -- conjugate, error message, or time-out -- it is listed as a Z-class
+to drop from the counts.  So the counts never rely on an unclear answer.
+
+usage:  zdedup7.py ZFPTABLE DUPFILE [-j JOBS] [--limit SECONDS]
+output: DUPFILE, one line "zfile  reason" per Z-class to drop; a summary
+        line with the number of Z_equiv calls on stdout.
+Z_equiv is taken from the project root (static build for other machines)
+or from carat/bin.
 """
 import argparse
 import multiprocessing as mp
@@ -25,6 +31,12 @@ ZEQ = next(p for p in (os.path.join(ROOT, 'Z_equiv'), os.path.join(ROOT, 'carat'
 
 
 def zequiv(a, b, limit):
+    """Run CARAT's Z_equiv on two group files.
+
+    Returns 'distinct' ("not conjugated"), 'conjugate' (a conjugating matrix was
+    printed), 'timeout', or 'unclear:<message>' for anything else (CARAT errors
+    such as "matrix is singular").
+    """
     try:
         r = subprocess.run([ZEQ, a, b], capture_output=True, text=True, timeout=limit)
     except subprocess.TimeoutExpired:
@@ -38,6 +50,13 @@ def zequiv(a, b, limit):
 
 
 def work(args):
+    """Split one fingerprint group into certified classes (worker process).
+
+    args = (members, limit): the group's files, sorted, and the time limit per
+    Z_equiv call.  The first member is a representative; each further member is
+    tested against all representatives so far.  Returns (drops, calls): the
+    members to drop with their reasons, and the number of Z_equiv calls.
+    """
     members, limit = args
     reps, drops, calls = [members[0]], [], 0
     for m in members[1:]:
@@ -56,6 +75,9 @@ def work(args):
 
 
 def main():
+    """Group the table by (Q-class, fingerprint), check every group with more than
+    one member in parallel, and write the drop list.
+    """
     ap = argparse.ArgumentParser()
     ap.add_argument('table')
     ap.add_argument('dupfile')

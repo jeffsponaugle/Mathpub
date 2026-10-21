@@ -8,6 +8,14 @@
 # Seed 3 (a third confirmation) uses split3, or split2 if absent.
 # Env: SEEDS (default "1 2"), HASH table size in MB (default 8192).
 # Resumable: finished runs are skipped and interrupted runs continue from their checkpoints.
+#
+# Usage:   ./extend.sh JOBFILE       (SEEDS=2 HASH=32768 ./extend.sh jobs_long.txt)
+# Output:  appends to runs/<variant>_d<depth>_seed<seed>.log; the result is the line
+#          "perft(<depth>) = <value>". Runs at nice 10, progress every 300 s.
+# Failure modes: exits 1 as soon as one perft run fails, leaving the later jobs undone.
+#          Before starting, it waits while any process named perft runs, including
+#          unrelated ones. A job is skipped once its log has a result line, so to redo a
+#          job, delete its log and checkpoint.
 cd "$(dirname "$0")" || exit 1
 HASH=${HASH:-8192}
 SEEDS=${SEEDS:-1 2}

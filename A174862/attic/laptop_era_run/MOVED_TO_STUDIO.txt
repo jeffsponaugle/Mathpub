@@ -1,0 +1,15 @@
+SEARCH STOPPED 2026-10-14 (final: a(15) = 31808252495639657; scanned below 3.326e16). Nothing is running.
+To resume: on the studio, cd ~/A174862 && rm -f coord.drain && nohup python3 coord.py > coord.out 2>&1 &
+(and on the laptop: nohup python3 laptop_agent.py > laptop_agent.out 2>&1 &)
+
+The A174862 coordinator moved to the studio on 2026-10-12 22:15. Since 2026-10-13 08:10 this laptop contributes its GPU only, through laptop_agent.py,
+which pulls jobs from the studio and has a battery guard (its charger can't sustain full CPU+GPU load).
+To stop it: pkill -f laptop_agent.py (any job in flight is reassigned after ~3 minutes).
+
+Live state, logs and hits are on the studio:   ssh jeffsponauglejbs@10.1.10.6, then cd ~/A174862
+  status:   python3 status.py
+  log:      tail coord.log
+  hits:     hits_all.txt
+Do NOT start a coordinator here: two coordinators would fight over the same machines.
+coord_laptop_retired.py / coord_state_laptop_snapshot.json are stale copies kept for reference;
+coord.py.studio_copy mirrors the studio's coord.py.

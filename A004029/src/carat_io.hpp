@@ -1,5 +1,15 @@
-// carat_io.hpp -- shared helpers for zverify / extend1: reading CARAT
-// bravais_TYP files and small exact integer matrix arithmetic.
+// carat_io.hpp -- shared helpers for zverify.cpp and extend1.cpp.
+//
+// Contents
+//   fail()            error reporting by exception
+//   IMat, Bravais     a small integer matrix; the contents of a CARAT file
+//   parse_bravais()   reader for CARAT's bravais_TYP text format
+//   mul(), det_ll(), inv_unimodular(), key_of()
+//                     exact arithmetic with small integer matrices
+//
+// None of this uses CARAT code: the file format is re-implemented from its
+// documentation and from CARAT's own reader, so that zverify stays
+// independent of the CARAT library.
 #pragma once
 
 #include <gmpxx.h>
@@ -23,8 +33,11 @@ typedef unsigned __int128 u128;
 
 #include <stdexcept>
 
-// errors in one input file are reported as exceptions so that a batch run
-// can log them and continue with the next file
+// fail -- report an error in one input file.
+//   file  the file being processed;  msg  what went wrong
+// Throws std::runtime_error("<file>: <msg>"); never returns.  Errors are
+// exceptions rather than exit() so that a batch run (zverify with many files)
+// can log the failing file and continue with the next one.
 [[noreturn]] inline void fail(const string &file, const string &msg)
 {
     throw std::runtime_error(file + ": " + msg);
@@ -32,6 +45,8 @@ typedef unsigned __int128 u128;
 
 // ---------------------------------------------------------------- parsing
 
+// IMat -- an r x c integer matrix, entries row-major in a (long long).
+// at(i, j) is the entry in row i, column j.  No bounds checking.
 struct IMat {
     int r = 0, c = 0;
     vector<long long> a;  // row-major
@@ -39,10 +54,35 @@ struct IMat {
     long long at(int i, int j) const { return a[(size_t)i * c + j]; }
 };
 
+// Bravais -- the matrices of a CARAT bravais_TYP file, in file order:
+//   gen     generators of the finite group G
+//   form    a basis of the space of G-invariant quadratic forms
+//   zentr   centering matrices (unused here)
+//   normal  generators of the normalizer of G in GL_n(Z), modulo G
+//   cen     generators of the centralizer (treated as normalizer elements)
+// The group order line at the end of a file is not read.
 struct Bravais {
     vector<IMat> gen, form, zentr, normal, cen;
 };
 
+// parse_bravais -- read a CARAT bravais_TYP file.
+//   path  file name
+// Returns the matrices as a Bravais.
+//
+// Format.  Everything after '%' on a line is a comment.  The first line is
+// either a header "#g<k> f<f> z<z> n<n> c<c>" (any subset, any order) giving
+// the number of matrices of each kind, or the start of a single generator.
+// Each matrix starts with a size line:
+//     "n"      n x n, all entries row by row
+//     "rxc"    r x c, all entries
+//     "nx0"    symmetric n x n, lower triangle row by row
+//     "nd1"    diagonal n x n, the n diagonal entries
+//     "nd0"    scalar n x n, a single entry
+//     ".../k"  entries divided by k (rational; rejected here)
+// Entries may be spread over any number of lines.
+// Failure modes (via fail()): file cannot be opened; file ends early;
+// rational matrices or entries; wrong number of entries.  A header with
+// unknown letters is ignored silently.
 inline Bravais parse_bravais(const string &path)
 {
     std::ifstream in(path);
@@ -135,6 +175,9 @@ inline Bravais parse_bravais(const string &path)
 
 // ---------------------------------------------------------------- small matrix ops
 
+// mul -- matrix product A * B (A.c must equal B.r; not checked).
+// No overflow check: the matrices here are elements of finite subgroups of
+// GL_n(Z) in reduced bases, whose entries stay small.
 inline IMat mul(const IMat &A, const IMat &B)
 {
     IMat C;
@@ -150,6 +193,11 @@ inline IMat mul(const IMat &A, const IMat &B)
     return C;
 }
 
+// det_ll -- exact determinant of a square integer matrix.
+// Fraction-free Gaussian elimination (Bareiss) in 128-bit arithmetic; every
+// division is exact.  Returns 0 for a singular matrix.  The result is
+// truncated to 64 bits, which is harmless for the unimodular matrices
+// (det = +-1) it is used on.
 inline long long det_ll(const IMat &A)
 {
     int n = A.r;
@@ -172,7 +220,12 @@ inline long long det_ll(const IMat &A)
     return sign * (long long)M[(n - 1) * n + n - 1];
 }
 
-// inverse of a unimodular matrix (Gauss-Jordan over Q with exact checks)
+// inv_unimodular -- inverse of a matrix in GL_n(Z).
+//   A     square integer matrix with det = +-1
+//   file  for error messages
+// Gauss-Jordan elimination over Q with GMP rationals (exact).
+// Failure modes: fail() if A is singular or the inverse is not integral
+// (A not unimodular).
 inline IMat inv_unimodular(const IMat &A, const string &file)
 {
     int n = A.r;
@@ -206,6 +259,12 @@ inline IMat inv_unimodular(const IMat &A, const string &file)
     return R;
 }
 
+// key_of -- a compact byte string identifying a matrix, for hash maps.
+// Two bytes per entry (16-bit two's complement), so the key is unique among
+// matrices of the same shape.  Returns the empty string if an entry lies
+// outside [-32768, 32767]; callers treat that as an error ("entries too
+// large").  Finite subgroups of GL_n(Z) for n <= 7 in CARAT's bases stay
+// far below this.
 inline string key_of(const IMat &A)
 {
     string s(A.a.size() * 2, '\0');

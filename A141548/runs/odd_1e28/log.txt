@@ -1,0 +1,14 @@
+# solving 1*sigma(n) = 2*n + -6, n <= 10000000000000000000000000000, mode=odd, sieve<4294967296 (5.9s)
+# 18274007 tasks (18192854 subtrees, split M >= 2154434690), generated in 6.5s, 24 workers
+SOLUTION 7 = 7  [p]
+SOLUTION 15 = 3*5  [pq/iter]
+SOLUTION 315 = 3^2*5*7  [pq/iter]
+SOLUTION 1155 = 3*5*7*11  [pq/iter]
+SOLUTION 815634435 = 3*5*7*11*547*1291  [pq/iter]
+# progress 66.7s: tasks 81584/18274007 (0.45%) nodes=924827275 (15.41M/s) cands=59406197501 facts=20268
+# progress 126.8s: tasks 82000/18274007 (0.45%) nodes=1955876412 (17.18M/s) cands=118728412123 facts=26598
+# progress 186.9s: tasks 82469/18274007 (0.45%) nodes=2994372639 (17.31M/s) cands=174500414713 facts=33925
+# progress 247.0s: tasks 82942/18274007 (0.45%) nodes=4029288703 (17.25M/s) cands=235922873429 facts=37696
+# progress 307.1s: tasks 83395/18274007 (0.46%) nodes=4982783769 (15.89M/s) cands=295656169308 facts=40405
+# progress 367.2s: tasks 83841/18274007 (0.46%) nodes=5938218851 (15.92M/s) cands=351838939385 facts=43143
+# progress 427.3s: tasks 84280/18274007 (0.46%) nodes=6861165344 (15.38M/s) cands=413436054758 facts=44888

@@ -17,11 +17,15 @@ A171740 (see `../README.md`).
 A171701/   a171701.c — divisor sieve for k = 2; b171701.txt (1152 terms)
 A171702/   b171702.txt (223 terms; a(101)-a(223) new, from multipal k = 3)
 A171703/   b171703.txt (22 terms; a(10)-a(15) proven exact, a(16)-a(22) new)
-A171740/   b171740.txt (n = 1..35, consecutive; replacement for the published file)
+A171740/   b171740.txt (n = 1..37, consecutive; live on OEIS since Oct 10)
 A216/      gappal.c  — the A171740 engine restricted to one base gap (-D d)
            run_gap.py, batch.sh — parallel, resumable drivers
            known/    — OEIS data and b-files used for validation
            results/  — L<L>.tsv: "d value b1 b2 seconds", one line per term
+           bfiles/   — b216902.txt ... b216910.txt and b_new_L16.txt, to upload
+           gen_basegap.py — writes each sequence's OEIS edit (DATA filled to
+                       260 characters, extension, bases, example) into
+                       SUBMISSIONS.md from the b-files and live OEIS JSON
 multipal/  multipal.c  — CPU sieve (dense counting or radix-sort mode)
            multipalg.m — Metal GPU sieve (bucket scatter + threadgroup sort)
            runs/       — outputs of the proof runs

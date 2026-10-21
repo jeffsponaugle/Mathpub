@@ -8,6 +8,20 @@ of consecutive tasks (neighbours share many positions, so a block keeps one mach
 table useful) and dealt out greedily in proportion to the weights, which interleaves the
 blocks so each machine gets a similar mix of cheap and expensive positions. Writes
 tasks_<name>.txt files ("first last+1" per line) for perft --tasks.
+
+Inputs:  N, the run's task count (the "unique positions" in perft's "split ply" line);
+         checkpoint files whose tasks are already done (header lines starting with "#"
+         are skipped, and the first field of every other line is a task index); the block
+         size; one name=weight pair per machine, weight proportional to its speed.
+Output:  tasks_<name>.txt for every machine (overwritten), and a summary on stdout.
+Failure modes: a weight of 0 divides by zero, and a malformed weight raises ValueError. A
+         checkpoint is not checked against the run (its header is ignored), so one from a
+         different run marks the wrong tasks as done; the final --merge then reports the
+         tasks that were never computed. An empty line in a checkpoint raises IndexError.
+         Each machine works through its blocks in list order, and tasks late in the list
+         cost about 3x more than early ones, so a machine's early task rate overstates its
+         average. Weights taken from early rates were therefore off, and rebalance.py
+         corrected the lists later (see README.md).
 """
 import sys
 
@@ -23,8 +37,11 @@ for start in range(0, n, block):
     todo = [i for i in range(start, min(n, start + block)) if i not in done]
     if not todo:
         continue
+    # Give the block to the machine that would then have the smallest load per unit weight.
     m = min(weights, key=lambda m: (load[m] + len(todo)) / weights[m])
     load[m] += len(todo)
+    # Turn the block's remaining tasks into runs of consecutive indices, (first, last + 1);
+    # the trailing None closes the final run.
     run_start = prev = todo[0]
     for i in todo[1:] + [None]:
         if i != prev + 1 if i is not None else True:

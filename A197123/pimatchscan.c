@@ -18,6 +18,9 @@
  *
  * Build: cc -O3 -march=native -pthread -o pimatchscan pimatchscan.c -lm
  */
+#include <sys/resource.h>       /* getrlimit/setrlimit: open-file limit for -P writers */
+#include <dirent.h>             /* follow mode: watch the source directory for new blocks */
+#include <time.h>               /* follow mode: file age */
 #include "pimatch.h"            /* records, manifest, checkpoint, digit sources */
 #include <pthread.h>            /* reader, workers, ring synchronisation */
 #include <stdatomic.h>          /* progress counters */
@@ -35,8 +38,10 @@ static struct {
     uint64_t block_bytes;       /* partition write block */
     double ckpt_secs, progress_secs;
     int resume, dryrun, force;
+    int follow;                 /* -F: wait for the source to grow at EOF */
+    double poll_secs;           /* how often to look for new blocks */
     size_t chunk;
-} opt = { NULL, NULL, NULL, UINT64_MAX, 0, KMER_MAX_EXACT, 0, 0, 64, 1, 1, 4u << 20, 600.0, 30.0, 0, 0, 0, 64u << 20 };
+} opt = { NULL, NULL, NULL, UINT64_MAX, 0, KMER_MAX_EXACT, 0, 0, 64, 1, 1, 4u << 20, 600.0, 30.0, 0, 0, 0, 0, 60.0, 64u << 20 };
 static scratch SC;              /* scratch directories and partition ranges */
 
 static winspec W;               /* only for L bookkeeping */
@@ -114,6 +119,16 @@ static uint8_t  *chunk_done;    /* chunk_done[seq % ring] */
 static uint64_t done_contig;    /* chunks 0..done_contig-1 fully processed */
 static uint64_t resume_pos;     /* position where this run started */
 
+/* follow mode state */
+static volatile sig_atomic_t g_finish;   /* SIGUSR1: stop waiting for more digits */
+static int g_waiting;                    /* reader is waiting for the source to grow */
+static uint64_t g_set_end;               /* last position of the source as currently known */
+static int g_set_files;                  /* files in the source as currently known */
+static uint64_t g_raw_before;            /* bytes read by readers closed in follow mode */
+static uint64_t g_est_before;            /* digits_est of the set when the run started */
+
+static void on_usr1(int sig) { (void)sig; g_finish = 1; }
+
 /* ---------------- statistics ---------------- */
 typedef struct { _Atomic uint64_t records, windows; char pad[48]; } wstat_t;
 static wstat_t wstats[MAX_WORKERS];
@@ -143,6 +158,12 @@ static void usage(const char *argv0)
 "  -B SIZE     partition write block [4M]; writes are buffered, never synced\n"
 "              except at checkpoints\n"
 "  -C SECS     checkpoint interval [600]; 0 disables\n"
+"  -F          follow mode: when the source ends before -n digits, wait for\n"
+"              new complete .ycd blocks to appear in the source directory and\n"
+"              continue (polls every -W seconds); send SIGUSR1 to stop waiting and\n"
+"              finish with the digits scanned so far (Ctrl-C still interrupts\n"
+"              with a checkpoint)\n"
+"  -W SECS     follow mode poll interval [60]\n"
 "  -R          resume from the checkpoint in DIR\n"
 "  -f          allow a non-empty DIR without -R (files are overwritten)\n"
 "  -T          dry run: scan and count records, write nothing\n"
@@ -158,7 +179,7 @@ static void parse_args(int argc, char **argv)
     int c;
     long ncpu = sysconf(_SC_NPROCESSORS_ONLN);
     opt.threads = ncpu >= 8 ? 8 : (int)(ncpu > 0 ? ncpu : 1);
-    while ((c = getopt(argc, argv, "p:d:L:k:w:n:P:t:B:C:H:RfTI:c:Vh")) != -1) {
+    while ((c = getopt(argc, argv, "p:d:L:k:w:n:P:t:B:C:H:FW:RfTI:c:Vh")) != -1) {
         switch (c) {
         case 'p': opt.src = optarg; break;
         case 'd': opt.dirspec = optarg; break;
@@ -174,6 +195,8 @@ static void parse_args(int argc, char **argv)
         case 't': opt.threads = atoi(optarg); break;
         case 'B': if (parse_mem_size(optarg, &opt.block_bytes) || opt.block_bytes < MREC_BYTES * 64) die("bad -B"); break;
         case 'C': opt.ckpt_secs = atof(optarg); break;
+        case 'F': opt.follow = 1; break;
+        case 'W': opt.poll_secs = atof(optarg); if (opt.poll_secs < 1) die("bad -W"); break;
         case 'R': opt.resume = 1; break;
         case 'f': opt.force = 1; break;
         case 'T': opt.dryrun = 1; break;
@@ -196,6 +219,26 @@ static void parse_args(int argc, char **argv)
     if (opt.ndigits == 0) die("-n must be > 0");
 }
 
+/*
+ * raise_fd_limit - one partition writer per open file: lift the soft
+ * open-file limit to what the run needs (the default of 1024 on most
+ * distributions is below -P 1024 plus the source files).  Dies with the
+ * remedy if the hard limit is too low.
+ */
+static void raise_fd_limit(int need)
+{
+    struct rlimit rl;
+    if (getrlimit(RLIMIT_NOFILE, &rl) != 0) return;
+    if (rl.rlim_cur != RLIM_INFINITY && rl.rlim_cur >= (rlim_t)need) return;
+    rlim_t want = (rlim_t)need;
+    if (rl.rlim_max != RLIM_INFINITY && want > rl.rlim_max)
+        die("this run needs %d open files but the hard limit is %llu: raise it (ulimit -Hn, or LimitNOFILE / limits.conf) or use fewer partitions",
+            need, (unsigned long long)rl.rlim_max);
+    rl.rlim_cur = want;
+    if (setrlimit(RLIMIT_NOFILE, &rl) != 0)
+        die("cannot raise the open-file limit to %d: %s (use 'ulimit -n %d' or fewer partitions)", need, strerror(errno), need);
+}
+
 /* ---------------- reader thread ---------------- */
 static pireader rd;
 
@@ -203,11 +246,93 @@ static pireader rd;
  * reader_main - fill free ring slots with chunks from the digit source and
  * publish them; workers claim published chunks in order.
  */
+/*
+ * source_grown - follow mode: has the source directory gained complete
+ * blocks beyond the known files?  A block counts when its .ycd file is at
+ * least full_bytes long and has not been modified for poll_secs (a download
+ * in progress under its final name is neither).  While any .ycd file is
+ * incomplete the answer is 0, so the set is never reopened on a partial
+ * file.  Plain-file sources never grow.
+ */
+static int source_grown(int known_files, uint64_t full_bytes)
+{
+    int complete = 0;
+    char *copy = strdup(opt.src);
+    if (!copy) return 0;
+    time_t now = time(NULL);
+    int partial = 0;
+    for (char *tok = strtok(copy, ","); tok; tok = strtok(NULL, ",")) {
+        struct stat st;
+        if (stat(tok, &st) != 0 || !S_ISDIR(st.st_mode)) continue;
+        DIR *d = opendir(tok);
+        if (!d) continue;
+        struct dirent *de;
+        while ((de = readdir(d)) != NULL) {
+            size_t l = strlen(de->d_name);
+            if (l < 5 || strcasecmp(de->d_name + l - 4, ".ycd")) continue;
+            char p[4096];
+            snprintf(p, sizeof p, "%s/%s", tok, de->d_name);
+            if (stat(p, &st) != 0) continue;
+            if ((uint64_t)st.st_size >= full_bytes && now - st.st_mtime >= (time_t)opt.poll_secs) complete++;
+            else partial++;
+        }
+        closedir(d);
+    }
+    free(copy);
+    return !partial && complete > known_files;
+}
+
+/*
+ * reposition - point the (re)opened reader at position pos, as a resume
+ * does: seek the stream and trim the digit limit by what was skipped.
+ */
+static void reposition(uint64_t pos)
+{
+    if (pistream_seek(&rd.ps, pos) != 0) die("this source cannot be seeked (text with non-digit bytes)");
+    rd.base = rd.next_pos = pos;
+    if (rd.limit != UINT64_MAX) {
+        uint64_t skipped = pos - rd.first_pos;
+        rd.limit = rd.limit > skipped ? rd.limit - skipped : 0;
+    }
+}
+
+/*
+ * wait_for_growth - follow mode, called by the reader at EOF with the
+ * position of the next unscanned window.  Closes the source, polls until
+ * it has grown (or g_stop / g_finish), reopens it positioned at pos.
+ * Returns 1 to continue scanning, 0 to finish.
+ */
+static int wait_for_growth(uint64_t pos)
+{
+    const pifile *f0 = &rd.ps.files[0];
+    uint64_t full_bytes = f0->kind == PIF_YCD ? f0->data_off + ((f0->blocksize + YCD_DIGITS_PER_WORD - 1) / YCD_DIGITS_PER_WORD) * 8 : UINT64_MAX;
+    int known = rd.ps.nfiles;
+    pthread_mutex_lock(&ring_mtx);
+    g_waiting = 1; g_set_end = rd.first_pos + rd.digits_est - 1; g_set_files = known;
+    pthread_mutex_unlock(&ring_mtx);
+    g_raw_before += rd.ps.total_raw;
+    pireader_close(&rd);
+    int grown = 0;
+    while (!g_stop && !g_finish) {
+        for (double w = 0; w < opt.poll_secs && !g_stop && !g_finish; w += 1.0) sleep(1);
+        if (g_stop || g_finish) break;
+        if (full_bytes != UINT64_MAX && source_grown(known, full_bytes)) { grown = 1; break; }
+    }
+    pireader_open(&rd, opt.src, opt.L, opt.chunk, opt.ndigits);
+    reposition(pos);
+    pthread_mutex_lock(&ring_mtx);
+    g_waiting = 0; g_set_end = rd.first_pos + rd.digits_est - 1; g_set_files = rd.ps.nfiles;
+    pthread_mutex_unlock(&ring_mtx);
+    return grown && !g_stop && !g_finish;
+}
+
 static void *reader_main(void *arg)
 {
     (void)arg;
     uint64_t seq = 0;
     size_t nwin;
+    uint64_t next_start = resume_pos;        /* first window not yet published */
+  again:
     while (!g_stop && (nwin = pireader_fill(&rd)) > 0) {
         slot_t *s = &slots[seq % (uint64_t)nslots];
         pthread_mutex_lock(&ring_mtx);
@@ -224,8 +349,12 @@ static void *reader_main(void *arg)
         chunks_published = ++seq;
         g_windows += nwin;
         g_last_pos = rd.base + nwin - 1;
+        next_start = rd.base + nwin;
         pthread_cond_broadcast(&ring_can_take);
         pthread_mutex_unlock(&ring_mtx);
+    }
+    if (opt.follow && !g_stop && !g_finish && !(rd.limit != UINT64_MAX && rd.delivered >= rd.limit) && !opt.dryrun) {
+        if (wait_for_growth(next_start)) goto again;
     }
     pthread_mutex_lock(&ring_mtx);
     producing_done = 1;
@@ -374,6 +503,14 @@ int main(int argc, char **argv)
 
     scratch_parse(opt.dirspec, &SC);
     opt.dir = SC.dirs[0];
+    raise_fd_limit(opt.nparts + 64);
+    if (opt.follow) {
+        struct sigaction sa;
+        memset(&sa, 0, sizeof sa);
+        sa.sa_handler = on_usr1;
+        sigaction(SIGUSR1, &sa, NULL);
+        if (opt.dryrun) warn("-F is ignored in a dry run");
+    }
 
     /* ---- source probe and summary ---- */
     printf("pimatchscan v%s - minimizer scan (pass 1 of 3)%s\n", PI_TOOLS_VERSION, opt.dryrun ? "  *** DRY RUN: nothing written ***" : "");
@@ -387,7 +524,8 @@ int main(int argc, char **argv)
         double recs = (double)n * frac / opt.hpasses;
         double bytes = recs * MREC_BYTES;
         printf("  match length   : every repeat of >= %d digits is found (k=%d, w=%d); shorter ones only by luck\n", opt.L, opt.k, opt.w);
-        printf("  digits to scan : %s\n", fmt_u64(n, b1, sizeof b1));
+        printf("  digits to scan : %s%s\n", fmt_u64(n, b1, sizeof b1), opt.follow ? " now in the source; follow mode waits for more (kill -USR1 to finish)" : "");
+        g_est_before = rd.digits_est;
         printf("  sampling       : minimizer density ~2/(w+1) = %.1f%% of positions -> ~%.3g records%s\n", frac * 100, recs,
                opt.hpasses > 1 ? " in this pass" : "");
         if (opt.hpasses > 1)
@@ -512,7 +650,7 @@ int main(int argc, char **argv)
 
     printf("Scanning ...\n");
     double t_start = now_sec(), t_last = t_start, t_ck = t_start;
-    uint64_t last_wins = 0, last_raw = 0, last_recs = 0;
+    uint64_t last_wins = 0, last_raw = 0, last_recs = base_records;   /* after -R the baseline includes what is already on disk */
     const int tty = isatty(1);
     int status_shown = 0;
 
@@ -531,10 +669,20 @@ int main(int argc, char **argv)
         pthread_mutex_lock(&ring_mtx);
         done = producing_done && done_contig >= chunks_published;
         uint64_t wins = g_windows, pos = g_last_pos;
+        int waiting = g_waiting; uint64_t set_end = g_set_end; int set_files = g_set_files;
         pthread_mutex_unlock(&ring_mtx);
         double t = now_sec();
-        if (!done && t - t_last >= opt.progress_secs) {
-            uint64_t recs = base_records, raw = rd.ps.total_raw, done_wins = 0;
+        if (!done && waiting && t - t_last >= opt.progress_secs) {
+            char c1[32], d1[32];
+            printf("%s[%s] waiting for more digits: source ends at position %s (%d files); kill -USR1 %d to finish now%s",
+                   tty ? "\r\033[K" : "", fmt_duration(t - t_start, d1, sizeof d1), fmt_u64(set_end, c1, sizeof c1), set_files,
+                   (int)getpid(), tty ? "" : "\n");
+            fflush(stdout);
+            status_shown = tty;
+            t_last = t; last_wins = wins; last_raw = g_raw_before; last_recs = base_records;
+            for (int i = 0; i < opt.threads; i++) last_recs += atomic_load_explicit(&wstats[i].records, memory_order_relaxed);
+        } else if (!done && t - t_last >= opt.progress_secs) {
+            uint64_t recs = base_records, raw = g_raw_before + rd.ps.total_raw, done_wins = 0;
             for (int i = 0; i < opt.threads; i++) {
                 recs += atomic_load_explicit(&wstats[i].records, memory_order_relaxed);
                 done_wins += atomic_load_explicit(&wstats[i].windows, memory_order_relaxed);
@@ -587,7 +735,12 @@ int main(int argc, char **argv)
 
     double elapsed = now_sec() - t_start;
     char b1[32], b2[32], d1[32];
-    printf("\n%s\n", interrupted ? "*** INTERRUPTED - checkpoint written; rerun with -R to resume ***" : "Scan complete");
+    printf("\n%s\n", interrupted ? "*** INTERRUPTED - checkpoint written; rerun with -R to resume ***" :
+           g_finish ? "Scan complete (finished on SIGUSR1 with the digits available)" : "Scan complete");
+    if (opt.follow && rd.digits_est != g_est_before) {
+        char e1[32], e2[32];
+        printf("  follow mode     : source grew from %s to %s digits during the run\n", fmt_u64(g_est_before, e1, sizeof e1), fmt_u64(rd.digits_est, e2, sizeof e2));
+    }
     printf("  windows scanned : %s (positions %s..%s)\n", fmt_u64(g_windows, b1, sizeof b1), fmt_u64(resume_pos, d1, sizeof d1), fmt_u64(g_last_pos, b2, sizeof b2));
     printf("  records         : %s total (%.2f%% of positions; expected ~%.2f%%%s)\n", fmt_u64(recs, b1, sizeof b1),
            g_windows ? 100.0 * (double)(recs - base_records) / (double)g_windows : 0, 200.0 / (opt.w + 1) / opt.hpasses,

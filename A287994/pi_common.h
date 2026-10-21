@@ -1,5 +1,28 @@
 /*
- * pi_common.h - shared helpers for pibloom / pisearch (A197123 tools)
+ * pi_common.h - shared helpers for the pi digit-search tools: the A197123
+ * tools (pibloom, pisearch, ...) and a287994.
+ *
+ * Include it before any system header: it sets _GNU_SOURCE and
+ * _FILE_OFFSET_BITS (64-bit off_t even on 32-bit Linux).  Everything is
+ * static, so each program gets its own copy and unused helpers cost nothing
+ * (build with -Wno-unused-function).
+ *
+ * Sections:
+ *   error / logging      die(), warn()
+ *   time                 now_sec(), fmt_duration()
+ *   formatting           fmt_u64(), fmt_bytes()
+ *   size parsing         parse_mem_size(), parse_count()
+ *   hashing              mix64(), hash_window(), fastrange64()
+ *   L-digit windows      winspec, winspec_init(), win_*()
+ *   pi digit reader      pireader, pireader_open/fill/close()
+ *   large allocations    alloc_huge(), phys_mem_bytes(), check_fits_in_ram(),
+ *                        peak_rss_mb()
+ *   signals              g_stop, install_signals()
+ *
+ * a287994 uses error/logging, time, formatting, parse_count(), the
+ * large-allocation helpers and signals; it maps the pi file itself rather
+ * than using pireader.  This copy predates the A197123 version that adds
+ * the .ycd-capable "pistream" reader.
  *
  * Conventions (match OEIS A197123 and the original tools):
  *   - Digit positions are 1-based, counting from the first digit AFTER the
@@ -35,6 +58,17 @@
 /* ------------------------------------------------------------------ */
 /* Error / logging                                                     */
 /* ------------------------------------------------------------------ */
+/*
+ * die() - report a fatal error and exit.
+ *
+ *   In:       printf-style format and arguments (checked by the compiler).
+ *   Out:      flushes stdout, then "\nFATAL: <message>\n" on stderr; the
+ *             leading newline steps past a status line in progress.
+ *   Returns:  never: exit(2).
+ *   Threads:  callable from any thread.  exit() flushes stdio and runs
+ *             atexit handlers while other threads are still running, which
+ *             is acceptable for a fatal error; they end with the process.
+ */
 static void die(const char *fmt, ...) __attribute__((noreturn, format(printf, 1, 2)));
 static void die(const char *fmt, ...)
 {
@@ -47,6 +81,16 @@ static void die(const char *fmt, ...)
     fprintf(stderr, "\n");
     exit(2);
 }
+/*
+ * warn() - report a non-fatal problem and carry on.
+ *
+ *   In:       printf-style format and arguments (checked by the compiler).
+ *   Out:      flushes stdout, then "WARNING: <message>\n" on stderr.
+ *   Returns:  normally.
+ *   Notes:    no leading newline, so a warning issued while a status line
+ *             is showing is appended to it; callers warn before progress
+ *             output starts.
+ */
 static void warn(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
 static void warn(const char *fmt, ...)
 {
@@ -62,6 +106,14 @@ static void warn(const char *fmt, ...)
 /* ------------------------------------------------------------------ */
 /* Time                                                                */
 /* ------------------------------------------------------------------ */
+/*
+ * now_sec() - monotonic clock in seconds.
+ *
+ *   Returns:  CLOCK_MONOTONIC as a double.  The origin is arbitrary, so use
+ *             it for intervals only; unaffected by wall-clock changes.
+ *   Fails:    the clock_gettime() result is not checked (CLOCK_MONOTONIC
+ *             cannot fail on the supported systems).
+ */
 static inline double now_sec(void)
 {
     struct timespec ts;
@@ -69,6 +121,14 @@ static inline double now_sec(void)
     return (double)ts.tv_sec + (double)ts.tv_nsec * 1e-9;
 }
 
+/*
+ * fmt_duration() - format seconds as "M:SS", "H:MM:SS" or "Dd HH:MM:SS".
+ *
+ *   In:       s - seconds; negative counts as 0, fractions are dropped.
+ *             Must be finite: converting inf or NaN to long is undefined.
+ *             buf, n - output buffer (callers use 32 bytes).
+ *   Returns:  buf, always NUL-terminated (truncated if n is too small).
+ */
 static const char *fmt_duration(double s, char *buf, size_t n)
 {
     if (s < 0) s = 0;
@@ -80,7 +140,15 @@ static const char *fmt_duration(double s, char *buf, size_t n)
     return buf;
 }
 
-/* Thousands-separated integer: 1234567 -> "1,234,567" */
+/*
+ * fmt_u64() - thousands-separated integer: 1234567 -> "1,234,567".
+ *
+ *   In:       v - value; buf, n - output buffer.
+ *   Returns:  buf.  The largest values need n >= 27 (20 digits, 6 commas,
+ *             NUL).  If the buffer is too small for the separated form the
+ *             number is written without separators, truncated by snprintf
+ *             if even that does not fit.
+ */
 static const char *fmt_u64(uint64_t v, char *buf, size_t n)
 {
     char tmp[32];
@@ -97,7 +165,14 @@ static const char *fmt_u64(uint64_t v, char *buf, size_t n)
     return buf;
 }
 
-/* Human readable byte size */
+/*
+ * fmt_bytes() - human-readable size, 1024-based: "953.67 MiB".
+ *
+ *   In:       b - bytes (a double, so callers can format rates too);
+ *             buf, n - output buffer.
+ *   Returns:  buf, with two decimals and a unit from B, KiB, MiB, GiB, TiB,
+ *             PiB.  Values of 1024 PiB and up stay in PiB.
+ */
 static const char *fmt_bytes(double b, char *buf, size_t n)
 {
     const char *u[] = {"B", "KiB", "MiB", "GiB", "TiB", "PiB"};
@@ -110,7 +185,19 @@ static const char *fmt_bytes(double b, char *buf, size_t n)
 /* ------------------------------------------------------------------ */
 /* Size parsing                                                        */
 /* ------------------------------------------------------------------ */
-/* Memory sizes: 1024-based.  "512M", "1G", "1.5T", "800000000" */
+/*
+ * parse_mem_size() - parse a memory size with 1024-based suffixes:
+ *                    "512M", "1G", "1.5T", "64GiB", "800000000".
+ *
+ *   In:       s - suffix k/m/g/t in either case, optionally followed by
+ *             "B", "iB" or "b" ("MB" and "MiB" both mean 2^20).
+ *   Out:      *out - the size in bytes, fraction truncated (on success only).
+ *   Returns:  0 on success; -1 for an empty, non-numeric or negative value,
+ *             an unknown suffix, trailing characters, or more than 1.8e19.
+ *   Notes:    strtod() also accepts forms such as "1e9" or "0x10"; "inf" is
+ *             rejected as too large, but "nan" is not rejected and converts
+ *             to an unspecified value.  Not used by a287994.
+ */
 static int parse_mem_size(const char *s, uint64_t *out)
 {
     char *end;
@@ -138,7 +225,22 @@ static int parse_mem_size(const char *s, uint64_t *out)
     return 0;
 }
 
-/* Digit counts: 1000-based. "500M", "10B", "1T", "all" -> UINT64_MAX */
+/*
+ * parse_count() - parse a digit count with 1000-based suffixes:
+ *                 "500M", "10B", "1.5T", "1e9", "12345", or "all".
+ *
+ *   In:       s - suffix k/m/b/g/t in either case = 1e3, 1e6, 1e9, 1e9,
+ *             1e12 ("B" is billion here, not bytes); nothing may follow
+ *             the suffix.
+ *   Out:      *out - the count, fraction truncated; "all" or "ALL" gives
+ *             UINT64_MAX (on success only).
+ *   Returns:  0 on success; -1 for an empty, non-numeric or negative value,
+ *             an unknown suffix, trailing characters, or more than 1.8e19.
+ *   Notes:    computed in double, so counts above 2^53 (~9.007e15) may be
+ *             rounded to a nearby representable value.  strtod() accepts
+ *             "nan", which is not rejected and converts to an unspecified
+ *             value.  a287994 uses this for -n and -C.
+ */
 static int parse_count(const char *s, uint64_t *out)
 {
     if (!strcmp(s, "all") || !strcmp(s, "ALL")) { *out = UINT64_MAX; return 0; }
@@ -170,7 +272,16 @@ static int parse_count(const char *s, uint64_t *out)
 /* Key is the 128-bit pair (hi, lo): lo = last 19 digits as a decimal number,
  * hi = preceding (L-19) digits (0 when L <= 19).  This encoding is injective
  * for a fixed L, so a good 64-bit mixer gives near-ideal bloom behaviour for
- * every sequence length with no per-length special casing. */
+ * every sequence length with no per-length special casing.
+ * None of the hashing helpers is used by a287994. */
+
+/*
+ * mix64() - splitmix64 finalizer: a fast bijective 64-bit mixer.
+ *
+ *   In:       x.
+ *   Returns:  a scrambled value in which every input bit affects every
+ *             output bit.  Bijective, so distinct inputs never collide.
+ */
 static inline uint64_t mix64(uint64_t x)
 {
     /* splitmix64 finalizer */
@@ -180,6 +291,14 @@ static inline uint64_t mix64(uint64_t x)
     return x;
 }
 
+/*
+ * hash_window() - two 64-bit hashes of a window key, for double hashing
+ *                 (bloom probe i uses h1 + i*h2).
+ *
+ *   In:       lo, hi - the window key (see win_compute()).
+ *   Out:      *h1 - first hash; *h2 - second hash, forced odd so that it
+ *             is a usable stride.
+ */
 static inline void hash_window(uint64_t lo, uint64_t hi, uint64_t *h1, uint64_t *h2)
 {
     uint64_t a = mix64(lo + 0x9E3779B97F4A7C15ULL);
@@ -188,7 +307,14 @@ static inline void hash_window(uint64_t lo, uint64_t hi, uint64_t *h1, uint64_t 
     *h2 = mix64(b + a) | 1;          /* odd: good stride for double hashing */
 }
 
-/* Map a uniform 64-bit value into [0, range) without a division (Lemire). */
+/*
+ * fastrange64() - map a uniform 64-bit value into [0, range) without a
+ *                 division (Lemire): floor(h * range / 2^64).
+ *
+ *   In:       h - uniform hash; range - any table size (0 gives 0).
+ *   Returns:  a value in [0, range), as uniform as h is.
+ *   Notes:    needs __uint128_t (gcc and clang on 64-bit targets).
+ */
 static inline uint64_t fastrange64(uint64_t h, uint64_t range)
 {
     return (uint64_t)(((__uint128_t)h * (__uint128_t)range) >> 64);
@@ -197,6 +323,14 @@ static inline uint64_t fastrange64(uint64_t h, uint64_t range)
 /* ------------------------------------------------------------------ */
 /* Window (hi,lo) rolling state                                        */
 /* ------------------------------------------------------------------ */
+/* An L-digit window (1 <= L <= MAX_SEQ_LEN) is packed into two uint64s: lo
+ * holds the last min(L, 19) digits as a decimal number, hi the preceding
+ * L-19 digits (0 when L <= 19).  For a fixed L the packing is injective, so
+ * (hi, lo) identifies the window exactly.  The window helpers work on digit
+ * VALUES 0..9 (as produced by pireader), not ASCII, except
+ * win_parse_ascii() / win_to_ascii().  None of them is used by a287994. */
+
+/* 10^0 .. 10^19 (10^19 is the largest power of ten that fits a uint64). */
 static const uint64_t POW10[20] = {
     1ULL, 10ULL, 100ULL, 1000ULL, 10000ULL, 100000ULL, 1000000ULL, 10000000ULL,
     100000000ULL, 1000000000ULL, 10000000000ULL, 100000000000ULL, 1000000000000ULL,
@@ -211,6 +345,13 @@ typedef struct {
     uint64_t lo_top;/* POW10[Ll-1]                     */
 } winspec;
 
+/*
+ * winspec_init() - describe the packing for window length L.
+ *
+ *   In:       w - spec to fill; L - window length, 1..MAX_SEQ_LEN (38).
+ *   Out:      *w.
+ *   Fails:    die() if L is out of range.
+ */
 static void winspec_init(winspec *w, int L)
 {
     if (L < 1 || L > MAX_SEQ_LEN) die("sequence length must be 1..%d", MAX_SEQ_LEN);
@@ -221,7 +362,13 @@ static void winspec_init(winspec *w, int L)
     w->hi_top = w->Lh ? POW10[w->Lh - 1] : 0;
 }
 
-/* Compute (hi,lo) from scratch for digits d[0..L-1] (values 0..9). */
+/*
+ * win_compute() - pack the window d[0..L-1] from scratch, in O(L).
+ *
+ *   In:       w - window spec; d - L digit values 0..9.
+ *   Out:      *hi, *lo.
+ *   Notes:    use win_roll() to advance one digit at a time in O(1).
+ */
 static inline void win_compute(const winspec *w, const uint8_t *d, uint64_t *hi, uint64_t *lo)
 {
     uint64_t h = 0, l = 0;
@@ -231,7 +378,16 @@ static inline void win_compute(const winspec *w, const uint8_t *d, uint64_t *hi,
     *hi = h; *lo = l;
 }
 
-/* Roll from window at d (i.e. d[0..L-1]) to window at d+1. */
+/*
+ * win_roll() - advance a packed window by one digit, in O(1).
+ *
+ *   In:       w - window spec; d - start of the CURRENT window (*hi and
+ *             *lo must be exactly the packing of d[0..L-1]); d[L], the
+ *             digit shifted in, must be readable.
+ *   Out:      *hi, *lo now describe d[1..L].
+ *   Notes:    nothing checks the precondition: inconsistent *hi and *lo
+ *             silently produce garbage (unsigned wrap-around).
+ */
 static inline void win_roll(const winspec *w, const uint8_t *d, uint64_t *hi, uint64_t *lo)
 {
     if (w->Lh) {
@@ -240,7 +396,14 @@ static inline void win_roll(const winspec *w, const uint8_t *d, uint64_t *hi, ui
     *lo = (*lo - (uint64_t)d[w->Lh] * w->lo_top) * 10 + d[w->L];
 }
 
-/* Parse L ASCII digits into (hi,lo). Returns -1 on non-digit. */
+/*
+ * win_parse_ascii() - pack L ASCII digits, e.g. a candidate read from a file.
+ *
+ *   In:       w - window spec; s - at least L characters.
+ *   Out:      *hi, *lo (left unchanged on failure).
+ *   Returns:  0 on success; -1 if any of the first L characters is not
+ *             '0'..'9'.
+ */
 static int win_parse_ascii(const winspec *w, const char *s, uint64_t *hi, uint64_t *lo)
 {
     uint8_t d[MAX_SEQ_LEN];
@@ -252,7 +415,13 @@ static int win_parse_ascii(const winspec *w, const char *s, uint64_t *hi, uint64
     return 0;
 }
 
-/* Render (hi,lo) back to an L-digit ASCII string (NUL terminated). */
+/*
+ * win_to_ascii() - unpack (hi, lo) into an L-digit string, leading zeros kept.
+ *
+ *   In:       w - window spec; hi, lo - a packed window; out - room for
+ *             L+1 bytes.
+ *   Out:      out - L ASCII digits and a NUL.
+ */
 static void win_to_ascii(const winspec *w, uint64_t hi, uint64_t lo, char *out)
 {
     for (int i = w->L - 1; i >= w->Lh; i--) { out[i] = (char)('0' + lo % 10); lo /= 10; }
@@ -274,10 +443,12 @@ static void win_to_ascii(const winspec *w, uint64_t hi, uint64_t lo, char *out)
  *    r->base                     1-based position of r->buf[0]
  *    windows available this chunk = r->ndigits - (L-1)  (if >= 1)
  * Windows at buffer index i correspond to absolute position r->base + i.
+ *
+ * Not used by a287994, which maps the file instead.
  */
 typedef struct {
-    int fd;
-    int L;
+    int fd;                 /* open descriptor, -1 after close     */
+    int L;                  /* window length (overlap is L-1)      */
     size_t chunk;           /* raw bytes read per fill            */
     uint8_t *raw;           /* raw read buffer                     */
     uint8_t *buf;           /* cleaned digits, with overlap prefix */
@@ -287,12 +458,30 @@ typedef struct {
     uint64_t total_raw;     /* raw bytes consumed                  */
     uint64_t total_skipped; /* non-digit bytes dropped             */
     uint64_t file_size;     /* bytes, or 0 if unknown              */
-    int eof;
-    int started;
+    int eof;                /* 1 = end of file or digit limit hit  */
+    int started;            /* 1 after the first fill              */
     uint64_t limit;         /* max digits to deliver (UINT64_MAX=all) */
     uint64_t delivered;     /* digits delivered so far             */
 } pireader;
 
+/*
+ * pireader_open() - open a pi text file for sequential windowed reading.
+ *
+ *   In:       r - reader to initialise; path - the file; L - window length
+ *             (sets the overlap kept between fills); chunk - raw bytes per
+ *             fill, which must be well above 4096 (see pireader_fill());
+ *             limit_digits - stop after this many digits (UINT64_MAX = all).
+ *   Out:      *r, positioned at the first digit after the decimal point: a
+ *             leading "3." skips 2 bytes and a "3" followed by "141" skips
+ *             1; a file starting "141" is used as is.  Anything else draws
+ *             a warning and is read from its first byte.
+ *   Fails:    die() if the file cannot be opened, read or seeked, is empty,
+ *             or the buffers (chunk, and chunk + L + 64 bytes) cannot be
+ *             allocated.  The input must be seekable: the header peek is
+ *             undone with lseek(), which fails on a pipe.
+ *   Notes:    advises the kernel of sequential access (posix_fadvise on
+ *             Linux, F_RDAHEAD on macOS).
+ */
 static void pireader_open(pireader *r, const char *path, int L, size_t chunk, uint64_t limit_digits)
 {
     memset(r, 0, sizeof *r);
@@ -329,7 +518,28 @@ static void pireader_open(pireader *r, const char *path, int L, size_t chunk, ui
     r->base = 1;
 }
 
-/* Returns number of new windows available (0 at EOF / limit). */
+/*
+ * pireader_fill() - read the next batch of digits.
+ *
+ *   Moves the last L-1 digits of the previous batch to the front of buf so
+ *   that no window is split between batches, then reads raw bytes until
+ *   about `chunk` new digits are gathered, EOF, or the digit limit.
+ *   Non-digit bytes are dropped; digits are stored as values 0..9.
+ *
+ *   In:       r - an open reader.
+ *   Out:      r->buf[0 .. r->ndigits-1], r->base (1-based position of
+ *             buf[0]), and the counters total_raw, total_skipped, delivered.
+ *   Returns:  the number of complete windows in buf: windows at buf
+ *             indices 0 .. ret-1 are at positions base .. base+ret-1.
+ *             0 at EOF or the limit once fewer than L digits remain.
+ *   Fails:    die() on a read error (EINTR is retried), or when a whole
+ *             read produced no digit after more than 4*chunk junk bytes in
+ *             total (probably the wrong file).
+ *   Notes:    chunk must exceed 4096.  The fill loop stops 4096 short of
+ *             chunk (unsigned arithmetic); a smaller chunk wraps that
+ *             margin, the loop asks read() for 0 bytes, and the stream
+ *             ends after the first batch as if at EOF.
+ */
 static size_t pireader_fill(pireader *r)
 {
     const int L = r->L;
@@ -380,6 +590,11 @@ static size_t pireader_fill(pireader *r)
     return r->ndigits - (size_t)(L - 1);
 }
 
+/*
+ * pireader_close() - close the file and free the reader's buffers.
+ *
+ *   In:       r - an open reader.  Calling it twice is harmless.
+ */
 static void pireader_close(pireader *r)
 {
     if (r->fd >= 0) close(r->fd);
@@ -390,6 +605,22 @@ static void pireader_close(pireader *r)
 /* ------------------------------------------------------------------ */
 /* Large memory allocation                                             */
 /* ------------------------------------------------------------------ */
+/*
+ * alloc_huge() - allocate a large zero-filled buffer straight from mmap.
+ *
+ *   In:       bytes - size (0 returns NULL); prefault - 1 = touch every
+ *             page now, with progress on stdout once that takes over a
+ *             second; what - description used in messages.
+ *   Returns:  page-aligned anonymous memory (release with munmap()).
+ *   Fails:    die() if mmap() fails.  Without prefault the pages are only
+ *             reserved (MAP_NORESERVE where it exists), so an over-committed
+ *             allocation can succeed here and fail later when touched
+ *             (Linux OOM killer, macOS compression and swap); call
+ *             check_fits_in_ram() first.
+ *   Notes:    asks for transparent huge pages where MADV_HUGEPAGE exists
+ *             (Linux).  a287994 uses it, without prefault, for the
+ *             compacted copy of a pi file that contains non-digits.
+ */
 static void *alloc_huge(uint64_t bytes, int prefault, const char *what)
 {
     if (bytes == 0) return NULL;
@@ -455,6 +686,11 @@ static void *alloc_huge(uint64_t bytes, int prefault, const char *what)
     return p;
 }
 
+/*
+ * phys_mem_bytes() - installed physical RAM.
+ *
+ *   Returns:  bytes, or 0 if sysconf() cannot tell.
+ */
 static uint64_t phys_mem_bytes(void)
 {
     long pages = sysconf(_SC_PHYS_PAGES), psz = sysconf(_SC_PAGESIZE);
@@ -462,8 +698,16 @@ static uint64_t phys_mem_bytes(void)
     return (uint64_t)pages * (uint64_t)psz;
 }
 
-/* Warn when an allocation is unlikely to stay resident. Random access into
- * swapped/compressed memory is 1000x slower than RAM - the run would never finish. */
+/*
+ * check_fits_in_ram() - refuse an allocation that cannot stay resident.
+ * Random access into swapped/compressed memory is 1000x slower than RAM -
+ * the run would never finish.
+ *
+ *   In:       bytes - planned allocation; what - description for messages.
+ *   Fails:    die() if bytes exceeds physical RAM; warn() above 85% of it.
+ *             Silent when the RAM size is unknown.
+ *   Notes:    compares with installed RAM, not free RAM.
+ */
 static void check_fits_in_ram(uint64_t bytes, const char *what)
 {
     uint64_t phys = phys_mem_bytes();
@@ -476,6 +720,15 @@ static void check_fits_in_ram(uint64_t bytes, const char *what)
              what, fmt_bytes((double)bytes, b1, sizeof b1), fmt_bytes((double)phys, b2, sizeof b2));
 }
 
+/*
+ * peak_rss_mb() - peak resident set size of this process so far, in MiB.
+ *
+ *   Returns:  getrusage() ru_maxrss, converted from bytes (macOS) or KiB
+ *             (Linux).
+ *   Notes:    resident pages of mapped files count too, so for a program
+ *             that maps its input this largely measures how much of the
+ *             file was resident at once.
+ */
 static double peak_rss_mb(void)
 {
     struct rusage ru;
@@ -490,13 +743,29 @@ static double peak_rss_mb(void)
 /* ------------------------------------------------------------------ */
 /* Signals                                                             */
 /* ------------------------------------------------------------------ */
+/* Set to 1 by the first SIGINT/SIGTERM; programs poll it to stop cleanly. */
 static volatile sig_atomic_t g_stop = 0;
+/*
+ * on_signal() - SIGINT/SIGTERM handler.
+ *
+ *   First signal: sets g_stop so the program can finish cleanly.  Second
+ *   signal: _exit(130) at once, with no cleanup and no stdio flush.
+ *   Async-signal-safe.
+ */
 static void on_signal(int sig)
 {
     (void)sig;
     if (g_stop) _exit(130);   /* second Ctrl-C: hard exit */
     g_stop = 1;
 }
+/*
+ * install_signals() - route SIGINT and SIGTERM to on_signal().
+ *
+ *   Notes:    no SA_RESTART, so a blocking call interrupted by the signal
+ *             fails with EINTR (pireader_fill() retries its reads, and
+ *             a287994's nanosleep() just returns early).  Any thread may
+ *             take the signal; the handler only sets a flag.
+ */
 static void install_signals(void)
 {
     struct sigaction sa;

@@ -1,30 +1,72 @@
-// zverify.cpp -- independent check of space-group counts for single Z-classes.
+// zverify.cpp -- independent count of space-group types for single Z-classes.
 //
-// Shares no code with CARAT.  Reads a CARAT bravais_TYP file (generators of a
-// finite G <= GL_n(Z) plus generators of its normalizer N in GL_n(Z)) and
-// computes from scratch:
+// PURPOSE
+//   For one arithmetic class (Z-class) -- a finite group G <= GL_n(Z) given
+//   by generators, together with generators of its normalizer N in GL_n(Z) --
+//   count the space-group types with point group G
+//     affine  : up to affine conjugacy                 (summands of A004029)
+//     proper  : up to orientation-preserving conjugacy (summands of A006227)
+//     pairs   = proper - affine                        (summands of A395859)
+//   This program shares no code with CARAT.  CARAT only supplies the input:
+//   the list of Z-classes and the normalizer generators (written by
+//   `enantio -k`).  Every number in the README was computed by zverify.
 //
-//   * G, by closure of the generators;
-//   * H = H^1(G, Q^n/Z^n) from the full Cayley graph (no presentation needed):
-//     a cocycle is t = (t_1..t_k) in Q^(nk) (values on the generators); along a
-//     BFS tree t(g g_i) = t(g) + g t_i defines t(g) = T_g t, and every
-//     non-tree edge g -> h = g g_i gives the condition (T_g + g E_i - T_h) t
-//     in Z^n.  With C the matrix of all conditions and U C V = diag(S),
-//         H = { t : C t integral } / (ker C + Z^(nk))  =  (+)_j  Z/S_jj ;
-//   * the action of n in N on H:  (n.t)(g_i) = n t(n^-1 g_i n);
-//   * the number of N-orbits on H (space-group types = affine classes) and of
-//     N-orbits on H x {+1,-1} with n.(x,s) = (n.x, det(n) s), which equals the
-//     number of orientation-preserving classes (A006227 counts);
-//     pairs = proper - affine (A395859 counts).
+// METHOD
+//   1. G is enumerated by closing the generators under multiplication.
+//   2. H = H^1(G, Q^n/Z^n) is computed from the whole Cayley graph, so no
+//      presentation is needed (a wrong presentation is exactly what breaks
+//      CARAT's cohomology in 10 six-dimensional cases).  A cocycle is given
+//      by its values t = (t_1..t_k) in Q^(nk) on the k generators.  Along a
+//      breadth-first spanning tree, t(g g_i) = t(g) + g t_i defines
+//      t(g) = T_g t with an n x nk integer matrix T_g.  Each non-tree edge
+//      g -> h = g g_i gives the condition (T_g + g E_i - T_h) t in Z^n, where
+//      E_i selects t_i.  With C the matrix of all conditions,
+//          H = { t : C t integral } / (ker C + Z^(nk)),
+//      and if U C V = diag(S_11, ..., S_rr, 0, ...) is a Smith form,
+//      H = (+)_j Z/S_jj (j <= r), with representatives t = V e_j / S_jj.
+//      (ker C over Q is exactly the coboundaries, since H^1(G, Q^n) = 0.)
+//   3. An element x of N acts by (x.t)(g_i) = x t(x^-1 g_i x), which is
+//      linear in t: block row i of the nk x nk matrix A_x is x T_h with
+//      h = x^-1 g_i x.  In Smith coordinates the action on H is
+//      V^-1 A_x V, reduced modulo the S_jj.
+//   4. Orbits of N on H (affine types) and on H x {+1,-1} (orientation-
+//      preserving types; x acts on the sign by det x) are counted by
+//      breadth-first search for |H| <= 2^16, otherwise by Burnside's lemma
+//      over the image of N in Aut(H) x {+-1}, otherwise by search up to
+//      2^EXPLICIT_LOG2.  If N <= SL_n(Z) every type splits, and the Z-class
+//      itself is chiral (proper == 2 * affine).
 //
-// Checks performed along the way: every normalizer generator conjugates G
-// into itself; every computed action is an automorphism of H; the point
-// group itself acts trivially on H; Burnside sums are divisible.
+// SELF-CHECKS (any failure aborts this Z-class with an ERROR line)
+//   every normalizer generator conjugates G into G; every computed action
+//   is an automorphism of H; G itself acts trivially on H; every elementary
+//   divisor of H divides |G|; Burnside sums are divisible by the image order.
 //
-// usage: zverify [-x=k] [-y=n] file...    (explicit orbits if |H| <= 2^k)
-//        a file argument "A+B" takes the generators from A and the union of the
-//        normalizer generators of A and B
-// output: file  |G|  H  affine  proper  pairs  improper  method
+// USAGE
+//   zverify [-x=k] [-y=n] file...
+//     -x=k   explicit-search fallback limit 2^k (default 24)
+//     -y=n   maximum size of the image of N for Burnside (default 3000000;
+//            also capped at ~768 MB of keys)
+//   A file argument "A+B" takes the generators from A and the union of the
+//   normalizer generators of A and B; B must list the same generators (e.g.
+//   the output of CARAT's Normalizer for A).  Used for the normalizer
+//   cross-checks.
+//
+// OUTPUT, one tab-separated line per file (one write per line, so several
+// processes may share stdout):
+//     file  |G|  H  affine  proper  pairs  improper  method
+//   H is written d1xd2x... (1 if trivial); improper = 1 if a generator of G
+//   has det -1; method = trivial | explicit | burnside.  On error:
+//     file  ERROR  message
+//   Exit status 0 if every file succeeded, 2 if any failed, 1 on usage error.
+//
+// FAILURE MODES (reported as ERROR lines): unreadable or rational input;
+//   matrix entries outside 16 bits; |G| > 2,000,000 (or an infinite group);
+//   lattice entries above 2^100 in the constraint basis ("HNF overflow");
+//   an elementary divisor > 65535; any failed self-check; |H| and the image
+//   of N both too large to count.
+//
+// BUILD
+//   make zverify    (C++17, GMP/gmpxx)
 
 #include <gmpxx.h>
 
@@ -45,11 +87,25 @@ using std::string;
 using std::vector;
 #include "carat_io.hpp"
 
+// Options (see USAGE): fallback limit for the explicit search, and the
+// maximum number of image elements Burnside may store.
 static int EXPLICIT_LOG2 = 24;
 static long MAX_IMAGE = 3000000;
 
 // ---------------------------------------------------------------- lattice insertion (HNF)
 
+// RowLattice -- incremental echelon basis of the integer lattice spanned by
+// the rows inserted so far (the cocycle conditions of step 2).
+//   nc      number of columns (n*k)
+//   piv[c]  the basis row whose first nonzero entry is in column c, or empty
+// insert(v, file) reduces v against the basis column by column; where both
+// v and the basis row have nonzero entries that do not divide each other,
+// the two rows are replaced by a unimodular (extended-gcd) combination, so
+// the spanned lattice never changes.  After every change reduce_row() keeps
+// the entries of a basis row in later pivot columns in [0, pivot), which
+// limits coefficient growth.  Arithmetic is 128-bit; fail() ("HNF overflow")
+// if an entry would exceed 2^100.  Cost per insertion O(nc^2); most of the
+// |G|*k*n inserted rows reduce to zero quickly.
 struct RowLattice {
     int nc;
     vector<vector<i128>> piv;  // piv[c] = basis row with pivot at column c (empty if none)
@@ -111,11 +167,25 @@ struct RowLattice {
 
 // ---------------------------------------------------------------- SNF with V, V^-1 (GMP)
 
+// SNF -- result of snf(): the nonzero elementary divisors diag[0..r-1]
+// (diag[0] | diag[1] | ...) and the column transformation V with its
+// inverse Vi, such that U W V = diag for some unimodular U.
 struct SNF {
     vector<mpz_class> diag;            // nonzero elementary divisors (rank r)
     vector<vector<mpz_class>> V, Vi;   // nk x nk, U W V = S, Vi = V^-1
 };
 
+// snf -- Smith normal form with column transformation (exact, GMP).
+//   A   R x nc integer matrix (rows of the lattice basis W)
+//   nc  number of columns
+// Returns diag, V and V^-1 (see SNF).  Row operations are applied to A only,
+// since the condition "W t integral" does not change under them; column
+// operations are also applied to V and, inversely, to Vi.
+// Method: repeatedly move the smallest nonzero entry to the pivot, clear its
+// row and column by division with remainder, and fold in any row whose
+// entries the pivot does not divide, until the pivot divides everything
+// left.  No failure modes besides time and memory (GMP is exact); the
+// matrices here are at most n*k = 7*7 wide.
 static SNF snf(vector<vector<mpz_class>> A, int nc)
 {
     int R = (int)A.size();
@@ -188,6 +258,10 @@ static SNF snf(vector<vector<mpz_class>> A, int nc)
 
 // ---------------------------------------------------------------- the finite abelian group H
 
+// HGrp -- H = Z/d[0] x ... x Z/d[m-1] in Smith form (1 < d[0] | d[1] | ...),
+// with log2h = log2 |H| and L = d[m-1], the exponent.  Elements are integer
+// vectors x with 0 <= x[i] < d[i]; endomorphisms are m*m row-major matrices
+// acting on columns modulo d[row].
 struct HGrp {
     int m = 0;
     vector<int> d;
@@ -195,7 +269,16 @@ struct HGrp {
     int L = 1;
 };
 
-// |ker(A - 1)| = [Z^m : (A-1)Z^m + diag(d)Z^m]
+// fixcount -- number of fixed points |Fix(A)| = |ker(A - 1)| of an
+// endomorphism A of H.
+//   H  the group;  A  m*m action matrix (row-major), well defined on H
+// Returns the count as a 128-bit integer.
+// Method: |ker| = |coker| for an endomorphism of a finite group, so this is
+// the index of the lattice spanned by the columns of [A - 1 | diag(d)].
+// Column-wise Hermite elimination row by row, modulo L (L e_k lies in the
+// lattice for every k); the pivot of row r contributes gcd(pivot, L), and
+// the vector (-L/g) * pivot, zero in row r, is kept as a new column so that
+// no lattice vector is lost.  Cost O(m^3).  No failure modes.
 static u128 fixcount(const HGrp &H, const vector<int> &A)
 {
     int m = H.m;
@@ -261,6 +344,10 @@ static u128 fixcount(const HGrp &H, const vector<int> &A)
     return index;
 }
 
+// is_aut -- is x -> A x an automorphism of H?  True iff A is well defined
+// (d[r] divides A[r][c] * d[c] for all r, c) and injective (|ker A| = 1,
+// computed as fixcount() of A + 1).  A false answer for a normalizer element
+// means the action was computed wrongly; analyze() then fails.
 static bool is_aut(const HGrp &H, const vector<int> &A)
 {
     int m = H.m;
@@ -272,11 +359,24 @@ static bool is_aut(const HGrp &H, const vector<int> &A)
     return fixcount(H, B) == 1;
 }
 
+// Gen -- one generator of the image of N in Aut(H) x {+-1}: its action A on
+// H (m*m, row-major) and its sign s = det of the normalizer element.
 struct Gen {
     vector<int> A;
     int s;
 };
 
+// burnside -- count orbits with Burnside's lemma over the image of N.
+//   H    the group;  G  generators (A, s) of the image I
+//   oH   out: number of orbits on H;  oHS  out: number of orbits on H x {+-1}
+// Returns false (leaving oH, oHS untouched) if I has more elements than
+// min(MAX_IMAGE, ~768 MB of keys); the caller then searches explicitly.
+// I is enumerated as the closure of the identity under left multiplication
+// by the generators; elements are keyed by their bytes (entries < 65536)
+// and sign.  Then
+//     #orbits(H)         = (1/|I|) sum over (A,s) in I of |Fix(A)|,
+//     #orbits(H x {+-1}) = (1/|I|) sum over (A,+1) in I of 2 |Fix(A)|.
+// Throws if a sum is not divisible by |I| (a wrong action matrix).
 static bool burnside(const HGrp &H, const vector<Gen> &G, u128 &oH, u128 &oHS)
 {
     int m = H.m, mm = m * m;
@@ -334,6 +434,16 @@ static bool burnside(const HGrp &H, const vector<Gen> &G, u128 &oH, u128 &oHS)
     return true;
 }
 
+// explicit_orbits -- count orbits by breadth-first search over H x {+-1}.
+//   H    the group;  G  generators (A, s)
+//   oH   out: orbits on H;  oHS  out: orbits on H x {+-1}
+// A state (x, s) is 2*index(x) + (s < 0) with index(x) the mixed-radix value
+// of x; a bitset of 2|H| bits records visited states.  Each unvisited
+// (x, +1) starts an orbit of both kinds; if (x, -1) is still unvisited after
+// that search, it starts a second (mirror) orbit on H x {+-1}: an
+// enantiomorphic pair.  Generators without inverses suffice (finite group).
+// Cost O(|H| * #generators * m^2); memory 2|H| bits plus one orbit.  Only
+// called for |H| <= 2^EXPLICIT_LOG2; allocation failure throws bad_alloc.
 static void explicit_orbits(const HGrp &H, const vector<Gen> &G, u128 &oH, u128 &oHS)
 {
     int m = H.m;
@@ -377,6 +487,7 @@ static void explicit_orbits(const HGrp &H, const vector<Gen> &G, u128 &oH, u128 
     }
 }
 
+// u128s -- decimal string of an unsigned 128-bit integer.
 static string u128s(u128 x)
 {
     if (!x) return "0";
@@ -388,6 +499,23 @@ static string u128s(u128 x)
 
 // ---------------------------------------------------------------- main analysis
 
+// analyze -- count the space-group types of one Z-class and print one line.
+//   file  a CARAT bravais_TYP file with generators and normalizer
+//         generators of G, or "A+B" (generators from A, normalizer
+//         generators from A and B)
+// Implements steps 1-4 of the file header:
+//   - enumerate G breadth-first, recording T_g for every element and
+//     inserting the conditions of every non-tree edge into a RowLattice;
+//   - Smith form of the condition lattice -> H and the coordinates V, V^-1;
+//   - for each normalizer generator: unimodularity, normalization of G, its
+//     action on H (lambda `action`), the automorphism check; duplicates and
+//     identity actions with det +1 are dropped; if G contains a det -1
+//     element the generator (identity, -1) is added;
+//   - G's own generators must act trivially (self-check);
+//   - count orbits (trivial H: one type, which splits iff no generator of N
+//     has det -1).
+// Output: file |G| H affine proper pairs improper method (see header).
+// Every failure is thrown via fail() and reported by main() as an ERROR line.
 static void analyze(const string &file)
 {
     // "A+B": generators from A, normalizer generators from A and from B
@@ -414,7 +542,10 @@ static void analyze(const string &file)
     Id.a.assign(n * n, 0);
     for (int i = 0; i < n; i++) Id.at(i, i) = 1;
 
-    // enumerate G; T[g] is n x nk
+    // enumerate G breadth-first.  T[q] (n x nk, row-major) expresses the cocycle
+    // value t(elts[q]) = T[q] t in the generator values t; for a new element
+    // h = g g_i it is T[g] + g E_i, and for an edge to a known element the
+    // difference of the two expressions must be integral (a condition row).
     std::unordered_map<string, int> index;
     vector<IMat> elts;
     vector<vector<int>> T;
@@ -453,7 +584,9 @@ static void analyze(const string &file)
     }
     const size_t order = elts.size();
 
-    // SNF of the constraint lattice basis
+    // Smith form of the condition lattice.  Elementary divisors equal to 1
+    // contribute nothing; those > 1 are the cyclic factors of H, and hidx
+    // records which Smith index each coordinate of H corresponds to.
     vector<vector<mpz_class>> W;
     for (int c = 0; c < nk; c++) {
         if (lat.piv[c].empty()) continue;
@@ -488,7 +621,12 @@ static void analyze(const string &file)
     for (int d : H.d) H.log2h += std::log2((double)d);
     H.L = H.m ? H.d[H.m - 1] : 1;
 
-    // action of a matrix N normalizing G
+    // action(N, out): the action of N (an element of the normalizer) on H as
+    // an m*m matrix.  Block row i of A_N is N T_h with h = N^-1 g_i N (fails
+    // if h is not in G, i.e. N does not normalize G).  The image of the
+    // basis cocycle V e_j / d_j is V^-1 A_N V e_j / d_j; its coordinates with
+    // Smith divisor 1 must be integral and the others, times their divisor,
+    // give the column of the matrix (fails otherwise: "inconsistent action").
     auto action = [&](const IMat &N, vector<int> &out) {
         IMat Ni = inv_unimodular(N, file);
         // A_N (nk x nk): block row i = N * T_{N^-1 g_i N}
@@ -605,6 +743,9 @@ static void analyze(const string &file)
     fflush(stdout);
 }
 
+// main -- parse -x= and -y=, then analyze every file.  An exception in one
+// file is printed as "file ERROR message" and the run continues.  Exit
+// status: 0 if all files succeeded, 2 if any failed, 1 without arguments.
 int main(int argc, char **argv)
 {
     setvbuf(stdout, nullptr, _IOLBF, 1 << 16);  // one write() per line

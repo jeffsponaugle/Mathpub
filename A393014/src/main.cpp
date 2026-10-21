@@ -171,6 +171,11 @@ static int real_main(int argc, char** argv) {
     else if (a == "-h" || a == "--help") {
       usage();
       return 0;
+    } else if (!a.empty() && a[0] == '-') {
+      // an unknown option (or several options passed as one word by an unsplit shell variable)
+      // must not silently fall back to the defaults
+      fprintf(stderr, "unknown option '%s'\n", a.c_str());
+      return 1;
     } else
       rest.push_back(a);
   }
@@ -220,7 +225,7 @@ static int real_main(int argc, char** argv) {
     o.gpu = engine != "cpu";
     if (o.partN > 1) {  // same deterministic planning as a split search
       if (o.tableMax == 0) o.tableMax = 1000000000ull;
-      o.memBudget = 12e9;
+      o.memBudget = memCapGB > 0 ? memCapGB * 1e9 : 12e9;
       o.gpu = true;
     }
     if (vo.k < 0) vo.k = o.forceK;
@@ -262,8 +267,9 @@ static int real_main(int argc, char** argv) {
   if (o.partN > 1) {
     // every machine searching a part of the same length must choose the same plan:
     // fixed budgets and the GPU cost model, independent of this machine's RAM / engine
+    // (--mem overrides the fixed budget: then every part must be run with the same --mem)
     if (o.tableMax == 0) o.tableMax = 1000000000ull;
-    o.memBudget = 12e9;
+    o.memBudget = memCapGB > 0 ? memCapGB * 1e9 : 12e9;
     o.gpu = true;
   }
   fprintf(stderr, "# engine: %s, %d CPU threads\n", useGpu ? gpu_name(gpu) : "cpu", o.threads);
@@ -359,7 +365,22 @@ static int real_main(int argc, char** argv) {
       continue;
     }
 
-    Plan pl = make_plan(o, (u32)L);
+    // with --algo v2 the v1 plan is only a baseline: v2 overrides (--k ...) must not make it infeasible
+    if (vo.k < 0) vo.k = o.forceK;
+    SearchOpts o1 = o;
+    if (algo == "v2") {
+      o1.forceK = -1;
+      o1.noTableLimit = true;
+    }
+    Plan pl;
+    try {
+      pl = make_plan(o1, (u32)L);
+    } catch (const std::exception&) {
+      if (algo == "v1") throw;
+      o1.forceK = -1;  // v1 infeasible (table limit): it is only the baseline for v2 here
+      o1.noTableLimit = true;
+      pl = make_plan(o1, (u32)L);
+    }
     if (o.verbose || cmd == "search") print_plan(pl, stderr);
     if (pl.skip) {
       if (flog)

@@ -1,93 +1,212 @@
 # OEIS submissions
 
-Status as of 2026-10-06, checked against the live OEIS entries and their
-draft (pending-edit) pages. Files ready to upload are in `A171702/`,
-`A171703/`, `A171740/` and `A216/bfiles/`. All submissions are made by Jeff
-Sponaugle.
+Status as of 2026-10-19, checked against the live OEIS entries, their draft
+(pending-edit) pages and their revision histories. All submissions are made
+by Jeff Sponaugle.
+
+**Key:** 🔴 still to submit · 🟡 submitted, awaiting review · ⚪ optional ·
+🟢 live on OEIS
+
+**Still to do (section 1).** Nothing is awaiting review.
+- 🔴 One edit for each base-gap sequence A216902–A216910. Each uploads the
+  b-file, fills DATA to the 260-character limit, credits the new terms in
+  EXTENSIONS, extends the list of smaller bases and adds an example.
+  A216907's list also needs a fix.
+- 🔴 The new length-16 base-gap sequence.
 
 ## At a glance
 
-| Sequence | Item | Status |
-|---|---|---|
-| A171701 | a(41) corrected 30160 → 20160; b-file n = 1..1152 | **live** (rev 19, Sep 30) |
-| A171741 | a(3) corrected 154 → 121; a(8) upper bound | **live** (rev 28, Oct 2; editors also prepended a(1) = 1) |
-| A171705 | a(4) ≤ 40968^5 | **live** (rev 20, Oct 4) |
-| A171706 | a(4) ≤ 327696^6 | **live** (rev 21, Oct 1) |
-| A171703 | a(10)–a(15) and the "confirmed by exhaustive search" comment | **live** (rev 16, Oct 1) |
-| A171703 | a(16)–a(22), cube comment, b-file n = 1..22 | **pending review** (proposed Oct 1) |
-| A171704 | a(5), a(6), and the a(7) > 1.244×10^17 comment | **pending review** (proposed Sep 30) |
-| A171740 | b-file "n = 1..37" | **live but needs a fix**: the file skips n = 36, and its header has internal notes (section 1) |
-| A171702 | b-file extension to n = 223 | **ready, not submitted** |
-| A171742 | a(6) ≤ 40968^5 comment | **ready, not submitted** |
-| A216902–A216910 | b-files for 9 base-gap sequences | **ready, not submitted** |
-| new | length-16 base-gap sequence | **ready, not submitted** |
-
-## 1. Needs attention: the A171740 b-file
-
-The b-file published in rev 58 (Sep 29) is labeled "n = 1..37" but has rows
-1..35 and 37, with no row 36, because a(36) is still unknown. OEIS b-files
-need consecutive indices. Its header also carries internal working notes
-("see repo README", "Pending for next submission: a(32) (final certificate
-completing) ...", "(in search — gates the consecutive run)").
-
-Suggested fix:
-- **Replace the b-file** with `A171740/b171740.txt`: rows n = 1..35 only,
-  with a clean three-line header. Link text: "Table of n, a(n) for n = 1..35".
-- **Move a(37) into a comment** until a(36) is known: "a(37) =
-  2405399997091326396338729111112302450399341, a 37-digit palindrome in bases
-  14 and 15. - Jeff Sponaugle"
-- **Add the a(36) lower bound**: "a(36) > 28^35 = 4.47*10^50: exhaustive
-  search of all base pairs with larger base <= 27 (stages 23-27). - Jeff
-  Sponaugle". Stage 28 is part-searched with no match; the paused search's
-  resume points are in the main README, section 6.
-
-## 2. Ready to submit
-
-### A171702 (3-digit palindromes in >= n bases): b-file extension
-- **New b-file** `A171702/b171702.txt`, n = 1..223. The current b-file
-  (Resta, 2016) has n = 1..100; its terms are kept unchanged, with their
-  credits, in the header.
-- a(101)-a(223) come from an exhaustive CPU sieve of every 3-digit palindrome
-  in every base for 13967553601 <= v < 10^12 (4.39*10^12 palindromes). They
-  are valid terms because a(n) >= a(100) = 13967553601.
-- Validation: the same program reproduces all 100 existing terms, and
-  independent base counts confirm spot checks (a(101) = 16908091201 has 101
-  bases; a(223) = 963761198401 has 223).
-- Suggested comment: "b-file extended to n = 223 by exhaustive search to
-  10^12. - Jeff Sponaugle"
-
-### A171742 (first 4-fold intrinsically n-palindromic number): upper bound
-- Its a(6) is the same number as A171705(4), whose entry now carries the bound.
-- Suggested comment: "a(6) = A171705(4) <= 40968^5 = 115404784440424844525568,
-  a 6-digit palindrome in bases 10241, 13655, 20483, 40967. - Jeff Sponaugle"
-
-### Base-gap family: b-files
-| Sequence | Length | Terms in OEIS now | New b-file |
+| | Sequence | Item | Status |
 |---|---|---|---|
-| A216902 | 8 | 14 | `A216/bfiles/b216902.txt`, n = 2..1001 |
-| A216903 | 9 | 10 | `A216/bfiles/b216903.txt`, n = 1..1000 |
-| A216904 | 10 | 19 | `A216/bfiles/b216904.txt`, n = 2..1000 |
-| A216905 | 11 | 14 | `A216/bfiles/b216905.txt`, n = 1..1000 |
-| A216906 | 12 | 7 | `A216/bfiles/b216906.txt`, n = 2..200 |
-| A216907 | 13 | 11 | `A216/bfiles/b216907.txt`, n = 1..200 |
-| A216908 | 14 | 4 | `A216/bfiles/b216908.txt`, n = 2..200 |
-| A216909 | 15 | 5 | `A216/bfiles/b216909.txt`, n = 1..200 |
-| A216910 | 17 | 3 | `A216/bfiles/b216910.txt`, n = 1..60 |
+| 🔴 | A216902–A216910 | b-files, fuller DATA, extensions, base lists, examples | ready, not submitted |
+| 🔴 | new | length-16 base-gap sequence | ready, not submitted |
+| ⚪ | A171740 | a(36) example and search comment | optional, not submitted |
+| ⚪ | A171703 | a(23) ≤ 1965600^3 comment | optional, not submitted |
+| 🟢 | A171702 | b-file extended to n = 223 | live (rev 42, Oct 15) |
+| 🟢 | A171742 | a(6) ≤ 40968^5 comment | live (rev 13, Oct 12) |
+| 🟢 | A171740 | consecutive b-file n = 1..37, including a(36) | live (rev 62, Oct 10) |
+| 🟢 | A171703 | a(10)–a(22), two comments, b-file n = 1..22 | live (rev 16, Oct 1; rev 25, Oct 8) |
+| 🟢 | A171704 | a(5), a(6), a(5) example, a(7) > 1.244×10^17 comment | live (rev 26, Oct 8) |
+| 🟢 | A171705 | a(4) ≤ 40968^5 | live (rev 20, Oct 4) |
+| 🟢 | A171741 | a(3) corrected 154 → 121; a(8) upper bound | live (rev 28, Oct 2) |
+| 🟢 | A171706 | a(4) ≤ 327696^6 | live (rev 21, Oct 1) |
+| 🟢 | A171701 | a(41) corrected 30160 → 20160; b-file n = 1..1152 | live (rev 19, Sep 30) |
 
-Every term is independently re-checked as an L-digit palindrome in both
-bases, with the right gap, and all previously known terms match OEIS
-(1,184 known terms across the family, including Chai Wah Wu's b-files for
-lengths 2-7).
+## 🔴 1. Still to submit
+
+### Base-gap family: one edit per sequence
+The fields listed for each sequence go in a single edit.
+- DATA is filled up to 260 characters.
+- Where that adds terms, an EXTENSIONS line credits them. The dates are
+  today's; change them to the day you submit.
+- Each DATA line, base list and example below was generated from the
+  b-files and re-checked: every term has exactly one base pair.
+- Every b-file is consecutive over its range and has a clean four-line
+  header. Every term in it is independently re-checked as a palindrome of the
+  right length in both bases, with the right gap.
+- All previously known terms match OEIS: 1,184 terms across the family,
+  including Chai Wah Wu's b-files for lengths 2-7.
+
+<!-- BEGIN BASEGAP (generated by gen_basegap.py) -->
+| Sequence | Length | b-file | DATA (now → after) | EXTENSIONS |
+|---|---|---|---|---|
+| A216902 | 8 | n = 2..1001 | a(2)-a(15) → a(2)-a(21) | a(16) onward |
+| A216903 | 9 | n = 1..1000 | a(1)-a(10) → a(1)-a(19) | a(11) onward |
+| A216904 | 10 | n = 2..1000 | a(2)-a(20), already over the limit: no change | none |
+| A216905 | 11 | n = 1..1000 | a(1)-a(14) → a(1)-a(16) | a(15) onward |
+| A216906 | 12 | n = 2..200 | a(2)-a(8) → a(2)-a(14) | a(9) onward |
+| A216907 | 13 | n = 1..200 | a(1)-a(11) → a(1)-a(13) | a(12) onward |
+| A216908 | 14 | n = 2..200 | a(2)-a(5) → a(2)-a(12) | a(6) onward |
+| A216909 | 15 | n = 1..200 | a(1)-a(5) → a(1)-a(11) | a(6) onward |
+| A216910 | 17 | n = 1..60 | a(1)-a(3) → a(1)-a(10) | a(4) onward |
+
+#### A216902 (length 8)
+- **LINKS**: "Jeff Sponaugle, Table of n, a(n) for n = 2..1001", uploading
+  `A216/bfiles/b216902.txt`.
+- **DATA**: a(2)-a(21), 251 characters (adding a(22) would make 265). It now
+  holds a(2)-a(15).
+  ```
+  2727014580,526323690,342324801,1125252600,2373480208,128982894600,72514770528,47794089850,91641847675,300187699944,292567324441,2529713006600,342239511285,1287696341932,547092572736,5557844924016,712349571200,11966057134460,1178104962402,7904949656436
+  ```
+- **EXTENSIONS**: "a(16) onward from _Jeff Sponaugle_, Oct 19 2026"
+- **COMMENTS**: in "Smaller of pair of bases are 17, 14, 12, 14, 15, 27, 23,
+  24, 24, 32, 28, 36, 30, 36", append 31, 41, 31, 54, 33, 41 (the smaller
+  bases for a(16)-a(21)).
+- **EXAMPLE**: "a(20) = 1178104962402 is RL7AA7LR in base 33 (R = 27, L =
+  21, A = 10) and 10866801 in base 53 = 33 + 20, that is, 53^7 + 8*53^5 +
+  6*53^4 + 6*53^3 + 8*53^2 + 1. No smaller number is an 8-digit palindrome
+  in two bases differing by 20. - Jeff Sponaugle"
+
+#### A216903 (length 9)
+- **LINKS**: "Jeff Sponaugle, Table of n, a(n) for n = 1..1000", uploading
+  `A216/bfiles/b216903.txt`.
+- **DATA**: a(1)-a(19), 249 characters (adding a(20) would make 265). It now
+  holds a(1)-a(10).
+  ```
+  27924649,130535031,952404259,8755399858,17207421669,78641539396,153703346251,302665883230,1141282588378,1408219987879,2570245287191,3570577765898,8339062472462,15564995767553,23976547070119,24084433297988,45631465050401,60235627711065,77998266769429
+  ```
+- **EXTENSIONS**: "a(11) onward from _Jeff Sponaugle_, Oct 19 2026"
+- **COMMENTS**: in "Smaller bases of pair are 7, 8, 10, 13, 14, 17, 18, 19,
+  22, 23", append 24, 25, 28, 30, 31, 31, 33, 34, 35 (the smaller bases for
+  a(11)-a(19)).
+- **EXAMPLE**: "a(11) = 2570245287191 is N89CHC98N in base 24 and 14X6N6X41
+  in base 35 (A = 10, B = 11, ...). - Jeff Sponaugle"
+
+#### A216904 (length 10)
+- **LINKS**: "Jeff Sponaugle, Table of n, a(n) for n = 2..1000", uploading
+  `A216/bfiles/b216904.txt`.
+- **DATA**: no change. It already holds a(2)-a(20) in 308 characters, over
+  the limit.
+- **EXTENSIONS**: none (no new DATA terms).
+- **COMMENTS**: in "Smaller of pair of bases are 15, 17, 19, 24, 20, 25, 23,
+  36, 34", append 32, 31, 51, 41, 44, 36, 50, 44, 56, 49 (the smaller bases
+  for a(11)-a(20)).
+
+#### A216905 (length 11)
+- **LINKS**: "Jeff Sponaugle, Table of n, a(n) for n = 1..1000", uploading
+  `A216/bfiles/b216905.txt`.
+- **DATA**: a(1)-a(16), 256 characters (adding a(17) would make 275). It now
+  holds a(1)-a(14).
+  ```
+  1556085529,28455496928,671667243106,6286726505905,17441819065567,96396891300626,470389217692631,899379244450606,2169311631182347,6355119734595765,11642138005593761,28921424479420089,55584853414001304,183094184161456101,210149897902353351,176167197254843952
+  ```
+- **EXTENSIONS**: "a(15) onward from _Jeff Sponaugle_, Oct 19 2026"
+- **COMMENTS**: in "Smaller of pair of bases are 7, 9, 12, 15, 16, 19, 22,
+  23, 25, 28", append 29, 32, 34, 38, 38, 37 (the smaller bases for
+  a(11)-a(16)).
+- **EXAMPLE**: "a(16) = 176167197254843952 is [36, 23, 19, 24, 9, 18, 9, 24,
+  19, 23, 36] in base 37 and [1, 0, 20, 29, 21, 2, 21, 29, 20, 0, 1] in base
+  53. - Jeff Sponaugle"
+
+#### A216906 (length 12)
+- **LINKS**: "Jeff Sponaugle, Table of n, a(n) for n = 2..200", uploading
+  `A216/bfiles/b216906.txt`.
+- **DATA**: a(2)-a(14), 247 characters (adding a(15) would make 269). It now
+  holds a(2)-a(8).
+  ```
+  248876637484140,1013960892216384,1093158208940760,101975569769446364,16699985993414520,1310809863419914830,331113952227684640,593018939654134224,1670458470795180045,10408563238370601304,9783467193870524448,600475210280746038700,9571701090245691960
+  ```
+- **EXTENSIONS**: "a(9) onward from _Jeff Sponaugle_, Oct 19 2026"
+- **COMMENTS**: in "Smaller of pair of bases are 17, 20, 19, 28, 23", append
+  34, 31, 32, 34, 40, 41, 54, 39 (the smaller bases for a(7)-a(14)).
+- **EXAMPLE**: "a(9) = 593018939654134224 is GEMJILLIJMEG in base 32 (A =
+  10, B = 11, ...) and [1, 3, 7, 16, 12, 33, 33, 12, 16, 7, 3, 1] in base
+  41. - Jeff Sponaugle"
+
+#### A216907 (length 13)
+- **LINKS**: "Jeff Sponaugle, Table of n, a(n) for n = 1..200", uploading
+  `A216/bfiles/b216907.txt`.
+- **DATA**: a(1)-a(13), 245 characters (adding a(14) would make 267). It now
+  holds a(1)-a(11).
+  ```
+  318713056300,101252880671531,778061547945037,8047782883062742,37866346844745025,247644110790746909,828823170233185174,10556938000726441969,10175119610486126649,34575397981277771773,91506808775956056797,229545216194809465980,616890370241843890836
+  ```
+- **EXTENSIONS**: "a(12) onward from _Jeff Sponaugle_, Oct 19 2026"
+- **COMMENTS**: the list "Smallest of pair of bases are 8, 12, 14, 17, 19,
+  22, 24, 30, 32" leaves out a(9) = 10175119610486126649, which is a
+  13-digit palindrome in bases 29 and 38: 30 belongs to a(8) and 32 to
+  a(10). Replace it with 8, 12, 14, 17, 19, 22, 24, 30, 29, 32, 35, 37, 40
+  (a(1)-a(13)), and say why in the edit's discussion note.
+- **EXAMPLE**: "a(13) = 616890370241843890836 is [36, 30, 31, 10, 0, 13, 27,
+  13, 0, 10, 31, 30, 36] in base 40 and [1, 13, 29, 18, 46, 2, 10, 2, 46,
+  18, 29, 13, 1] in base 53. - Jeff Sponaugle"
+
+#### A216908 (length 14)
+- **LINKS**: "Jeff Sponaugle, Table of n, a(n) for n = 2..200", uploading
+  `A216/bfiles/b216908.txt`.
+- **DATA**: a(2)-a(12), 240 characters (adding a(13) would make 265). It now
+  holds a(2)-a(5).
+  ```
+  2544221971606336,10205276352438060,2034000581064892726,10716579270481431300,478424423430231975296,986525621503356266010,5852461120932413058720,30043763040522880983060,21276740679206821644351,375740702248086810504480,176430115802608773654240
+  ```
+- **EXTENSIONS**: "a(6) onward from _Jeff Sponaugle_, Oct 19 2026"
+- **COMMENTS**: in "Smaller of pair of bases are 13, 14, 21, 24", append 31,
+  34, 39, 44, 40, 50, 47 (the smaller bases for a(6)-a(12)).
+- **EXAMPLE**: "a(6) = 478424423430231975296 is JICA0IBBI0ACIJ in base 31 (A
+  = 10, B = 11, ...) and [1, 35, 25, 0, 30, 11, 10, 10, 11, 30, 0, 25, 35,
+  1] in base 37. - Jeff Sponaugle"
+
+#### A216909 (length 15)
+- **LINKS**: "Jeff Sponaugle, Table of n, a(n) for n = 1..200", uploading
+  `A216/bfiles/b216909.txt`.
+- **DATA**: a(1)-a(11), 238 characters (adding a(12) would make 264). It now
+  holds a(1)-a(5).
+  ```
+  4712469842177,14192598568359611,389035682624908873,11713091929744317938,110566060844648951845,1229462825498579445793,6742744364652302264221,18930794032561159983664,128329658678620357987381,326144484034703209092930,929993027698165675314634
+  ```
+- **EXTENSIONS**: "a(6) onward from _Jeff Sponaugle_, Oct 19 2026"
+- **COMMENTS**: in "Smaller of pair of bases are 7, 12, 15, 19, 22", append
+  26, 29, 31, 35, 37, 40 (the smaller bases for a(6)-a(11)).
+- **EXAMPLE**: "a(6) = 1229462825498579445793 is J1DE199B991ED1J in base 26
+  and 11ACEB5Q5BECA11 in base 32 (A = 10, B = 11, ...). - Jeff Sponaugle"
+
+#### A216910 (length 17)
+- **LINKS**: "Jeff Sponaugle, Table of n, a(n) for n = 1..60", uploading
+  `A216/bfiles/b216910.txt`.
+- **DATA**: a(1)-a(10), 244 characters (adding a(11) would make 273). It now
+  holds a(1)-a(3).
+  ```
+  1939137135947326,8535888851411555386,670814726929288547601,26692605401917627947576,264859359334068357715317,3297882743569398330536367,12717859381468917644870609,65227989635473714684295066,613511421347397204813148458,2235072001224629307179402236
+  ```
+- **EXTENSIONS**: "a(4) onward from _Jeff Sponaugle_, Oct 19 2026"
+- **COMMENTS**: in "Smallest of pair of bases are 8, 13, 17", append 21, 24,
+  28, 30, 33, 38, 41 (the smaller bases for a(4)-a(10)).
+- **EXAMPLE**: "a(6) = 3297882743569398330536367 is N2Q9MQBQ1QBQM9Q2N in
+  base 28 and 115F6TQ7U7QT6F511 in base 34 (A = 10, B = 11, ...). - Jeff
+  Sponaugle"
+- **CROSSREFS**: its comment says no length-16 sequence exists. Once the new
+  one (below) has its A-number, add it here.
+<!-- END BASEGAP -->
 
 ### New sequence: length 16
 - **Name**: Smallest palindromic number of length 16 in two bases differing by n.
 - **b-file**: `A216/bfiles/b_new_L16.txt`, n = 2..60.
-- **Data**: 530386561769238496, 3949277000413367696400, 235846132230130855735800,
-  773759843075568329413720, 2100774733130395290456684,
-  297357478494888295690227324, 4325221042711488170326944,
-  73420354736530342140173040, 24039858092401995627330800,
-  1164464285050781977724480388, 1162846680184119625009479424,
-  611393260440971283573173652 (n = 2..13)
+<!-- BEGIN L16DATA -->
+- **Data** (n = 2..11, 254 characters; adding a(12) would make 283):
+  ```
+  530386561769238496,3949277000413367696400,235846132230130855735800,773759843075568329413720,2100774733130395290456684,297357478494888295690227324,4325221042711488170326944,73420354736530342140173040,24039858092401995627330800,1164464285050781977724480388
+  ```
+<!-- END L16DATA -->
 - **Offset**: 2. For n = 1 no solution exists: an even-length palindrome in
   base b is divisible by b+1, so in base b+1 it would end in digit 0.
 - **Comment**: Fills the length-16 gap in the collection A216840, A216841,
@@ -97,55 +216,80 @@ lengths 2-7).
   and 15, which is also A171740(16).
 - **Crossrefs**: A171740, A216840, A216841, A216843, A216899-A216910.
 - **Keywords**: nonn, base.
+- **Once OEIS assigns the A-number**:
+  - rename the b-file to `b<number>.txt`;
+  - replace "(new)" in its first header line with the A-number;
+  - consider adding the new number to the crossrefs of A216909 and A216910,
+    the lengths on either side of it.
+- An OEIS search on Oct 19 for its terms found nothing, so it is not
+  published yet.
 
-## 3. Pending review (submitted; awaiting editors)
+## ⚪ 2. Optional extras
 
-### A171703 (4-digit palindromes in >= n bases), proposed Oct 1
-The draft adds a(16) onward to the data, the cube comment, and the b-file
-n = 1..22 (uploaded as `b171703_1.txt`).
+### A171740: example and comment for a(36)
+The b-file with all 37 terms is live (rev 62), but the entry has no example
+or comment about the new terms.
 
-| n | a(n) | Bases |
-|---|---|---|
-| 16 | 35158608576000000 = 327600^3 | 16, all of the form 327600/d - 1 |
-| 17 | 40254862491648000 = 342720^3 | 17: 16 of that form plus the sporadic base 43349 |
-| 18 | 205045005215232000 = 589680^3 | 18 |
-| 19, 20 | 374368864117248000 = 720720^3 | 20 |
-| 21 | 1168773800173056000 = 1053360^3 | 21 |
-| 22 | 2994950912937984000 = 1441440^3 | 22 |
+- Suggested example: "a(36) = 1951104520748921451743461278568954273594457313724620
+  is ffh8ppqp5aha72njh11hjn27aha5pqpp8hff in base 27 and
+  181a61bk9iof7crc3pp3crc7foi9kb16a181 in base 29. - Jeff Sponaugle"
+- Suggested comment: "a(32)-a(37) by exhaustive meet-in-the-middle
+  search over base pairs; a(36) required searching every pair with larger
+  base up to 29 (stage 29 found it after stages 23-28 were certified
+  empty). Each term was verified independently and re-derived on a second
+  GPU architecture. - Jeff Sponaugle"
+- **Proof details**, if editors ask:
+  - stages <= 22 have no allowed base pair for n = 36;
+  - stages 23-28 are certified empty;
+  - in stage 29 the table was split in two. The half holding a(36) found it
+    as its first match, and the other half swept past it with no match.
+  - Python confirms it is a 36-digit palindrome in bases 27 and 29 and in
+    no other base from 2 to 400.
+- The data section stops at a(21). It is already 262 characters, at the
+  OEIS limit, so a(22)-a(37) appear only in the b-file. That is normal.
+- The keywords are nonn, base, hard. There is no "more", so no further terms
+  are expected. Your note on rev 59 says an a(38) search would take
+  1-2 years.
 
-If editors ask for proof details:
-- Exhaustive search of every 4-digit palindrome in every base below each
-  term: CPU sieve below 8.4*10^15, then a contiguous GPU sieve to 1441440^3.
-- Independent CPU sieves reproduce a(16)-a(18) (1.12*10^13 palindromes) and
-  a(19)-a(21) (3.34*10^13 palindromes) exactly.
-- An independent CPU sieve of a(21)..a(22) (4.71*10^13 palindromes) also
-  reproduces a(22) exactly, so all 22 terms are confirmed on both CPU and
-  GPU sieves.
-- Every term's base count is re-checked separately in Python.
-- a(23) <= 1965600^3 = 7594259452416000000 by the construction; its search is
-  paused.
+### A171703: upper bound for a(23)
+- Suggested comment: "a(23) <= 1965600^3 = 7594259452416000000, a 4-digit
+  palindrome in exactly 23 bases. - Jeff Sponaugle"
+- Checked Oct 11 by testing every base directly: it is a 4-digit palindrome
+  in exactly 23 bases, from 70199 up to 1965599.
+- The exhaustive a(23) search is paused, so this is a bound, not a term.
 
-### A171704 (5-digit palindromes in >= n bases), proposed Sep 30
-The draft adds a(5) and a(6) and the a(7) lower bound.
+## 🟢 3. Live on OEIS (for the record)
+- **A171702** rev 42 (Oct 15, approved by Sean A. Irvine): b-file
+  n = 1..223, whose rows match `A171702/b171702.txt` exactly. Its link text
+  credits Yamanouchi for a(1)-a(38) and Resta for a(39)-a(100).
+- **A171742** rev 13 (Oct 12, approved by Michael De Vlieger): comment
+  "a(6) = A171705(4) <= 40968^5 = 115404784440424844525568, a 6-digit
+  palindrome in bases 10241, 13655, 20483, 40967."
+- **A171740** rev 62 (Oct 10, approved by Alois P. Heinz): b-file
+  n = 1..37, whose rows match `A171740/b171740.txt` exactly. It replaces the
+  rev-58 file, which skipped n = 36; OEIS keeps that one as `b171740_4.txt`.
+- **A171703**
+  - Rev 25 (Oct 8) added a(16)-a(22), the cube comment and the b-file
+    n = 1..22. The data section shows a(1)-a(18); a(19)-a(22) are in the
+    b-file, whose rows match `A171703/b171703.txt` exactly.
+  - Rev 16 (Oct 1) added a(10)-a(15), all exactly Yamanouchi's 2014 bounds,
+    and the "confirmed by exhaustive search" comment.
+  - Every term is confirmed on both CPU and GPU sieves.
+- **A171704** rev 26 (Oct 8)
+  - Data: a(5) = 4922057407205376 = 8376^4 and a(6) = 34777153514704896 =
+    13656^4.
+  - An a(5) example and the a(7) > 124389107494560000 comment.
+  - The "more" keyword stays, since a(7) is open.
+- **A171705** rev 20 (Oct 4): a(4) <= 40968^5 = 115404784440424844525568.
+- **A171741** rev 28 (Oct 2): a(3) = 121 (232 in base 7, 171 in base 8, 121
+  in base 10); a(8) <= 229644^7. Editors prepended a(1) = 1, so the offset
+  is now 1.
+- **A171706** rev 21 (Oct 1): a(4) <= 327696^6 = 1238302761306332849871154940215296.
+- **A171701** rev 19 (Sep 30): a(41) = 20160; b-file n = 1..1152 (exhaustive
+  to 10^10), whose rows match `A171701/b171701.txt` exactly.
 
-- a(5) = 4922057407205376 = 8376^4, a 5-digit palindrome in exactly 5 bases:
-  2093, 2791, 4187 (each 8376/d - 1 with digits d^4 x (1,4,6,4,1)), 8375
-  (1 4 6 4 1) and the sporadic base 5906.
-- a(6) = 34777153514704896 = 13656^4, in exactly 6 bases: 3218, 3413, 4551,
-  4828, 6827, 13655.
-- a(7) > 124389107494560000.
-
-If editors ask for proof details:
-- Every 5-digit palindrome in every base below 1.244*10^17 was searched (CPU
-  below 10^12, GPU above).
-- Independent CPU sieves reproduce a(5) (3.7*10^12 palindromes) and a(6)
-  (1.43*10^13 palindromes) exactly.
-
-## 4. Already live (for the record)
-- **A171701** rev 19: a(41) = 20160; b-file n = 1..1152 (exhaustive to 10^10).
-- **A171741** rev 28: a(3) = 121 (232 in base 7, 171 in base 8, 121 in base
-  10); a(8) <= 229644^7. Editors prepended a(1) = 1, so the offset is now 1.
-- **A171705** rev 20: a(4) <= 40968^5 = 115404784440424844525568.
-- **A171706** rev 21: a(4) <= 327696^6 = 1238302761306332849871154940215296.
-- **A171703** rev 16: a(10)-a(15), all exactly Yamanouchi's 2014 bounds.
-- **A171740** rev 58: b-file (see section 1 for the needed fix).
+## How to re-check
+- Live entry: `https://oeis.org/search?q=id:A216902&fmt=json`
+- Pending edits: `https://oeis.org/draft/A216902`. "No pending changes" means
+  nothing is awaiting review.
+- Revision log: `https://oeis.org/history?seq=A216902`

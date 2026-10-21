@@ -1,24 +1,32 @@
 #!/usr/bin/env python3
-"""Summarize zverify results per dimension and compare with the OEIS terms.
+"""Summarize the zverify results per dimension and compare with the OEIS.
 
-Reads results/zverify_dim{1..6}.tsv (one line per Z-class:
-file |G| H^1 affine proper pairs improper method) and prints
+Reads results/zverify_dim{1..6}.tsv (one line per Z-class, zverify format:
+file |G| H^1 affine proper pairs improper method; written by run_all.sh) and
+prints, for n = 0..6,
 
-  n  Q-classes  Z-classes  chiral-Z  affine  proper  pairs
+  n  Q-classes  Z-classes  chiral-Z  Z+chiral  affine  proper  pairs  largest class
+
+followed by a comparison with the OEIS terms of A004027, A307288, A004029,
+A006227 and A395859 ("ok", "MISMATCH", or "NEW" for a term the table below
+does not list).  Exit status 1 if any term mismatches.  The table holds the
+OEIS terms as of 2026-10-12, including the a(6) terms of A006227, A307288
+and A395859 contributed from this project.
 
 A Z-class is chiral (its GL_n(Z)-class splits into two SL_n(Z)-classes) iff
-proper == 2*affine: the split extension is fixed by the whole normalizer, so it
-splits into an enantiomorphic pair exactly when N <= SL_n(Z).
+proper == 2*affine: the split extension is fixed by the whole normalizer, so
+it splits into an enantiomorphic pair exactly when N <= SL_n(Z).
+Row n = 0 is set by definition (the trivial group on Z^0).
 """
 import os
 import sys
 
 OEIS = {
     'A004027 (Z-classes)':                 [1, 2, 13, 73, 710, 6079, 85308],
-    'A307288 (Z-classes incl. enant.)':    [1, 2, 13, 73, 780, 6079, None],
+    'A307288 (Z-classes incl. enant.)':    [1, 2, 13, 73, 780, 6079, 85338],
     'A004029 (space groups)':              [1, 2, 17, 219, 4783, 222018, 28927915],
-    'A006227 (space groups incl. enant.)': [1, 2, 17, 230, 4894, 222097, None],
-    'A395859 (enantiomorphic pairs)':      [0, 0, 0, 11, 111, 79, None],
+    'A006227 (space groups incl. enant.)': [1, 2, 17, 230, 4894, 222097, 28934967],
+    'A395859 (enantiomorphic pairs)':      [0, 0, 0, 11, 111, 79, 7052],
 }
 
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')

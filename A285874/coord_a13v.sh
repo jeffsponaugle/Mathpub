@@ -12,6 +12,15 @@
 # entry, requires every task, and requires tasks computed twice (where the fronts meet) to
 # agree. After a successful merge it records the result in mathd's runs/norooks_d13_seed2.log
 # and stops all five machines. A conflict is reported and nothing is stopped.
+#
+# Usage:   nohup ./coord_a13v.sh > runs/coord_a13v.out 2>&1 &
+# Output:  on success, the merge output on stdout and in mathd's runs/norooks_d13_seed2.log;
+#          exit 0. On a CONFLICT, the merge output; exit 1.
+# Failure modes: a failed scp skips that round's merge; it is retried 5 minutes later. An
+#          unreachable machine counts as still running, so the group-finished trigger waits
+#          for it. A merge that reports missing tasks just waits for the next round, so the
+#          script runs until it succeeds, hits a conflict or is killed. The laptop must stay
+#          awake and on the network for the whole run.
 STUDIO=jeffsponauglejbs@10.1.10.6
 M5=jbs@10.1.1.43
 MD=jbs@10.1.30.23
@@ -21,7 +30,14 @@ D=src/math/A285874
 N=8095245
 DONE0=985120  # tasks the back group had finished before the rebalance (excluded from new lists)
 RUN='[p]erft --variant norooks --depth 13 --split 6'
+# last HOST LOG: the number of tasks finished according to the last progress line
+# ("  done/total tasks (...)") of LOG in HOST's runs/ directory. Prints 0 if the line has
+# no count and nothing if HOST is unreachable or LOG has no progress line yet; the caller
+# treats both as 0 (${v:-0}).
 last() { ssh -o BatchMode=yes -o ConnectTimeout=8 "$1" "grep 'tasks (' ~/$D/runs/$2 | tail -1" < /dev/null 2>/dev/null | awk '{split($1,a,"/"); print a[1]+0}'; }
+# group_running: prints "yes" if any back-group machine (mathd, mathb, mathg, M5 Pro) is
+# still running its a(13) verify process, or did not answer; "no" only if every machine
+# answered and none is running.
 group_running() {  # "no" only if every back-group machine answered and none is running
   local h r
   for h in "$MD" "$MB" "$MG" "$M5"; do

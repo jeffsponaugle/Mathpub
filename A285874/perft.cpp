@@ -2,6 +2,9 @@
 //
 // Written to extend OEIS A285874 (chess games after n plies, both sides starting
 // without rooks) and its siblings A285873, A285875-A285878, validated against A048987.
+// perft(n) is the number of legal move sequences of exactly n plies (a ply is one move by
+// one side) from a start position. Games that end by checkmate or stalemate before ply n
+// have no continuation and are not counted, matching the OEIS definition.
 //
 // Method: enumerate the unique positions at a split ply k (with path multiplicities),
 // then compute perft(n-k) of each on worker threads sharing one hash table, and sum
@@ -10,7 +13,30 @@
 // key and verified by a second, independent 64-bit key plus depth, so a false hit
 // needs a 64-bit collision within a bucket.
 //
+// Sections of this file:
+//   attack tables        knight, king and pawn attacks; magic bitboards for sliders;
+//                        Between and Line masks; castling-rights masks
+//   position             Zobrist keys, the Pos struct, FEN parsing
+//   moves                legal move generation and counting, making a move
+//   transposition table  the shared lockless hash table
+//   perft                the fast recursive counter and a slow, self-checking reference
+//   split-ply frontier   unique positions at the split ply, with multiplicities
+//   parallel driver      worker threads, checkpoints, distributed runs, merging
+//   self-test            reference counts from OEIS and the Chess Programming Wiki
+//   main                 command line
+//
+// Conventions: squares are numbered 0..63 rank by rank: a1 = 0, b1 = 1, ..., h1 = 7,
+// a2 = 8, ..., h8 = 63. A bitboard (U64) is a set of squares, bit s standing for square s.
+// Colors are WHITE = 0 and BLACK = 1; piece types are PAWN..KING = 0..5. Castling rights
+// are a 4-bit mask: 1 = White kingside (K), 2 = White queenside (Q), 4 = Black kingside
+// (k), 8 = Black queenside (q).
+//
+// Rules scope: as in standard perft (A048987), the halfmove clock, the fullmove number and
+// repetitions are ignored. None of the draw rules can end a game early enough to change
+// any term computed here.
+//
 // Build: clang++ -O3 -std=c++20 -mcpu=native -o perft perft.cpp
+//        (build.sh picks the compiler and CPU flags and stamps the build ID)
 
 #include <pthread.h>
 #include <sys/mman.h>
@@ -18,6 +44,7 @@
 
 #include <algorithm>
 #include <atomic>
+#include <cerrno>
 #include <chrono>
 #include <cinttypes>
 #include <cstdint>
@@ -31,12 +58,17 @@
 #include <vector>
 
 using U64 = uint64_t;
-using U128 = unsigned __int128;
+using U128 = unsigned __int128;  // GCC/Clang extension; totals can exceed 2^64
 
 #ifndef BUILD_ID
 #define BUILD_ID "unversioned"  // build.sh sets source hash, compiler and architecture
 #endif
 
+// Bit helpers.
+//   lsb(b):    index of the lowest set bit of b. b must be nonzero (undefined for 0).
+//   popcnt(b): number of set bits in b.
+//   bit(s):    the bitboard holding only square s (0..63).
+//   popLsb(b): returns lsb(b) and clears that bit in b. b must be nonzero.
 static inline int lsb(U64 b) { return __builtin_ctzll(b); }
 static inline int popcnt(U64 b) { return __builtin_popcountll(b); }
 static inline U64 bit(int s) { return 1ULL << s; }
@@ -46,18 +78,39 @@ static inline int popLsb(U64& b) {
   return s;
 }
 
-enum { WHITE, BLACK };
-enum { PAWN, KNIGHT, BISHOP, ROOK, QUEEN, KING, NO_PIECE };
-enum { A1 = 0, B1, C1, D1, E1, F1, G1, H1, A8 = 56, B8, C8, D8, E8, F8, G8, H8 };
-constexpr int NO_SQ = 64;
+enum { WHITE, BLACK };                                       // colors; the opponent is c ^ 1
+enum { PAWN, KNIGHT, BISHOP, ROOK, QUEEN, KING, NO_PIECE };  // piece types
+enum { A1 = 0, B1, C1, D1, E1, F1, G1, H1, A8 = 56, B8, C8, D8, E8, F8, G8, H8 };  // named squares
+constexpr int NO_SQ = 64;  // "no square", used for Pos::ep when there is no en passant square
 
+// Files and ranks as bitboards. RANK_3 (RANK_6 for Black) holds the pawns that have just
+// made a single push from the start rank and so may push a second time.
 constexpr U64 FILE_A = 0x0101010101010101ULL, FILE_H = FILE_A << 7;
 constexpr U64 RANK_1 = 0xFFULL, RANK_3 = RANK_1 << 16, RANK_6 = RANK_1 << 40, RANK_8 = RANK_1 << 56;
 
 // ---------------------------------------------------------------- attack tables
 
+// Precomputed attack sets, filled once by initTables():
+//   KnightAtt[s], KingAtt[s]: squares attacked by a knight or a king on s.
+//   PawnAtt[c][s]: squares attacked by a pawn of color c on s. Equivalently, the squares
+//     from which an enemy pawn attacks a piece of color c standing on s, which is how the
+//     move generator finds pawn checks.
+//   Between[a][b]: squares strictly between a and b if they share a rank, file or
+//     diagonal, else 0.
+//   Line[a][b]: the whole line through a and b, both included, if they share a rank, file
+//     or diagonal, else 0. A pinned piece may move only along Line[king][piece].
 static U64 KnightAtt[64], KingAtt[64], PawnAtt[2][64], Between[64][64], Line[64][64];
 
+// Magic-bitboard lookup for one slider type on one square. A slider's attacks depend only
+// on which squares of `mask` are occupied: the rays from the square without their last
+// square, since a blocker on the board edge changes nothing. index() hashes that
+// occupancy to a slot of att[] by multiplying with `magic` and keeping the top bits.
+// initMagics() picks magics for which no two occupancies with different attack sets share
+// a slot, so the lookup is exact.
+//   mask:  the relevant occupancy squares
+//   magic: the multiplier
+//   att:   this square's slice of RookTable or BishopTable
+//   shift: 64 - popcount(mask), so an index has popcount(mask) bits
 struct Magic {
   U64 mask, magic;
   U64* att;
@@ -65,14 +118,27 @@ struct Magic {
   unsigned index(U64 occ) const { return unsigned(((occ & mask) * magic) >> shift); }
 };
 static Magic RookM[64], BishopM[64];
+// Each table holds 2^popcount(mask) slots per square: 102,400 in all for rooks, 5,248 for
+// bishops.
 static U64 RookTable[0x19000], BishopTable[0x1480];
 
+// Attacks of a rook or bishop on square s, given the occupancy occ of both colors. The
+// first piece met in each direction is included whatever its color, so callers remove
+// their own pieces. Requires initTables(). A queen's attacks are the union of both.
 static inline U64 rookAtt(int s, U64 occ) { return RookM[s].att[RookM[s].index(occ)]; }
 static inline U64 bishopAtt(int s, U64 occ) { return BishopM[s].att[BishopM[s].index(occ)]; }
 
+// Ray directions as (rank step, file step).
 static const int RookDir[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 static const int BishopDir[4][2] = {{1, 1}, {1, -1}, {-1, 1}, {-1, -1}};
 
+// slowSlide(s, occ, dir)
+//   Purpose: reference slider attacks, found by walking each ray one square at a time.
+//            Used only at startup (initMagics, initTables), never during a count.
+//   Inputs:  s, a square 0..63; occ, the blocking pieces; dir, four ray directions.
+//   Returns: the squares reachable along the rays. Each ray stops at, and includes, the
+//            first blocker.
+//   Failure modes: none.
 static U64 slowSlide(int s, U64 occ, const int dir[4][2]) {
   U64 a = 0;
   for (int d = 0; d < 4; d++) {
@@ -87,6 +153,10 @@ static U64 slowSlide(int s, U64 occ, const int dir[4][2]) {
   return a;
 }
 
+// Rng: the xorshift64* pseudo-random generator. Its output is fully determined by the
+// seed. A zero seed is replaced by a constant because zero is a fixed point of xorshift.
+// The quality is ample for Zobrist keys and the magic search; it is not cryptographic.
+//   next(): returns the next 64-bit value.
 struct Rng {  // xorshift64*
   U64 s;
   explicit Rng(U64 seed) : s(seed ? seed : 0x9E3779B97F4A7C15ULL) {}
@@ -98,6 +168,22 @@ struct Rng {  // xorshift64*
   }
 };
 
+// initMagics(M, table, dir)
+//   Purpose: finds a magic multiplier for each of the 64 squares of one slider type and
+//            fills that slider's attack table.
+//   Inputs:  M, the 64 Magic records to fill; table, storage for every square's
+//            2^popcount(mask) slots (RookTable or BishopTable); dir, the slider's rays.
+//   Output:  M[s] and the table, set up so rookAtt()/bishopAtt() return exact attacks.
+//   How:     for each square, list every subset of the mask with its reference attack
+//            set. The step b = (b - mask) & mask visits all subsets ("carry-rippler").
+//            Then try random sparse candidates until every subset lands in a slot that is
+//            unused or already holds the same attack set. A candidate is the AND of three
+//            random words. It is skipped if its product with the mask has fewer than 6
+//            bits in the top byte. epoch[] marks the slots written by the current
+//            candidate, so the table need not be cleared between attempts.
+//   Deterministic: the fixed seed gives the same magics on every run and every machine.
+//   Failure modes: none in practice; a magic is found within milliseconds. The table
+//            sizes are fixed for the standard masks, and a larger mask would overflow them.
 static void initMagics(Magic* M, U64* table, const int dir[4][2]) {
   std::vector<U64> occs(4096), refs(4096);
   std::vector<int> epoch(4096, 0);
@@ -137,12 +223,23 @@ static void initMagics(Magic* M, U64* table, const int dir[4][2]) {
   }
 }
 
+// CastleMask[s]: the castling rights that survive a move from or to square s. A move from
+// e1 (the king) clears K and Q. Any move from h1, or a capture on h1, clears K; a1 clears
+// Q; likewise e8, h8 and a8 for Black. makeMove() ANDs the masks of the from-square and
+// the to-square, so 1.Rxh8 (h1 to h8) clears both White's K and Black's k. Chesspresso
+// clears only one of them, which is the bug behind the old A285877 a(6) and a(7).
 static uint8_t CastleMask[64];
 
+// initTables()
+//   Purpose: builds every precomputed table: knight, king and pawn attacks, the magic
+//            slider tables, Between, Line and CastleMask.
+//   Inputs/outputs: none; fills the global tables above.
+//   Must run once before anything else; main() calls it first. It is not thread-safe,
+//   which is fine because it runs before any thread starts. Failure modes: none.
 static void initTables() {
   for (int s = 0; s < 64; s++) {
     const int r = s / 8, f = s % 8;
-    auto add = [&](U64& bb, int dr, int df) {
+    auto add = [&](U64& bb, int dr, int df) {  // add the square (dr, df) away, if on the board
       const int rr = r + dr, ff = f + df;
       if (rr >= 0 && rr < 8 && ff >= 0 && ff < 8) bb |= bit(rr * 8 + ff);
     };
@@ -180,8 +277,19 @@ static void initTables() {
 // ---------------------------------------------------------------- position
 
 // Two independent Zobrist key sets: key 0 picks the table bucket, key 1 verifies.
+// A position's key in set k is the XOR of Z[k][color][piece][square] over its pieces, of
+// ZSide[k] if Black is to move, of ZCastle[k][rights], and of ZEp[k][file] if it has an en
+// passant square. Key set 0 gives Pos::k1 (table bucket, frontier hash); key set 1 gives
+// Pos::k2 (checked against the table entry).
 static U64 Z[2][2][6][64], ZSide[2], ZCastle[2][16], ZEp[2][8];
 
+// initZobrist(seed)
+//   Purpose: fills both key sets from a pseudo-random stream determined by seed.
+//   Inputs:  seed (--seed). Different seeds give unrelated keys, and therefore
+//            independent hash collisions and different table layouts. Two runs with
+//            different seeds are the basis of the verification.
+//   Must run before parseFen() or computeKeys(), because the keys are stored in each Pos.
+//   Failure modes: none.
 static void initZobrist(U64 seed) {
   Rng r(seed * 0x9E3779B97F4A7C15ULL + 0x632BE59BD9B4E019ULL);
   for (int k = 0; k < 2; k++) {
@@ -194,6 +302,18 @@ static void initZobrist(U64 seed) {
   }
 }
 
+// A position.
+//   bb[type]:   squares holding that piece type, both colors. The white knights are
+//               bb[KNIGHT] & cbb[WHITE].
+//   cbb[color]: squares holding that color's pieces.
+//   k1, k2:     the two Zobrist keys, kept current by makeMove().
+//   stm:        side to move (WHITE or BLACK).
+//   ep:         the en passant target square (where a capturing pawn would land), or NO_SQ.
+//               It is set only when a pawn of the side to move could capture there, so two
+//               positions that differ only in an unusable en passant square compare and
+//               hash as equal.
+//   castle:     castling rights (1 K, 2 Q, 4 k, 8 q).
+// There are no move counters; perft does not need them. sizeof(Pos) is 88 bytes.
 struct Pos {
   U64 bb[6];   // by piece type, both colors
   U64 cbb[2];  // by color
@@ -201,6 +321,11 @@ struct Pos {
   uint8_t stm, ep, castle;  // ep is set only when an en passant capture is pseudo-legal
 };
 
+// computeKeys(p)
+//   Purpose: recomputes p.k1 and p.k2 from scratch: pieces, side to move, castling rights
+//            and en passant square.
+//   Used by parseFen(), and by perftSlow() to check makeMove()'s incremental updates.
+//   Requires initZobrist(). Failure modes: none, given p.ep is NO_SQ or a real square.
 static void computeKeys(Pos& p) {
   U64 k[2] = {0, 0};
   for (int i = 0; i < 2; i++) {
@@ -215,6 +340,22 @@ static void computeKeys(Pos& p) {
   p.k2 = k[1];
 }
 
+// parseFen(fen, p)
+//   Purpose: reads a position in FEN notation.
+//   Inputs:  fen. Only the first four fields are used: piece placement, side to move,
+//            castling rights and en passant square. The halfmove and fullmove fields are
+//            ignored. Missing fields default to White to move, no castling and no en
+//            passant square.
+//   Output:  p, keys included; returns true on success.
+//   Normalizes: castling rights whose king or rook is not on its original square are
+//            dropped, and the en passant square is kept only if a pawn of the side to move
+//            can capture there.
+//   Failure modes: returns false for an unknown piece letter, a piece past the h-file or
+//            below rank 1, or a color without exactly one king. Not detected: a rank that
+//            describes fewer than 8 squares (the rest are left empty) or has extra empty
+//            squares at its end, pawns on the first or last rank, and illegal positions
+//            such as the side not to move being in check. Such input gives meaningless
+//            counts.
 static bool parseFen(const std::string& fen, Pos& p) {
   memset(&p, 0, sizeof p);
   const char* s = fen.c_str();
@@ -264,18 +405,33 @@ static bool parseFen(const std::string& fen, Pos& p) {
 
 // ---------------------------------------------------------------- moves
 
+// A move packed into 32 bits:
+//   bits 0-5   from-square
+//   bits 6-11  to-square
+//   bits 12-14 moving piece type
+//   bits 15-17 promotion piece type, or NO_PIECE
+//   bits 18-19 flag: F_NORMAL; F_DOUBLE, a pawn's double push; F_EP, an en passant
+//              capture; F_CASTLE, castling, encoded as the king's move (makeMove() moves
+//              the rook)
 using Move = uint32_t;
 enum { F_NORMAL, F_DOUBLE, F_EP, F_CASTLE };
 
+// mkMove(from, to, pc, promo, flag): packs the fields above. No validation.
 static inline Move mkMove(int from, int to, int pc, int promo = NO_PIECE, int flag = F_NORMAL) {
   return Move(from | (to << 6) | (pc << 12) | (promo << 15) | (flag << 18));
 }
 
+// A list of moves, filled by legalMoves<Us, true>. 256 slots is enough: no chess position
+// has more than 218 legal moves.
 struct MoveList {
   int n = 0;
   Move m[256];
 };
 
+// Pawn shifts from side Us's point of view, applied to every square of a set at once.
+// up() moves each square one rank forward. upWest() moves it forward and one file toward
+// the a-file, and upEast() forward and toward the h-file. Squares that would wrap around
+// the edge of the board are dropped first.
 template <int Us>
 static inline U64 up(U64 b) { return Us == WHITE ? b << 8 : b >> 8; }
 template <int Us>
@@ -284,6 +440,40 @@ template <int Us>
 static inline U64 upEast(U64 b) { return Us == WHITE ? (b & ~FILE_H) << 9 : (b & ~FILE_H) >> 7; }
 
 // Legal move generation (Gen=true fills ml) or counting (Gen=false returns the count).
+//
+// legalMoves<Us, Gen>(p, ml)
+//   Purpose: generates the legal moves of side Us (Gen = true), or only counts them
+//            (Gen = false). Counting builds no list and makes no moves; it is used for
+//            bulk counting at the last ply, where most of the time goes.
+//   Inputs:  Us, the side to move, which must equal p.stm. p, a legal position with one
+//            king per side and the side not to move not in check. ml, an empty MoveList
+//            (ml->n == 0) when Gen = true; ignored, pass nullptr, when Gen = false.
+//   Returns: the number of legal moves. With Gen = true, ml->m[0..n) holds them.
+//   Method:  legal generation with check and pin masks; no move is tried and undone.
+//     1. King moves. Each destination is tested with the king removed from the occupancy,
+//        so a slider giving check also covers the square behind the king.
+//     2. checkers: the enemy pieces giving check. In double check only the king may move.
+//     3. target: where other pieces may go. Normally any square not holding one of our
+//        pieces. In single check, only the checker's square or a square between it and
+//        the king.
+//     4. pinned: our pieces that are the only piece between our king and an enemy slider
+//        on the same line. They may move only along that line (Line[ksq][s]), so a
+//        pinned knight never moves.
+//     5. Pawns. Unpinned pawns are handled as whole sets: single and double pushes,
+//        captures, and four promotions for each move to the last rank. Pinned pawns are
+//        handled one by one, restricted to the pin line, and only when not in check,
+//        since a pinned pawn can never resolve a check.
+//     6. En passant is checked directly: remove the capturing and the captured pawn, put
+//        the capturing pawn on the en passant square, and test whether our king is then
+//        attacked. This covers the rare horizontal pin, where both pawns leave the king's
+//        rank at once, and captures that do or do not resolve a check.
+//     7. Castling needs the right, the king on its home square and not in check, the rook
+//        on its corner (checked explicitly, unlike Chesspresso), empty squares in
+//        between, and no attack on the squares the king crosses or lands on.
+//   Failure modes: none detected at run time. If Us != p.stm, or the position is illegal
+//            or inconsistent (no king, overlapping bitboards), the result is meaningless.
+//            The generating and counting paths must agree; perftSlow() checks this at
+//            every node of the self-test.
 template <int Us, bool Gen>
 static inline int legalMoves(const Pos& p, MoveList* ml) {
   constexpr int Them = Us ^ 1;
@@ -300,17 +490,17 @@ static inline int legalMoves(const Pos& p, MoveList* ml) {
   const U64 tRQ = (p.bb[ROOK] | p.bb[QUEEN]) & them;
 
   int n = 0;
-  auto push = [&](Move m) {
+  auto push = [&](Move m) {  // append one move (generation only)
     if constexpr (Gen) ml->m[ml->n++] = m;
   };
-  auto emit = [&](int from, U64 to, int pc) {
+  auto emit = [&](int from, U64 to, int pc) {  // moves of one piece to each square of `to`
     if constexpr (Gen) {
       while (to) push(mkMove(from, popLsb(to), pc));
     } else {
       n += popcnt(to);
     }
   };
-  auto attacked = [&](int s, U64 o) {
+  auto attacked = [&](int s, U64 o) {  // is square s attacked by Them, with occupancy o?
     return ((PawnAtt[Us][s] & tP) | (KnightAtt[s] & tN) | (KingAtt[s] & tK) | (bishopAtt(s, o) & tBQ) |
             (rookAtt(s, o) & tRQ)) != 0;
   };
@@ -327,10 +517,12 @@ static inline int legalMoves(const Pos& p, MoveList* ml) {
     }
     emit(ksq, ok, KING);
   }
-  if (checkers & (checkers - 1)) return Gen ? ml->n : n;
+  if (checkers & (checkers - 1)) return Gen ? ml->n : n;  // double check: king moves only
 
   const U64 target = checkers ? (Between[ksq][lsb(checkers)] | checkers) : ~us;
 
+  // Pins: enemy sliders that would attack the king if only enemy pieces stood on the board
+  // ("snipers") pin one of our pieces when exactly one piece lies between, and it is ours.
   U64 pinned = 0;
   for (U64 sn = (rookAtt(ksq, them) & tRQ) | (bishopAtt(ksq, them) & tBQ); sn;) {
     const U64 b = Between[ksq][popLsb(sn)] & occ;
@@ -341,13 +533,13 @@ static inline int legalMoves(const Pos& p, MoveList* ml) {
     const int s = popLsb(b);
     emit(s, KnightAtt[s] & target, KNIGHT);
   }
-  for (U64 b = (p.bb[BISHOP] | p.bb[QUEEN]) & us; b;) {
+  for (U64 b = (p.bb[BISHOP] | p.bb[QUEEN]) & us; b;) {  // diagonal moves of bishops and queens
     const int s = popLsb(b);
     U64 a = bishopAtt(s, occ) & target;
     if (pinned & bit(s)) a &= Line[ksq][s];
     emit(s, a, (p.bb[QUEEN] & bit(s)) ? QUEEN : BISHOP);
   }
-  for (U64 b = (p.bb[ROOK] | p.bb[QUEEN]) & us; b;) {
+  for (U64 b = (p.bb[ROOK] | p.bb[QUEEN]) & us; b;) {  // straight moves of rooks and queens
     const int s = popLsb(b);
     U64 a = rookAtt(s, occ) & target;
     if (pinned & bit(s)) a &= Line[ksq][s];
@@ -363,6 +555,8 @@ static inline int legalMoves(const Pos& p, MoveList* ml) {
     const U64 cw = upWest<Us>(fr) & them & target;
     const U64 ce = upEast<Us>(fr) & them & target;
     if constexpr (Gen) {
+      // gen(to, delta, flag): one pawn move to each square of `to`, from delta squares
+      // behind it; a move to the last rank becomes four promotions.
       auto gen = [&](U64 to, int delta, int flag) {
         while (to) {
           const int t = popLsb(to), f = t - delta;
@@ -419,11 +613,13 @@ static inline int legalMoves(const Pos& p, MoveList* ml) {
     constexpr int KS = Us == WHITE ? 1 : 4, QS = Us == WHITE ? 2 : 8;
     constexpr int E = Us == WHITE ? E1 : E8;
     const U64 ourR = p.bb[ROOK] & us;
+    // Kingside: rook on the h-file corner, f and g empty and not attacked.
     if ((p.castle & KS) && ksq == E && (ourR & bit(E + 3)) && !(occ & (bit(E + 1) | bit(E + 2))) &&
         !attacked(E + 1, occ) && !attacked(E + 2, occ)) {
       if constexpr (Gen) push(mkMove(E, E + 2, KING, NO_PIECE, F_CASTLE));
       else n++;
     }
+    // Queenside: rook on the a-file corner, b, c and d empty, c and d not attacked.
     if ((p.castle & QS) && ksq == E && (ourR & bit(E - 4)) && !(occ & (bit(E - 1) | bit(E - 2) | bit(E - 3))) &&
         !attacked(E - 1, occ) && !attacked(E - 2, occ)) {
       if constexpr (Gen) push(mkMove(E, E - 2, KING, NO_PIECE, F_CASTLE));
@@ -433,6 +629,22 @@ static inline int legalMoves(const Pos& p, MoveList* ml) {
   return Gen ? ml->n : n;
 }
 
+// makeMove<Us>(p, n, m)
+//   Purpose: plays move m and writes the resulting position to n. This is copy-make: p is
+//            left unchanged, so no unmake is needed. Both Zobrist keys are updated
+//            incrementally.
+//   Inputs:  p, the position before the move, with side Us to move; m, a legal move of p
+//            as produced by legalMoves<Us, true>(p).
+//   Output:  n, the position after the move. It must be a different object from p.
+//   Handles: captures (the captured piece type is found by scanning bb[]); promotions;
+//            en passant (the captured pawn stands behind the target square); castling
+//            (the h-file rook goes to the f-file, the a-file rook to the d-file); castling
+//            rights (the AND of CastleMask for both squares, so a capture on a corner also
+//            removes the victim's right); and the en passant square, which is set after a
+//            double push only if an enemy pawn could capture.
+//   Failure modes: not checked. A move that is not legal in p gives an inconsistent
+//            position. A capture on a square that has a color bit but no piece type would
+//            scan past the piece types.
 template <int Us>
 static inline void makeMove(const Pos& p, Pos& n, Move m) {
   constexpr int Them = Us ^ 1;
@@ -441,7 +653,7 @@ static inline void makeMove(const Pos& p, Pos& n, Move m) {
   const U64 fb = bit(from), tb = bit(to);
   n = p;
   U64 k1 = p.k1, k2 = p.k2;
-  if (p.cbb[Them] & tb) {
+  if (p.cbb[Them] & tb) {  // capture: remove the captured piece
     int cap = PAWN;
     while (!(p.bb[cap] & tb)) cap++;
     n.bb[cap] ^= tb;
@@ -449,7 +661,7 @@ static inline void makeMove(const Pos& p, Pos& n, Move m) {
     k1 ^= Z[0][Them][cap][to];
     k2 ^= Z[1][Them][cap][to];
   }
-  const int placed = promo != NO_PIECE ? promo : pc;
+  const int placed = promo != NO_PIECE ? promo : pc;  // the piece that lands on `to`
   n.bb[pc] ^= fb;
   n.bb[placed] ^= tb;
   n.cbb[Us] ^= fb | tb;
@@ -462,7 +674,7 @@ static inline void makeMove(const Pos& p, Pos& n, Move m) {
     k1 ^= Z[0][Them][PAWN][c];
     k2 ^= Z[1][Them][PAWN][c];
   } else if (flag == F_CASTLE) {
-    const int rf = to > from ? to + 1 : to - 2, rt = to > from ? to - 1 : to + 1;
+    const int rf = to > from ? to + 1 : to - 2, rt = to > from ? to - 1 : to + 1;  // rook from, to
     n.bb[ROOK] ^= bit(rf) | bit(rt);
     n.cbb[Us] ^= bit(rf) | bit(rt);
     k1 ^= Z[0][Us][ROOK][rf] ^ Z[0][Us][ROOK][rt];
@@ -492,6 +704,11 @@ static inline void makeMove(const Pos& p, Pos& n, Move m) {
   n.k2 = k2 ^ ZSide[1];
 }
 
+// moveStr(m)
+//   Purpose: the move in long algebraic (UCI) notation: from-square, to-square and a
+//            lower-case promotion letter, e.g. "e2e4" or "e7e8q". Castling is written as
+//            the king's move, e.g. "e1g1". Used for --divide output and error messages.
+//   Failure modes: none.
 static std::string moveStr(Move m) {
   std::string s;
   const int from = m & 63, to = (m >> 6) & 63, promo = (m >> 15) & 7;
@@ -505,6 +722,23 @@ static std::string moveStr(Move m) {
 
 // ---------------------------------------------------------------- transposition table
 
+// TT: maps (position, remaining depth) to perft(depth) of that position. The same position
+// is reached by many move orders, and its count is computed once. All worker threads share
+// the table without locks.
+//
+// Entry (16 bytes): data = count << 8 | depth, so count < 2^56 and depth < 256; and
+// lock = k2 ^ data. A reader accepts an entry only if lock ^ data == k2 and the depth
+// matches. The two words are written separately without synchronization, so a reader can
+// see the lock of one write with the data of another; such a torn entry fails the check
+// except with probability about 2^-64.
+//
+// Buckets: W entries filling one cache line, so a probe touches one line. The bucket is
+// chosen from k1 with a multiply-high, (k1 * nb) >> 64, which works for any bucket count,
+// not just powers of two. A false hit needs a different position in the same bucket with
+// the same k2 and depth: about W * 2^-64 per probe, so roughly 10^-6 expected over the
+// 10^13 probes of the largest run. A single 64-bit key that also chose the bucket would
+// leave only its remaining bits for verification and give hundreds or thousands of false
+// hits at that scale.
 struct TT {
   struct Entry {
     std::atomic<U64> lock, data;  // lock = k2 ^ data; data = count << 8 | depth
@@ -516,8 +750,21 @@ struct TT {
 #endif
   Entry* t = nullptr;
   U64 nb = 0;  // bucket count; any value, since buckets are picked by multiply-high
-  size_t bytes = 0;
+  size_t bytes = 0;  // size of the mapping
 
+  // init(want)
+  //   Purpose: allocates about `want` bytes for the table, rounded down to whole buckets
+  //            and at least one bucket, as zero-filled anonymous memory. A zero entry has
+  //            depth 0 and never matches a probe (probes use depth >= 2), so no clearing
+  //            pass is needed. MAP_NORESERVE lets the mapping exceed the commit limit;
+  //            pages are allocated when first touched.
+  //   Linux: asks for transparent huge pages and prefaults the table with writes (see
+  //            prefault()). Run under `numactl --interleave=all` on multi-socket machines
+  //            so the table is spread over all memory controllers.
+  //   Failure modes: if mmap fails, prints "mmap: <reason>" and exits with status 1. A
+  //            table larger than free RAM is not detected. It pages or is compressed
+  //            (about 10x slower), or on Linux the out-of-memory killer may stop the
+  //            process during prefault.
   void init(size_t want) {
     nb = std::max<U64>(1, want / (W * sizeof(Entry)));
     bytes = nb * W * sizeof(Entry);
@@ -539,6 +786,13 @@ struct TT {
 #endif
     t = static_cast<Entry*>(mem);
   }
+
+  // prefault(p, n)
+  //   Purpose: writes one byte in every 2 MB of [p, p + n), so each region is backed by a
+  //            huge page when the table is created, rather than by the shared zero page.
+  //            One thread per hardware thread, each taking every T-th region.
+  //   Called only on Linux (from init()), before any worker thread starts.
+  //   Failure modes: if a thread cannot be created, std::system_error ends the program.
   static void prefault(char* p, size_t n) {
     const size_t step = size_t(2) << 20;
     const size_t T = std::max(1u, std::thread::hardware_concurrency());
@@ -549,6 +803,12 @@ struct TT {
       });
     for (auto& x : th) x.join();
   }
+
+  // hugePagesMB()
+  //   Returns: on Linux, how many MB of this process's memory are backed by transparent
+  //            huge pages (AnonHugePages in /proc/self/smaps_rollup). main() prints it so
+  //            each log shows whether the table landed on huge pages. Returns -1 where the
+  //            file does not exist (macOS, old kernels).
   static long hugePagesMB() {  // Linux only; -1 elsewhere
     FILE* f = fopen("/proc/self/smaps_rollup", "r");
     if (!f) return -1;
@@ -562,8 +822,21 @@ struct TT {
   ~TT() {
     if (t) munmap(t, bytes);
   }
+
+  // bucket(k1): the first entry of k1's bucket. The high 64 bits of the 128-bit product
+  // k1 * nb map k1 uniformly onto 0..nb-1.
   Entry* bucket(U64 k1) const { return &t[U64((U128(k1) * nb) >> 64) * W]; }
+
+  // prefetch(k1): asks the CPU to start loading k1's bucket. perft() calls it for all
+  // children before recursing into the first, so memory latency overlaps with work.
   void prefetch(U64 k1) const { __builtin_prefetch(bucket(k1)); }
+
+  // probe(k1, k2, depth, out)
+  //   Purpose: looks up perft(depth) of the position with keys (k1, k2).
+  //   Returns: true on a hit, with the stored count in `out`; false otherwise.
+  //   Thread-safe: relaxed atomic loads; the lock check rejects torn entries.
+  //   Failure modes: a miss is always safe. A false hit, another position in the bucket
+  //            with the same k2 and depth, returns a wrong count; see the estimate above.
   bool probe(U64 k1, U64 k2, int depth, U64& out) const {
     const Entry* b = bucket(k1);
     for (int i = 0; i < W; i++) {
@@ -576,6 +849,17 @@ struct TT {
     }
     return false;
   }
+
+  // store(k1, k2, depth, count)
+  //   Purpose: records count = perft(depth) of the position with keys (k1, k2).
+  //   Does nothing if the count needs more than 56 bits (only near the root of very deep
+  //   runs, where results are few and cheap to recompute) or if the position is already
+  //   stored. Otherwise replaces the bucket's entry with the smallest (depth, count),
+  //   shallowest first and then smallest subtree, so that expensive deep results survive.
+  //   Empty entries have depth 0 and go first.
+  //   Thread-safe in the sense that matters: two threads storing into one bucket may
+  //   overwrite each other's entries, which only loses cached work, and a reader racing
+  //   with the two separate stores sees a torn entry, which the lock check rejects.
   void store(U64 k1, U64 k2, int depth, U64 count) {
     if (count >> 56) return;
     const U64 nd = (count << 8) | U64(depth);
@@ -599,6 +883,21 @@ struct TT {
 
 // ---------------------------------------------------------------- perft
 
+// perft<Us>(p, depth, tt, ttMin)
+//   Purpose: counts the move sequences of exactly `depth` plies from p.
+//   Inputs:  p, with p.stm == Us; depth >= 1 (perftAny() handles depth 0); tt, the shared
+//            table or nullptr; ttMin, the smallest depth that is looked up and stored.
+//   Returns: perft(depth) of p. Subtree counts here are far below 2^64; totals are summed
+//            in 128 bits by the caller.
+//   How:     depth 1 is bulk-counted (legal moves counted, not made). Depth 2 makes each
+//            move and bulk-counts the replies. Deeper nodes make all moves first,
+//            prefetching each child's table bucket, then recurse. Results with
+//            depth >= ttMin are stored in the table.
+//   Stack:   one level per ply, each with up to 256 * 88 bytes of children, so the worker
+//            threads get 64 MB stacks (runPerft()).
+//   Failure modes: a false table hit (see TT) gives a wrong count, which is why every
+//            term is computed twice with different keys. Not checked: U64 overflow, which
+//            would need a subtree count above 1.8e19.
 template <int Us>
 static U64 perft(const Pos& p, int depth, TT* tt, int ttMin) {
   constexpr int Them = Us ^ 1;
@@ -628,11 +927,16 @@ static U64 perft(const Pos& p, int depth, TT* tt, int ttMin) {
   return r;
 }
 
+// perftAny(p, depth, tt, ttMin): perft() for whichever side is to move in p; perft(0) = 1.
 static U64 perftAny(const Pos& p, int depth, TT* tt, int ttMin) {
   if (depth == 0) return 1;
   return p.stm == WHITE ? perft<WHITE>(p, depth, tt, ttMin) : perft<BLACK>(p, depth, tt, ttMin);
 }
 
+// kingAttacked(p, c)
+//   Returns: true if the king of color c is attacked in p. perftSlow() uses it to check
+//            that no generated move leaves the mover's own king in check.
+//   Requires exactly one king of color c. Failure modes: none.
 static bool kingAttacked(const Pos& p, int c) {
   const int k = lsb(p.bb[KING] & p.cbb[c]);
   const U64 occ = p.cbb[0] | p.cbb[1], them = p.cbb[c ^ 1];
@@ -644,6 +948,16 @@ static bool kingAttacked(const Pos& p, int c) {
 // Reference perft: makes every move, no bulk counting, no table. Cross-checks the
 // generator against the counter, incremental keys against recomputed ones, and that
 // no generated move leaves the mover's king attacked.
+//
+// perftSlow<Us>(p, depth)
+//   Inputs:  p, with p.stm == Us; depth >= 0.
+//   Returns: perft(depth) of p, counted one leaf at a time.
+//   Checks at every node: (1) legalMoves() generates exactly as many moves as it counts;
+//            (2) the keys makeMove() updates incrementally equal keys computed from
+//            scratch; (3) no generated move leaves the mover's king attacked.
+//   Failure modes: a failed check prints "FATAL: ..." and exits with status 2. It is
+//            slow, since every node is made and checked, so the self-test uses it only up
+//            to 5*10^6 nodes per case.
 template <int Us>
 static U64 perftSlow(const Pos& p, int depth) {
   if (depth == 0) return 1;
@@ -672,15 +986,19 @@ static U64 perftSlow(const Pos& p, int depth) {
   return r;
 }
 
+// perftSlowAny(p, depth): perftSlow() for whichever side is to move in p.
 static U64 perftSlowAny(const Pos& p, int depth) {
   return p.stm == WHITE ? perftSlow<WHITE>(p, depth) : perftSlow<BLACK>(p, depth);
 }
 
 // ---------------------------------------------------------------- split-ply frontier
 
+// PosHash: hash for the frontier's unordered_map; k1 is already a well-mixed 64-bit key.
 struct PosHash {
   size_t operator()(const Pos& p) const { return size_t(p.k1); }
 };
+// PosEq: exact equality of board, side to move, en passant square and castling rights.
+// The keys are not compared, so a hash collision can never merge two different positions.
 struct PosEq {
   bool operator()(const Pos& a, const Pos& b) const {
     return !memcmp(a.bb, b.bb, sizeof a.bb) && a.cbb[0] == b.cbb[0] && a.cbb[1] == b.cbb[1] && a.stm == b.stm &&
@@ -688,12 +1006,28 @@ struct PosEq {
   }
 };
 
+// Frontier: the unique positions at the split ply, in the order first reached (pos), and
+// the number of move sequences that reach each one (mult). index maps a position to its
+// slot while enumerating and is cleared afterwards to free memory. Task i is pos[i]. The
+// order depends only on the start position and the split ply, not on the seed, the
+// machine or the compiler, so every process of a distributed run numbers the tasks the
+// same way.
 struct Frontier {
   std::vector<Pos> pos;
   std::vector<U64> mult;
   std::unordered_map<Pos, uint32_t, PosHash, PosEq> index;
 };
 
+// enumerate<Us>(p, ply, F)
+//   Purpose: walks every move sequence of `ply` plies from p, depth first in move
+//            generation order, and adds each final position to F. A new position is
+//            appended with multiplicity 1; a repeat increments its multiplicity.
+//   Inputs:  p with p.stm == Us; ply >= 0; F, the frontier being built.
+//   Memory:  roughly 250 bytes per unique position (vector entries plus a map node).
+//            A285874's ply 6 has 8.1 million unique positions, about 2 GB.
+//   Failure modes: std::bad_alloc ends the program if the frontier does not fit in
+//            memory. Not checked: more than 2^32 unique positions would overflow the
+//            uint32_t index, far beyond what fits in memory anyway.
 template <int Us>
 static void enumerate(const Pos& p, int ply, Frontier& F) {
   if (ply == 0) {
@@ -717,6 +1051,7 @@ static void enumerate(const Pos& p, int ply, Frontier& F) {
 
 // ---------------------------------------------------------------- parallel driver
 
+// u128str(v): v in decimal. printf has no format for unsigned __int128.
 static std::string u128str(U128 v) {
   if (v == 0) return "0";
   std::string s;
@@ -728,11 +1063,22 @@ static std::string u128str(U128 v) {
   return s;
 }
 
+// now(): a monotonic clock in seconds, for elapsed times and ETAs.
 static double now() {
   using namespace std::chrono;
   return duration<double>(steady_clock::now().time_since_epoch()).count();
 }
 
+// Job: the state shared by the worker threads of one runPerft() call.
+//   pos:       the task positions (the frontier).
+//   depth:     plies to count from each task position.
+//   tt, ttMin: as for perft().
+//   result[i]: perft(depth) of task i, valid once done[i] is set.
+//   done[i]:   set with release ordering after result[i] is written; the checkpoint
+//              writer reads it with acquire ordering.
+//   next:      the position in `order` of the next task to claim.
+//   completed: tasks of `order` finished so far, including those resumed from a checkpoint.
+//   order:     the task indices this process computes, in this order.
 struct Job {
   const std::vector<Pos>* pos = nullptr;
   int depth = 0, ttMin = 2;
@@ -743,6 +1089,13 @@ struct Job {
   std::vector<size_t> order;  // the task indices this process computes, in this order
 };
 
+// workerMain(arg)
+//   Purpose: body of each worker thread; arg is the Job. Claims tasks in `order` with an
+//            atomic counter, so each task goes to exactly one thread. Skips tasks resumed
+//            from a checkpoint, computes the others, records each result and marks it
+//            done. Returns when the list is exhausted.
+//   Failure modes: none reported. A crash ends the whole process, and the checkpoint keeps
+//            what was finished.
 static void* workerMain(void* arg) {
   Job* j = static_cast<Job*>(arg);
   for (;;) {
@@ -757,6 +1110,15 @@ static void* workerMain(void* arg) {
   return nullptr;
 }
 
+// RunCfg: options of one runPerft() or mergeRuns() call.
+//   split:       the split ply; -1 chooses automatically (see effectiveSplit()).
+//   threads:     worker threads; 0 means one per hardware thread.
+//   ttMin:       smallest depth stored in the table (--ttmin).
+//   reportEvery: seconds between progress lines and checkpoint flushes (--report).
+//   quiet:       no progress output (self-test, --divide).
+//   ckpt:        checkpoint file, or empty for none.
+//   fen, seed:   recorded in the checkpoint header, so a checkpoint only matches its run.
+//   ranges, reverse: see below.
 struct RunCfg {
   int split = -1, threads = 0, ttMin = 2;
   double reportEvery = 10;
@@ -769,16 +1131,30 @@ struct RunCfg {
   bool reverse = false;
 };
 
+// effectiveSplit(cfg, depth)
+//   Returns: the split ply actually used: cfg.split if set, otherwise depth - 6 clamped to
+//            0..6; never more than depth - 1, so each task has at least one ply to count.
+//            Split 0 means a single task, the root itself.
 static int effectiveSplit(const RunCfg& cfg, int depth) {
   const int split = cfg.split >= 0 ? cfg.split : std::clamp(depth - 6, 0, 6);
   return std::min(split, depth - 1);
 }
 
+// ckptHeader(cfg, depth, split)
+//   Returns: the first line of a checkpoint file. It records everything that determines
+//            the task list and the keys (FEN, depth, split ply, seed), so a checkpoint can
+//            only be resumed or merged into the run that wrote it. The table size, ttMin
+//            and thread count do not change results and are not recorded.
 static std::string ckptHeader(const RunCfg& cfg, int depth, int split) {
   return "# fen=" + cfg.fen + " depth=" + std::to_string(depth) + " split=" + std::to_string(split) +
          " seed=" + std::to_string(cfg.seed);
 }
 
+// buildFrontier(root, split, F)
+//   Purpose: fills F with the unique positions `split` plies after root and their
+//            multiplicities, then frees the lookup map. Deterministic: every machine gets
+//            the same task list for the same root and split ply.
+//   Failure modes: as for enumerate() (out of memory).
 static void buildFrontier(const Pos& root, int split, Frontier& F) {
   if (root.stm == WHITE) enumerate<WHITE>(root, split, F);
   else enumerate<BLACK>(root, split, F);
@@ -789,6 +1165,18 @@ static void buildFrontier(const Pos& root, int split, Frontier& F) {
 // newline (a write cut short by a crash) is ignored rather than parsed as a shorter number;
 // *good is set to the byte offset just past the last complete line. Returns false on a
 // malformed line or when onEntry rejects an entry.
+//
+// readCkptEntries(in, good, onEntry)
+//   Inputs:  in, a checkpoint file positioned just after its header line; onEntry, called
+//            as onEntry(index, key1, count) for each line, returning false to reject it.
+//   Output:  *good, the byte offset just past the last complete line read, where
+//            appending can safely resume.
+//   Returns: true if every complete line parsed and was accepted.
+//   Failure modes: a malformed line (bad number, trailing text, empty line) is reported
+//            on stderr and returns false. A line longer than 255 bytes is read in pieces,
+//            and its first piece has no newline, so it is handled like an incomplete final
+//            line: reading stops there and later lines are ignored. Tasks are then
+//            recomputed, never miscounted. Not handled: a NUL byte at the start of a line.
 template <class F>
 static bool readCkptEntries(FILE* in, long* good, F&& onEntry) {
   char line[256];
@@ -814,6 +1202,32 @@ static bool readCkptEntries(FILE* in, long* good, F&& onEntry) {
 
 // Returns perft(depth), or with cfg.ranges set, the partial sum over those tasks (and
 // sets *partial).
+//
+// runPerft(root, depth, tt, cfg, partial)
+//   Inputs:  root and depth: the start position and number of plies (depth 0 returns 1).
+//            tt: the shared table or nullptr. cfg: see RunCfg. partial: if not null, set
+//            to true when this process computes only some of the tasks.
+//   Returns: the sum over this process's tasks of mult[i] * perft(depth - split), in 128
+//            bits. That is perft(depth) itself unless cfg.ranges selects a subset.
+//   Steps:   1. Build the frontier at the split ply.
+//            2. List this process's tasks: all of them, or cfg.ranges in the order given.
+//               Duplicates and indices past the end are dropped, and --reverse reverses
+//               the list.
+//            3. With a checkpoint: check its header, read back finished tasks (each key
+//               re-verified against its task), cut off a partial last line, and append
+//               from there. Without one, create it with its header.
+//            4. Start the workers with 64 MB stacks. Every cfg.reportEvery seconds, append
+//               newly finished tasks to the checkpoint (fsync'd) and print progress with an
+//               ETA.
+//            5. Join the workers, flush the checkpoint and sum.
+//   Checkpoint format: the header line (ckptHeader()), then one line per finished task:
+//            "index key1-in-hex count".
+//   Failure modes: exits with status 1 if the checkpoint cannot be read, created or
+//            appended to, if its header does not match this run, on a malformed or
+//            mismatching entry, on a failed truncate, or if a worker thread cannot be
+//            created. An existing checkpoint is never overwritten: a new file is created
+//            only when none exists. The ETA assumes every task costs the same. They do not
+//            (see README), so early ETAs can be far off.
 static U128 runPerft(const Pos& root, int depth, TT* tt, const RunCfg& cfg, bool* partial = nullptr) {
   if (depth == 0) return 1;
   const int split = effectiveSplit(cfg, depth);
@@ -836,7 +1250,7 @@ static U128 runPerft(const Pos& root, int depth, TT* tt, const RunCfg& cfg, bool
   job.result.assign(N, 0);
   job.done.reset(new std::atomic<uint8_t>[N]);
   for (size_t i = 0; i < N; i++) job.done[i].store(0);
-  {
+  {  // this process's task list, in order, without duplicates
     std::vector<uint8_t> listed(N, 0);
     auto add = [&](size_t a, size_t b) {
       for (size_t i = a; i < std::min(b, N); i++)
@@ -855,7 +1269,7 @@ static U128 runPerft(const Pos& root, int depth, TT* tt, const RunCfg& cfg, bool
     printf("computing %zu of %zu tasks%s\n", want, N, cfg.reverse ? ", in reverse order" : "");
 
   // Resume from checkpoint: lines "index key1 count", key1 re-verified against the task.
-  std::vector<uint8_t> written(N, 0);
+  std::vector<uint8_t> written(N, 0);  // tasks already present in the checkpoint file
   FILE* ck = nullptr;
   const std::string header = ckptHeader(cfg, depth, split);
   if (!cfg.ckpt.empty()) {
@@ -885,13 +1299,19 @@ static U128 runPerft(const Pos& root, int depth, TT* tt, const RunCfg& cfg, bool
         exit(1);
       }
       ck = fopen(cfg.ckpt.c_str(), "a");
-    } else {
+    } else if (errno == ENOENT) {  // no checkpoint yet: start one
       ck = fopen(cfg.ckpt.c_str(), "w");
-      fprintf(ck, "%s\n", header.c_str());
-      fflush(ck);
+      if (ck) {
+        fprintf(ck, "%s\n", header.c_str());
+        fflush(ck);
+      }
+    }
+    if (!ck) {  // unreadable, or cannot be created or appended to
+      perror(cfg.ckpt.c_str());
+      exit(1);
     }
     job.completed = 0;
-  for (size_t i : job.order) job.completed += job.done[i].load();
+    for (size_t i : job.order) job.completed += job.done[i].load();
     if (resumed && !cfg.quiet)
       printf("resumed %zu entries (%zu of this process's %zu tasks) from %s\n", resumed, job.completed.load(), want,
              cfg.ckpt.c_str());
@@ -902,10 +1322,16 @@ static U128 runPerft(const Pos& root, int depth, TT* tt, const RunCfg& cfg, bool
   pthread_attr_t attr;
   pthread_attr_init(&attr);
   pthread_attr_setstacksize(&attr, 64 << 20);
-  for (int i = 0; i < T; i++) pthread_create(&th[i], &attr, workerMain, &job);
+  for (int i = 0; i < T; i++)
+    if (const int rc = pthread_create(&th[i], &attr, workerMain, &job)) {
+      fprintf(stderr, "cannot create worker thread %d: %s\n", i + 1, strerror(rc));
+      exit(1);
+    }
 
   const double t1 = now();
   double lastReport = t1;
+  // flushCkpt(): appends every task finished since the last flush, then flushes and fsyncs
+  // the file so a crash loses at most one report interval of work.
   auto flushCkpt = [&] {
     if (!ck) return;
     for (size_t i = 0; i < N; i++)
@@ -943,6 +1369,17 @@ static U128 runPerft(const Pos& root, int depth, TT* tt, const RunCfg& cfg, bool
 // for the same run. Every entry's key is re-verified against the task list, a task
 // computed by more than one process must give the same count, and every task must be
 // present before the total is printed.
+//
+// mergeRuns(root, depth, cfg, files)
+//   Inputs:  root, depth, cfg.split, cfg.fen and cfg.seed identify the run and must match
+//            the checkpoints' header. files: the checkpoint files, in any order.
+//   Output:  prints each file's entry count, then "merged ...; N computed twice, all
+//            agreeing" and "perft(depth) = total".
+//   Returns: 0 on success. 1 if a file is missing or belongs to another run, an entry
+//            does not match its task, two files disagree on a task ("CONFLICT ..."), or
+//            any task is missing ("incomplete: ...").
+//   Reads checkpoints only: no table is allocated and nothing is computed, so it runs
+//   in seconds on any machine.
 static int mergeRuns(const Pos& root, int depth, const RunCfg& cfg, const std::vector<std::string>& files) {
   const int split = effectiveSplit(cfg, depth);
   Frontier F;
@@ -1001,6 +1438,7 @@ static int mergeRuns(const Pos& root, int depth, const RunCfg& cfg, const std::v
 
 // ---------------------------------------------------------------- self-test
 
+// A test position: a name, a FEN, and the known counts expect[d] = perft(d), d = 0, 1, ...
 struct Case {
   const char* name;
   const char* fen;
@@ -1009,25 +1447,39 @@ struct Case {
 
 static const char* const FEN_START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 
+// The seven start positions that --variant selects (by the first word of the name), with
+// every term published in OEIS as of Oct 2026. A285877 a(6) and a(7) are the corrected
+// values; until Oct 06 2026 OEIS had 8509434855 and 390020597683, produced by a castling
+// bug in Chesspresso. The self-test checks only terms up to --max (default 3*10^11), so
+// the large recent terms run only when asked for.
 static const std::vector<Case> kVariants = {
     {"std (A048987)", FEN_START,
      {1, 20, 400, 8902, 197281, 4865609, 119060324, 3195901860ULL, 84998978956ULL, 2439530234167ULL,
       69352859712417ULL, 2097651003696806ULL, 62854969236701747ULL, 1981066775000396239ULL}},
     {"noqueens (A285873)", "rnb1kbnr/pppppppp/8/8/8/8/PPPPPPPP/RNB1KBNR w KQkq - 0 1",
-     {1, 21, 441, 9872, 220447, 5247292, 124278971, 3113440755ULL, 77520962327ULL, 2024021927610ULL}},
+     {1, 21, 441, 9872, 220447, 5247292, 124278971, 3113440755ULL, 77520962327ULL, 2024021927610ULL,
+      52504446988449ULL, 1417924743230683ULL, 38045182847789814ULL}},
     {"norooks (A285874)", "1nbqkbn1/pppppppp/8/8/8/8/PPPPPPPP/1NBQKBN1 w - - 0 1",
-     {1, 20, 400, 8702, 188473, 4505624, 106770421, 2770746488ULL, 71151220765ULL, 1969755500063ULL}},
+     {1, 20, 400, 8702, 188473, 4505624, 106770421, 2770746488ULL, 71151220765ULL, 1969755500063ULL,
+      53938077183794ULL, 1568917594686774ULL, 45144112430506979ULL, 1363086189786054605ULL}},
     {"noknights (A285875)", "r1bqkb1r/pppppppp/8/8/8/8/PPPPPPPP/R1BQKB1R w KQkq - 0 1",
-     {1, 18, 324, 6572, 132640, 3030492, 68633066, 1733220521ULL, 43321058602ULL, 1182486223832ULL}},
+     {1, 18, 324, 6572, 132640, 3030492, 68633066, 1733220521ULL, 43321058602ULL, 1182486223832ULL,
+      31936882857782ULL, 924460957058722ULL, 26485630391196432ULL}},
     {"nobishops (A285876)", "rn1qk1nr/pppppppp/8/8/8/8/PPPPPPPP/RN1QK1NR w KQkq - 0 1",
-     {1, 22, 484, 11248, 260904, 6434922, 158069690, 4126252938ULL, 107097735673ULL, 2940365284820ULL}},
+     {1, 22, 484, 11248, 260904, 6434922, 158069690, 4126252938ULL, 107097735673ULL, 2940365284820ULL,
+      80165663096785ULL, 2297455042438951ULL, 65331730056646121ULL}},
     {"nopawns (A285877)", "rnbqkbnr/8/8/8/8/8/8/RNBQKBNR w KQkq - 0 1",
-     {1, 50, 2125, 96062, 4200525, 191462298, 8509434855ULL, 390020597683ULL}},
+     {1, 50, 2125, 96062, 4200525, 191462298, 8509434052ULL, 390020558283ULL, 17528222547068ULL,
+      806635564568344ULL, 36538968387272899ULL}},
     {"pawnsking (A285878)", "4k3/pppppppp/8/8/8/8/PPPPPPPP/4K3 w - - 0 1",
      {1, 18, 324, 5658, 98766, 1683597, 28677387, 479763588ULL, 8014917042ULL, 132060434889ULL,
-      2170519816231ULL}},
+      2170519816231ULL, 35270612954472ULL, 570918858679054ULL, 9146467706177090ULL}},
 };
 
+// Standard perft test positions from the Chess Programming Wiki ("Perft Results"):
+// position 2 ("kiwipete"), 3, 4, 4 mirrored, 5 and 6. Between them they exercise castling
+// through and out of attack, en passant (including the horizontal pin in position 3),
+// promotions, and check evasions far more than any start position does.
 static const std::vector<Case> kSuite = {
     {"kiwipete", "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
      {1, 48, 2039, 97862, 4085603, 193690690, 8031647685ULL}},
@@ -1042,13 +1494,24 @@ static const std::vector<Case> kSuite = {
      {1, 46, 2079, 89890, 3894594, 164075551, 6923051137ULL, 287188994746ULL}},
 };
 
+// selfTest(tt, threads, maxNodes)
+//   Purpose: checks the program against known counts. For each case of kSuite, then
+//            kVariants, and each depth whose expected count is at most maxNodes, it runs
+//            up to three independent checks: perftSlow() if at most 5*10^6 nodes,
+//            runPerft() without the table if at most 2*10^9, and runPerft() with the
+//            table (always). The three share the move generator but not the counting
+//            method or the table.
+//   Inputs:  tt, the table (or nullptr with --notable); threads; maxNodes (--max).
+//   Output:  one line per check, "ok" or "FAIL" with the expected value, then a summary.
+//   Returns: 0 if every check passed, 1 if any failed or a FEN did not parse. perftSlow()
+//            exits with status 2 on an internal inconsistency.
 static int selfTest(TT* tt, int threads, U64 maxNodes) {
   printf("build: %s\n", BUILD_ID);
   int fails = 0;
   RunCfg cfg;
   cfg.threads = threads;
   cfg.quiet = true;
-  auto check = [&](const char* what, const char* name, int d, U128 got, U64 want) {
+  auto check = [&](const char* what, const char* name, int d, U128 got, U64 want) {  // print one result
     const bool ok = got == U128(want);
     if (!ok) fails++;
     printf("  %-5s %-20s d=%-2d %s %22s%s\n", ok ? "ok" : "FAIL", name, d, what, u128str(got).c_str(),
@@ -1080,6 +1543,7 @@ static int selfTest(TT* tt, int threads, U64 maxNodes) {
 
 // ---------------------------------------------------------------- main
 
+// usage(): prints the command-line summary to stdout.
 static void usage() {
   printf(
       "usage: perft [--variant NAME | --fen FEN] --depth N [--to M] [options]\n"
@@ -1092,6 +1556,34 @@ static void usage() {
       "                  --merge CKPT1,CKPT2,... (combine checkpoints of one run)\n");
 }
 
+// main(argc, argv)
+//   Purpose: parses the command line, builds the tables, the Zobrist keys and the hash
+//            table, then runs one of four modes:
+//              --test          the self-test (selfTest())
+//              --merge FILES   combine the checkpoints of a distributed run (mergeRuns());
+//                              no hash table is allocated
+//              --divide        perft(depth - 1) after each legal first move, then the total
+//              otherwise       perft(depth), or each depth from --depth to --to
+//   Options:   --variant NAME or --fen FEN: the start position (default: standard chess).
+//              --depth N, --to M. --hash MB: table size (default 1024). --notable: no
+//              table. --threads T (default: all hardware threads). --split K (default:
+//              depth - 6, clamped to 0..6). --ttmin D (default 2). --seed S (default 1).
+//              --ckpt FILE (with --to, one file per depth, FILE.dN). --report SECONDS
+//              between progress lines and checkpoint flushes (default 10). --range A:B,
+//              --tasks FILE, --reverse: this process's share of a distributed run; a task
+//              file has one "first last+1" range per line, and blank lines are ignored.
+//              --max NODES: largest count the self-test checks (default 3*10^11).
+//   Output:   a header (build, FEN, threads, table size, seed, ttmin; on Linux, the huge
+//              page count), progress lines, then "perft(N) = X (seconds, leaves/s)" or,
+//              for a partial run, "partial sum X over this process's tasks".
+//   Exit status: 0 on success. 1 for bad usage, an unknown variant, a bad FEN, a task
+//              file that is unreadable, empty or has a malformed line (reported with its
+//              line number), a failed merge, a checkpoint or thread error, or a self-test
+//              failure. 2 if perftSlow() finds an internal inconsistency.
+//   Failure modes: numeric options are parsed with std::stoi, stoull and stod, which throw
+//              on non-numbers and so end the program with an uncaught exception. --divide
+//              ignores --ckpt. An oversized --hash is not checked against free memory (see
+//              TT::init()).
 int main(int argc, char** argv) {
   initTables();
   std::string fen = FEN_START;
@@ -1106,7 +1598,7 @@ int main(int argc, char** argv) {
   std::vector<std::string> mergeFiles;
   for (int i = 1; i < argc; i++) {
     const std::string a = argv[i];
-    auto val = [&]() -> std::string {
+    auto val = [&]() -> std::string {  // the option's argument; usage and exit if missing
       if (i + 1 >= argc) {
         usage();
         exit(1);
@@ -1138,23 +1630,36 @@ int main(int argc, char** argv) {
     else if (a == "--report") report = std::stod(val());
     else if (a == "--notable") noTable = true;
     else if (a == "--reverse") reverse = true;
-    else if (a == "--range") {
+    else if (a == "--range") {  // "A:B" = tasks A..B-1; "A" or "A:" = from A to the end
       const std::string r = val();
       const size_t c = r.find(':');
       size_t hi = SIZE_MAX;
       if (c != std::string::npos && c + 1 < r.size()) hi = std::stoull(r.substr(c + 1));
       ranges.emplace_back(std::stoull(r.substr(0, c)), hi);
-    } else if (a == "--tasks") {
+    } else if (a == "--tasks") {  // one "first last+1" range per line; blank lines are skipped
       const std::string f = val();
       FILE* in = fopen(f.c_str(), "r");
       if (!in) {
         perror(f.c_str());
         return 1;
       }
-      size_t lo, hi;
-      while (fscanf(in, "%zu %zu", &lo, &hi) == 2) ranges.emplace_back(lo, hi);
+      const size_t before = ranges.size();
+      char line[256];
+      for (int ln = 1; fgets(line, sizeof line, in); ln++) {
+        size_t lo, hi;
+        char extra;
+        const int got = sscanf(line, "%zu %zu %c", &lo, &hi, &extra);
+        if (got == EOF) continue;  // blank line
+        if (got != 2 || lo >= hi) {
+          line[strcspn(line, "\n")] = 0;
+          fprintf(stderr, "%s:%d: expected a range 'first last+1', got '%s'\n", f.c_str(), ln, line);
+          fclose(in);
+          return 1;
+        }
+        ranges.emplace_back(lo, hi);
+      }
       fclose(in);
-      if (ranges.empty()) {
+      if (ranges.size() == before) {
         fprintf(stderr, "%s: no ranges\n", f.c_str());
         return 1;
       }
@@ -1204,7 +1709,7 @@ int main(int argc, char** argv) {
   cfg.ranges = ranges;
   cfg.reverse = reverse;
   if (!mergeFiles.empty()) return mergeRuns(root, depth, cfg, mergeFiles);
-  if (divide) {
+  if (divide) {  // one runPerft per first move; no checkpoint
     MoveList ml;
     if (root.stm == WHITE) legalMoves<WHITE, true>(root, &ml);
     else legalMoves<BLACK, true>(root, &ml);
@@ -1222,7 +1727,7 @@ int main(int argc, char** argv) {
     printf("total: %s\n", u128str(total).c_str());
     return 0;
   }
-  for (int d = depth; d <= std::max(depth, depthTo); d++) {
+  for (int d = depth; d <= std::max(depth, depthTo); d++) {  // the table carries over between depths
     RunCfg c = cfg;
     if (!ckpt.empty()) c.ckpt = depthTo > depth ? ckpt + ".d" + std::to_string(d) : ckpt;
     const double t0 = now();

@@ -12,7 +12,8 @@
  *
  * Loading overlaps sorting: three sort buffers rotate between a loader thread
  * (reads the next unit - partition or sub-pass - straight from disk into a
- * free buffer) and the main thread (radix sorts the loaded buffer into a
+ * free buffer, with -j parallel pread streams over disjoint ranges so a wide
+ * ZFS pool is not held to one stream's bandwidth) and the main thread (radix sorts the loaded buffer into a
  * second one and emits the groups).  With the disk and the sort each taking
  * about half of the old per-partition time this roughly doubles pass 2.
  *
@@ -20,6 +21,7 @@
  */
 #include "pimatch.h"            /* records, manifest, digit helpers */
 #include <pthread.h>            /* parallel radix sort */
+#include <stdatomic.h>          /* bucket claiming in the sort */
 
 #define MAX_THREADS 128
 
@@ -27,8 +29,9 @@ static struct {
     const char *dir, *out;
     uint64_t ram;               /* budget for the three sort buffers together */
     int threads, resume, delete_done;
+    int load_threads;           /* parallel pread streams per partition load */
     double progress_secs;
-} opt = { NULL, NULL, 0, 0, 0, 0, 10.0 };
+} opt = { NULL, NULL, 0, 0, 0, 0, 8, 10.0 };
 
 static void usage(const char *argv0)
 {
@@ -45,6 +48,8 @@ static void usage(const char *argv0)
 "              partition), larger ones are done in sub-passes (re-reading the file)\n"
 "  -o FILE     candidate output file [DIR/candidates.txt]\n"
 "  -t N        sort threads [min(8, CPUs)]\n"
+"  -j N        parallel read streams per partition load [8]; a single stream\n"
+"              from a wide ZFS pool tops out well below the pool's bandwidth\n"
 "  -R          resume: skip partitions that already have a .done marker\n"
 "  -I SECS     progress interval [10]\n"
 "  -V          print version and exit\n"
@@ -57,10 +62,11 @@ static void parse_args(int argc, char **argv)
     int c;
     long ncpu = sysconf(_SC_NPROCESSORS_ONLN);
     opt.threads = ncpu >= 8 ? 8 : (int)(ncpu > 0 ? ncpu : 1);
-    while ((c = getopt(argc, argv, "d:m:o:t:RDI:Vh")) != -1) {
+    while ((c = getopt(argc, argv, "d:m:o:t:j:RDI:Vh")) != -1) {
         switch (c) {
         case 'd': opt.dir = primary_dir(optarg); break;
         case 'D': opt.delete_done = 1; break;
+        case 'j': opt.load_threads = atoi(optarg); if (opt.load_threads < 1 || opt.load_threads > 64) die("-j must be 1..64"); break;
         case 'm': if (parse_mem_size(optarg, &opt.ram) || opt.ram < (64u << 20)) die("bad -m"); break;
         case 'o': opt.out = optarg; break;
         case 't': opt.threads = atoi(optarg); if (opt.threads < 1 || opt.threads > MAX_THREADS) die("-t must be 1..%d", MAX_THREADS); break;
@@ -107,12 +113,12 @@ static void *radix_scatter(void *a)
 }
 
 /*
- * radix_sort - sort n records by key using 4 passes of 16 bits, parallel
- * histogram + scatter across nt threads.  Passes whose digit is constant
- * (e.g. the top bits of a 19-digit key) are skipped.  Returns the buffer
- * holding the sorted data (a or b).
+ * radix_sort_lsd - the plain 4-pass LSD sort (16-bit digits, parallel
+ * histogram + scatter).  Every pass streams the whole array through memory
+ * and scatters into 65536 destinations, so it is bound by DRAM traffic; it
+ * is kept as the fallback for badly skewed keys (see radix_sort).
  */
-static mrec *radix_sort(mrec *a, mrec *b, size_t n, int nt, rjob *jobs, pthread_t *th)
+static mrec *radix_sort_lsd(mrec *a, mrec *b, size_t n, int nt, rjob *jobs, pthread_t *th)
 {
     mrec *src = a, *dst = b;
     for (int shift = 0; shift < 64; shift += 16) {
@@ -122,7 +128,6 @@ static mrec *radix_sort(mrec *a, mrec *b, size_t n, int nt, rjob *jobs, pthread_
             pthread_create(&th[t], NULL, radix_hist, &jobs[t]);
         }
         for (int t = 0; t < nt; t++) pthread_join(th[t], NULL);
-        /* skip a pass if every record has the same digit */
         int nonzero = 0;
         for (unsigned d = 0; d < 65536 && nonzero < 2; d++) {
             uint64_t tot = 0;
@@ -140,45 +145,209 @@ static mrec *radix_sort(mrec *a, mrec *b, size_t n, int nt, rjob *jobs, pthread_
     return src;
 }
 
+/*
+ * sort_bucket - sort m records that already agree on their key bytes
+ * [nbytes, 8) by the low nbytes bytes: LSD passes of 8 bits with all the
+ * histograms gathered in one read, constant digits skipped.  The bucket is
+ * small enough to live in cache, so these passes cost almost nothing
+ * compared with the DRAM-bound passes of the plain LSD sort.  The result is
+ * left in rec (copied back from tmp after an odd number of passes).
+ */
+static void sort_bucket(mrec *rec, mrec *tmp, size_t m, int nbytes)
+{
+    if (m < 2) return;
+    uint32_t h[8][256];
+    memset(h, 0, sizeof(uint32_t) * 256 * (size_t)nbytes);
+    for (size_t i = 0; i < m; i++)
+        for (int p = 0; p < nbytes; p++) h[p][rec[i].b[p]]++;
+    mrec *src = rec, *dst = tmp;
+    for (int p = 0; p < nbytes; p++) {
+        int constant = 0;
+        for (int d = 0; d < 256; d++) if (h[p][d] == m) { constant = 1; break; }
+        if (constant) continue;
+        uint32_t pos[256], acc = 0;
+        for (int d = 0; d < 256; d++) { pos[d] = acc; acc += h[p][d]; }
+        for (size_t i = 0; i < m; i++) dst[pos[src[i].b[p]]++] = src[i];
+        mrec *t = src; src = dst; dst = t;
+    }
+    if (src != rec) memcpy(rec, src, m * sizeof *rec);
+}
+
+/* bucket phase: threads claim buckets of the MSD-scattered array */
+typedef struct {
+    mrec *data;                 /* the scattered array */
+    const uint64_t *bstart;     /* 65537 bucket boundaries */
+    _Atomic unsigned *next;     /* next bucket to claim */
+    size_t maxb;                /* largest bucket (tmp size) */
+    int nbytes;                 /* low key bytes still unsorted */
+} bjob;
+
+static void *bucket_main(void *a)
+{
+    bjob *j = a;
+    mrec *tmp = malloc(j->maxb * sizeof *tmp);
+    if (!tmp) die("out of memory (bucket buffer)");
+    for (;;) {
+        unsigned d = atomic_fetch_add(j->next, 1u);
+        if (d >= 65536) break;
+        size_t m = (size_t)(j->bstart[d + 1] - j->bstart[d]);
+        sort_bucket(j->data + j->bstart[d], tmp, m, j->nbytes);
+    }
+    free(tmp);
+    return NULL;
+}
+
+/*
+ * radix_sort - sort n records by key.  One parallel 16-bit MSD pass scatters
+ * the records into up to 65536 buckets by their most significant varying
+ * digit (so the whole array crosses memory only once each way), then the
+ * threads sort the buckets independently in cache (sort_bucket).  Keys are
+ * uniform within a partition (partitions are chosen by a hash), so the
+ * buckets are even; if they are not - the largest exceeds n/8 - the plain
+ * LSD sort is used instead.  Returns the buffer holding the sorted data.
+ * Set PIMATCH_VERIFY_SORT=1 to have the result checked (slow).
+ */
+static mrec *radix_sort(mrec *a, mrec *b, size_t n, int nt, rjob *jobs, pthread_t *th)
+{
+    mrec *out = a;
+    if (n < 2) goto done;
+    /* find the most significant 16-bit digit that varies */
+    int msd = -1;
+    for (int shift = 48; shift >= 0 && msd < 0; shift -= 16) {
+        for (int t = 0; t < nt; t++) {
+            jobs[t].src = a; jobs[t].shift = shift;
+            jobs[t].from = n * (size_t)t / (size_t)nt; jobs[t].to = n * (size_t)(t + 1) / (size_t)nt;
+            pthread_create(&th[t], NULL, radix_hist, &jobs[t]);
+        }
+        for (int t = 0; t < nt; t++) pthread_join(th[t], NULL);
+        int nonzero = 0;
+        for (unsigned d = 0; d < 65536 && nonzero < 2; d++) {
+            uint64_t tot = 0;
+            for (int t = 0; t < nt; t++) tot += jobs[t].hist[d];
+            if (tot) nonzero++;
+        }
+        if (nonzero >= 2) msd = shift;
+    }
+    if (msd < 0) goto done;                                  /* all keys equal */
+
+    static uint64_t bstart[65537];
+    uint64_t pos = 0, maxb = 0;
+    for (unsigned d = 0; d < 65536; d++) {
+        bstart[d] = pos;
+        uint64_t tot = 0;
+        for (int t = 0; t < nt; t++) { jobs[t].start[d] = pos; pos += jobs[t].hist[d]; tot += jobs[t].hist[d]; }
+        if (tot > maxb) maxb = tot;
+    }
+    bstart[65536] = pos;
+    if (maxb > n / 8 + 4096) { out = radix_sort_lsd(a, b, n, nt, jobs, th); goto done; }   /* skewed: fall back */
+
+    for (int t = 0; t < nt; t++) { jobs[t].dst = b; jobs[t].shift = msd; pthread_create(&th[t], NULL, radix_scatter, &jobs[t]); }
+    for (int t = 0; t < nt; t++) pthread_join(th[t], NULL);
+
+    _Atomic unsigned next = 0;
+    bjob bj = { b, bstart, &next, (size_t)maxb, msd / 8 };
+    for (int t = 0; t < nt; t++) pthread_create(&th[t], NULL, bucket_main, &bj);
+    for (int t = 0; t < nt; t++) pthread_join(th[t], NULL);
+    out = b;
+done:
+    if (getenv("PIMATCH_VERIFY_SORT"))
+        for (size_t i = 1; i < n; i++)
+            if (mrec_key(&out[i - 1]) > mrec_key(&out[i])) die("internal: sort check failed at record %zu", i);
+    return out;
+}
+
 /* ---------------- candidate emission ---------------- */
 static uint64_t st_groups, st_pairs, st_dupes, st_maxgroup, st_records;
 
 static int cmp_u64(const void *x, const void *y) { uint64_t a = *(const uint64_t *)x, b = *(const uint64_t *)y; return a < b ? -1 : a > b; }
 
 /*
- * emit_groups - walk sorted records; every key with >= 2 distinct positions
- * becomes one line "key pos1 pos2 ..." (positions ascending, duplicates
- * removed).
+ * emit_range - walk sorted records [from, to); every key with >= 2 distinct
+ * positions becomes one line "key pos1 pos2 ..." (positions ascending,
+ * duplicates removed) appended to a growable text buffer.  Statistics are
+ * returned in the job so threads do not share counters.
  */
-static void emit_groups(const mrec *s, size_t n, FILE *out)
+typedef struct {
+    const mrec *s; size_t from, to;
+    char *out; size_t len, cap;
+    uint64_t groups, pairs, dupes, maxgroup;
+} ejob;
+
+static void ej_put(ejob *j, const char *str, size_t n)
 {
+    if (j->len + n + 1 > j->cap) {
+        j->cap = (j->cap + n + 1) * 2 + 4096;
+        j->out = realloc(j->out, j->cap);
+        if (!j->out) die("out of memory");
+    }
+    memcpy(j->out + j->len, str, n); j->len += n;
+}
+
+static void *emit_range(void *a)
+{
+    ejob *j = a;
+    const mrec *s = j->s;
     uint64_t *poss = NULL; size_t cap = 0;
-    size_t i = 0;
-    while (i < n) {
+    char line[64];
+    size_t i = j->from;
+    while (i < j->to) {
         uint64_t key = mrec_key(&s[i]);
-        size_t j = i;
-        while (j < n && mrec_key(&s[j]) == key) j++;
-        size_t m = j - i;
+        size_t k = i + 1;
+        while (k < j->to && mrec_key(&s[k]) == key) k++;
+        size_t m = k - i;
         if (m >= 2) {
             if (m > cap) { cap = m + 16; poss = realloc(poss, cap * sizeof *poss); if (!poss) die("out of memory"); }
             for (size_t q = 0; q < m; q++) poss[q] = mrec_pos(&s[i + q]);
             qsort(poss, m, sizeof *poss, cmp_u64);
             size_t u = 0;
-            for (size_t q = 0; q < m; q++) if (u == 0 || poss[q] != poss[u - 1]) poss[u++] = poss[q]; else st_dupes++;
+            for (size_t q = 0; q < m; q++) if (u == 0 || poss[q] != poss[u - 1]) poss[u++] = poss[q]; else j->dupes++;
             if (u >= 2) {
-                fprintf(out, "%" PRIu64, key);
-                for (size_t q = 0; q < u; q++) fprintf(out, " %" PRIu64, poss[q]);
-                fputc('\n', out);
-                st_groups++;
-                st_pairs += u * (u - 1) / 2;
-                if (u > st_maxgroup) st_maxgroup = u;
+                int n = snprintf(line, sizeof line, "%" PRIu64, key);
+                ej_put(j, line, (size_t)n);
+                for (size_t q = 0; q < u; q++) { n = snprintf(line, sizeof line, " %" PRIu64, poss[q]); ej_put(j, line, (size_t)n); }
+                ej_put(j, "\n", 1);
+                j->groups++;
+                j->pairs += u * (u - 1) / 2;
+                if (u > j->maxgroup) j->maxgroup = u;
             }
         }
-        i = j;
+        i = k;
     }
     free(poss);
+    return NULL;
 }
 
+/*
+ * emit_groups - split the sorted array into nt ranges on key boundaries (a
+ * run of equal keys never straddles two ranges), scan them in parallel, and
+ * write the ranges' lines in order, so the output is the same as a single
+ * walk.  Single-threaded this walk took longer than the sort itself on
+ * 3-billion-record partitions.
+ */
+static void emit_groups(const mrec *s, size_t n, FILE *out, int nt)
+{
+    if (n == 0) return;
+    if (nt > 64) nt = 64;
+    if ((size_t)nt > n / 4096 + 1) nt = (int)(n / 4096 + 1);
+    ejob jobs[64]; pthread_t th[64];
+    size_t from = 0;
+    for (int t = 0; t < nt; t++) {
+        size_t to = t + 1 == nt ? n : n * (size_t)(t + 1) / (size_t)nt;
+        if (to < from) to = from;
+        while (to < n && to > 0 && mrec_key(&s[to]) == mrec_key(&s[to - 1])) to++;   /* do not split equal keys */
+        memset(&jobs[t], 0, sizeof jobs[t]);
+        jobs[t].s = s; jobs[t].from = from; jobs[t].to = to;
+        if (pthread_create(&th[t], NULL, emit_range, &jobs[t])) die("cannot create emit thread");
+        from = to;
+    }
+    for (int t = 0; t < nt; t++) {
+        pthread_join(th[t], NULL);
+        if (jobs[t].len && fwrite(jobs[t].out, 1, jobs[t].len, out) != jobs[t].len) die("write error on candidates");
+        free(jobs[t].out);
+        st_groups += jobs[t].groups; st_pairs += jobs[t].pairs; st_dupes += jobs[t].dupes;
+        if (jobs[t].maxgroup > st_maxgroup) st_maxgroup = jobs[t].maxgroup;
+    }
+}
 
 /* ---------------- work units and the loader thread ---------------- */
 /*
@@ -206,6 +375,49 @@ static struct {
 
 #define STAGE_BYTES (64u << 20)
 
+/* one contiguous range of a partition file read by one thread */
+typedef struct { int fd; uint8_t *dst; uint64_t off, len; const char *path; int err; } rrange;
+
+static void *range_reader(void *a)
+{
+    rrange *r = a;
+    uint64_t done = 0;
+    while (done < r->len) {
+        size_t want = r->len - done < STAGE_BYTES ? (size_t)(r->len - done) : STAGE_BYTES;
+        ssize_t n = pread(r->fd, r->dst + r->off + done, want, (off_t)(r->off + done));
+        if (n < 0) { if (errno == EINTR) continue; r->err = errno ? errno : EIO; return NULL; }
+        if (n == 0) { r->err = -1; return NULL; }                     /* short file */
+        done += (uint64_t)n;
+        if (g_stop) { r->err = -2; return NULL; }
+    }
+    return NULL;
+}
+
+/*
+ * read_parallel - fill dst with bytes [0, len) of fd using nthr threads on
+ * contiguous, disjoint ranges (each a sequential stream ZFS can prefetch
+ * independently).  Returns 0, or -1 if interrupted; dies on I/O errors.
+ */
+static int read_parallel(int fd, const char *path, uint8_t *dst, uint64_t len, int nthr)
+{
+    if (len < (uint64_t)nthr * STAGE_BYTES) nthr = (int)(len / STAGE_BYTES) + 1;   /* small file: fewer streams */
+    if (nthr > 64) nthr = 64;
+    rrange rr[64]; pthread_t th[64];
+    for (int t = 0; t < nthr; t++) {
+        uint64_t a = len * (uint64_t)t / (uint64_t)nthr, b = len * (uint64_t)(t + 1) / (uint64_t)nthr;
+        rr[t] = (rrange){ fd, dst, a, b - a, path, 0 };
+        if (pthread_create(&th[t], NULL, range_reader, &rr[t])) die("cannot create reader thread");
+    }
+    int interrupted = 0;
+    for (int t = 0; t < nthr; t++) {
+        pthread_join(th[t], NULL);
+        if (rr[t].err == -2) interrupted = 1;
+        else if (rr[t].err == -1) die("'%s' ended early", path);
+        else if (rr[t].err) die("read error on '%s': %s", path, strerror(rr[t].err));
+    }
+    return interrupted ? -1 : 0;
+}
+
 /*
  * load_unit - read one unit into buf.  Unfiltered units are read straight
  * from the file into the buffer (no staging copy); sub-pass units stream
@@ -217,9 +429,6 @@ static size_t load_unit(const unit_t *u, mrec *buf)
     char p[2048]; part_path(ld.sc, u->part, p, sizeof p);
     int fd = open(p, O_RDONLY);
     if (fd < 0) die("cannot open '%s': %s", p, strerror(errno));
-#ifdef POSIX_FADV_SEQUENTIAL
-    posix_fadvise(fd, 0, 0, POSIX_FADV_SEQUENTIAL);
-#endif
 #ifdef F_RDAHEAD
     fcntl(fd, F_RDAHEAD, 1);
 #endif
@@ -227,15 +436,7 @@ static size_t load_unit(const unit_t *u, mrec *buf)
     size_t n = 0;
     if (u->subs == 0) {
         if (u->nrec_file > ld.cap) die("internal: partition %d larger than the sort buffer", u->part);
-        uint8_t *dst = (uint8_t *)buf;
-        while (left > 0) {
-            size_t want = left < STAGE_BYTES ? (size_t)left : STAGE_BYTES;
-            ssize_t r = read(fd, dst, want);
-            if (r < 0) { if (errno == EINTR) continue; die("read error on '%s': %s", p, strerror(errno)); }
-            if (r == 0) die("'%s' ended early", p);
-            dst += r; left -= (uint64_t)r;
-            if (g_stop) { close(fd); return SIZE_MAX; }
-        }
+        if (read_parallel(fd, p, (uint8_t *)buf, left, opt.load_threads)) { close(fd); return SIZE_MAX; }
         n = u->nrec_file;
     } else {
         size_t carry = 0;
@@ -366,7 +567,8 @@ int main(int argc, char **argv)
     bufs[0] = alloc_huge(bufsz, 0, "sort buffer A");
     bufs[1] = alloc_huge(bufsz, 0, "sort buffer B");
     bufs[2] = alloc_huge(bufsz, 0, "load buffer C");
-    printf("  buffers        : 3 x %s (sort source, sort destination, next partition loading)\n", fmt_bytes((double)bufsz, b1, sizeof b1));
+    printf("  buffers        : 3 x %s (sort source, sort destination, next partition loading; %d read streams)\n",
+           fmt_bytes((double)bufsz, b1, sizeof b1), opt.load_threads);
     size_t cap = bufsz / MREC_BYTES;
     rjob *jobs = calloc((size_t)opt.threads, sizeof *jobs);
     pthread_t *th = calloc((size_t)opt.threads, sizeof *th);
@@ -428,7 +630,7 @@ int main(int argc, char **argv)
                           un->subs ? " (sub-pass)" : "", fmt_u64(n, b1, sizeof b1)); fflush(stdout); }
         double ts = now_sec();
         mrec *sorted = radix_sort(src, dst, n, opt.threads, jobs, th);
-        emit_groups(sorted, n, out);
+        emit_groups(sorted, n, out, opt.threads);
         part_sort += now_sec() - ts;
         freebuf[nfree++] = src; freebuf[nfree++] = dst;
         if (g_stop) interrupted = 1;

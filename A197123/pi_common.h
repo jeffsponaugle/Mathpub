@@ -34,7 +34,7 @@
 /* Suite version: bump on EVERY change to any tool or this header (see the
  * CHANGELOG in README.md).  Printed by each tool's banner, -h and -V, and
  * stamped into candidate/result file headers. */
-#define PI_TOOLS_VERSION "1.6.0"
+#define PI_TOOLS_VERSION "1.10.0"
 
 #define MAX_SEQ_LEN 38          /* two uint64 decimal halves: 19 + 19 digits */
 #define LO_DIGITS   19          /* digits held in the 'lo' word              */

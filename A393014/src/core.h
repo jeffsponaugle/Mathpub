@@ -16,6 +16,8 @@
 using namespace metal;
 typedef ulong u64;
 typedef uint u32;
+typedef ushort u16;
+typedef uchar u8;
 #define PCONST constant
 #define PDEV device
 #define TH thread
@@ -27,6 +29,8 @@ typedef uint u32;
 #elif defined(__CUDACC_RTC__) || defined(__CUDACC__)
 typedef unsigned long long u64;
 typedef unsigned int u32;
+typedef unsigned short u16;
+typedef unsigned char u8;
 #define PCONST
 #define PDEV
 #define TH
@@ -39,6 +43,8 @@ typedef unsigned int u32;
 #include <cstdint>
 typedef uint64_t u64;
 typedef uint32_t u32;
+typedef uint16_t u16;
+typedef uint8_t u8;
 #define PCONST
 #define PDEV
 #define TH
@@ -90,6 +96,9 @@ struct SegInfo {
   u32 oa;       //                   oa = a % c
   u32 iz;       // zeroing the low (LQ - t) digits: iz = (LQ-t)/c
   u32 oz;       //                                  oz = (LQ-t)%c
+  u32 zt2;      // v2 fast stage-1 test: floor((Zb2 - 1) / Q^(LQ-S)) + 2
+  u64 wmax2;    // v2 window path: W(Wmax) + 2 (W = top-S-digit window value, see AhiWin)
+  u32 wslot;    // v2 window path: index of this segment's row of window values of the A_lo parts
   u32 pad;
 };
 
@@ -117,10 +126,17 @@ struct Params {
   u32 khi, klo; // outer digits split: A = (A_hi, A_lo)
   u32 h1, nB1;  // middle split: B = (B1: first h1 middle pairs, B2: the rest + centre)
   u32 nB2, w;   // |B2|, classes per batch
-  u32 v2u, pad3;  // check digits stored in an entry (low 20 bits)
+  u32 v2u, v2cb;  // check digits stored in an entry; width in bits of the entry's check field
   FastDiv nB2div;  // idxB -> (b1, b2)
   NumQ Zb2;        // bound on the B2 part of M * P^k: N in [C + B1part, C + B1part + Zb2)
-  u32 r0, pad4;    // low base-Q digits skipped by the class (1 when Q = 2 and P is odd: N, V odd)
+  u32 r0;         // low base-Q digits skipped by the class (1 when Q = 2 and P is odd: N, V odd)
+  u32 v2j;        // region build: a region is Q^v2j consecutive buckets of a batch table
+  u32 v2rcap;     // region build: middles per region (0 = count/scan/scatter build)
+  u32 v2fast;     // stage-1 test from the top digits of the B1 part only (recB1t, SegInfo.zt2):
+                  // 1 = recB1t holds u32 values, 2 = u16 values (packed); 0 = full test (recB1)
+  u32 v2mq;       // bucket masks: bit b of a bucket's mask byte is set when one of its entries has
+                  // low v2mq check digits b (Q^v2mq <= 8); 0 = no masks
+  u32 v2slots;    // 1: region-built batches use the slot table (see V2_SLOTK)
 };
 
 // Parameter access.  The GPU build defines SPEC_* (values of the current search) so that the
@@ -130,6 +146,7 @@ struct Params {
 #define PRM_R ((u32)SPEC_R)
 #define PRM_TP ((u32)SPEC_TP)
 #define PRM_V2U ((u32)SPEC_V2U)
+#define PRM_V2CB ((u32)SPEC_V2CB)
 #define PRM_Q ((u32)SPEC_Q)
 #define PRM_P ((u32)SPEC_P)
 #define PRM_C ((u32)SPEC_C)
@@ -145,6 +162,7 @@ struct Params {
 #define PRM_R (p.r)
 #define PRM_TP (p.tp)
 #define PRM_V2U (p.v2u)
+#define PRM_V2CB (p.v2cb)
 #define PRM_Q (p.Q)
 #define PRM_P (p.P)
 #define PRM_C (p.c)
@@ -155,6 +173,12 @@ struct Params {
 #define PRM_UEFF (p.ueff)
 #define PRM_NSEG (p.nseg)
 #define PRM_REVR (p.revR)
+#endif
+// stage profiling of the v2 GPU kernels (DBPAL_V2PROF >= 3; 0 = normal operation)
+#ifdef SPEC_PROF
+#define V2PROF ((u32)SPEC_PROF)
+#else
+#define V2PROF 0u
 #endif
 
 FN u64 fdiv(u64 n, FastDiv d) { return d.kind ? (MULHI64(n, d.m) >> d.sh) : (n >> d.sh); }
@@ -415,9 +439,22 @@ struct AhiPiece {
   u32 pad;
 };
 
-// v2 entry: (index of B << 20) | check digits (index < 2^44)
-#define V2_IDX(e) ((e) >> 20)
-#define V2_CHK(e) ((e)&0xfffffull)
+// region build: at most V2_QJMAX buckets per region (the pass-2 counters live in threadgroup memory)
+#define V2_QJMAX 2048
+// Slot table: bucket key is slots[key * V2_SLOTK ..] -- one aligned 64-byte line, so a probe costs one
+// random line instead of an offset lookup plus an unaligned run (GPUs fetch random data by line).
+// Unused slots hold ~0; a bucket with more than V2_SLOTK entries keeps V2_SLOTK - 1 of them and, in
+// its last slot, a marker (bit 63 | start << 16 | count) for the rest in the batch's overflow area.
+// Entries never have bit 63 set (the planner keeps index bits + check bits <= 63).
+#define V2_SLOTK 8
+// region pass 1: appends per thread whose atomics are issued together
+#ifndef V2_BPU
+#define V2_BPU 8
+#endif
+
+// v2 entry: (index of B << v2cb) | check digits (index < 2^(64 - v2cb); v2cb = 20 unless |B| >= 2^44)
+#define V2_IDX(e) ((e) >> PRM_V2CB)
+#define V2_CHK(e) ((e) & ((((u64)1) << PRM_V2CB) - 1))
 
 // Stage-1 test of a candidate: N lies in [X, X + Zb2) with X = C + B1-part, so the shared top
 // digits of X and X + Zb2 - 1 are N's top digits; their reversal must equal N's low digits,
@@ -435,6 +472,25 @@ FN bool v2_prefilter(NumQ C, u64 idxB, u64 Vlow, u32 nlow, PCONST const SegInfo&
   u32 n = UMIN(s, nlow);
   u64 c0 = QMOD(C.l[0], nlow);
   u64 Nlow = c0 + QMOD(Vlow, nlow);
+  return QMOD(Nlow, n) == QMOD(R, n);
+}
+
+// The same test from top digits only.  With a = LQ - S (the top-S window of segment sg),
+// Ct = floor(C / Q^a) and recB1t[b1] = floor(B1part / Q^a), the window values of X = C + B1part and
+// Y = X + Zb2 - 1 lie in [lo, lo + zt2] with lo = Ct + recB1t[b1] (zt2 covers both carries), so
+// the digits shared by lo and lo + zt2 are top digits of N: never stricter than v2_prefilter.
+FN bool v2_prefilter_fast(u64 Ct, u64 C0, u64 idxB, u64 Vlow, u32 nlow, PCONST const SegInfo& sg, u32 segi,
+                          PCONST const Params& p, PDEV const u32* revtab, PDEV const u32* recB1t, u32 slack = 0) {
+  u64 b1 = fdiv(idxB, p.nB2div);
+  u64 i = (u64)segi * p.nB1 + b1;
+  u64 lo = Ct + (p.v2fast == 2 ? (u64)((PDEV const u16*)recB1t)[i] : (u64)recB1t[i]);
+  u64 hi = lo + sg.zt2 + slack;  // slack: Ct may be one less than floor(C / Q^a) (window path)
+  if (lo < p.qpow[sg.S - 1] || hi >= p.qpow[sg.S]) return true;  // may leave the base-Q length
+  u64 T;
+  u32 s = shared_prefix(lo, hi, sg.S, p, T);
+  u64 R = rev_digits(T, s, p, revtab);
+  u32 n = UMIN(s, nlow);
+  u64 Nlow = QMOD(C0, nlow) + QMOD(Vlow, nlow);
   return QMOD(Nlow, n) == QMOD(R, n);
 }
 
@@ -459,10 +515,67 @@ FN NumQ v2_rebuild(NumQ C, u64 idxB, PCONST const Params& p, PDEV const NumQ* re
   return N;
 }
 
+// Bucket ranges of a batch table: one u32 start per bucket (bucket key = [A[key], A[key+1])), or,
+// after a region build, one u32 start per region plus u16 offsets inside it (Q^v2j + 1 per region):
+// half the footprint for the first of a probe's two dependent random reads.
+struct V2Tab {
+  PDEV const u32* A;
+  PDEV const u32* regBase;
+  PDEV const u16* off16;
+  PDEV const u8* mask;  // bucket masks (region-built batches with p.v2mq > 0)
+  PDEV const u64* slots;  // slot table and its overflow area (region-built batches with p.v2slots)
+  PDEV const u64* ovf;
+  u32 regional, qj1, useMask, useSlots;
+  u32 ovfCap;  // size of the overflow area (a batch that overran it is flagged and rebuilt: skip)
+  u32 pad;
+};
+
+// The bits of a bucket mask that agree with a probe's uu known check digits dh: when the bucket's
+// mask has none of them, no entry can pass the check and the bucket itself is not read (about half
+// the probes find nothing, and the mask array is 1/8 of the size of the entries).
+FN u32 v2_mask_pattern(u64 dh, u32 uu, PCONST const Params& p) {
+  const u32 k = UMIN(uu, p.v2mq);
+  const u32 step = (u32)p.qpow[k], top = (u32)p.qpow[p.v2mq];
+  u32 pat = 0;
+  for (u32 b = (u32)QMOD(dh, k); b < top; b += step) pat |= 1u << b;
+  return pat;
+}
+
+FN void v2_bucket(V2Tab tab, u64 key, PCONST const Params& p, TH u32& beg, TH u32& end) {
+  if (tab.regional) {
+    u64 reg = QDIV(key, p.v2j);
+    PDEV const u16* o = tab.off16 + reg * tab.qj1 + (key - QMUL(reg, p.v2j));
+    u32 rb = tab.regBase[reg];
+    beg = rb + o[0];
+    end = rb + o[1];
+  } else {
+    beg = tab.A[key];
+    end = tab.A[key + 1];
+  }
+}
+
+// one bucket entry against a probe of node C: check digits, stage-1 test, candidate
+template <typename Sink>
+FN void v2_entry(u64 e, u64 dh, u32 uu, u64 dlow, u32 rt, NumQ C, u64 Ct, u64 c0l, PCONST const SegInfo& sg, u32 segi,
+                 PCONST const Params& p, PDEV const u32* revtab, TH Sink& sink) {
+  u64 chk = V2_CHK(e);
+  if (QMOD(chk, uu) != dh) return;
+  sink.cands += 1;
+  if (V2PROF == 4) return;  // profiling: table access, no stage-1 test
+  // stage 1: the leading middle digits (B1) fix more top digits of N than the node did;
+  // compare them with the low digits of N = C + V known from the entry
+  u64 Vlow = dlow + QMUL(chk, rt);
+  if (p.v2fast ? !v2_prefilter_fast(Ct, c0l, V2_IDX(e), Vlow, rt + PRM_V2U, sg, segi, p, revtab, sink.recB1t)
+               : !v2_prefilter(C, V2_IDX(e), Vlow, rt + PRM_V2U, sg, p, revtab, sink.recB1))
+    return;
+  sink.pre += 1;
+  sink.candidate(C, V2_IDX(e));
+}
+
 // One node piece [a, b] (inside one level-(r+tp) block): probe the batch table.
 template <typename Sink>
-FN void v2_piece(NumQ C, NumQ a, NumQ b, PCONST const SegInfo& sg, u64 c0, PCONST const Params& p,
-                 PDEV const u32* revtab, PDEV const u32* boffs, PDEV const u64* bents, TH Sink& sink) {
+FN void v2_piece(NumQ C, NumQ a, NumQ b, PCONST const SegInfo& sg, u32 segi, u64 c0, PCONST const Params& p,
+                 PDEV const u32* revtab, V2Tab tab, PDEV const u64* bents, TH Sink& sink) {
   u64 x = nq_top(a, sg.ia, sg.oa, p), y = nq_top(b, sg.ia, sg.oa, p);
   u64 T;
   u32 s = shared_prefix(x, y, sg.S, p, T);
@@ -483,25 +596,40 @@ FN void v2_piece(NumQ C, NumQ a, NumQ b, PCONST const SegInfo& sg, u64 c0, PCONS
   u32 uu = UMIN(s - rt, PRM_V2U);
   u64 dh = QMOD(QDIV(diff, rt), uu);
   u64 dlow = QMOD(diff, rt);  // V mod Q^(r+tp) for every entry of this bucket
-  u32 beg = boffs[key], end = boffs[key + 1];
-  sink.probes += 1;
-  for (u32 i = beg; i < end; i++) {
-    u64 e = bents[i];
-    u64 chk = V2_CHK(e);
-    if (QMOD(chk, uu) != dh) continue;
-    sink.cands += 1;
-    // stage 1: the leading middle digits (B1) fix more top digits of N than the node did;
-    // compare them with the low digits of N = C + V known from the entry
-    if (!v2_prefilter(C, V2_IDX(e), dlow + QMUL(chk, rt), rt + PRM_V2U, sg, p, revtab, sink.recB1)) continue;
-    sink.pre += 1;
-    sink.candidate(C, V2_IDX(e));
+  if (V2PROF == 3) {  // profiling: node arithmetic only, no table access
+    sink.probes += 1;
+    sink.cands += (u32)((key ^ dh ^ dlow) == 0x123456789ull);
+    return;
   }
+  sink.probes += 1;
+  const u64 Ct = nq_top(C, sg.ia, sg.oa, p);
+  if (tab.useSlots) {
+    PDEV const u64* sl = tab.slots + key * V2_SLOTK;
+    for (u32 i = 0; i < V2_SLOTK; i++) {
+      u64 e = sl[i];
+      if (e >> 63) {
+        if (e != ~(u64)0) {  // overflow marker: the rest of the bucket
+          u64 st = (e >> 16) & ((((u64)1) << 47) - 1);
+          u32 cnt = (u32)(e & 0xffffu);
+          if (st + cnt <= tab.ovfCap)
+            for (u32 j = 0; j < cnt; j++) v2_entry(tab.ovf[st + j], dh, uu, dlow, rt, C, Ct, c0l, sg, segi, p, revtab, sink);
+        }
+        break;
+      }
+      v2_entry(e, dh, uu, dlow, rt, C, Ct, c0l, sg, segi, p, revtab, sink);
+    }
+    return;
+  }
+  if (tab.useMask && !(tab.mask[key] & v2_mask_pattern(dh, uu, p))) return;
+  u32 beg, end;
+  v2_bucket(tab, key, p, beg, end);
+  for (u32 i = beg; i < end; i++) v2_entry(bents[i], dh, uu, dlow, rt, C, Ct, c0l, sg, segi, p, revtab, sink);
 }
 
 // Node C = C_hi + C_lo, restricted to A_hi piece pc.
 template <typename Sink>
 FN void v2_node(NumQ C, NumQ pa, NumQ pb, u32 segi, u64 c0, PCONST const Params& p, PDEV const u32* revtab,
-                PDEV const u32* boffs, PDEV const u64* bents, TH Sink& sink) {
+                V2Tab tab, PDEV const u64* bents, TH Sink& sink) {
   NumQ lo = C, hi = nq_add(C, p.Wmax, PRM_RHO);
   NumQ a = nq_cmp(lo, pa) < 0 ? pa : lo;
   NumQ b = nq_cmp(hi, pb) > 0 ? pb : hi;
@@ -510,9 +638,113 @@ FN void v2_node(NumQ C, NumQ pa, NumQ pb, u32 segi, u64 c0, PCONST const Params&
   for (;;) {  // split at level-(r+tp) blocks (iz/oz are set for t = r + tp)
     NumQ beta = nq_zero_low(b, sg.iz, sg.oz, p);
     bool last = nq_cmp(beta, a) <= 0;
-    v2_piece(C, last ? a : beta, b, sg, c0, p, revtab, boffs, bents, sink);
+    v2_piece(C, last ? a : beta, b, sg, segi, c0, p, revtab, tab, bents, sink);
     if (last) break;
     b = nq_sub1(beta, PRM_RHO);
+  }
+}
+
+// ---- window path (GPU outer kernel) -----------------------------------------------------------
+// A node C = C_hi + C_lo is handled through its segment's window W(x) = floor(x / Q^(LQ-S)) (the
+// top-S-digit value) and its low limb C mod rho, both from one add of precomputed values.  Since
+// W(C_hi) + W(C_lo) <= W(C) <= W(C_hi) + W(C_lo) + 1 and W(C + Wmax) <= W(C_hi) + W(C_lo) + W(Wmax) + 2,
+// [X, X + wmax2] with X = W(C_hi) + W(C_lo) covers the node.  The node is clamped to the piece
+// ([PL, PH] = window values of its ends: level-(r0+r) block or base-Q length boundaries, which are
+// window-aligned; the A_hi interval's own ends never cut a node) and split at level-t block
+// boundaries (window-aligned too), so every probe has s >= t exactly as in v2_node; the at most one
+// extra window unit at either end can only add a probe or a candidate, never lose one.  The low limb
+// is exact, so keys and check digits are unchanged.  Full numbers (AhiPiece, aloC) stay in memory
+// for the deferred full tests.
+struct AhiWin {
+  u64 W;       // W(C_hi) in the piece's segment
+  u64 lo;      // C_hi mod rho
+  u64 PL, PH;  // the piece in window coordinates
+  u32 seg, pad;
+};
+
+// one bucket entry against a window-path probe: check digits, stage-1 test, candidate
+template <typename Sink>
+FN void v2_entry_w(u64 e, u64 dh, u32 uu, u64 dlow, u32 rt, u64 Ct, u64 Clow, PCONST const SegInfo& sg, u32 segi,
+                   PCONST const Params& p, PDEV const u32* revtab, TH Sink& sink) {
+  u64 chk = V2_CHK(e);
+  if (QMOD(chk, uu) != dh) return;
+  sink.cands += 1;
+  if (V2PROF == 4 || V2PROF == 7) return;  // profiling: table access, no stage-1 test
+  if (!v2_prefilter_fast(Ct, Clow, V2_IDX(e), dlow + QMUL(chk, rt), rt + PRM_V2U, sg, segi, p, revtab, sink.recB1t, 1))
+    return;
+  sink.pre += 1;
+  sink.candidate_w(V2_IDX(e));
+}
+
+template <typename Sink>
+FN void v2_piece_w(u64 Ct, u64 Clow, u64 x, u64 y, PCONST const SegInfo& sg, u32 segi, u64 c0,
+                   PCONST const Params& p, PDEV const u32* revtab, V2Tab tab, PDEV const u64* bents, TH Sink& sink) {
+  u64 T;
+  u32 s = shared_prefix(x, y, sg.S, p, T);
+  u32 rt = PRM_R0 + PRM_R + PRM_TP;
+  if (s < rt) {
+    sink.overflow();
+    return;
+  }
+  u64 R = rev_digits(T, s, p, revtab);
+  u64 diff = (R >= Clow) ? (R - Clow) : (R + (PRM_RHO - Clow));
+  u64 cls = QMOD(QDIV(diff, PRM_R0), PRM_R) - c0;  // in [0, w) by construction of the batch
+  if (cls >= (u64)p.w) {
+    sink.overflow();
+    return;
+  }
+  u64 key = QMUL(cls, PRM_TP) + QMOD(QDIV(diff, PRM_R0 + PRM_R), PRM_TP);
+  u32 uu = UMIN(s - rt, PRM_V2U);
+  u64 dh = QMOD(QDIV(diff, rt), uu);
+  u64 dlow = QMOD(diff, rt);
+  if (V2PROF == 3) {  // profiling: node arithmetic only, no table access
+    sink.probes += 1;
+    sink.cands += (u32)((key ^ dh ^ dlow) == 0x123456789ull);
+    return;
+  }
+  sink.probes += 1;
+  if (tab.useSlots) {
+    PDEV const u64* sl = tab.slots + key * V2_SLOTK;
+    for (u32 i = 0; i < V2_SLOTK; i++) {
+      u64 e = sl[i];
+      if (e >> 63) {
+        if (e != ~(u64)0) {  // overflow marker: the rest of the bucket
+          u64 st = (e >> 16) & ((((u64)1) << 47) - 1);
+          u32 cnt = (u32)(e & 0xffffu);
+          if (st + cnt <= tab.ovfCap)
+            for (u32 j = 0; j < cnt; j++) v2_entry_w(tab.ovf[st + j], dh, uu, dlow, rt, Ct, Clow, sg, segi, p, revtab, sink);
+        }
+        break;
+      }
+      v2_entry_w(e, dh, uu, dlow, rt, Ct, Clow, sg, segi, p, revtab, sink);
+    }
+    return;
+  }
+  if (tab.useMask && !(tab.mask[key] & v2_mask_pattern(dh, uu, p))) return;
+  u32 beg, end;
+  v2_bucket(tab, key, p, beg, end);
+  if (V2PROF == 6) {  // profiling: offsets only
+    sink.cands += (u32)(beg == 0x7fffffffu);
+    return;
+  }
+  for (u32 i = beg; i < end; i++) v2_entry_w(bents[i], dh, uu, dlow, rt, Ct, Clow, sg, segi, p, revtab, sink);
+}
+
+template <typename Sink>
+FN void v2_node_w(u64 X, u64 Clow, u64 PL, u64 PH, u32 segi, u64 c0, PCONST const Params& p, PDEV const u32* revtab,
+                  V2Tab tab, PDEV const u64* bents, TH Sink& sink) {
+  PCONST const SegInfo& sg = p.seg[segi];
+  u64 x = X > PL ? X : PL;
+  u64 y = X + sg.wmax2;
+  if (y > PH) y = PH;
+  if (x > y) return;
+  const u32 zb = sg.S - PRM_T;  // level-t blocks are Q^zb window units
+  for (;;) {  // top piece first
+    u64 beta = y - QMOD(y, zb);
+    bool last = beta <= x;
+    v2_piece_w(X, Clow, last ? x : beta, y, sg, segi, c0, p, revtab, tab, bents, sink);
+    if (last) break;
+    y = beta - 1;
   }
 }
 
@@ -521,5 +753,5 @@ FN u64 v2_key(u64 V, u64 c0, PCONST const Params& p) {
   return QMUL(QMOD(QDIV(V, PRM_R0), PRM_R) - c0, PRM_TP) + QMOD(QDIV(V, PRM_R0 + PRM_R), PRM_TP);
 }
 FN u64 v2_entry(u64 V, u64 idxB, PCONST const Params& p) {
-  return (idxB << 20) | QMOD(QDIV(V, PRM_R0 + PRM_R + PRM_TP), PRM_V2U);
+  return (idxB << PRM_V2CB) | QMOD(QDIV(V, PRM_R0 + PRM_R + PRM_TP), PRM_V2U);
 }

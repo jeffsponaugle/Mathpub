@@ -1,5 +1,5 @@
 # A171740: The first number palindromic with n digits in more than one base.
-# a(1)-a(17) from the original entry; a(18)-a(35) computed 2026 by Jeff Sponaugle
+# a(1)-a(17) from the original entry; a(18)-a(37) computed 2026 by Jeff Sponaugle
 # (exhaustive search over base pairs, each term independently verified).
 1 1
 2 8
@@ -36,3 +36,5 @@
 33 43490338130756441081401879246988772601
 34 3807947712122126639487215545482127957525027225
 35 955983290720152593554829802352458678189
+36 1951104520748921451743461278568954273594457313724620
+37 2405399997091326396338729111112302450399341

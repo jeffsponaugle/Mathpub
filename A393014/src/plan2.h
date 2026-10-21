@@ -9,11 +9,18 @@
 
 struct Plan2 {
   Plan base;  // radix, segments (t = r + tp), weights, Wmax = node width at depth k, v2 fields in prm
-  std::vector<AhiPiece> ahi;  // A_hi pieces
+  std::vector<AhiPiece> ahi;  // A_hi pieces, sorted by class base Rr
+  std::vector<u32> pieceOffs; // Q^r + 1: CSR offsets of ahi by Rr (A_lo-major outer kernel)
+  bool aloMajor = false;      // GPU: one thread per A_lo instead of one per piece
   std::vector<NumQ> aloC;     // C_lo values in CSR order (key C_lo mod Q^r)
+  // window path (GPU): per piece its window form, per A_lo part its window value in each allowed
+  // segment (row SegInfo.wslot, nAlo each) and its low limb
+  std::vector<AhiWin> ahiW;
+  std::vector<u64> aloW, aloLo;
   std::vector<u32> aloOffs;   // Q^r + 1
   std::vector<u64> b1V;       // V1 = M1 * P^k mod Q^c per b1
   std::vector<NumQ> recB1;    // M1 * P^k per b1
+  std::vector<u32> recB1t;    // per segment and b1: floor(M1 * P^k / Q^(LQ-S)) (fast stage-1 test)
   std::vector<u64> b2V;       // V2 in CSR order (key V2 mod Q^r)
   std::vector<u32> b2Idx;     // b2 index in CSR order
   std::vector<u32> b2Offs;    // Q^r + 1

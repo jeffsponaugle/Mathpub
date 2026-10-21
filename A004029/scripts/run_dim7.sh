@@ -1,16 +1,30 @@
 #!/bin/sh
-# Lower bounds for dimension 7 (see README, "Dimension 7"):
-#   1. extend every 6-dim Q-class of CARAT's catalog by a 7th coordinate
-#      (trivial, sign character, or extra -1) and keep one group per Q-class
-#      fingerprint -> all 7-dim Q-classes with a 1-dim rational constituent;
-#   2. split each into Z-classes (CARAT q2z) and count space groups (zverify);
-#   3. certify the Z-classes pairwise non-conjugate (fingerprints + Z_equiv);
-#   4. recompute the normalizers of the TOP largest contributors from scratch;
-#   5. print the bounds.
-# About 7 CPU-hours for step 2 (heavy tail: a few groups with huge form
-# spaces take far longer; SPLIT_LIMIT caps them, which only lowers the bound).
-# Optional: NREPS=<n> to run on the first n Q-classes only (testing);
-# W=<dir> for the work files (default work/), R=<dir> for results.
+# run_dim7.sh -- the dimension-7 lower bounds on one machine.
+#
+#   1. extend every 6-dimensional Q-class of CARAT's catalog by a 7th
+#      coordinate (trivial, sign character, or an extra -1) with extend1, and
+#      keep one group per Q-class fingerprint (dedup_q7.py): all 7-dim
+#      Q-classes with a one-dimensional rational constituent;
+#   2. split each into Z-classes (CARAT q2z via enantio -k) and count the
+#      space groups of every Z-class with zverify (run7.py);
+#   3. certify the Z-classes of each Q-class pairwise non-conjugate:
+#      Z-fingerprints (extend1 -z), then CARAT's Z_equiv on look-alikes
+#      (zdedup7.py);
+#   4. recompute the normalizers of the TOP largest contributors from
+#      scratch and recount (renorm7.py);
+#   5. print the bounds (finalize7.py; also saved as $R/bound.txt).
+#
+# Cost: about 7 CPU-hours, mostly step 2, with a heavy tail: a few groups
+# with huge spaces of invariant forms take hours in CARAT's normalizer step.
+# SPLIT_LIMIT (seconds per Q-class, default 3600) caps them; a Q-class that
+# hits the limit is excluded, which only lowers the bound.
+# The published run was spread over two machines by splitting the list of
+# Q-classes (step 1 output) and running run7.py on each part with static
+# binaries (make static); finalize7.py accepts several result directories.
+#
+# Environment: J=<jobs>; NREPS=<n> to run only the first n Q-classes
+# (testing); W=<dir> for work files (default work/, about 6 GB for the full
+# run); R=<dir> for results (default results/dim7); TOP=<n> for step 4.
 set -e
 cd "$(dirname "$0")/.."
 ROOT=$PWD

@@ -1,31 +1,68 @@
-# OEIS submission candidates
+# OEIS submissions — status board
 
-Cross-checked against the live OEIS on **2026-10-03**. Entries were fetched in raw
-format (`oeis.org/search?q=id:…&fmt=text`), and every candidate sequence was
-searched by its terms. OEIS changes over time, so re-check right before
-submitting.
+**Last checked against the live OEIS: 2026-10-19** (previous check: 2026-10-03).
+This check covered the raw entries (`oeis.org/search?q=id:…&fmt=text`), the full
+revision history and draft page of each related entry, the whole draft queue
+(413 pending drafts), and a term search for every candidate sequence. OEIS
+changes over time, so re-check right before submitting.
 
-## Summary
+**Legend**
 
-| # | Candidate | Status in OEIS (2026-10-03) | What we can submit | Ready? |
-|---|-----------|------------------------------|--------------------|--------|
-| 1 | **A253316 a(6)** = 4972955852202492 | **Already present.** Added by Kirill Khoruzhii (entry revision #30, Sep 28 2026) with his C++ program. Our value matches exactly. | Edit: "a(6) confirmed" line plus a link to our much faster C program | Yes |
-| 2 | Takuzu grids **without** the distinct rows/columns rule | Not in OEIS | New sequence: 1, 2, 90, 11222, 12413918 | Yes (5 terms); better with n = 5, 6 |
-| 3 | Takuzu grids **up to symmetry** (rotations, reflections, 0↔1 swap) | Not in OEIS | New sequence: 1, 1, 10, 321, 259400 | Yes (5 terms); better with n = 5, 6 |
-| 4 | Takuzu grids up to rotations and reflections only | Not in OEIS | New sequence: 1, 1, 13, 589, 516478 | Same as #3 |
-| 5 | Grids with distinct rows only (= distinct columns only) | Not in OEIS | New sequence: 1, 2, 72, 5868, 6417612 | Possible, but likely seen as derivative |
-| 6 | Cross-references in A177790 | A177790 does not cite A253316 or A398298 | Small edit: "Cf. A253316, A398298." | Optional |
-| 7 | A253316 a(7) | Unknown; entry still has keyword `more` | Nothing yet | No: weeks of compute on the 4 TB machine |
-| 8 | Rectangular 2m × 2n Takuzu arrays (table) | Not in OEIS | Nothing yet | No: program handles square grids only |
+| | Meaning |
+|---|---|
+| 🟢 | Done: in OEIS, nothing left to do |
+| 🟡 | Partly done, or waiting on someone else |
+| 🔴 | To do: still needs a submission or edit from us |
+| ⚪ | Not possible yet: needs computation or code first |
 
-Recommended order: #1 now. Then #2 and #3, ideally after computing n = 5 and
-n = 6 (see "Extending the new sequences").
+## Status board
+
+| | # | Item | OEIS today | What still needs to happen |
+|---|---|---|---|---|
+| 🟡 | 1 | **A253316 a(6)** = 4972955852202492 | 🟢 Term in OEIS (Kirill Khoruzhii, approved Sep 28).<br>🟢 Your confirmation is in the review discussion (Sep 28). | 🔴 Propose an edit adding a link to our C program, optionally with an "a(6) confirmed" line. The published entry has neither. |
+| 🔴 | 2 | No distinct rows/columns rule: 1, 2, 90, 11222, 12413918 | Not in OEIS, no draft | ⚪ Compute n = 5, 6 (recommended), then 🔴 submit as a new sequence |
+| 🔴 | 3 | Up to rotation, reflection, 0↔1 swap: 1, 1, 10, 321, 259400 | Not in OEIS, no draft | ⚪ Compute n = 5, 6 (recommended), then 🔴 submit |
+| 🔴 | 4 | Up to rotation and reflection: 1, 1, 13, 589, 516478 | Not in OEIS, no draft | Same as #3; submit together |
+| 🔴 | 5 | Distinct rows only: 1, 2, 72, 5868, 6417612 | Not in OEIS, no draft | Optional and low priority (may be judged derivative) |
+| 🔴 | 6 | A177790 cross-references | Unchanged (rev #41, Sep 27); no pending edit | Propose `Cf. A253316, A398298.` |
+| ⚪ | 7 | A253316 a(7) | Unknown; entry keeps keyword `more` | Needs the n = 7 port and weeks on the 4 TB machine |
+| ⚪ | 8 | Rectangular 2m × 2n Takuzu arrays | Not in OEIS | Needs a non-square version of the program |
+| 🟡 | 9 | **New:** A401261, minimum clues for a unique Takuzu puzzle (Khoruzhii's draft) | Draft, proposed Oct 19, under review | Nothing from us. Cite it in #2–#5 once approved |
+
+## What changed since the Oct 3 check
+
+- 🆕 **A401261** draft (Kirill Khoruzhii, Oct 19): "Minimum number of clues in a
+  uniquely solvable 2n X 2n Takuzu puzzle", terms 1, 4, 5, 7, 8, 10. It is the
+  only Takuzu-related draft in the queue (see #9).
+- 🔍 **Found in the A253316 revision history** (it predates Oct 3 but was not
+  checked then): your discussion comments from the a(6) review on Sep 28. This
+  part of #1 is done, but discussion comments live only in the history, not in
+  the published entry.
+- **No other changes.** A253316 is still revision #30. Its temporary `changed`
+  keyword has dropped off, leaving `nonn,more`. A177790, A398298, A058527 and
+  A003440 are unchanged and none has a pending edit. None of #2–#5 appears in
+  OEIS or in the draft queue.
+
+## To-do, in priority order
+
+- [ ] 🔴 **#1** Propose the A253316 edit: attach `a253316.c` and add the `%H`
+      program link, optionally with the `%E` confirmation line. Ready now.
+- [ ] ⚪ **#2, #3/#4** Compute n = 5 and n = 6. This needs a small variant mode
+      in `a253316.c` for #2, and fixed-point counting code for #3/#4 (see
+      "Extending the new sequences").
+- [ ] 🔴 **#2** Submit as a new sequence; it can go now with 5 terms, but is
+      stronger with 7.
+- [ ] 🔴 **#3 + #4** Submit as new sequences, same as #2.
+- [ ] 🔴 **#6** Propose the A177790 cross-reference edit. Small; ready now.
+- [ ] 🔴 **#5** Optional.
+- [ ] 🟡 **#9** When A401261 is approved, add `A401261` to the `Cf.` lines of #2–#5.
+- [ ] ⚪ **#7** a(7): plan the n = 7 port for the 4 TB machine.
 
 ---
 
-## 1. A253316 — a(6): independent confirmation and program
+## 🟡 1. A253316 — a(6): confirmed in discussion, program link still to add
 
-### What OEIS has now
+### Published entry (unchanged since Sep 28)
 
 ```
 %I A253316 #30 Sep 28 2026 14:46:38
@@ -35,52 +72,59 @@ n = 6 (see "Extending the new sequences").
 %H A253316 Wikipedia, <a href="https://en.wikipedia.org/wiki/Takuzu">Takuzu</a>
 %Y A253316 Cf. A058527.
 %Y A253316 Number of possible rows equals A177790.
-%K A253316 nonn,more,changed
+%K A253316 nonn,more
 %O A253316 0,2
 %A A253316 _Brian Kell_, Dec 30 2014
 %E A253316 a(5) from _Frans J. Faase_, Dec 14 2015
 %E A253316 a(6) from _Kirill Khoruzhii_, Sep 27 2026
 ```
 
-a(6) entered OEIS on the same day our run finished. Our value is identical:
-**4972955852202492**.
+### 🟢 Done: the review discussion (from the revision history)
 
-### Why a confirmation is worth submitting
+| When (EDT) | Who | What |
+|---|---|---|
+| Sep 27, 19:10 | Kirill Khoruzhii | Proposed a(6) = 4972955852202492, computed in about 7 hours on 96 threads (2 × Xeon Gold 6342). Also suggested citing A177790 instead of A003440 for the number of possible rows. |
+| Sep 28, 11:45 | Jeff Sponaugle | Asked whether the program reproduces the earlier terms. |
+| Sep 28, 12:41 | Kirill Khoruzhii | Yes; a(5) takes a few seconds. |
+| Sep 28, 13:19 | Jeff Sponaugle | "I can confirm this is correct - I built a tool in C to compute and found the same answer, although it only took at 25 mins on 12 ARM cores." |
+| Sep 28, 14:46 | Michael De Vlieger | Approved (revision #30). |
 
-- **Different algorithm.** Khoruzhii's program enumerates the first 9 rows (up to
-  0↔1 swap and left↔right reflection) and counts the last 3 rows from a bitmap
-  index. Its header quotes **about 650 single-thread hours** for a(6). Ours splits
-  the grid between rows 6 and 7 and counts compatible top/bottom halves for each
-  symmetry class of middle-row pairs. It took **31 minutes on 14 threads (about 7
-  CPU-hours)**, roughly 100× less compute.
-- **Checked internally twice.** Two full runs used two independent pair-counting
-  methods (bitset and inclusion–exclusion). All 5548 work units gave identical
-  counts (`compare_ckpt.sh`). The self-test reproduces n = 1..5, and symmetry
+### 🔴 Still to do: put the confirmation and the program into the entry
+
+The approved entry has no link to our program and no confirmation line. The
+discussion is only visible in the history. Two reasons the program is worth
+adding:
+
+- **Different algorithm, about 100× less compute.** Khoruzhii's program
+  enumerates the first 9 rows and counts the last 3 from a bitmap index. That is
+  about 650 single-thread hours per its header, consistent with 7 hours on 96
+  threads. Ours splits the grid between rows 6 and 7 and counts compatible
+  top/bottom halves for each symmetry class of middle-row pairs. It took 31
+  minutes on 14 threads, about 7 CPU-hours.
+- **Checked internally twice.** Two full runs used two independent
+  pair-counting methods (bitset and inclusion–exclusion). All 5548 work units
+  agree (`compare_ckpt.sh`). The self-test reproduces n = 1..5, and symmetry
   orbit checks pass on n = 6.
 
-### Proposed edit (draft)
-
-Replace `Your Name` / `_Your Name_` with your OEIS registered name. OEIS writes
-the plain name in `%H` lines and `_Name_` in `%E` lines. Upload `a253316.c` as an attachment in the edit form; OEIS
-assigns the final file name (probably `a253316_3.c.txt`).
+Proposed edit. Attach `a253316.c` in the edit form; OEIS assigns the file name
+(probably `a253316_3.c.txt`). OEIS writes the plain name in `%H` lines and
+`_Name_` in `%E` lines.
 
 ```
-%H A253316 Your Name, <a href="/A253316/a253316_3.c.txt">C program</a> (meet-in-the-middle at the middle rows, multithreaded, with checkpoints; a(6) in about 7 CPU-hours)
-%E A253316 a(6) confirmed by _Your Name_, Sep 28 2026
+%H A253316 Jeff Sponaugle, <a href="/A253316/a253316_3.c.txt">C program (meet-in-the-middle; a(6) in about 7 CPU-hours)</a>
+%E A253316 a(6) confirmed by _Jeff Sponaugle_, Sep 28 2026
 ```
 
-"a(n) confirmed by" lines are a common OEIS convention. Editors may still choose
-to keep only one of the two lines.
+The `%E` line is optional, since the confirmation is already on record in the
+discussion. The program link is the main addition.
 
 ---
 
-## 2. New sequence: no distinctness rule
+## 🔴 2. New sequence: no distinctness rule
 
-**Searched OEIS for:** `2,90,11222,12413918`, `1,2,90,11222`, `90,11222,12413918`,
-`12413918` alone. **No results** (the last search also rules out the terms
-appearing inside a table).
-
-### Draft entry
+**OEIS:** no match for `2,90,11222,12413918`, `1,2,90,11222`,
+`90,11222,12413918` or `12413918`. No related draft in the queue. Last checked
+Oct 19.
 
 ```
 %N Number of 2n X 2n 0-1 matrices with n ones in each row and each column and no three consecutive equal entries in any row or column.
@@ -90,7 +134,7 @@ appearing inside a table).
 %Y Cf. A058527, A177790 (number of possible rows), A253316.
 %K nonn,more
 %O 0,2
-%A _Your Name_, <date>
+%A _Jeff Sponaugle_, <date>
 ```
 
 **Provenance.** n ≤ 4 by brute force (`tools/variants_bruteforce.c`). M(4) was also
@@ -98,13 +142,11 @@ reproduced by an independent row-by-row dynamic program during development.
 
 ---
 
-## 3 and 4. New sequences: Takuzu grids up to symmetry
+## 🔴 3 and 4. New sequences: Takuzu grids up to symmetry
 
-**Searched OEIS for:** `1,13,589,516478`, `13,589,516478`, `516478`,
-`1,10,321,259400`, `10,321,259400`, `259400 589`. **No results.** The keyword search
-`takuzu` returns only A253316, A398298 and A177790.
-
-### Draft entries
+**OEIS:** no match for `1,10,321,259400`, `10,321,259400`, `1,13,589,516478`,
+`13,589,516478` or `516478`. The keyword search `takuzu` returns only A253316,
+A398298 and A177790. Last checked Oct 19.
 
 ```
 %N Number of 2n X 2n Takuzu grids up to rotations, reflections and complementation (interchanging 0 and 1).
@@ -151,10 +193,10 @@ equal to its own complement.
 
 ---
 
-## 5. New sequence: distinct rows only
+## 🔴 5. New sequence: distinct rows only (optional)
 
-**Searched OEIS for:** `2,72,5868,6417612`, `1,2,72,5868`, `72,5868,6417612`, `6417612`.
-**No results.**
+**OEIS:** no match for `2,72,5868,6417612`, `1,2,72,5868`, `72,5868,6417612` or
+`6417612`. Last checked Oct 19.
 
 ```
 %N Number of 2n X 2n 0-1 matrices with n ones in each row and each column, no three consecutive equal entries in any row or column, and all rows distinct.
@@ -178,27 +220,45 @@ For reference, the brute-force split for n = 4 (`tools/variants_bruteforce.c`):
 
 ---
 
-## 6. Minor edit: A177790 cross-references
+## 🔴 6. Minor edit: A177790 cross-references
 
 A177790 (number of valid rows: 1, 2, 6, 14, 34, 84, 208, 518, 1296, …) is cited by
-A253316 and A398298. Its own cross-reference line is only
-`Equals twice A003440 …`. Optional edit:
+A253316 and A398298. Its own cross-reference line is still only
+`Equals twice A003440 …`, and there is no pending edit. Proposed:
 
 ```
 %Y A177790 Cf. A253316, A398298.
 ```
 
-Related entries, checked and needing nothing:
-- **A398298** (valid row patterns, Stef Bordo, Jul 2026) already cites A177790 and A253316.
-- **A058527** (balanced 0-1 matrices) already cites A253316.
-- **A003440** equals A177790 / 2. A253316 now cites A177790 rather than A003440, which is correct.
+---
 
-If #2 is accepted, A058527 and A253316 should get a "Cf." to the new number.
-Editors usually add these back-references.
+## 🟡 9. New related draft: A401261 (not ours)
+
+| Field | Draft content (proposed Oct 19 2026 by Kirill Khoruzhii, under review) |
+|---|---|
+| Name | Minimum number of clues in a uniquely solvable 2n X 2n Takuzu puzzle. |
+| Data | 1, 4, 5, 7, 8, 10 (n = 1..6) |
+| Links | Two C++ programs: one shows at least a(n) clues are needed, one shows a(n) clues suffice |
+| Cross-refs | Cf. A253316 |
+| Keywords | nonn, hard, more |
+
+**Action for us:** none now. Once it is approved, add `A401261` to the `Cf.`
+lines of #2–#5. Checking its terms independently would need a puzzle solver,
+not this counting program.
 
 ---
 
-## 7 and 8. Not submittable yet
+## Related entries: no action needed
+
+| | Entry | Revision / last change | Pending draft | Notes |
+|---|---|---|---|---|
+| 🟢 | A398298 (valid row patterns, Stef Bordo) | #28, Aug 13 2026 | none | Already cites A177790 and A253316 |
+| 🟢 | A058527 (balanced 0-1 matrices) | #61, Jun 28 2026 | none | Already cites A253316. Will need `Cf.` to #2 once that has a number; editors usually add it. |
+| 🟢 | A003440 (A177790 / 2) | #50, Jul 06 2023 | none | Nothing to do. A253316 now correctly cites A177790. |
+
+---
+
+## ⚪ 7 and 8. Not possible yet
 
 - **a(7)** (14 × 14). Estimated around 10²¹–10²². It needs about 1.1×10¹⁵
   half-grids of work, roughly 9–12 CPU-years, and up to about 5 TB per work unit.
@@ -224,8 +284,8 @@ equal middle rows, and drop one or both distinctness tests.
 
 ## How to submit
 
-1. **Account.** Log in or request an account at <https://oeis.org/login>. OEIS
-   requires a real name.
+1. **Account.** Log in at <https://oeis.org/login>. You already have an account;
+   the A253316 history shows your edits.
 2. **Edit an existing entry** (#1, #6). Open the entry, click **edit**, add the
    lines, attach the program file, and submit for review.
 3. **New sequence** (#2–#5). Use <https://oeis.org/Submit.html>. Check the format

@@ -104,6 +104,13 @@ static struct timespec T0;
 /* number parsing: 12, 1.5T, 250B, 3e15, 1_000_000                      */
 /* ------------------------------------------------------------------ */
 
+/*
+ * cpu_count() -- number of logical CPUs online, for the default -t value.
+ *
+ * In:    nothing (queries the OS).
+ * Out:   CPU count >= 1.
+ * Fail:  cannot fail; if neither sysctl nor sysconf answers, returns 1.
+ */
 static int cpu_count(void)
 {
 #if defined(__APPLE__) || defined(__FreeBSD__)
@@ -117,6 +124,21 @@ static int cpu_count(void)
     return 1;
 }
 
+/*
+ * parse_qty() -- parse a human-friendly unsigned quantity.
+ *
+ * Accepts plain integers, digit separators (commas, underscores, spaces),
+ * one trailing scale suffix (K=1e3, M=1e6, B/G=1e9, T=1e12, P=1e15, E=1e18),
+ * and decimal / scientific forms ("1.5T", "3e15").  Decimal forms go
+ * through long double, so they carry ~18-19 significant digits -- exact
+ * values near 2^64 should be written as plain integers.
+ *
+ * In:    s    NUL-terminated string (first ~159 non-separator chars used).
+ *        out  where the parsed value is stored.
+ * Out:   0 and *out set on success; -1 on failure (*out untouched).
+ * Fail:  returns -1 for empty input, trailing garbage, negative values,
+ *        or anything that would exceed UINT64_MAX.
+ */
 static int parse_qty(const char *s, uint64_t *out)
 {
     char buf[160];
@@ -159,6 +181,15 @@ static int parse_qty(const char *s, uint64_t *out)
     return 0;
 }
 
+/*
+ * fmt_u64() -- format v with thousands separators ("1,234,567").
+ *
+ * In:    v    value to format.
+ *        out  buffer of at least 27 bytes (20 digits + 6 commas + NUL).
+ * Out:   NUL-terminated string in out.
+ * Fail:  cannot fail given a large-enough buffer; a short buffer is
+ *        undefined behaviour (no bound is taken).
+ */
 static void fmt_u64(uint64_t v, char *out)      /* 1234567 -> 1,234,567 */
 {
     char t[24]; int n = snprintf(t, sizeof t, "%llu", (unsigned long long)v);
@@ -170,6 +201,15 @@ static void fmt_u64(uint64_t v, char *out)      /* 1234567 -> 1,234,567 */
     out[o] = 0;
 }
 
+/*
+ * fmt_dur() -- format a duration in seconds as "45s" / "3m07s" /
+ * "1h23m45s" / "2d03h04m", choosing units by magnitude.
+ *
+ * In:    s    duration in seconds; negative values are clamped to 0.
+ *        out  buffer of at least 24 bytes.
+ * Out:   NUL-terminated string in out (snprintf-bounded, cannot overrun).
+ * Fail:  cannot fail.
+ */
 static void fmt_dur(double s, char *out)        /* 5025 -> "1h23m45s" */
 {
     if (s < 0) s = 0;
@@ -180,6 +220,15 @@ static void fmt_dur(double s, char *out)        /* 5025 -> "1h23m45s" */
     else                snprintf(out, 24, "%lds", v);
 }
 
+/*
+ * elapsed_now() -- seconds of wall time since this process set T0.
+ *
+ * In:    nothing; reads CLOCK_MONOTONIC and the global T0.
+ * Out:   elapsed seconds as a double (ns resolution).
+ * Fail:  meaningless (returns garbage) if called before main() sets T0.
+ *        Does NOT include time from resumed earlier runs; callers add
+ *        ELAPSED_PREV when they want the cumulative figure.
+ */
 static double elapsed_now(void)
 {
     struct timespec t;
@@ -187,6 +236,19 @@ static double elapsed_now(void)
     return (t.tv_sec - T0.tv_sec) + 1e-9 * (t.tv_nsec - T0.tv_nsec);
 }
 
+/*
+ * on_signal() -- SIGINT/SIGTERM handler: request a clean stop.
+ *
+ * Sets the stop_requested flag (polled by workers at block boundaries, by
+ * brute_range() every 16384 candidates, and by the progress loop) and
+ * writes a notice to stderr.  Uses only async-signal-safe operations
+ * (write(2), sig_atomic_t store).  Installed with SA_RESETHAND, so a
+ * second signal falls back to the default action and kills immediately.
+ *
+ * In:    sig  signal number (ignored).
+ * Out:   nothing.
+ * Fail:  cannot fail; a failed write is deliberately ignored.
+ */
 static void on_signal(int sig)
 {
     (void)sig;
@@ -201,9 +263,24 @@ static void on_signal(int sig)
 /* primality: deterministic Miller-Rabin for the full 64-bit range      */
 /* ------------------------------------------------------------------ */
 
+/*
+ * mulmod() -- (a * b) mod m without overflow, via a 128-bit product.
+ *
+ * In:    a, b  factors (any uint64 values).
+ *        m     modulus; must be nonzero.
+ * Out:   (a*b) mod m.
+ * Fail:  m == 0 divides by zero (callers only pass m >= 2).
+ */
 static inline uint64_t mulmod(uint64_t a, uint64_t b, uint64_t m)
 { return (uint64_t)((__uint128_t)a * b % m); }
 
+/*
+ * powmod() -- a^e mod m by binary exponentiation.
+ *
+ * In:    a  base; e  exponent; m  modulus, must be nonzero.
+ * Out:   a^e mod m  (note: returns 1 for e == 0, including 0^0).
+ * Fail:  m == 0 divides by zero.  O(log e) mulmods.
+ */
 static uint64_t powmod(uint64_t a, uint64_t e, uint64_t m)
 {
     uint64_t r = 1; a %= m;
@@ -218,6 +295,19 @@ static const uint32_t TRIALP[] = {
 };
 #define NTRIALP (sizeof TRIALP / sizeof TRIALP[0])
 
+/*
+ * is_prime_u64() -- deterministic primality test for the full 64-bit range.
+ *
+ * Trial-divides by the primes <= 251 (which also decides every n <= 251^2
+ * outright), then runs Miller-Rabin with the 7-base set {2, 325, 9375,
+ * 28178, 450775, 9780504, 1795265022}, proven deterministic for every
+ * n < 2^64 (Jim Sinclair's set).  This is a proof, not a probability:
+ * the program's results carry no pseudoprime risk.
+ *
+ * In:    n  number to test.
+ * Out:   1 if n is prime, 0 otherwise (n < 2 returns 0).
+ * Fail:  cannot fail; pure function, safe from any thread.
+ */
 static int is_prime_u64(uint64_t n)
 {
     if (n < 2) return 0;
@@ -244,7 +334,19 @@ static int is_prime_u64(uint64_t n)
     return 1;
 }
 
-/* how many chain members starting at c are prime (stops at first failure) */
+/*
+ * chain_len_at() -- length of the doubling-gap chain starting at c.
+ *
+ * Tests c + OFF[k] for k = 0, 1, 2, ... and stops at the first composite
+ * member, so the result is the full chain length, which may exceed the
+ * --len threshold the caller is filtering on.
+ *
+ * In:    c  candidate first member.
+ * Out:   number of consecutive-k prime members, 0..MAXLEN (0 when c
+ *        itself is not prime).
+ * Fail:  cannot fail; stops early (without counting) if c + OFF[k] would
+ *        exceed UINT64_MAX, so results near 2^64 are capped, not wrong.
+ */
 static int chain_len_at(uint64_t c)
 {
     int n = 0;
@@ -256,7 +358,21 @@ static int chain_len_at(uint64_t c)
     return n;
 }
 
-/* longest prefix whose members are *consecutive* primes (nothing between) */
+/*
+ * consec_len() -- longest prefix of the chain whose members are
+ * CONSECUTIVE primes (no other prime strictly between any two members).
+ *
+ * Tests every odd number inside each gap with is_prime_u64, so the cost
+ * grows with the gap sizes (up to 2^MAXLEN); it is only ever called on
+ * the rare chains that already passed the length filter.
+ *
+ * In:    c  chain start (must be the start of a chain of >= n members).
+ *        n  chain length as returned by chain_len_at(c).
+ * Out:   largest m <= n such that members 1..m are consecutive primes
+ *        (m >= 1 always, since a single prime is trivially consecutive).
+ * Fail:  cannot fail for valid inputs; an n larger than the true chain
+ *        length would scan gaps beyond the chain and return nonsense.
+ */
 static int consec_len(uint64_t c, int n)
 {
     for (int k = 0; k + 1 < n; k++) {
@@ -271,6 +387,17 @@ static int consec_len(uint64_t c, int n)
 /* small prime table                                                    */
 /* ------------------------------------------------------------------ */
 
+/*
+ * make_primes() -- sieve of Eratosthenes: all primes <= lim, ascending.
+ *
+ * In:    lim  inclusive upper bound (the --bound value).
+ *        cnt  receives the number of primes found.
+ * Out:   malloc'd array of *cnt primes; the caller owns it (in practice
+ *        it lives for the whole run and is never freed).
+ * Fail:  exits the process on calloc failure; the result malloc is
+ *        unchecked (lim <= 2^30 keeps it modest; a NULL would crash on
+ *        first store).  Memory: lim+1 bytes transiently.
+ */
 static uint32_t *make_primes(uint32_t lim, uint32_t *cnt)
 {
     uint8_t *c = calloc(lim + 1, 1);
@@ -293,12 +420,38 @@ static uint32_t *make_primes(uint32_t lim, uint32_t *cnt)
 
 static uint32_t max_wheel_prime;
 
+/*
+ * cmp_u64() -- qsort comparator for uint64_t, ascending.
+ */
 static int cmp_u64(const void *a, const void *b)
 {
     uint64_t x = *(const uint64_t *)a, y = *(const uint64_t *)b;
     return (x > y) - (x < y);
 }
 
+/*
+ * build_wheel() -- construct the wheel of admissible residues.
+ *
+ * Multiplies small primes q into a modulus W while keeping only the
+ * residues r mod W for which no chain member r + OFF[k] is divisible by
+ * any wheel prime.  Growth stops at the first prime that would push the
+ * modulus past maxW or the residue count past maxres (the --wheel cap),
+ * whichever comes first.  Candidates are later enumerated only as
+ * c = base + RES[i] + W*j, so everything downstream scales with the
+ * wheel's density NRES/W.
+ *
+ * In:    pr, npr  ascending primes from make_primes().
+ *        maxres   residue-count cap (--wheel, default 8192).
+ *        maxW     modulus cap.
+ *        Reads MINLEN and OFF[] globals (the pattern).
+ * Out:   sets globals WMOD, NRES, RES (sorted ascending, malloc'd) and
+ *        max_wheel_prime (largest prime folded in; sieving starts above).
+ * Fail:  exits if the pattern is inadmissible mod some q (cannot happen
+ *        for this pattern, since offsets take at most ord_q(2) < q values
+ *        mod q -- kept as a guard for pattern edits).  mallocs unchecked:
+ *        the caps bound them to maxres * 8 bytes.
+ * Note:  single-threaded setup; must run before build_prime_tables().
+ */
 static void build_wheel(const uint32_t *pr, uint32_t npr,
                         uint64_t maxres, uint64_t maxW)
 {
@@ -347,6 +500,28 @@ static void build_wheel(const uint32_t *pr, uint32_t npr,
 /* per-prime setup: W^-1 mod p and the distinct offset shifts           */
 /* ------------------------------------------------------------------ */
 
+/*
+ * build_prime_tables() -- per-sieving-prime constants, hoisted out of the
+ * hot loop.
+ *
+ * For each prime q in (max_wheel_prime, SIEVE_B]:
+ *   SPINV[n] = W^-1 mod q          (via Fermat: W^(q-2) mod q)
+ *   DK[n][.] = the DISTINCT values of (-OFF[k] * W^-1) mod q
+ *   DKN[n]   = how many are distinct (<= min(MINLEN, ord_q(2) + 1)) --
+ *              duplicates collapse because the offsets repeat mod q.
+ * and the big shared table
+ *   RI[i][n] = RES[i] * W^-1 mod q
+ * so the per-block sieve start for (residue i, prime q) is one
+ * subtraction, b = Bp[n] - RI[i][n] (mod q), instead of two 64-bit
+ * divisions per pair per block.
+ *
+ * In:    pr, npr  the full prime list (wheel primes are skipped).
+ *        Reads WMOD, RES, NRES, MINLEN, OFF, max_wheel_prime, SIEVE_B.
+ * Out:   sets globals NSP, SP, SPINV, DK, DKN, RI (all read-only after).
+ * Fail:  exits on RI malloc failure (it is the big one: NRES*NSP*4
+ *        bytes); the small mallocs are unchecked.
+ * Note:  single-threaded setup; must run after build_wheel().
+ */
 static void build_prime_tables(const uint32_t *pr, uint32_t npr)
 {
     NSP = 0;
@@ -393,6 +568,16 @@ static void build_prime_tables(const uint32_t *pr, uint32_t npr)
 /* singular series + expected-count estimate (informational)            */
 /* ------------------------------------------------------------------ */
 
+/*
+ * singular_series() -- Hardy-Littlewood singular series for the length-L
+ * pattern, truncated over the primes <= --bound.  Informational only
+ * (feeds the "expected chains" header line); plays no part in the search.
+ *
+ * In:    pr, npr  primes to include; L  pattern length.
+ * Out:   product over q of (1 - s_q/q) / (1 - 1/q)^L, where s_q is the
+ *        number of distinct offsets mod q.
+ * Fail:  cannot fail (calloc per prime is unchecked but tiny).
+ */
 static double singular_series(const uint32_t *pr, uint32_t npr, int L)
 {
     double S = 1.0;
@@ -410,6 +595,16 @@ static double singular_series(const uint32_t *pr, uint32_t npr, int L)
     return S;
 }
 
+/*
+ * expected_count() -- first-order Hardy-Littlewood estimate of the number
+ * of length-L chains in [a, b]:  S * integral a..b dx / ln(x)^L, by
+ * Simpson's rule (20000 panels).  Informational only; typically within a
+ * factor of ~2 of reality.
+ *
+ * In:    a, b  range (a is clamped up to 3); L  length; S  singular series.
+ * Out:   expected count as a double; 0 when b <= a.
+ * Fail:  cannot fail.
+ */
 static double expected_count(double a, double b, int L, double S)
 {
     if (a < 3) a = 3;
@@ -440,6 +635,31 @@ static Res *pending;
 static uint64_t next_emit;
 static pthread_mutex_t outmx = PTHREAD_MUTEX_INITIALIZER;
 
+/*
+ * submit() -- hand a finished block's results to the ordered-output stage.
+ *
+ * Workers finish blocks out of order; this parks each result on a pending
+ * list and then flushes every block that is next in sequence (next_emit),
+ * so stdout is always in ascending order of p regardless of thread
+ * scheduling.  Statistics (stat_chains, stat_survivors, HIST, CHIST) are
+ * incremented HERE, at emit time, not at discovery time: a checkpoint
+ * written between emits therefore agrees exactly with the output produced
+ * so far, which is what makes interrupted runs resume without duplicating
+ * or losing chains.
+ *
+ * In:    blk    block index (base = blk * SPAN).
+ *        txt    malloc'd report text (may be NULL/empty) -- ownership
+ *               transfers to submit().
+ *        lens   malloc'd array of nlens (len, consec-len) uint16 pairs --
+ *               ownership transfers.
+ *        nlens  number of chains in this block.
+ *        surv   sieve survivors tested in this block (for stats).
+ * Out:   nothing; prints and frees whatever became emittable.
+ * Fail:  malloc of the list node is unchecked (24 bytes).  After an
+ *        interrupt, blocks above a never-emitted hole stay parked and are
+ *        deliberately leaked -- their chains are re-found on resume.
+ * Note:  thread-safe; everything is under the outmx mutex.
+ */
 static void submit(uint64_t blk, char *txt,
                    uint16_t *lens, uint32_t nlens, uint64_t surv)
 {
@@ -473,7 +693,18 @@ static void submit(uint64_t blk, char *txt,
 /* checkpointing                                                        */
 /* ------------------------------------------------------------------ */
 
-/* first number of the lowest block not yet fully emitted */
+/*
+ * sieve_resume() -- the resume point: first number of the lowest block
+ * that has NOT been fully emitted yet.  Everything below it has been
+ * sieved, verified, printed, and counted, so a checkpoint carrying this
+ * value is exact.  Stored as an absolute number (not a block index) so a
+ * resumed run may use different -t/-b/-m/-w and hence different geometry.
+ *
+ * In:    nothing; reads next_emit (under outmx), SPAN, SIEVE_LO, REND.
+ * Out:   resume point; REND + 1 means the whole range is complete.
+ * Fail:  cannot fail.  Only meaningful once sieve geometry is set up
+ *        (SPAN != 0); never called in brute mode.
+ */
 static uint64_t sieve_resume(void)
 {
     pthread_mutex_lock(&outmx);
@@ -484,6 +715,22 @@ static uint64_t sieve_resume(void)
     return r < SIEVE_LO ? SIEVE_LO : r;
 }
 
+/*
+ * ckpt_write() -- write the checkpoint file atomically.
+ *
+ * Writes a small human-readable key-value file (parameters for the
+ * compatibility check, the resume point, cumulative elapsed time, and
+ * the statistics counters/histograms) to CKPT_PATH.tmp, then rename()s
+ * it over CKPT_PATH so a crash mid-write can never leave a torn file.
+ *
+ * In:    resume  first number not yet searched (from sieve_resume() or
+ *                the brute cursor).  No-op when -C was not given.
+ * Out:   nothing.
+ * Fail:  non-fatal by design: on open/write failure it prints a warning
+ *        and returns -- the search continues, only resumability suffers.
+ * Note:  called only from the main thread (progress loop, brute ticks,
+ *        shutdown), so it needs no locking of its own.
+ */
 static void ckpt_write(uint64_t resume)
 {
     if (!CKPT_PATH) return;
@@ -511,6 +758,21 @@ static void ckpt_write(uint64_t resume)
     if (fclose(f) == 0) rename(tmp, CKPT_PATH);
 }
 
+/*
+ * ckpt_load() -- load and validate the checkpoint at CKPT_PATH.
+ *
+ * In:    nothing; reads CKPT_PATH and the already-parsed command line.
+ * Out:   on success, sets RESUME_FROM, ELAPSED_PREV and restores the
+ *        statistics counters and histograms.
+ * Fail:  three distinct modes:
+ *          - file does not exist: silent return (fresh start);
+ *          - file is unparsable: exit(1) with a "corrupt" message rather
+ *            than silently restarting and re-printing old chains;
+ *          - file is valid but for different start/end/len/consec:
+ *            exit(1) telling the user to delete it (changing -t/-b/-m/-w
+ *            between runs is fine and NOT rejected).
+ * Note:  runs before threads exist; plain stores to the atomics are safe.
+ */
 static void ckpt_load(void)
 {
     FILE *f = fopen(CKPT_PATH, "r");
@@ -551,6 +813,17 @@ static void ckpt_load(void)
 /* final statistics                                                     */
 /* ------------------------------------------------------------------ */
 
+/*
+ * print_stats() -- final summary to stderr: totals, elapsed (including
+ * resumed time), a histogram of full chain lengths, and -- in -c mode --
+ * a second histogram of consecutive-prefix lengths.  Printed on normal
+ * completion AND on interrupt (this is the ctrl-c report).
+ *
+ * In:    completed  1 for a finished range, 0 for an interrupted one
+ *                   (changes only the label).
+ * Out:   nothing (text to stderr; not suppressed by -q).
+ * Fail:  cannot fail.
+ */
 static void print_stats(int completed)
 {
     char cb[32], sb2[32], eb[24];
@@ -589,6 +862,15 @@ static void print_stats(int completed)
 
 typedef struct { char *b; size_t n, cap; } sbuf;
 
+/*
+ * sb_add() -- printf-append to a growable string buffer.
+ *
+ * In:    s    sbuf, zero-initialized on first use ({0} is an empty buffer).
+ *        fmt  printf format + args.
+ * Out:   s->b grows (doubling) as needed; s->n is the current length.
+ * Fail:  realloc is unchecked: on OOM the next write dereferences NULL
+ *        and crashes.  Buffers here hold at most one block's report text.
+ */
 static void sb_add(sbuf *s, const char *fmt, ...)
 {
     va_list ap;
@@ -604,6 +886,17 @@ static void sb_add(sbuf *s, const char *fmt, ...)
     }
 }
 
+/*
+ * report() -- format one found chain into the buffer: a header line
+ * ("len 10 (consec 10)  p = 14,014,732,040,120,297") and a second line
+ * listing every member.  Buffered rather than printed so submit() can
+ * emit whole blocks in ascending order.
+ *
+ * In:    s  output buffer;  c  chain start;  n  full length;
+ *        m  consecutive-prefix length (printed only in -c mode).
+ * Out:   text appended to s.
+ * Fail:  inherits sb_add()'s OOM behaviour.
+ */
 static void report(sbuf *s, uint64_t c, int n, int m)
 {
     char num[32]; fmt_u64(c, num);
@@ -625,6 +918,31 @@ typedef struct {
     size_t    words;      /* per residue class */
 } worker_t;
 
+/*
+ * worker() -- one sieving thread: claim blocks until the range (or an
+ * interrupt) ends.
+ *
+ * Per block (SPAN = WMOD * JLEN integers starting at blk * SPAN):
+ *   1. zero this thread's bitmap (NRES rows of JLEN bits; bit (i, j)
+ *      stands for the candidate c = base + RES[i] + WMOD*j);
+ *   2. constellation sieve: for each (residue row, sieving prime q) the
+ *      j hit by q form DKN[q] arithmetic progressions mod q starting at
+ *      b + DK[q][k], where b = Bp[q] - RI[i][q] (mod q) costs one
+ *      subtraction thanks to the precomputed tables.  Rows are the outer
+ *      loop so each row stays hot in cache while it is finished;
+ *   3. scan zero bits, apply the [SIEVE_LO, SIEVE_HI] range filter, and
+ *      confirm each survivor with chain_len_at() / consec_len();
+ *   4. sort the block's hits by p (rows are scanned out of p-order),
+ *      format them, and submit() the block for ordered emission.
+ *
+ * In:    arg  worker_t with this thread's bitmap and row stride.
+ *        Reads the stop_requested flag at each block boundary, so an
+ *        interrupt finishes the current block (no partial blocks exist).
+ * Out:   returns NULL; all results flow through submit().
+ * Fail:  realloc/malloc of the hit arrays unchecked (tiny; OOM crashes).
+ * Note:  claims blocks via atomic fetch-add on next_block -- no other
+ *        inter-thread state is touched outside submit()'s mutex.
+ */
 static void *worker(void *arg)
 {
     worker_t *w = arg;
@@ -735,6 +1053,24 @@ static void *worker(void *arg)
 
 /* ------------------------------------------------------------------ */
 
+/*
+ * brute_range() -- test every odd number in [lo, hi] directly, no sieve.
+ *
+ * Used for --brute (validation runs) and automatically for the numbers
+ * <= --bound, where a chain member could literally equal a sieving prime
+ * and the sieve would wrongly kill it.  Every 16384 candidates it polls
+ * stop_requested and, once a second, flushes buffered output, updates
+ * the progress line (--brute mode only), and checkpoints (every 10 s).
+ *
+ * In:    lo, hi  inclusive range (lo is clamped up to 2).
+ * Out:   chains printed to stdout; stats updated at discovery time
+ *        (single-threaded, so this is as exact as submit()'s emit-time
+ *        accounting); BRUTE_POS left at hi+1 if completed, else at the
+ *        first untested candidate -- the caller checkpoints from it.
+ * Fail:  cannot fail beyond sb_add()'s OOM behaviour.
+ * Note:  main thread only.  O((hi-lo) * trial-division) -- fine for the
+ *        small prefix, slow as a primary search mode.
+ */
 static void brute_range(uint64_t lo, uint64_t hi)
 {
     if (lo > hi) { BRUTE_POS = hi + 1; return; }
@@ -785,6 +1121,9 @@ static void brute_range(uint64_t lo, uint64_t hi)
     if (s.b) { if (s.n) { fputs(s.b, stdout); fflush(stdout); } free(s.b); }
 }
 
+/*
+ * usage() -- print the option summary to stderr.
+ */
 static void usage(const char *p)
 {
     fprintf(stderr,
@@ -814,6 +1153,28 @@ static void usage(const char *p)
             p, CKPT_EVERY);
 }
 
+/*
+ * main() -- orchestration.  Phases, in order:
+ *
+ *   1. parse options and the two range arguments; validate --len against
+ *      MAXLEN and the range against 2^64 - OFF[MAXLEN-1] overflow room;
+ *   2. load the checkpoint (may exit on mismatch; may show "already
+ *      complete" and return); install SIGINT/SIGTERM handlers;
+ *   3. --brute short-circuit: brute_range() the whole range, write or
+ *      delete the checkpoint, print stats, exit;
+ *   4. build tables: make_primes -> build_wheel -> build_prime_tables;
+ *      choose block geometry (JLEN from --mem, clamped so every thread
+ *      gets blocks); print the header with the expected-count estimate;
+ *   5. brute the sub---bound prefix if the range touches it;
+ *   6. spawn workers; the main thread loops once a second printing
+ *      progress/ETA and checkpointing every CKPT_EVERY seconds, until
+ *      all blocks are done or stop_requested; join workers;
+ *   7. decide completion from sieve_resume(), write (interrupt) or
+ *      unlink (success) the checkpoint, print statistics.
+ *
+ * Out:   exit 0 = range completed, 130 = interrupted (resumable),
+ *        1 = bad arguments / corrupt or mismatched checkpoint / OOM.
+ */
 int main(int argc, char **argv)
 {
     uint64_t args[2]; int nargs = 0;

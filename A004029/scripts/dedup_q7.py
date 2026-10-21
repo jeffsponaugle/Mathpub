@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
-"""Keep one construction per Q-class fingerprint.
+"""Keep one construction per Q-class fingerprint (step 1 of dimension 7).
 
-usage: dedup_q7.py EXT_TSV OUT_TSV      (EXT_TSV: extend1 -o output)
-OUT_TSV: representative \t fingerprint \t |G| \t #constructions with this fingerprint
+usage:  dedup_q7.py EXT_TSV OUT_TSV
+EXT_TSV is the output of `extend1 -o` (path, |G|, fingerprint, has1d,
+#classes).  Equal Q-classes always have equal fingerprints, so the kept
+groups are pairwise distinct Q-classes.  The lexicographically first
+construction of each fingerprint is kept.
+OUT_TSV: representative, fingerprint, |G|, number of constructions sharing
+the fingerprint.  Exits with an error on a malformed line (which would
+indicate interleaved output from parallel writers).
 """
 import sys
 from collections import defaultdict

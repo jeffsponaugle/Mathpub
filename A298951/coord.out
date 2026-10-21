@@ -1,0 +1,45 @@
+2026-10-19 09:41:57 spark1g poll failed: RuntimeError: spark1g: kex_exchange_identification: read: Connection reset by peer
+Connection reset by 10.1.30.36 port 22
+2026-10-19 09:41:57 studio poll failed: RuntimeError: studio: Connection reset by 10.1.10.6 port 22
+2026-10-19 09:41:57 spark2g poll failed: RuntimeError: spark2g: kex_exchange_identification: read: Connection reset by peer
+Connection reset by 10.1.30.37 port 22
+2026-10-19 09:46:44 m5 poll failed: RuntimeError: m5: Connection to 10.1.1.212 port 22 timed out
+2026-10-19 09:47:05 m5 reachable again
+2026-10-19 09:47:06 studio reachable again
+2026-10-19 09:47:06 spark1g reachable again
+2026-10-19 09:47:06 spark2g reachable again
+2026-10-20 01:18:26 studio poll failed: RuntimeError: studio: Read from remote host 10.1.10.6: Connection reset by peer
+client_loop: send disconnect: Broken pipe
+2026-10-20 01:18:26 m5 poll failed: RuntimeError: m5: Read from remote host 10.1.1.212: Connection reset by peer
+client_loop: send disconnect: Broken pipe
+2026-10-20 01:27:32 spark1g poll failed: RuntimeError: spark1g: Read from remote host 10.1.30.36: Connection reset by peer
+client_loop: send disconnect: Broken pipe
+2026-10-20 01:27:32 spark2g poll failed: RuntimeError: spark2g: Read from remote host 10.1.30.37: Connection reset by peer
+client_loop: send disconnect: Broken pipe
+2026-10-20 01:35:05 m5 reachable again
+2026-10-20 01:35:05 studio reachable again
+2026-10-20 02:08:18 spark2g poll failed: RuntimeError: spark2g: Connection reset by 10.1.30.37 port 22
+2026-10-20 02:08:18 spark1g poll failed: RuntimeError: spark1g: Connection reset by 10.1.30.36 port 22
+2026-10-20 02:55:44 spark1g reachable again
+2026-10-20 02:55:45 spark2g reachable again
+2026-10-20 04:55:09 spark1g poll failed: RuntimeError: spark1g: ssh: connect to host 10.1.30.36 port 22: Operation timed out
+2026-10-20 04:55:09 spark2g poll failed: RuntimeError: spark2g: ssh: connect to host 10.1.30.37 port 22: Operation timed out
+2026-10-20 04:55:09 studio poll failed: RuntimeError: studio: ssh: connect to host 10.1.10.6 port 22: Operation timed out
+2026-10-20 05:11:16 studio reachable again
+2026-10-20 05:11:16 spark2g reachable again
+2026-10-20 05:11:17 spark1g reachable again
+2026-10-20 06:24:57 spark2g poll failed: RuntimeError: spark2g: Read from remote host 10.1.30.37: Operation timed out
+client_loop: send disconnect: Broken pipe
+2026-10-20 06:24:57 spark1g poll failed: RuntimeError: spark1g: Read from remote host 10.1.30.36: Operation timed out
+client_loop: send disconnect: Broken pipe
+2026-10-20 06:52:04 spark2g reachable again
+2026-10-20 06:52:04 spark1g reachable again
+2026-10-20 09:48:48 m5 poll failed: RuntimeError: m5: ssh: connect to host 10.1.1.212 port 22: Operation timed out
+2026-10-20 09:48:52 studio poll failed: RuntimeError: studio: Connection timed out during banner exchange
+Connection to 10.1.10.6 port 22 timed out
+2026-10-20 09:54:07 spark1g poll failed: RuntimeError: spark1g: Connection reset by 10.1.30.36 port 22
+2026-10-20 09:54:07 spark2g poll failed: RuntimeError: spark2g: Connection reset by 10.1.30.37 port 22
+2026-10-20 09:55:11 studio reachable again
+2026-10-20 09:55:11 m5 reachable again
+2026-10-20 09:55:12 spark2g reachable again
+2026-10-20 09:55:12 spark1g reachable again

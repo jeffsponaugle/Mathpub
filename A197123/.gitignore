@@ -1,0 +1,21 @@
+# built tools
+/pibloom
+/pibloomt
+/pisearch
+/pifind
+/piself
+/pimatchscan
+/pimatchsort
+/pimatchverify
+/ycdtool
+/ycd_test
+*.o
+*.dSYM/
+# digit sources and run outputs (large; never commit)
+*.ycd
+pi-*.txt
+candidates*.txt
+results*.txt
+matches*.txt
+*.log
+/scratch*/

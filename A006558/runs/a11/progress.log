@@ -1,0 +1,170 @@
+primes up to 133069771: 7542326 (large from index 3512), direct classes 3524, extra 18, init 0.23s
+K=8 range [2642166652554075, 17707503256664347) units=219231 of 2^36
+[2s] units 1/219231  rate 4.078e+10/s  ETA 102.6h  complete below 2642195161022464  cands=703 numdiv=1576 runs=3
+[62s] units 211/219231  rate 2.336e+11/s  ETA 17.9h  complete below 2656626251137024  cands=338036 numdiv=755055 runs=24
+[124s] units 422/219231  rate 2.344e+11/s  ETA 17.8h  complete below 2671057341251584  cands=677092 numdiv=1514442 runs=46
+[184s] units 644/219231  rate 2.408e+11/s  ETA 17.3h  complete below 2686381784563712  cands=1033629 numdiv=2309088 runs=70
+[245s] units 856/219231  rate 2.405e+11/s  ETA 17.3h  complete below 2700950313631744  cands=1374846 numdiv=3071604 runs=102
+[305s] units 1072/219231  rate 2.417e+11/s  ETA 17.2h  complete below 2715793720606720  cands=1721584 numdiv=3846632 runs=126
+[365s] units 1294/219231  rate 2.434e+11/s  ETA 17.1h  complete below 2731049444442112  cands=2079374 numdiv=4646947 runs=138
+[425s] units 1526/219231  rate 2.465e+11/s  ETA 16.9h  complete below 2746992363044864  cands=2453498 numdiv=5483211 runs=153
+[486s] units 1754/219231  rate 2.482e+11/s  ETA 16.7h  complete below 2762660403740672  cands=2818787 numdiv=6299706 runs=174
+[546s] units 1978/219231  rate 2.490e+11/s  ETA 16.7h  complete below 2778053566529536  cands=3178121 numdiv=7102261 runs=190
+[606s] units 2198/219231  rate 2.493e+11/s  ETA 16.6h  complete below 2793171851411456  cands=3534150 numdiv=7897479 runs=219
+[666s] units 2416/219231  rate 2.492e+11/s  ETA 16.6h  complete below 2808152697339904  cands=3884758 numdiv=8680908 runs=239
+[726s] units 2644/219231  rate 2.501e+11/s  ETA 16.5h  complete below 2823820738035712  cands=4251833 numdiv=9500581 runs=263
+[786s] units 2866/219231  rate 2.504e+11/s  ETA 16.5h  complete below 2839076461871104  cands=4608791 numdiv=10298731 runs=277
+[847s] units 3085/219231  rate 2.503e+11/s  ETA 16.5h  complete below 2854126027276288  cands=4961587 numdiv=11087126 runs=295
+[907s] units 3310/219231  rate 2.508e+11/s  ETA 16.4h  complete below 2869587909541888  cands=5324025 numdiv=11896979 runs=323
+[967s] units 3532/219231  rate 2.509e+11/s  ETA 16.4h  complete below 2884843633377280  cands=5680511 numdiv=12693926 runs=341
+[1027s] units 3753/219231  rate 2.510e+11/s  ETA 16.4h  complete below 2900030637735936  cands=6036687 numdiv=13489993 runs=360
+[1088s] units 3961/219231  rate 2.503e+11/s  ETA 16.4h  complete below 2914324288897024  cands=6371007 numdiv=14238605 runs=380
+[1148s] units 4185/219231  rate 2.506e+11/s  ETA 16.4h  complete below 2929717451685888  cands=6733653 numdiv=15048188 runs=400
+[1208s] units 4371/219231  rate 2.487e+11/s  ETA 16.5h  complete below 2942499274358784  cands=7032481 numdiv=15716383 runs=414
+primes up to 133069771: 7542326 (large from index 3512), direct classes 3524, extra 18, init 0.23s
+K=8 range [2642166652554075, 17707503256664347) units=219231 of 2^36
+resuming: 4403 units already done
+[3s] units 1(+40 ext)/214828  rate 1.989e+10/s  ETA 206.1h  complete below 2944698297614336  cands=1596 numdiv=3556 runs=0
+[66s] units 225(+1185 ext)/214828  rate 2.359e+11/s  ETA 17.3h  complete below 2960160179879936  cands=362508 numdiv=812905 runs=24
+[126s] units 435(+2272 ext)/214828  rate 2.373e+11/s  ETA 17.1h  complete below 2974522550517760  cands=700672 numdiv=1564985 runs=49
+[186s] units 642(+3378 ext)/214828  rate 2.370e+11/s  ETA 17.0h  complete below 2988816201678848  cands=1033755 numdiv=2309161 runs=74
+[246s] units 849(+4492 ext)/214828  rate 2.368e+11/s  ETA 16.9h  complete below 3003041133363200  cands=1366362 numdiv=3053409 runs=89
+[306s] units 1054(+5602 ext)/214828  rate 2.364e+11/s  ETA 16.8h  complete below 3017128626094080  cands=1696199 numdiv=3790335 runs=102
+[367s] units 1263(+6721 ext)/214828  rate 2.368e+11/s  ETA 16.7h  complete below 3031490996731904  cands=2031918 numdiv=4540544 runs=123
+[427s] units 1471(+7841 ext)/214828  rate 2.368e+11/s  ETA 16.6h  complete below 3045715928416256  cands=2367636 numdiv=5290632 runs=144
+[487s] units 1680(+8966 ext)/214828  rate 2.371e+11/s  ETA 16.4h  complete below 3060147018530816  cands=2704408 numdiv=6043202 runs=172
+[547s] units 1890(+10091 ext)/214828  rate 2.373e+11/s  ETA 16.3h  complete below 3074509389168640  cands=3042722 numdiv=6801212 runs=186
+[607s] units 2098(+11197 ext)/214828  rate 2.374e+11/s  ETA 16.2h  complete below 3088803040329728  cands=3376917 numdiv=7545782 runs=203
+[668s] units 2307(+12304 ext)/214828  rate 2.374e+11/s  ETA 16.1h  complete below 3103234130444288  cands=3713537 numdiv=8297969 runs=219
+[728s] units 2516(+13413 ext)/214828  rate 2.375e+11/s  ETA 16.0h  complete below 3117596501082112  cands=4050524 numdiv=9050968 runs=237
+[788s] units 2726(+14519 ext)/214828  rate 2.376e+11/s  ETA 15.9h  complete below 3131958871719936  cands=4389020 numdiv=9807046 runs=258
+[849s] units 2939(+15622 ext)/214828  rate 2.380e+11/s  ETA 15.7h  complete below 3146664839741440  cands=4732841 numdiv=10575714 runs=270
+[909s] units 3149(+16725 ext)/214828  rate 2.380e+11/s  ETA 15.6h  complete below 3161027210379264  cands=5070535 numdiv=11330331 runs=287
+[969s] units 3356(+17833 ext)/214828  rate 2.379e+11/s  ETA 15.5h  complete below 3175320861540352  cands=5403840 numdiv=12075467 runs=316
+[1030s] units 3560(+18958 ext)/214828  rate 2.375e+11/s  ETA 15.5h  complete below 3189270915317760  cands=5732526 numdiv=12810271 runs=337
+[1090s] units 3764(+20071 ext)/214828  rate 2.373e+11/s  ETA 15.4h  complete below 3203358408048640  cands=6060680 numdiv=13543434 runs=351
+[1150s] units 3972(+21185 ext)/214828  rate 2.373e+11/s  ETA 15.3h  complete below 3217652059209728  cands=6395887 numdiv=14292259 runs=367
+[1210s] units 4129(+22250 ext)/214828  rate 2.344e+11/s  ETA 15.3h  complete below 3228441017057280  cands=6648256 numdiv=14856492 runs=381
+[1271s] units 4221(+23132 ext)/214828  rate 2.282e+11/s  ETA 15.7h  complete below 3234763208916992  cands=6796679 numdiv=15188217 runs=392
+[1332s] units 4316(+24035 ext)/214828  rate 2.227e+11/s  ETA 16.0h  complete below 3241291559206912  cands=6949441 numdiv=15529889 runs=398
+[1393s] units 4408(+24953 ext)/214828  rate 2.175e+11/s  ETA 16.3h  complete below 3247613751066624  cands=7097135 numdiv=15860369 runs=406
+primes up to 133069771: 7542326 (large from index 3512), direct classes 3524, extra 18, init 0.27s
+K=8 range [2642166652554075, 17707503256664347) units=219231 of 2^36
+resuming: 8910 units already done
+[7s] units 1(+0 ext)/76391  rate 9.429e+09/s  ETA 154.6h  complete below 3254416979263488  cands=1593 numdiv=3588 runs=1
+[69s] units 113(+861 ext)/76391  rate 1.123e+11/s  ETA 12.8h  complete below 3262182280134656  cands=181996 numdiv=406110 runs=5
+[131s] units 225(+1706 ext)/76391  rate 1.176e+11/s  ETA 12.1h  complete below 3269878861529088  cands=362597 numdiv=809399 runs=13
+[192s] units 365(+2399 ext)/76391  rate 1.303e+11/s  ETA 10.8h  complete below 3279499588272128  cands=588329 numdiv=1313920 runs=21
+[253s] units 567(+3237 ext)/76391  rate 1.543e+11/s  ETA 9.0h  complete below 3293380922572800  cands=913061 numdiv=2040012 runs=38
+[313s] units 771(+4076 ext)/76391  rate 1.691e+11/s  ETA 8.1h  complete below 3307399695826944  cands=1241564 numdiv=2774370 runs=55
+[374s] units 911(+4926 ext)/76391  rate 1.674e+11/s  ETA 8.0h  complete below 3317020422569984  cands=1466814 numdiv=3277805 runs=67
+[434s] units 1044(+5625 ext)/76391  rate 1.652e+11/s  ETA 8.1h  complete below 3326160112975872  cands=1681221 numdiv=3757366 runs=78
+[495s] units 1178(+6463 ext)/76391  rate 1.634e+11/s  ETA 8.0h  complete below 3335368522858496  cands=1897181 numdiv=4239792 runs=89
+[556s] units 1310(+7302 ext)/76391  rate 1.620e+11/s  ETA 8.0h  complete below 3344439493787648  cands=2109807 numdiv=4714771 runs=98
+[616s] units 1389(+8009 ext)/76391  rate 1.550e+11/s  ETA 8.2h  complete below 3349868332449792  cands=2237604 numdiv=5000611 runs=104
+[676s] units 1477(+8915 ext)/76391  rate 1.501e+11/s  ETA 8.4h  complete below 3355915646402560  cands=2379666 numdiv=5318207 runs=119
+[737s] units 1508(+9797 ext)/76391  rate 1.407e+11/s  ETA 8.8h  complete below 3358045950181376  cands=2429329 numdiv=5429068 runs=123
+[799s] units 1580(+10529 ext)/76391  rate 1.359e+11/s  ETA 9.0h  complete below 3362993752506368  cands=2544658 numdiv=5687051 runs=129
+[861s] units 1609(+11286 ext)/76391  rate 1.284e+11/s  ETA 9.4h  complete below 3364986617331712  cands=2591402 numdiv=5791523 runs=132
+[925s] units 1638(+12186 ext)/76391  rate 1.217e+11/s  ETA 9.8h  complete below 3366979482157056  cands=2638066 numdiv=5895979 runs=138
+[985s] units 1666(+13061 ext)/76391  rate 1.162e+11/s  ETA 10.1h  complete below 3368903627505664  cands=2683153 numdiv=5996687 runs=141
+[1046s] units 1694(+13670 ext)/76391  rate 1.112e+11/s  ETA 10.5h  complete below 3370827772854272  cands=2728083 numdiv=6097091 runs=145
+[1107s] units 1708(+13670 ext)/76391  rate 1.060e+11/s  ETA 11.0h  complete below 3371789845528576  cands=2750736 numdiv=6147834 runs=146
+[1167s] units 1729(+13670 ext)/76391  rate 1.018e+11/s  ETA 11.4h  complete below 3373232954540032  cands=2784425 numdiv=6223273 runs=151
+[1228s] units 1752(+13670 ext)/76391  rate 9.800e+10/s  ETA 11.9h  complete below 3374813502504960  cands=2821784 numdiv=6306592 runs=151
+[1290s] units 1777(+13670 ext)/76391  rate 9.470e+10/s  ETA 12.3h  complete below 3376531489423360  cands=2861996 numdiv=6396410 runs=153
+[1353s] units 1805(+13670 ext)/76391  rate 9.168e+10/s  ETA 12.7h  complete below 3378455634771968  cands=2906998 numdiv=6496859 runs=155
+[1414s] units 1889(+13670 ext)/76391  rate 9.180e+10/s  ETA 12.6h  complete below 3384228070817792  cands=3041646 numdiv=6797740 runs=159
+[1474s] units 1988(+13670 ext)/76391  rate 9.265e+10/s  ETA 12.5h  complete below 3391031299014656  cands=3201158 numdiv=7154184 runs=172
+[1535s] units 2082(+13670 ext)/76391  rate 9.323e+10/s  ETA 12.4h  complete below 3397422210351104  cands=3352073 numdiv=7491509 runs=175
+[1596s] units 2170(+13670 ext)/76391  rate 9.346e+10/s  ETA 12.4h  complete below 3403538243780608  cands=3493968 numdiv=7808630 runs=183
+[1656s] units 2263(+13670 ext)/76391  rate 9.391e+10/s  ETA 12.3h  complete below 3409929155117056  cands=3643854 numdiv=8143467 runs=191
+[1716s] units 2366(+13670 ext)/76391  rate 9.473e+10/s  ETA 12.2h  complete below 3417007261220864  cands=3810269 numdiv=8515190 runs=202
+[1777s] units 2468(+13670 ext)/76391  rate 9.546e+10/s  ETA 12.0h  complete below 3424016647847936  cands=3975219 numdiv=8884112 runs=211
+[1837s] units 2582(+13670 ext)/76391  rate 9.661e+10/s  ETA 11.9h  complete below 3431850668195840  cands=4159517 numdiv=9295895 runs=221
+[1897s] units 2697(+13670 ext)/76391  rate 9.771e+10/s  ETA 11.7h  complete below 3439684688543744  cands=4344382 numdiv=9709086 runs=229
+[1957s] units 2818(+13670 ext)/76391  rate 9.895e+10/s  ETA 11.6h  complete below 3448068464705536  cands=4540263 numdiv=10146646 runs=239
+[2017s] units 2935(+13670 ext)/76391  rate 9.998e+10/s  ETA 11.4h  complete below 3456108643483648  cands=4728619 numdiv=10567806 runs=249
+[2077s] units 3055(+13670 ext)/76391  rate 1.011e+11/s  ETA 11.3h  complete below 3464354980691968  cands=4921759 numdiv=10999111 runs=259
+[2137s] units 3174(+13670 ext)/76391  rate 1.020e+11/s  ETA 11.1h  complete below 3472532598423552  cands=5113117 numdiv=11426402 runs=265
+[2198s] units 3295(+13670 ext)/76391  rate 1.030e+11/s  ETA 11.0h  complete below 3480847655108608  cands=5307867 numdiv=11861938 runs=279
+[2258s] units 3419(+13670 ext)/76391  rate 1.041e+11/s  ETA 10.9h  complete below 3489368870223872  cands=5507422 numdiv=12308030 runs=303
+[2318s] units 3540(+13670 ext)/76391  rate 1.050e+11/s  ETA 10.8h  complete below 3497683926908928  cands=5702435 numdiv=12744186 runs=314
+[2378s] units 3659(+13670 ext)/76391  rate 1.057e+11/s  ETA 10.7h  complete below 3505861544640512  cands=5894017 numdiv=13171744 runs=321
+[2439s] units 3775(+13670 ext)/76391  rate 1.064e+11/s  ETA 10.6h  complete below 3513833003941888  cands=6080720 numdiv=13589954 runs=330
+[2499s] units 3878(+13670 ext)/76391  rate 1.066e+11/s  ETA 10.5h  complete below 3520911110045696  cands=6246128 numdiv=13959187 runs=341
+[2560s] units 3981(+13670 ext)/76391  rate 1.069e+11/s  ETA 10.5h  complete below 3527989216149504  cands=6412101 numdiv=14330213 runs=349
+[2620s] units 4088(+29126 ext)/76391  rate 1.072e+11/s  ETA 7.7h  complete below 3535342200160256  cands=6585436 numdiv=14718058 runs=365
+[2680s] units 4197(+29862 ext)/76391  rate 1.076e+11/s  ETA 7.5h  complete below 3542832623124480  cands=6761158 numdiv=15110353 runs=373
+[2740s] units 4308(+30550 ext)/76391  rate 1.080e+11/s  ETA 7.3h  complete below 3550460485042176  cands=6940572 numdiv=15511459 runs=387
+[2801s] units 4417(+31241 ext)/76391  rate 1.084e+11/s  ETA 7.2h  complete below 3557950908006400  cands=7116117 numdiv=15903423 runs=393
+[2861s] units 4533(+31504 ext)/76391  rate 1.089e+11/s  ETA 7.1h  complete below 3565922367307776  cands=7302591 numdiv=16320048 runs=406
+[2922s] units 4652(+31779 ext)/76391  rate 1.094e+11/s  ETA 7.0h  complete below 3574099985039360  cands=7494905 numdiv=16749883 runs=424
+[2982s] units 4785(+32055 ext)/76391  rate 1.103e+11/s  ETA 6.8h  complete below 3583239675445248  cands=7710418 numdiv=17231003 runs=438
+[3042s] units 4916(+32281 ext)/76391  rate 1.110e+11/s  ETA 6.7h  complete below 3592241926897664  cands=7921068 numdiv=17701950 runs=444
+[3104s] units 5039(+32554 ext)/76391  rate 1.116e+11/s  ETA 6.6h  complete below 3600694422536192  cands=8119492 numdiv=18145007 runs=456
+[3164s] units 5155(+32871 ext)/76391  rate 1.120e+11/s  ETA 6.5h  complete below 3608597162360832  cands=8305742 numdiv=18561391 runs=464
+[3224s] units 5269(+33110 ext)/76391  rate 1.123e+11/s  ETA 6.5h  complete below 3616499902185472  cands=8488711 numdiv=18969901 runs=470
+[3287s] units 5294(+33441 ext)/76391  rate 1.107e+11/s  ETA 6.5h  complete below 3618217889103872  cands=8528887 numdiv=19059706 runs=473
+[3349s] units 5319(+33730 ext)/76391  rate 1.091e+11/s  ETA 6.5h  complete below 3619935876022272  cands=8569006 numdiv=19149557 runs=477
+primes up to 133069771: 7542326 (large from index 3512), direct classes 3524, extra 18, init 0.42s
+K=8 range [2642166652554075, 17707503256664347) units=219231 of 2^36
+resuming: 14231 units already done
+[7s] units 1(+0 ext)/37223  rate 9.644e+09/s  ETA 73.7h  complete below 3620073314975744  cands=1654 numdiv=3725 runs=0
+[67s] units 113(+297 ext)/37223  rate 1.156e+11/s  ETA 6.1h  complete below 3627838615846912  cands=181927 numdiv=406561 runs=9
+[132s] units 225(+643 ext)/37223  rate 1.173e+11/s  ETA 5.9h  complete below 3635535197241344  cands=362147 numdiv=809305 runs=22
+[194s] units 393(+877 ext)/37223  rate 1.394e+11/s  ETA 4.9h  complete below 3647080069332992  cands=632079 numdiv=1412430 runs=35
+[256s] units 533(+1196 ext)/37223  rate 1.430e+11/s  ETA 4.7h  complete below 3656700796076032  cands=857977 numdiv=1917309 runs=47
+[317s] units 688(+1423 ext)/37223  rate 1.493e+11/s  ETA 4.5h  complete below 3667352314970112  cands=1107080 numdiv=2473725 runs=61
+[377s] units 869(+1698 ext)/37223  rate 1.585e+11/s  ETA 4.2h  complete below 3679790540259328  cands=1398699 numdiv=3125546 runs=71
+[437s] units 1051(+1971 ext)/37223  rate 1.653e+11/s  ETA 3.9h  complete below 3692297485025280  cands=1692242 numdiv=3781544 runs=81
+[497s] units 1233(+2245 ext)/37223  rate 1.705e+11/s  ETA 3.8h  complete below 3704804429791232  cands=1984833 numdiv=4435092 runs=97
+[557s] units 1421(+2518 ext)/37223  rate 1.752e+11/s  ETA 3.6h  complete below 3717723691417600  cands=2287481 numdiv=5110953 runs=111
+[618s] units 1615(+2791 ext)/37223  rate 1.797e+11/s  ETA 3.5h  complete below 3731055269904384  cands=2599973 numdiv=5809389 runs=133
+[678s] units 1815(+3064 ext)/37223  rate 1.840e+11/s  ETA 3.4h  complete below 3744799165251584  cands=2922148 numdiv=6528656 runs=153
+[738s] units 2019(+3337 ext)/37223  rate 1.880e+11/s  ETA 3.2h  complete below 3758817938505728  cands=3250223 numdiv=7261448 runs=162
+[798s] units 2231(+3565 ext)/37223  rate 1.921e+11/s  ETA 3.1h  complete below 3773386467573760  cands=3592197 numdiv=8025707 runs=182
+[858s] units 2417(+3839 ext)/37223  rate 1.936e+11/s  ETA 3.1h  complete below 3786099570769920  cands=3891777 numdiv=8695057 runs=199
+[918s] units 2560(+4112 ext)/37223  rate 1.916e+11/s  ETA 3.0h  complete below 3795995175419904  cands=4122095 numdiv=9209325 runs=210
+[978s] units 2691(+4386 ext)/37223  rate 1.890e+11/s  ETA 3.0h  complete below 3804997426872320  cands=4333205 numdiv=9680865 runs=220
+[1038s] units 2812(+4659 ext)/37223  rate 1.861e+11/s  ETA 3.1h  complete below 3813243764080640  cands=4529691 numdiv=10119707 runs=230
+[1099s] units 2934(+4932 ext)/37223  rate 1.834e+11/s  ETA 3.1h  complete below 3821696259719168  cands=4724022 numdiv=10553677 runs=241
+[1160s] units 3054(+5205 ext)/37223  rate 1.810e+11/s  ETA 3.1h  complete below 3829942596927488  cands=4917890 numdiv=10986760 runs=246
+[1220s] units 3172(+5477 ext)/37223  rate 1.787e+11/s  ETA 3.1h  complete below 3837982775705600  cands=5108164 numdiv=11411818 runs=253
+[1280s] units 3291(+5752 ext)/37223  rate 1.767e+11/s  ETA 3.0h  complete below 3846229112913920  cands=5300060 numdiv=11840587 runs=263
+[1341s] units 3407(+5978 ext)/37223  rate 1.746e+11/s  ETA 3.0h  complete below 3854200572215296  cands=5486404 numdiv=12256917 runs=271
+[1401s] units 3525(+6297 ext)/37223  rate 1.729e+11/s  ETA 3.0h  complete below 3862309470470144  cands=5676290 numdiv=12681104 runs=281
+[1461s] units 3645(+6524 ext)/37223  rate 1.714e+11/s  ETA 3.0h  complete below 3870555807678464  cands=5869369 numdiv=13112779 runs=289
+[1522s] units 3765(+6796 ext)/37223  rate 1.700e+11/s  ETA 3.0h  complete below 3878733425410048  cands=6062702 numdiv=13547928 runs=294
+[1582s] units 3882(+7069 ext)/37223  rate 1.686e+11/s  ETA 3.0h  complete below 3886773604188160  cands=6250392 numdiv=13964728 runs=302
+[1643s] units 4000(+7341 ext)/37223  rate 1.673e+11/s  ETA 3.0h  complete below 3894951221919744  cands=6441333 numdiv=14391317 runs=315
+[1703s] units 4119(+7615 ext)/37223  rate 1.662e+11/s  ETA 2.9h  complete below 3903128839651328  cands=6633314 numdiv=14820088 runs=326
+[1763s] units 4237(+7935 ext)/37223  rate 1.651e+11/s  ETA 2.9h  complete below 3911237737906176  cands=6823826 numdiv=15245549 runs=337
+[1823s] units 4352(+8162 ext)/37223  rate 1.640e+11/s  ETA 2.9h  complete below 3919071758254080  cands=7008796 numdiv=15658987 runs=345
+[1884s] units 4471(+8435 ext)/37223  rate 1.631e+11/s  ETA 2.8h  complete below 3927318095462400  cands=7200053 numdiv=16086566 runs=353
+[1945s] units 4590(+8709 ext)/37223  rate 1.622e+11/s  ETA 2.8h  complete below 3935495713193984  cands=7390392 numdiv=16511516 runs=362
+[2005s] units 4707(+8936 ext)/37223  rate 1.613e+11/s  ETA 2.8h  complete below 3943535891972096  cands=7578511 numdiv=16932064 runs=375
+[2065s] units 4824(+9210 ext)/37223  rate 1.605e+11/s  ETA 2.8h  complete below 3951576070750208  cands=7766708 numdiv=17352081 runs=385
+[2125s] units 4959(+9528 ext)/37223  rate 1.603e+11/s  ETA 2.7h  complete below 3960853200109568  cands=7983624 numdiv=17836807 runs=396
+[2185s] units 5096(+9801 ext)/37223  rate 1.602e+11/s  ETA 2.7h  complete below 3970267768422400  cands=8203632 numdiv=18328634 runs=408
+[2246s] units 5233(+10075 ext)/37223  rate 1.601e+11/s  ETA 2.6h  complete below 3979682336735232  cands=8423725 numdiv=18820331 runs=417
+[2307s] units 5418(+10348 ext)/37223  rate 1.614e+11/s  ETA 2.5h  complete below 3992395439931392  cands=8721789 numdiv=19486371 runs=432
+primes up to 133069771: 7542326 (large from index 3512), direct classes 3524, extra 18, init 0.23s
+K=8 range [2642166652554075, 17707503256664347) units=219231 of 2^36
+resuming: 19728 units already done
+[4s] units 1(+0 ext)/1772  rate 1.926e+10/s  ETA 1.8h  complete below 3997824278593536  cands=1658 numdiv=3666 runs=0
+[64s] units 186(+0 ext)/1772  rate 2.011e+11/s  ETA 0.2h  complete below 4010468662312960  cands=299498 numdiv=668831 runs=14
+[124s] units 338(+0 ext)/1772  rate 1.871e+11/s  ETA 0.1h  complete below 4021051461730304  cands=543937 numdiv=1215127 runs=27
+[184s] units 481(+0 ext)/1772  rate 1.794e+11/s  ETA 0.1h  complete below 4030878346903552  cands=773390 numdiv=1729220 runs=36
+[245s] units 620(+0 ext)/1772  rate 1.740e+11/s  ETA 0.1h  complete below 4040361634693120  cands=997969 numdiv=2229424 runs=44
+[306s] units 760(+0 ext)/1772  rate 1.709e+11/s  ETA 0.1h  complete below 4050051080912896  cands=1223498 numdiv=2733387 runs=52
+[366s] units 899(+0 ext)/1772  rate 1.689e+11/s  ETA 0.1h  complete below 4059603088179200  cands=1446888 numdiv=3232467 runs=70
+[426s] units 1022(+0 ext)/1772  rate 1.649e+11/s  ETA 0.1h  complete below 4068055583817728  cands=1644986 numdiv=3675243 runs=85
+[486s] units 1132(+0 ext)/1772  rate 1.601e+11/s  ETA 0.1h  complete below 4075614726258688  cands=1822185 numdiv=4071299 runs=99
+[547s] units 1244(+0 ext)/1772  rate 1.564e+11/s  ETA 0.1h  complete below 4083311307653120  cands=2001829 numdiv=4472447 runs=113
+[607s] units 1354(+0 ext)/1772  rate 1.532e+11/s  ETA 0.1h  complete below 4090870450094080  cands=2179519 numdiv=4869263 runs=122
+[667s] units 1464(+0 ext)/1772  rate 1.508e+11/s  ETA 0.0h  complete below 4098429592535040  cands=2357118 numdiv=5265793 runs=131
+[728s] units 1576(+0 ext)/1772  rate 1.488e+11/s  ETA 0.0h  complete below 4106126173929472  cands=2537249 numdiv=5668436 runs=140
+[788s] units 1687(+0 ext)/1772  rate 1.471e+11/s  ETA 0.0h  complete below 4113754035847168  cands=2716290 numdiv=6069829 runs=150
+[832s] units 1772(+0 ext)/1772  rate 1.464e+11/s  ETA 0.0h  complete below 5162207092408320  cands=2853048 numdiv=6373799 runs=156
+done: 831.55s, 1.812e+13 integers/s, cands=2853048 numdiv=6373799 runs=156

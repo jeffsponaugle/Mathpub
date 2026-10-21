@@ -1,0 +1,28 @@
+2026-10-18 22:34:28 m5 poll failed: RuntimeError: m5: kex_exchange_identification: read: Connection reset by peer
+Connection reset by 10.1.1.212 port 22
+2026-10-18 22:34:28 spark1g poll failed: RuntimeError: spark1g: kex_exchange_identification: read: Connection reset by peer
+Connection reset by 10.1.30.36 port 22
+2026-10-18 22:34:28 spark2g poll failed: RuntimeError: spark2g: kex_exchange_identification: read: Connection reset by peer
+Connection reset by 10.1.30.37 port 22
+2026-10-18 22:34:28 studio poll failed: RuntimeError: studio: kex_exchange_identification: read: Connection reset by peer
+Connection reset by 10.1.10.6 port 22
+2026-10-18 22:34:51 m5 reachable again
+2026-10-18 22:34:51 studio reachable again
+2026-10-18 22:34:51 spark1g reachable again
+2026-10-18 22:34:51 spark2g reachable again
+2026-10-19 00:55:53 studio poll failed: RuntimeError: studio: ssh: connect to host 10.1.10.6 port 22: Operation timed out
+2026-10-19 00:55:53 m5 poll failed: RuntimeError: m5: ssh: connect to host 10.1.1.212 port 22: Operation timed out
+2026-10-19 00:56:22 studio reachable again
+2026-10-19 00:56:22 m5 reachable again
+2026-10-19 01:55:43 spark2g poll failed: RuntimeError: spark2g: Connection reset by 10.1.30.37 port 22
+2026-10-19 01:55:43 spark1g poll failed: RuntimeError: spark1g: Connection reset by 10.1.30.36 port 22
+2026-10-19 01:56:06 spark2g reachable again
+2026-10-19 01:56:06 spark1g reachable again
+2026-10-19 02:53:47 spark2g poll failed: RuntimeError: spark2g: Connection reset by 10.1.30.37 port 22
+2026-10-19 02:53:47 studio poll failed: RuntimeError: studio: Connection reset by 10.1.10.6 port 22
+2026-10-19 02:53:47 m5 poll failed: RuntimeError: m5: Connection reset by 10.1.1.212 port 22
+2026-10-19 02:53:47 spark1g poll failed: RuntimeError: spark1g: Connection reset by 10.1.30.36 port 22
+2026-10-19 02:54:09 studio reachable again
+2026-10-19 02:54:09 m5 reachable again
+2026-10-19 02:54:10 spark2g reachable again
+2026-10-19 02:54:10 spark1g reachable again

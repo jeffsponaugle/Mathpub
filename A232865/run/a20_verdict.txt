@@ -1,0 +1,11 @@
+[PASS] Lucy: CRT consistency (8 moduli, bound, mod 2^64 cross-check)
+[PASS] Lucy: pi(p) equals claimed m: pi(p)=1276685852889135
+[PASS] Lucy: p is prime (pi(p) - pi(p-1) = 1): pi(p-1)=1276685852889134
+[PASS] Lucy: m divides S(p): S(p) mod m = 0
+[PASS] production: first hit above a(19) is (m, p): [(1276685852889135, 47717057359853137)]
+[PASS] re-scan: reached x = p: 47717057359853137
+[PASS] re-scan: final m equals Lucy pi(p): 1276685852889135
+[PASS] re-scan: final exact S equals Lucy S(p) (all 512 bits)
+[PASS] re-scan: exactly one hit in (a(19), p], and it is (m, p): [(1276685852889135, 47717057359853137)]
+
+VERDICT: a(20) = 47717057359853137 (A125826: a(20) = 1276685852889135)

@@ -1,0 +1,36 @@
+2026-10-18 11:04:36 m5 poll failed: RuntimeError: m5: ssh: connect to host 10.1.1.212 port 22: Network is unreachable
+2026-10-18 11:04:36 spark2g poll failed: RuntimeError: spark2g: ssh: connect to host 10.1.30.37 port 22: Network is unreachable
+2026-10-18 11:04:36 studio poll failed: RuntimeError: studio: ssh: connect to host 10.1.10.6 port 22: Network is unreachable
+2026-10-18 11:04:36 spark1g poll failed: RuntimeError: spark1g: ssh: connect to host 10.1.30.36 port 22: Network is unreachable
+2026-10-18 11:04:57 m5 reachable again
+2026-10-18 11:04:57 studio reachable again
+2026-10-18 11:04:57 spark2g reachable again
+2026-10-18 11:04:57 spark1g reachable again
+2026-10-18 12:04:33 studio poll failed: RuntimeError: studio: ssh: connect to host 10.1.10.6 port 22: Operation timed out
+2026-10-18 12:04:35 spark1g poll failed: RuntimeError: spark1g: ssh: connect to host 10.1.30.36 port 22: Operation timed out
+2026-10-18 12:04:35 m5 poll failed: RuntimeError: m5: ssh: connect to host 10.1.1.212 port 22: Operation timed out
+2026-10-18 12:04:35 spark2g poll failed: RuntimeError: spark2g: ssh: connect to host 10.1.30.37 port 22: Operation timed out
+2026-10-18 12:04:56 m5 reachable again
+2026-10-18 12:04:56 studio reachable again
+2026-10-18 12:04:56 spark2g reachable again
+2026-10-18 12:04:56 spark1g reachable again
+2026-10-18 12:48:10 m5 poll failed: RuntimeError: m5: ssh: connect to host 10.1.1.212 port 22: Network is unreachable
+2026-10-18 12:48:10 spark2g poll failed: RuntimeError: spark2g: ssh: connect to host 10.1.30.37 port 22: Network is unreachable
+2026-10-18 12:48:10 studio poll failed: RuntimeError: studio: ssh: connect to host 10.1.10.6 port 22: Network is unreachable
+2026-10-18 12:48:10 spark1g poll failed: RuntimeError: spark1g: ssh: connect to host 10.1.30.36 port 22: Network is unreachable
+2026-10-18 13:35:37 spark2g poll failed: RuntimeError: spark2g: ssh: connect to host 10.1.30.37 port 22: Operation timed out
+2026-10-18 13:35:37 studio poll failed: RuntimeError: studio: ssh: connect to host 10.1.10.6 port 22: Operation timed out
+2026-10-18 13:35:37 m5 poll failed: RuntimeError: m5: ssh: connect to host 10.1.1.212 port 22: Operation timed out
+2026-10-18 13:35:37 spark1g poll failed: RuntimeError: spark1g: ssh: connect to host 10.1.30.36 port 22: Operation timed out
+2026-10-18 13:38:09 spark2g poll failed: RuntimeError: spark2g: ssh: connect to host 10.1.30.37 port 22: Network is unreachable
+2026-10-18 13:38:09 spark1g poll failed: RuntimeError: spark1g: ssh: connect to host 10.1.30.36 port 22: Network is unreachable
+2026-10-18 13:38:09 m5 poll failed: RuntimeError: m5: ssh: connect to host 10.1.1.212 port 22: Network is unreachable
+2026-10-18 13:38:09 studio poll failed: RuntimeError: studio: ssh: connect to host 10.1.10.6 port 22: Network is unreachable
+2026-10-18 16:40:30 spark1g poll failed: RuntimeError: spark1g: ssh: connect to host 10.1.30.36 port 22: Operation timed out
+2026-10-18 16:40:30 m5 poll failed: RuntimeError: m5: ssh: connect to host 10.1.1.212 port 22: Operation timed out
+2026-10-18 16:40:30 studio poll failed: RuntimeError: studio: ssh: connect to host 10.1.10.6 port 22: Operation timed out
+2026-10-18 16:40:30 spark2g poll failed: RuntimeError: spark2g: ssh: connect to host 10.1.30.37 port 22: Operation timed out
+2026-10-18 20:18:37 m5 reachable again
+2026-10-18 20:18:37 studio reachable again
+2026-10-18 20:18:37 spark1g reachable again
+2026-10-18 20:18:38 spark2g reachable again

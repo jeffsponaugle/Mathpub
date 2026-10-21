@@ -5,10 +5,10 @@ A bound `N < X` means every length below X was searched completely (logged as do
 
 ## Bases 10 and 11
 
-* searched: all N < 11^47 ≈ 8.820·10^48 (7.34 h of search time logged)
-* 177 numbers palindromic in both bases (incl. 0 if listed), 11 of them prime
+* searched: all N < 11^50 ≈ 1.174·10^52 (33.53 h of search time logged)
+* 185 numbers palindromic in both bases (incl. 0 if listed), 11 of them prime
 * **A029966** (Palindromic in bases 10 and 11.): OEIS lists 95 terms up to 8.415·10^30; all 95 below the bound reproduced
-  * 82 terms not in the OEIS data:
+  * 90 terms not in the OEIS data:
     * 122410918164223656322461819014221
     * 135250181395313808313593181052531
     * 136944227621334171433126722449631
@@ -91,11 +91,16 @@ A bound `N < X` means every length below X was searched completely (logged as do
     * 6868045354016184626624364634266264816104535408686
     * 7583887421825519324475582855744239155281247883857
     * 7685823620217699036997629267996309967120263285867
-* **A046479** (Primes that are palindromic in bases 10 and 11.): OEIS lists 9 terms up to 9.995·10^8; all 9 below the bound reproduced
-  * 2 terms not in the OEIS data:
-    * 1926434676726841632361486276764346291
-    * 333884947479382241444142283974749488333
-  * next term (if any) > 11^47 ≈ 8.820·10^48
+    * 184262228974829209185132666231581902928479822262481
+    * 352867387667687517379928272829973715786766783768253
+    * 484558051770148592213457909754312295841077150855484
+    * 715872612428959196081230848032180691959824216278517
+    * 740392181028080805600535292535006508080820181293047
+    * 925529785174932903299833787338992309239471587925529
+    * 947262688074143411131024494420131114341470886262749
+    * 983862372715542960298341606143892069245517273268389
+* **A046479** (Primes that are palindromic in bases 10 and 11.): OEIS lists 11 terms up to 3.339·10^38; all 11 below the bound reproduced
+  * next term (if any) > 11^50 ≈ 1.174·10^52
 
 ## Bases 10 and 12
 
@@ -236,17 +241,15 @@ A bound `N < X` means every length below X was searched completely (logged as do
     * 64864802292955783154357316761375345138755929220846846
     * 66844006572246340599493564246539499504364227560044866
     * 68009111638195709045340536963504354090759183611190086
-* **A046480** (Primes that are palindromic in bases 10 and 12.): OEIS lists 8 terms up to 7.132·10^8; all 8 below the bound reproduced
-  * 1 terms not in the OEIS data:
-    * 12306732288267618624875457842681676288223760321
+* **A046480** (Primes that are palindromic in bases 10 and 12.): OEIS lists 9 terms up to 1.231·10^46; all 9 below the bound reproduced
   * next term (if any) > 12^49 ≈ 7.584·10^52
 
 ## Bases 10 and 13
 
-* searched: all N < 13^41 ≈ 4.695·10^45 (2.80 h of search time logged)
-* 157 numbers palindromic in both bases (incl. 0 if listed), 10 of them prime
+* searched: all N < 13^43 ≈ 7.935·10^47 (7.85 h of search time logged)
+* 167 numbers palindromic in both bases (incl. 0 if listed), 10 of them prime
 * **A029968** (Palindromic in bases 13 and 10.): OEIS lists 76 terms up to 7.521·10^18; all 76 below the bound reproduced
-  * 81 terms not in the OEIS data:
+  * 91 terms not in the OEIS data:
     * 162238140040041832261
     * 277258880242088852772
     * 292503721141127305292
@@ -328,8 +331,18 @@ A bound `N < X` means every length below X was searched completely (logged as do
     * 716777014884166036054080450630661488410777617
     * 1394086301522218239674444769328122251036804931
     * 3303183857247324993363223633994237427583813033
+    * 45539617812387843432084548023434878321871693554
+    * 63135896702690056174053135047165009620769853136
+    * 86327074432999844788841514888744899923447072368
+    * 87101749334257104397531613579340175243394710178
+    * 87320699123504908179072227097180940532199602378
+    * 106328962076404105957062260759501404670269823601
+    * 430130332483396139550599995055931693384233031034
+    * 432027587765306218039921129930812603567785720234
+    * 507475922927261051172862268271150162729229574705
+    * 647027635080891086776108801677680198080536720746
 * **A046481** (Primes that are palindromic in bases 10 and 13.): OEIS lists 10 terms up to 9.700·10^20; all 10 below the bound reproduced
-  * next term (if any) > 13^41 ≈ 4.695·10^45
+  * next term (if any) > 13^43 ≈ 7.935·10^47
 
 ## Bases 10 and 14
 
@@ -458,10 +471,10 @@ A bound `N < X` means every length below X was searched completely (logged as do
 
 ## Bases 10 and 15
 
-* searched: all N < 15^49 ≈ 4.251·10^57 (0.27 h of search time logged)
-* 197 numbers palindromic in both bases (incl. 0 if listed), 7 of them prime
+* searched: all N < 15^51 ≈ 9.564·10^59 (1.05 h of search time logged)
+* 206 numbers palindromic in both bases (incl. 0 if listed), 7 of them prime
 * **A029970** (Numbers that are palindromic in bases 10 and 15.): OEIS lists 72 terms up to 6.748·10^18; all 72 below the bound reproduced
-  * 125 terms not in the OEIS data:
+  * 134 terms not in the OEIS data:
     * 89551457844875415598
     * 637223253909352322736
     * 637477940656049774736
@@ -587,8 +600,17 @@ A bound `N < X` means every length below X was searched completely (logged as do
     * 2132168810213120999661255818008185521669990213120188612312
     * 3685765112787180837581828646556468281857380817872115675863
     * 3686495308327344597979089043113409809797954437238035946863
+    * 40532377404706298802358665020502056685320889260740477323504
+    * 67659303135558238336322956162826165922363383285553130395676
+    * 107218639037304700593638769008800967836395007403730936812701
+    * 109238030751892357018226930174471039622810753298157030832901
+    * 788674260549641229839045728083380827540938922146945062476887
+    * 846549125862959388563818165400004561818365883959268521945648
+    * 846701431108100437965358492373373294853569734001801134107648
+    * 906437842130475883176672186178871681276671388574031248734609
+    * 935228883603187954785418379371173973814587459781306388822539
 * **A046483** (Primes that are palindromic in bases 10 and 15.): OEIS lists 7 terms up to 7.471·10^16; all 7 below the bound reproduced
-  * next term (if any) > 15^49 ≈ 4.251·10^57
+  * next term (if any) > 15^51 ≈ 9.564·10^59
 
 ## Bases 10 and 16
 
@@ -1357,12 +1379,7 @@ A bound `N < X` means every length below X was searched completely (logged as do
 
 * searched: all N < 3^117 ≈ 6.656·10^55 (98.54 h of search time logged)
 * 21 numbers palindromic in both bases (incl. 0 if listed), 0 of them prime
-* **A060792** (Numbers that are palindromic in bases 2 and 3.): OEIS lists 17 terms up to 2.401·10^43; all 17 below the bound reproduced
-  * 4 terms not in the OEIS data:
-    * 93814833782752683486286194707262031368542962943489
-    * 42468857786616486687891165709191634653913393785544903
-    * 676710174766987245264188686637424310057228994099521607
-    * 30622032620764000016137033607275848398941862554899405817
+* **A060792** (Numbers that are palindromic in bases 2 and 3.): OEIS lists 21 terms up to 3.062·10^55; all 21 below the bound reproduced
 * primes: no OEIS sequence in the family
 
 ## Bases 2 and 5
@@ -1573,10 +1590,10 @@ A bound `N < X` means every length below X was searched completely (logged as do
 
 ## Bases 2 and 9
 
-* searched: all N < 9^54 ≈ 3.381·10^51 (8.66 h of search time logged)
-* 100 numbers palindromic in both bases (incl. 0 if listed), 9 of them prime
+* searched: all N < 9^55 ≈ 3.043·10^52 (36.01 h of search time logged)
+* 101 numbers palindromic in both bases (incl. 0 if listed), 9 of them prime
 * **A259385** (Palindromic numbers in bases 2 and 9 written in base 10.): OEIS lists 69 terms up to 2.738·10^31; all 69 below the bound reproduced
-  * 31 terms not in the OEIS data:
+  * 32 terms not in the OEIS data:
     * 458613047415088538630078257964845
     * 878106002006840924809014032774325
     * 932512237489640436470017795287021
@@ -1608,8 +1625,9 @@ A bound `N < X` means every length below X was searched completely (logged as do
     * 560199571997143755618039980864688360108252856867
     * 119942103751123074926400431720351995162714923418661
     * 257192797394313495136428125093767226842589081526261
+    * 27913784265105554960513574435638395166853614245473449
 * **A393014** (Primes that are palindromic in both base 2 and base 9.): OEIS lists 9 terms up to 2.074·10^33; all 9 below the bound reproduced
-  * next term (if any) > 9^54 ≈ 3.381·10^51
+  * next term (if any) > 9^55 ≈ 3.043·10^52
 
 ## Bases 3 and 10
 
@@ -1944,10 +1962,10 @@ A bound `N < X` means every length below X was searched completely (logged as do
 
 ## Bases 4 and 10
 
-* searched: all N < 10^54 ≈ 1.000·10^54 (5.11 h of search time logged)
-* 160 numbers palindromic in both bases (incl. 0 if listed), 8 of them prime
+* searched: all N < 10^55 ≈ 1.000·10^55 (13.29 h of search time logged)
+* 162 numbers palindromic in both bases (incl. 0 if listed), 8 of them prime
 * **A029961** (Palindromic in bases 4 and 10.): OEIS lists 56 terms up to 5.808·10^18; all 56 below the bound reproduced
-  * 104 terms not in the OEIS data:
+  * 106 terms not in the OEIS data:
     * 41378114300341187314
     * 43982928355382928934
     * 317920613282316029713
@@ -2052,8 +2070,10 @@ A bound `N < X` means every length below X was searched completely (logged as do
     * 9882643306944317493391638008361933947134496033462889
     * 19536395813129245763451084348015436754292131859363591
     * 308892269748446522876564348843465678225644847962298803
+    * 5514661280247692333021877499947781203332967420821664155
+    * 5904607390253121123239502531352059323211213520937064095
 * **A046474** (Primes that are palindromic in bases 4 and 10.): OEIS lists 8 terms up to 1.270·10^18; all 8 below the bound reproduced
-  * next term (if any) > 10^54 ≈ 1.000·10^54
+  * next term (if any) > 10^55 ≈ 1.000·10^55
 
 ## Bases 4 and 6
 
@@ -3432,10 +3452,10 @@ A bound `N < X` means every length below X was searched completely (logged as do
 
 ## Bases 9 and 10
 
-* searched: all N < 10^49 ≈ 1.000·10^49 (7.02 h of search time logged)
-* 163 numbers palindromic in both bases (incl. 0 if listed), 9 of them prime
+* searched: all N < 10^51 ≈ 1.000·10^51 (23.65 h of search time logged)
+* 173 numbers palindromic in both bases (incl. 0 if listed), 9 of them prime
 * **A029965** (Palindromic in bases 9 and 10.): OEIS lists 66 terms up to 5.479·10^17; all 66 below the bound reproduced
-  * 97 terms not in the OEIS data:
+  * 107 terms not in the OEIS data:
     * 53293648433484639235
     * 82148829699692884128
     * 89349349588594394398
@@ -3533,8 +3553,16 @@ A bound `N < X` means every length below X was searched completely (logged as do
     * 2068052695417313416490821280946143137145962508602
     * 2283821324387255488765340435678845527834231283822
     * 3532769176737751184632751572364811577376719672353
-* **A046478** (Primes that are palindromic in bases 9 and 10.): OEIS lists 8 terms up to 1.400·10^12; all 8 below the bound reproduced
-  * 1 terms not in the OEIS data:
-    * 314419338131817706717607718131833914413
-  * next term (if any) > 10^49 ≈ 1.000·10^49
+    * 41794862505278411376482633628467311487250526849714
+    * 45201131787282819177962666626977191828278713110254
+    * 111524028005388067128532090235821760883500820425111
+    * 170866638071905627169287242782961726509170836668071
+    * 209019426895974024449898434898944420479598624910902
+    * 215427348940332824133252353252331428233049843724512
+    * 258343559347257083001127646721100380752743955343852
+    * 302270752543867888832355181553238888768345257072203
+    * 307880141675676410789790292097987014676576141088703
+    * 331445526199802191995100515001599191208991625544133
+* **A046478** (Primes that are palindromic in bases 9 and 10.): OEIS lists 9 terms up to 3.144·10^38; all 9 below the bound reproduced
+  * next term (if any) > 10^51 ≈ 1.000·10^51
 

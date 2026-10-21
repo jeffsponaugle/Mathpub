@@ -401,8 +401,8 @@ sequence is non-decreasing:
 
 The answer is 1397398433200922807, found after 6.6% of the range. A263049's
 a(15), 253253149671986953, came out of validating the decreasing search.
-README.md's [*New results*](README.md#new-results) has the details and the
-evidence for both.
+README.md's [*Solutions found*](README.md#solutions-found) has the details
+and the evidence for both.
 
 `--first` stops at the smallest hit, with the guarantee that in-flight earlier
 segments finish before a winner is declared. A segment is about 0.1 s of one
@@ -421,8 +421,8 @@ a(15). A263049's can dip by one gap, so its search starts 32 lower:
 
 Neither search found a chain. Follow-up runs took both to 2⁶⁴ (the last with
 the 64-bit build's `-e max`, plus a separate check of the few thousand starts
-at the very top), so both a(16) terms are above 2⁶⁴. README.md's
-[*The a(16) searches*](README.md#the-a16-searches) has the details.
+at the very top), so both a(16) terms are above 2⁶⁴. SEARCH_LOG.md's
+[*The a(16) searches*](SEARCH_LOG.md#the-a16-searches) has the details.
 
 With 128-bit positions the searches continue above 2⁶⁴. Starting at
 1.8446744×10¹⁹ overlaps the finished range by 7×10¹⁰, which costs under a
@@ -632,10 +632,16 @@ exact on average; at `-l 17` it predicted 102,968 candidates per segment,
 and 102,958 were measured.
 
 **Failures are handled, not hoped away.** Every command buffer's status is
-checked. A failed unit is redone, and after three failures the CPU searches
-its segments instead. A candidate list that overflows is enlarged and the
-unit redone. Two environment variables exercise those paths for testing:
-`GAPSIEVE_GPU_FAIL=N` treats every Nth command buffer as failed, and
+checked, and so is every command buffer and encoder Metal hands back, since
+it may hand back none. A failed unit is redone up to three times, and if it
+fails a fourth time the CPU searches its segments instead. A candidate list
+that overflows is enlarged and the unit redone; if it can't be enlarged, the
+unit goes to the CPU and the slot keeps its old lists. No failure leaves a
+unit's segments counted as searched without being searched. (The CUDA
+version handles the same cases the same way, and also counts survivors that
+can't be read back as a failed try.) Two environment variables exercise those paths for testing:
+`GAPSIEVE_GPU_FAIL=N` treats every Nth wait for a unit (redos included) as
+failed, and
 `GAPSIEVE_GPU_CAP=N` starts with N-entry lists. Four more override the
 tuning: `GAPSIEVE_GPU_UNIT` (segments per unit, 16), `GAPSIEVE_GPU_SPLIT`
 (rounds before the tail kernel, 3), `GAPSIEVE_GPU_DEPTH` (units in flight,
@@ -676,8 +682,10 @@ the CPU build and against brute force:
   window matching), and on the Studio (42 of 42 identical).
 
 **Other Macs.** Any Apple Silicon Mac should work. Before using one, check it
-with the fingerprint command in README.md, run with `--gpu -t 0`. Besides the
-laptop's M4 Max and the Studio's M2 Ultra, an M1 Max MacBook Pro (32-core GPU)
+with the fingerprint command in README.md
+([*Checking a new machine*](README.md#checking-a-new-machine)), run with
+`--gpu -t 0`. Besides the laptop's M4 Max and the Studio's M2 Ultra, an M1
+Max MacBook Pro (32-core GPU)
 reproduced the laptop's results in 19 of 19 checks. It searched at 614 T/s
 with 8 CPU threads beside its GPU, against 59 on its CPU alone, but only for
 its first 20 minutes: once warm it settled at about 438 T/s. The GPU slows

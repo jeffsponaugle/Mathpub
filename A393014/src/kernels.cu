@@ -164,7 +164,11 @@ struct V2Args {
   u32 nPieces, subA;
   u32 hitCap, candCap;
   u32 nBlocks;     // scan blocks of 1024
-  u32 pad;
+  u32 nAlo;  // outer lower parts (A_lo-major kernel; Metal only so far)
+  u32 nReg;  // region build: regions of Q^v2j buckets
+  u32 regional;  // 1: this batch was region-built (bucket ranges from regBase + off16)
+  u32 ovfCap;    // slot table: size of the overflow area
+  u32 pad3;
 };
 
 extern "C" __global__ void v2_zero(u32* A, V2Args va, u32* counters) {
@@ -275,6 +279,213 @@ extern "C" __global__ void scan_add(u32* A, const u32* blockSums, V2Args va) {
   if (gid < va.nBuckets + 2 && gid >= 1024) A[gid] += blockSums[gid / 1024];
 }
 
+// ---- region build (see kernels.metal): pass 1 appends each middle to its region (Q^v2j buckets,
+// capacity v2rcap) with its bucket in a parallel u16 array, v2_rscan gives the region starts,
+// pass 2 counting-sorts each region (one block) into the usual table layout.  A region overflow
+// sets counters[7]; the host rebuilds that batch with count / scan / scatter.
+extern "C" __global__ void v2_rzero(u32* regCount, V2Args va, u32* counters) {
+  u32 gid = blockIdx.x * blockDim.x + threadIdx.x;
+  if (gid < va.nReg) regCount[gid] = 0;
+  if (gid == 0) {
+    counters[4] = 0;
+    counters[8] = 0;  // slot-table overflow area fill
+  }
+}
+
+extern "C" __global__ void v2_bpart(const u64* b1V, const u64* b2V, const u32* b2Idx, const u32* b2Offs,
+                                    u32* regCount, u64* regBuf, unsigned short* regBkt, u32* counters, V2Args va) {
+  const Params& p = c_prm;
+  u64 gid = (u64)blockIdx.x * blockDim.x + threadIdx.x;
+  if (gid >= (u64)va.nB1 * va.subB) return;
+  u32 gy = (u32)(gid / va.nB1);
+  u32 gx = (u32)(gid - (u64)gy * va.nB1);
+  u64 Qr = p.Qr;
+  u64 V1 = b1V[gx];
+  u64 lo = (va.c0 + Qr - QDIV(V1, PRM_R0) % Qr) % Qr;
+  u32 rg[4];
+  csr_range(b2Offs, Qr, lo, va.ww, rg);
+  u64 idxBase = (u64)gx * p.nB2;
+  const u32 cap = p.v2rcap;
+  u32 over = 0;
+  // atomics of V2_BPU appends issued together (see kernels.metal)
+  const u32 step = va.subB;
+  for (int part = 0; part < 2; part++) {
+    u32 i = rg[2 * part] + gy;
+    const u32 end = rg[2 * part + 1];
+    for (; i + (V2_BPU - 1) * step < end; i += V2_BPU * step) {
+      u64 Vu[V2_BPU], ku[V2_BPU], ru[V2_BPU];
+      u32 pu[V2_BPU];
+#pragma unroll
+      for (u32 u = 0; u < V2_BPU; u++) {
+        u64 V = V1 + b2V[i + u * step];
+        if (V >= PRM_RHO) V -= PRM_RHO;
+        Vu[u] = V;
+        ku[u] = v2_key(V, va.c0, p);
+        ru[u] = QDIV(ku[u], p.v2j);
+      }
+#pragma unroll
+      for (u32 u = 0; u < V2_BPU; u++) pu[u] = atomicAdd(&regCount[ru[u]], 1u);
+#pragma unroll
+      for (u32 u = 0; u < V2_BPU; u++) {
+        if (pu[u] < cap) {
+          u64 o = ru[u] * cap + pu[u];
+          regBuf[o] = v2_entry(Vu[u], idxBase + b2Idx[i + u * step], p);
+          regBkt[o] = (unsigned short)(ku[u] - QMUL(ru[u], p.v2j));
+        } else {
+          over++;
+        }
+      }
+    }
+    for (; i < end; i += step) {
+      u64 V = V1 + b2V[i];
+      if (V >= PRM_RHO) V -= PRM_RHO;
+      u64 key = v2_key(V, va.c0, p);
+      u64 reg = QDIV(key, p.v2j);
+      u32 pos = atomicAdd(&regCount[reg], 1u);
+      if (pos < cap) {
+        u64 o = reg * cap + pos;
+        regBuf[o] = v2_entry(V, idxBase + b2Idx[i], p);
+        regBkt[o] = (unsigned short)(key - QMUL(reg, p.v2j));
+      } else {
+        over++;
+      }
+    }
+  }
+  if (over) atomicAdd(&counters[7], over);
+}
+
+// exclusive scan of the (capped) region counts, one block of 1024; A[nBuckets] = total
+extern "C" __global__ void v2_rscan(const u32* regCount, u32* regBase, u32* A, V2Args va) {
+  const Params& p = c_prm;
+  __shared__ u32 warpTot[32];
+  const u32 n = va.nReg, cap = p.v2rcap;
+  u32 tid = threadIdx.x, lane = tid & 31, wid = tid >> 5;
+  const u32 per = (n + 1023) / 1024, start = tid * per;
+  u32 s = 0;
+  for (u32 j = 0; j < per; j++)
+    if (start + j < n) s += UMIN(regCount[start + j], cap);
+  u32 incl = warp_incl(s, lane);
+  if (lane == 31) warpTot[wid] = incl;
+  __syncthreads();
+  u32 off = incl - s;
+  for (u32 j = 0; j < wid; j++) off += warpTot[j];
+  for (u32 j = 0; j < per; j++)
+    if (start + j < n) {
+      regBase[start + j] = off;
+      off += UMIN(regCount[start + j], cap);
+    }
+  if (tid == 1023) A[va.nBuckets] = off;
+}
+
+extern "C" __global__ void v2_bsort(const u32* regCount, const u32* regBase, const u64* regBuf,
+                                    const unsigned short* regBkt, u16* off16, u64* ents, V2Args va) {
+  const Params& p = c_prm;
+  __shared__ u32 H[V2_QJMAX];
+  __shared__ u32 warpTot[32];
+  const u32 reg = blockIdx.x, tid = threadIdx.x, nt = blockDim.x, lane = tid & 31, wid = tid >> 5;
+  const u32 cap = p.v2rcap;
+  const u32 qj = (u32)QMUL((u64)1, p.v2j);
+  const u32 n = UMIN(regCount[reg], cap);
+  const u32 base = regBase[reg];
+  const u64* src = regBuf + (u64)reg * cap;
+  const unsigned short* bk = regBkt + (u64)reg * cap;
+  for (u32 i = tid; i < qj; i += nt) H[i] = 0;
+  __syncthreads();
+  for (u32 i = tid; i < n; i += nt) atomicAdd(&H[bk[i]], 1u);
+  __syncthreads();
+  const u32 per = (qj + nt - 1) / nt, start = tid * per;
+  u32 s = 0;
+  for (u32 j = 0; j < per; j++)
+    if (start + j < qj) s += H[start + j];
+  u32 incl = warp_incl(s, lane);
+  if (lane == 31) warpTot[wid] = incl;
+  __syncthreads();
+  u32 off = incl - s;
+  for (u32 j = 0; j < wid; j++) off += warpTot[j];
+  u16* o16 = off16 + (u64)reg * (qj + 1);
+  for (u32 j = 0; j < per; j++)
+    if (start + j < qj) {
+      u32 c = H[start + j];
+      o16[start + j] = (u16)off;
+      H[start + j] = off;
+      off += c;
+    }
+  if (tid == 0) o16[qj] = (u16)n;
+  __syncthreads();
+  for (u32 i = tid; i < n; i += nt) {
+    u32 pos = atomicAdd(&H[bk[i]], 1u);
+    ents[base + pos] = src[i];
+  }
+}
+
+// Pass 2, slot layout (see V2_SLOTK in core.h and v2_bsort_slots in kernels.metal).
+extern "C" __global__ void v2_bsort_slots(const u32* regCount, const u64* regBuf, const unsigned short* regBkt,
+                                          u64* slots, u64* ovf, u32* counters, V2Args va) {
+  const Params& p = c_prm;
+  __shared__ u32 H[V2_QJMAX];
+  __shared__ u32 P[V2_QJMAX];
+  __shared__ u32 O[V2_QJMAX];
+  __shared__ u32 warpTot[32];
+  __shared__ u32 ovfBase;
+  const u32 reg = blockIdx.x, tid = threadIdx.x, nt = blockDim.x, lane = tid & 31, wid = tid >> 5;
+  const u32 cap = p.v2rcap, K = V2_SLOTK;
+  const u32 qj = (u32)QMUL((u64)1, p.v2j);
+  const u32 n = UMIN(regCount[reg], cap);
+  const u64* src = regBuf + (u64)reg * cap;
+  const unsigned short* bk = regBkt + (u64)reg * cap;
+  const u64 key0 = (u64)reg * qj;
+  const u64 lim = (u64)va.nBuckets * K;
+  for (u32 i = tid; i < qj; i += nt) {
+    H[i] = 0;
+    P[i] = 0;
+  }
+  for (u64 i = tid; i < (u64)qj * K; i += nt)
+    if (key0 * K + i < lim) slots[key0 * K + i] = ~0ull;
+  __syncthreads();
+  for (u32 i = tid; i < n; i += nt) atomicAdd(&H[bk[i]], 1u);
+  __syncthreads();
+  const u32 per = (qj + nt - 1) / nt, start = tid * per;
+  u32 s = 0;
+  for (u32 j = 0; j < per; j++)
+    if (start + j < qj) {
+      u32 c = H[start + j];
+      s += c > K ? c - (K - 1) : 0;
+    }
+  u32 incl = warp_incl(s, lane);
+  if (lane == 31) warpTot[wid] = incl;
+  __syncthreads();
+  u32 off = incl - s;
+  for (u32 j = 0; j < wid; j++) off += warpTot[j];
+  for (u32 j = 0; j < per; j++)
+    if (start + j < qj) {
+      u32 c = H[start + j];
+      O[start + j] = off;
+      off += c > K ? c - (K - 1) : 0;
+    }
+  if (tid == nt - 1) {
+    ovfBase = off ? atomicAdd(&counters[8], off) : 0;
+    if (off && ovfBase + off > va.ovfCap) atomicAdd(&counters[7], 1u);
+  }
+  __syncthreads();
+  const u32 ob = ovfBase;
+  for (u32 i = tid; i < n; i += nt) {
+    u32 b = bk[i];
+    u32 c = H[b];
+    u32 pos = atomicAdd(&P[b], 1u);
+    if (c <= K || pos < K - 1) {
+      slots[(key0 + b) * K + pos] = src[i];
+    } else {
+      u32 o = ob + O[b] + (pos - (K - 1));
+      if (o < va.ovfCap) ovf[o] = src[i];
+    }
+  }
+  for (u32 b = tid; b < qj; b += nt) {
+    u32 c = H[b];
+    if (c > K && (key0 + b) * K < lim)
+      slots[(key0 + b) * K + (K - 1)] = (1ull << 63) | ((u64)(ob + O[b]) << 16) | (u64)(c - (K - 1));
+  }
+}
+
 struct V2GpuSink {
   u32 probes, cands, pre, over;
   u32 pi, ai;
@@ -284,10 +495,13 @@ struct V2GpuSink {
   // inline fallback when the candidate buffer is full
   const u32* revtab;
   const NumQ* recB1;
+  const u32* recB1t;
   const NumQ* midW;
   const NumQ* cenW;
   NumQ* hits;
   u32 hcap;
+  const AhiPiece* ahiFull;  // window path: full numbers for the inline fallback
+  const NumQ* aloFull;
   __device__ void overflow() { over++; }
   __device__ void emit(NumQ n) {
     u32 i = atomicAdd(&counters[0], 1u);
@@ -302,12 +516,23 @@ struct V2GpuSink {
       if (nq_is_pal(N, c_prm, revtab)) emit(N);
     }
   }
+  __device__ void candidate_w(u64 idxB) {  // window path: the node is (pi, ai)
+    u32 i = atomicAdd(&counters[4], 1u);
+    if (i < ccap) {
+      cbuf[i] = make_uint4(pi, ai, (u32)(idxB & 0xffffffffu), (u32)(idxB >> 32));
+    } else {
+      NumQ N = v2_rebuild(nq_add(ahiFull[pi].C, aloFull[ai], c_prm.rho), idxB, c_prm, recB1, midW, cenW);
+      if (nq_is_pal(N, c_prm, revtab)) emit(N);
+    }
+  }
 };
 
 extern "C" __global__ void __launch_bounds__(256, AGEN_MINB) v2_agen(const AhiPiece* ahi, const NumQ* aloC, const u32* aloOffs, const u32* A,
                                    const u64* ents, const u32* revtab, u32* counters, uint4* cbuf,
                                    const NumQ* recB1, const NumQ* midW, NumQ* hits, const NumQ* cenW,
-                                   const u64* ahiRb, V2Args va) {
+                                   const u64* ahiRb, const u32* recB1t, const u32* regBase, const u16* off16,
+                                   const u64* slots, const u64* ovfA,
+                                   V2Args va) {
   const Params& p = c_prm;
   V2GpuSink sink;
   sink.probes = 0;
@@ -321,34 +546,164 @@ extern "C" __global__ void __launch_bounds__(256, AGEN_MINB) v2_agen(const AhiPi
   sink.ccap = va.candCap;
   sink.revtab = revtab;
   sink.recB1 = recB1;
+  sink.recB1t = recB1t;
   sink.midW = midW;
   sink.cenW = cenW;
   sink.hits = hits;
   sink.hcap = va.hitCap;
+  V2Tab tab;
+  tab.A = A;
+  tab.regBase = regBase;
+  tab.off16 = off16;
+  tab.mask = nullptr;
+  tab.useMask = 0;
+  tab.slots = slots;
+  tab.ovf = ovfA;
+  tab.useSlots = va.regional && p.v2slots;
+  tab.ovfCap = va.ovfCap;
+  tab.regional = va.regional;
+  tab.qj1 = (u32)QMUL((u64)1, p.v2j) + 1;
   u32 nodes = 0;
-  u64 gid = (u64)blockIdx.x * blockDim.x + threadIdx.x;
-  if (gid < (u64)va.nPieces * va.subA) {
-    u32 gy = (u32)(gid / va.nPieces);
-    u32 gx = (u32)(gid - (u64)gy * va.nPieces);
-    // the class base alone decides whether this piece has outer parts in the batch;
-    // the full piece is loaded only when it does
+  // block (bx, by): pieces bx*256 .. +255, sub-thread by of subA (grid = ceil(nPieces/256) * subA)
+  const u32 nbx = (va.nPieces + 255) / 256;
+  const u32 by = blockIdx.x / nbx, bx = blockIdx.x - by * nbx;
+  const u32 gx = bx * 256 + threadIdx.x, lane = threadIdx.x & 31;
+  // This lane's piece: the class base alone decides which outer lower parts (CSR ranges of aloC)
+  // pair with it in this batch.
+  u32 cnt = 0, a0 = 0, n0 = 0, a2 = 0;
+  if (gx < va.nPieces) {
     u64 Qr = p.Qr;
     u64 base = (ahiRb[gx] + Qr - va.c0) % Qr;
     u64 lo = (base + Qr - (va.ww - 1)) % Qr;
     u32 rg[4];
     csr_range(aloOffs, Qr, lo, va.ww, rg);
-    if (rg[0] + gy < rg[1] || rg[2] + gy < rg[3]) {
-      const AhiPiece& pc = ahi[gx];
-      sink.pi = gx;
-      NumQ pa = pc.a, pb = pc.b, pC = pc.C;
-      u32 seg = pc.seg;
-      for (int part = 0; part < 2; part++)
-        for (u32 i = rg[2 * part] + gy; i < rg[2 * part + 1]; i += va.subA) {
-          NumQ C = nq_add(pC, aloC[i], PRM_RHO);
-          sink.ai = i;
-          nodes++;
-          v2_node(C, pa, pb, seg, va.c0, p, revtab, A, ents, sink);
-        }
+    a0 = rg[0];
+    n0 = rg[1] - rg[0];
+    a2 = rg[2];
+    cnt = n0 + (rg[3] - rg[2]);
+  }
+  // The nodes (piece, outer lower part) of the warp's 32 pieces are dealt round-robin over its
+  // lanes (and the subA sub-threads), so every lane does the same number of nodes; the piece of
+  // node j is the lane q with pre_q <= j < pre_q + cnt_q (binary search over the lanes).
+  const u32 incl = warp_incl(cnt, lane);
+  const u32 pre = incl - cnt;
+  const u32 total = __shfl_sync(0xffffffffu, incl, 31);
+  const u32 first = gx - lane;
+  for (u32 j0 = by * 32; j0 < total; j0 += 32 * va.subA) {  // uniform over the warp
+    const u32 j = j0 + lane;
+    u32 q = 0;
+    for (u32 step = 16; step > 0; step >>= 1)
+      if (__shfl_sync(0xffffffffu, pre, q + step) <= j) q += step;
+    const u32 off = j - __shfl_sync(0xffffffffu, pre, q);
+    const u32 qa0 = __shfl_sync(0xffffffffu, a0, q), qn0 = __shfl_sync(0xffffffffu, n0, q),
+              qa2 = __shfl_sync(0xffffffffu, a2, q);
+    if (j < total) {
+      const u32 pi = first + q, i = off < qn0 ? qa0 + off : qa2 + (off - qn0);
+      const AhiPiece& pc = ahi[pi];
+      NumQ C = nq_add(pc.C, aloC[i], PRM_RHO);
+      sink.pi = pi;
+      sink.ai = i;
+      nodes++;
+      v2_node(C, pc.a, pc.b, pc.seg, va.c0, p, revtab, tab, ents, sink);
+    }
+  }
+  u32 nd = warp_sum(nodes);
+  u32 pr = warp_sum(sink.probes);
+  u32 ca = warp_sum(sink.cands);
+  u32 ov = warp_sum(sink.over);
+  u32 pf = warp_sum(sink.pre);
+  if ((threadIdx.x & 31) == 0) {
+    atomicAdd(&counters[5], nd);
+    atomicAdd(&counters[6], pf);
+    atomicAdd(&counters[1], pr);
+    atomicAdd(&counters[2], ca);
+    if (ov) atomicAdd(&counters[3], ov);
+  }
+}
+
+// Window-path variant of v2_agen (see AhiWin in core.h).
+extern "C" __global__ void __launch_bounds__(256, AGEN_MINB) v2_agenw(const AhiPiece* ahi, const NumQ* aloC, const u32* aloOffs, const u32* A,
+                                   const u64* ents, const u32* revtab, u32* counters, uint4* cbuf,
+                                   const NumQ* recB1, const NumQ* midW, NumQ* hits, const NumQ* cenW,
+                                   const u64* ahiRb, const u32* recB1t, const u32* regBase, const u16* off16,
+                                   const u64* slots, const u64* ovfA,
+                                   const AhiWin* ahiW, const u64* aloW, const u64* aloLo, V2Args va) {
+  const Params& p = c_prm;
+  V2GpuSink sink;
+  sink.probes = 0;
+  sink.cands = 0;
+  sink.pre = 0;
+  sink.over = 0;
+  sink.pi = 0;
+  sink.ai = 0;
+  sink.counters = counters;
+  sink.cbuf = cbuf;
+  sink.ccap = va.candCap;
+  sink.revtab = revtab;
+  sink.recB1 = recB1;
+  sink.recB1t = recB1t;
+  sink.midW = midW;
+  sink.cenW = cenW;
+  sink.hits = hits;
+  sink.hcap = va.hitCap;
+  sink.ahiFull = ahi;
+  sink.aloFull = aloC;
+  V2Tab tab;
+  tab.A = A;
+  tab.regBase = regBase;
+  tab.off16 = off16;
+  tab.mask = nullptr;
+  tab.useMask = 0;
+  tab.slots = slots;
+  tab.ovf = ovfA;
+  tab.useSlots = va.regional && p.v2slots;
+  tab.ovfCap = va.ovfCap;
+  tab.regional = va.regional;
+  tab.qj1 = (u32)QMUL((u64)1, p.v2j) + 1;
+  u32 nodes = 0;
+  // block (bx, by): pieces bx*256 .. +255, sub-thread by of subA (grid = ceil(nPieces/256) * subA)
+  const u32 nbx = (va.nPieces + 255) / 256;
+  const u32 by = blockIdx.x / nbx, bx = blockIdx.x - by * nbx;
+  const u32 gx = bx * 256 + threadIdx.x, lane = threadIdx.x & 31;
+  // This lane's piece: the class base alone decides which outer lower parts (CSR ranges of aloC)
+  // pair with it in this batch.
+  u32 cnt = 0, a0 = 0, n0 = 0, a2 = 0;
+  if (gx < va.nPieces) {
+    u64 Qr = p.Qr;
+    u64 base = (ahiRb[gx] + Qr - va.c0) % Qr;
+    u64 lo = (base + Qr - (va.ww - 1)) % Qr;
+    u32 rg[4];
+    csr_range(aloOffs, Qr, lo, va.ww, rg);
+    a0 = rg[0];
+    n0 = rg[1] - rg[0];
+    a2 = rg[2];
+    cnt = n0 + (rg[3] - rg[2]);
+  }
+  // The nodes (piece, outer lower part) of the warp's 32 pieces are dealt round-robin over its
+  // lanes (and the subA sub-threads), so every lane does the same number of nodes; the piece of
+  // node j is the lane q with pre_q <= j < pre_q + cnt_q (binary search over the lanes).
+  const u32 incl = warp_incl(cnt, lane);
+  const u32 pre = incl - cnt;
+  const u32 total = __shfl_sync(0xffffffffu, incl, 31);
+  const u32 first = gx - lane;
+  for (u32 j0 = by * 32; j0 < total; j0 += 32 * va.subA) {  // uniform over the warp
+    const u32 j = j0 + lane;
+    u32 q = 0;
+    for (u32 step = 16; step > 0; step >>= 1)
+      if (__shfl_sync(0xffffffffu, pre, q + step) <= j) q += step;
+    const u32 off = j - __shfl_sync(0xffffffffu, pre, q);
+    const u32 qa0 = __shfl_sync(0xffffffffu, a0, q), qn0 = __shfl_sync(0xffffffffu, n0, q),
+              qa2 = __shfl_sync(0xffffffffu, a2, q);
+    if (j < total) {
+      const u32 pi = first + q, i = off < qn0 ? qa0 + off : qa2 + (off - qn0);
+      const AhiWin& pw = ahiW[pi];
+      const u64 X = pw.W + aloW[(u64)p.seg[pw.seg].wslot * va.nAlo + i];
+      u64 Clow = pw.lo + aloLo[i];
+      if (Clow >= PRM_RHO) Clow -= PRM_RHO;
+      sink.pi = pi;
+      sink.ai = i;
+      nodes++;
+      v2_node_w(X, Clow, pw.PL, pw.PH, pw.seg, va.c0, p, revtab, tab, ents, sink);
     }
   }
   u32 nd = warp_sum(nodes);
