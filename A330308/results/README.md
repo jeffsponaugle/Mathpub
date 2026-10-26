@@ -1,4 +1,4 @@
-# Result files (copied from the cloud VMs, Oct 20 2026)
+# Result files (copied from the cloud VMs, Oct 20 2026; final runs added Oct 23-26)
 
 Outputs of `a330308` runs, grouped by the machine they ran on; `run_*.sh` are the exact
 command sequences. Times are UTC.
@@ -19,11 +19,17 @@ command sequences. Times are UTC.
 
 * Sequential scan of all four sums from 0: jeff-model2/scan_0_1e14.txt (sums at 1e14 = jeff-model2/lucy_1e14.txt),
   scan_1e14_1e15.txt (pi(1e15) and sums = `lucy 1e15`), scan_1e15_1e16.txt (to 1.058e15, then moved to
-  jeff-model3), jeff-model3/scan_all4_1e15_1e16.txt (to 5.7e15; continuing on model3).
+  jeff-model3), jeff-model3/scan_all4_1e15_1e16.txt (to 5.7e15), jeff-model3/scan_all4_resume.txt (to 1e16,
+  Oct 23: A330309 a(15) > 1e16; pi(1e16) and the sums of p, p^2, p^3 equal jeff-model3/lucy_1e16.txt).
+  Its final checkpoint, jeff-model3/a330308_all4_1e16.state, resumes all four sums from 1e16 (`scan N -S`).
 * Sums of p, p^2, p^3 in Lucy-seeded ranges: [1e14, 2.9e14] jeff-model3/scan_s123_1e14.txt, [2.9e14, 6e14]
   scan_s123_resume.txt (sums at 6e14 = `lucy 6e14`), [3e15, 3.43e15] scan_s123_3e15.txt, [3.43e15, 5.47e15]
   scan_s123_3e15b.txt; [6e14, 3e15] jeff-model1/scan_s123_6e14.txt, [6e15, 1e16] scan_s123_6e15.txt (count at
-  1e16 = known pi(10^16)), [2e16, 2.89e16] scan_s123_2e16.txt; [5.47e15, 6e15] jeff-model2/scan_s123_5e15_6e15.txt,
-  [1e16, 1.31e16] scan_s123_1e16.txt. The ranges marked "(interrupted)" in their summary line continue from their
+  1e16 = known pi(10^16)), [2e16, 2.89e16] scan_s123_2e16.txt, [2.89e16, 4e16] scan_s123_2e16b.txt (Oct 23; count
+  at 4e16 = known pi(4*10^16) = 1075292778753150; final checkpoint s123_4e16.state, resumable with `scan N -P 0 -S`);
+  [5.47e15, 6e15] jeff-model2/scan_s123_5e15_6e15.txt,
+  [1e16, 1.31e16] scan_s123_1e16.txt, [1.31e16, 2e16] scan_s123_1e16b.txt (Oct 26; count at 2e16 = known
+  pi(2*10^16) = 547863431950008 = pi from model1's Lucy seed there). Together: [0, 4e16] with no gaps; the
+  only v >= 15 in all these files are A174862 31808252495639657 and 37082750333343521. The ranges marked "(interrupted)" in their summary line continue from their
   checkpoints in later files on the same machines.
 * `selftest_v4.txt` on each machine: the 22-check selftest of the build that produced the later runs.

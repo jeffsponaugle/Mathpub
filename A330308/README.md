@@ -128,17 +128,31 @@ A174862 a(1..12), A330308 a(1..12), A330309 a(1..11) — and gives
   A174862 a(13) > 10¹⁴ (known: a(13) = 372023681252023),
 * A330309 a(12) = 1936133384597, a(13) = 27296327887957, **a(14) > 10¹⁴**.
 
-**Running (since Oct 16 2026, 22:40 UTC; every job is queued as a nohup script):**
+**Final status (Oct 26 2026; all runs finished, nothing is running):**
 
-| machine | job | ranges, in order | rate |
+| machine | job | range | result |
 |---|---|---|---|
-| jeff-model3 (44 vCPU SPR) | all four sums, sequential (`run_model3d.sh`; checkpoint moved here from model2) | 1.06·10¹⁵ → 10¹⁶ | ~1.9·10¹⁰/s |
-| jeff-model2 (22 vCPU SPR) | p, p², p³, Lucy-seeded (`run_model2_s123.sh`) | [5.47·10¹⁵, 6·10¹⁵], then [10¹⁶, 2·10¹⁶] | ~1.7·10¹⁰/s |
-| jeff-model1 (96 vCPU EPYC 7B13) | p, p², p³, Lucy-seeded (`run_model1b.sh`) | [6·10¹⁵, 10¹⁶], then [2·10¹⁶, 4·10¹⁶] | ~4.8·10¹⁰/s |
+| jeff-model3 (44 vCPU SPR) | all four sums, sequential from 0 (`run_verify3.sh`) | → 10¹⁶ | done Oct 23 08:03 UTC: A330309 a(15) > 10¹⁶; π(10¹⁶) and the sums of p, p², p³ at 10¹⁶ equal `lucy 1e16` |
+| jeff-model1 (96 vCPU EPYC 7B13) | p, p², p³, Lucy-seeded (`run_verify1.sh`) | [2·10¹⁶, 4·10¹⁶] | done Oct 23 19:12 UTC: no v ≥ 15 for the sum of p or of p³; prime count at 4·10¹⁶ = the known π(4·10¹⁶) = 1075292778753150 |
+| jeff-model2 (22 vCPU SPR) | p, p², p³, Lucy-seeded (`run_verify2.sh`) | [10¹⁶, 2·10¹⁶] | done Oct 26 02:17 UTC: no v ≥ 15 for any of the three sums; prime count at 2·10¹⁶ = the known π(2·10¹⁶) = 547863431950008 = π from model1's Lucy seed there |
 
 The q^q sum can only be scanned sequentially (there is no shortcut to its value at an
-arbitrary point), so it runs on the fastest machine with AVX-512 IFMA; the sums of p, p², p³
-can start anywhere from `lucy`, so they are split into ranges that together cover
-[0, 4·10¹⁶] with no gaps. Targets: A330309 a(14) (> 1.058·10¹⁵; median about 3.5·10¹⁵ by the
-uniform model, about 92% likely below 10¹⁶), and a(15) of A174106 and A330308 (each about
-two-thirds likely below 4·10¹⁶). A174862 a(16) (expected near 4·10¹⁷) is out of reach.
+arbitrary point), so it ran on the fastest machine with AVX-512 IFMA; the sums of p, p², p³
+can start anywhere from `lucy`, so they were split into ranges that together cover
+[0, 4·10¹⁶] with no gaps (the prime counts agree at every join). Final bounds:
+
+* A174106 a(15) > 4·10¹⁶ and A330308 a(15) > 4·10¹⁶ (each was about two-thirds likely below
+  4·10¹⁶ by the uniform model).
+* A174862 a(16) > 4·10¹⁶ (the entry has a(16) > 3.3·10¹⁶): below 4·10¹⁶ the only primes whose
+  sum of squares is divisible by 10¹⁵ are a(15) = 31808252495639657 and 37082750333343521.
+  a(16) itself (expected near 4·10¹⁷) is out of reach.
+* A330309 a(15) > 10¹⁶.
+
+To go on later, copy a saved checkpoint to a machine and resume it with `-S`:
+
+* A330309: `results/jeff-model3/a330308_all4_1e16.state`, all four sums at 10¹⁶:
+  `./a330308 scan 4e16 -S a330308_all4_1e16.state -i 300`. Given a(15) > 10¹⁶, the uniform
+  model puts its median near 3.6·10¹⁶, about 15 days of jeff-model3.
+* A174106, A330308: `results/jeff-model1/s123_4e16.state`, the sums of p, p², p³ at 4·10¹⁶:
+  `./a330308 scan 1e17 -P 0 -S s123_4e16.state -r 13 -i 300` (or more ranges in parallel with
+  `-L`). Given a(15) > 4·10¹⁶, each median is near 6.7·10¹⁶, about 3.5 days of all three machines.

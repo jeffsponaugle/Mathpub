@@ -5,7 +5,7 @@ Checked against the live entries on Oct 15 2026:
 | entry | revision | data | status |
 |---|---|---|---|
 | [A174106](https://oeis.org/A174106) (Σp) | #5, Oct 6 2021 | a(1..12), a(12) = 2962734127453 | **NEW a(13), a(14)**, see below |
-| [A174862](https://oeis.org/A174862) (Σp²) | #19, Oct 14 2026 (Jeff) | a(1..15), a(16) > 3.3·10¹⁶ | nothing new in reach on jeff-model2 |
+| [A174862](https://oeis.org/A174862) (Σp²) | #19, Oct 14 2026 (Jeff) | a(1..15), a(16) > 3.3·10¹⁶ | bound raised to **a(16) > 4·10¹⁶**, see below |
 | [A330308](https://oeis.org/A330308) (Σp³) | #20, Dec 12 2019 | a(1..12), a(12) = 33777547344991 | **NEW a(13), a(14)**, see below |
 | [A330309](https://oeis.org/A330309) (Σp^p) | #21, Dec 12 2019 | a(1..11), a(11) = 1936133384597 | **NEW a(12), a(13), a(14)**, see below |
 
@@ -158,10 +158,10 @@ The run also re-found A174862 a(13) = a(14) = 372023681252023 (sum of squares th
 %E A174106 a(13)-a(14) from _Jeff Sponaugle_, Oct 16 2026
 ```
 
-Suggested comment for A174106 (bound from the completed scans; raise it if later ranges finish first):
+Suggested comment for A174106 (final bound; the scans ended Oct 26 2026):
 
 ```
-%C A174106 a(13)-a(14) were found by an exhaustive search of all primes up to 10^16 (in ranges started from Lucy-Hedgehog prime sums, overlapping a sequential scan from 0 to 10^15), keeping the running sum mod 2^64 and mod 5^27; a(15) > 10^16. - _Jeff Sponaugle_, Oct 17 2026
+%C A174106 a(13)-a(14) were found by an exhaustive search of all primes up to 4*10^16 (in ranges started from Lucy-Hedgehog prime sums; below 10^16 also in a sequential scan from 0), keeping the running sum mod 2^64 and mod 5^27; a(15) > 4*10^16. - _Jeff Sponaugle_, Oct 26 2026
 ```
 
 ## A330308: a(14) = 4380944497538659  — found Oct 16 2026 ~13:20 UTC, verified
@@ -195,7 +195,7 @@ Found by jeff-model3 (its p, p^2, p^3 scan from 3e15, seeded by Lucy at 3e15, re
 Suggested comment for A330308:
 
 ```
-%C A330308 a(13)-a(14) were found by an exhaustive search of all primes up to 10^16 (in ranges started from Lucy-Hedgehog prime sums, overlapping a sequential scan from 0 to 10^15), keeping the running sum mod 2^64 and mod 5^27; a(15) > 10^16. - _Jeff Sponaugle_, Oct 17 2026
+%C A330308 a(13)-a(14) were found by an exhaustive search of all primes up to 4*10^16 (in ranges started from Lucy-Hedgehog prime sums; below 10^16 also in a sequential scan from 0), keeping the running sum mod 2^64 and mod 5^27; a(15) > 4*10^16. - _Jeff Sponaugle_, Oct 26 2026
 ```
 
 Coverage behind both bounds (sums of p, p^2, p^3, no gaps): [0, 1e15] jeff-model2 sequential from 0
@@ -203,7 +203,25 @@ Coverage behind both bounds (sums of p, p^2, p^3, no gaps): [0, 1e15] jeff-model
 and [6e15, 1e16] jeff-model1; [5.47e15, 6e15] jeff-model2. Range joins check out: model1's count at
 3e15 = pi from model3's Lucy seed there; model2's count at 6e15 = pi from model1's Lucy seed there;
 model1's count at 1e16 = 279238341033925 = the known pi(10^16) = pi from model2's Lucy seed at 1e16.
-No prime below 1e16 has v >= 15 for any of the three sums.
+No prime below 1e16 has v >= 15 for any of the three sums. The sequential scan of all four sums from 0
+(jeff-model2, then jeff-model3) also reached 1e16 on Oct 23 2026 with the same pi and sums of p, p^2,
+p^3 as `lucy 1e16` and the same records, so every prime below 1e16 was checked twice for these sums.
+Above 1e16 (finished Oct 23 and Oct 26 2026): [1e16, 2e16] jeff-model2 (Lucy seed at 1e16: pi = the known
+pi(10^16); its count at 2e16 = 547863431950008 = the known pi(2*10^16) = pi from model1's Lucy seed at
+2e16) and [2e16, 4e16] jeff-model1 (count at 4e16 = 1075292778753150 = the known pi(4*10^16)). Up to 4e16
+no prime has v >= 15 for the sum of p or of p^3 (largest v = 14), and none has v >= 16 for the sum of p^2:
+its only v = 15 primes are 31808252495639657 (= A174862 a(15)) and 37082750333343521.
+
+## A174862: a(16) > 4*10^16  — bound only (Oct 26 2026)
+
+The same range scans track the sum of p^2, so they also raise the A174862 bound (the entry says
+a(16) > 3.3*10^16, from the GPU search): no prime up to 4e16 makes the sum of squares divisible by 10^16.
+They re-found a(13) = a(14) = 372023681252023 and a(15) = 31808252495639657 (sum == 597*10^15 mod 10^18).
+Suggested replacement for the bound in the A174862 comment:
+
+```
+a(16) > 4*10^16 (exhaustive search of all primes up to 4*10^16 in ranges started from Lucy-Hedgehog prime sums, keeping the running sum mod 2^64 and mod 5^27). - _Jeff Sponaugle_, Oct 26 2026
+```
 
 ## A330309: a(14) = 4466753957477359  — found Oct 18 2026 ~21:25 UTC, verified Oct 20 2026
 
@@ -213,8 +231,13 @@ the same checkpoint; IFMA kernel), with every chunk below it complete:
     2^2 + 3^3 + 5^5 + ... + 4466753957477359^4466753957477359 == 78 * 10^14  (mod 10^16)
 
 The same scan passed A330308 a(14) = 4380944497538659 with the same residue the range scans found,
-and its sums of p, p^2, p^3 and pi matched `lucy` exactly at 1e15. It stopped (paused for the
-verification) at 5703674500000001, so a(15) > 5.7e15.
+and its sums of p, p^2, p^3 and pi matched `lucy` exactly at 1e15. It paused for the verification at
+5703674500000001 and then finished on jeff-model3 (Oct 23 2026, `results/jeff-model3/scan_all4_resume.txt`):
+no prime up to 1e16 has v >= 15 for the p^p sum (largest v in [5.7e15, 1e16]: 14 for all four sums), so
+**a(15) > 10^16**. At 1e16 the p^p sum is 4440704842701970 mod 10^16, the prime count is the known
+pi(10^16) = 279238341033925, and the sums of p, p^2, p^3 equal `lucy 1e16` exactly (`lucy_1e16.txt`).
+The final checkpoint (`results/jeff-model3/a330308_all4_1e16.state`) lets a later `scan N -S` continue
+all four sums from 1e16 without redoing [0, 1e16].
 
 Verification (Oct 19-20 2026): independent recomputation of the four sums up to p in three pieces with
 the `totals A B` mode, added up by `combine_totals.py` (files in `results/`):
@@ -239,5 +262,5 @@ Lines (replace the A330309 block above with these; they include a(12)-a(14)):
 Suggested comment for A330309 (replaces the earlier draft above):
 
 ```
-%C A330309 a(12)-a(14) were found by an exhaustive sequential search of all primes up to 5.7*10^15, keeping the running sum mod 2^26 and mod 5^16; a(15) > 5.7*10^15. a(12) and a(13) were confirmed by independent rescans with different code for p^p, a(14) by an independent recomputation of the sum in three pieces (one with different code on a different CPU), whose prime counts and power sums agree with Lucy-Hedgehog prime sums. - _Jeff Sponaugle_, Oct 20 2026
+%C A330309 a(12)-a(14) were found by an exhaustive sequential search of all primes up to 10^16, keeping the running sum mod 2^26 and mod 5^16; a(15) > 10^16. a(12) and a(13) were confirmed by independent rescans with different code for p^p, a(14) by an independent recomputation of the sum in three pieces (one with different code on a different CPU), whose prime counts and power sums agree with Lucy-Hedgehog prime sums. - _Jeff Sponaugle_, Oct 23 2026
 ```
