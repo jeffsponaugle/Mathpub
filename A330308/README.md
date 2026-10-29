@@ -77,6 +77,9 @@ with all four sums (10¹⁵ from 0 in ~27 h), 1.76·10¹⁰ without q^q (~16 h).
 
 ## Results
 
+All seven new terms below are in the OEIS (A174106 #9, A330308 #24 and A330309 #27, approved
+Oct 21 2026). The higher bounds from the final runs (Oct 23-26) are drafted in `submission.md`.
+
 **New term (Oct 15 2026): A330309 a(12) = 1936133384597**, the same prime as a(11):
 
     2^2 + 3^3 + 5^5 + ... + 1936133384597^1936133384597 ≡ 5145·10¹²  (mod 10¹⁶)
@@ -85,13 +88,14 @@ so the sum is divisible by 10¹² but not 10¹³. Found 7 minutes into the exhau
 from 0 on jeff-model2 (IFMA kernel); confirmed by an independent rescan from 0 with the
 scalar q^q kernel and different chunking (41.7 min, `verify_a330309_12_scalar.txt`),
 whose prime count (71045757725) and S₁, S₂, S₃ at that prime also agree with both
-Lucy–Hedgehog implementations. Not yet submitted (`submission.md`).
+Lucy–Hedgehog implementations.
 
 **New term (Oct 15 2026): A330309 a(13) = 27296327887957**:
 
     2^2 + 3^3 + ... + 27296327887957^27296327887957 ≡ 763·10¹³  (mod 10¹⁶)
 
-found 70 minutes into the same scan (verification on jeff-model3 running).
+found 70 minutes into the same scan; confirmed by a scalar-kernel rescan from 0 on jeff-model3
+(`verify_a330309_13_scalar.txt`).
 
 **New terms (Oct 16 2026), from the Lucy-seeded scans of the sums of p, p², p³:**
 
