@@ -1,0 +1,33 @@
+Tue Nov 10 18:18:37 UTC 2026
+n=21 T=13: 27010 class-size sequences (26044 within budget), 118876626 work units (split depth 4), 96 thread(s)
+part 57/240: only the work units with index = 57 mod 240 are searched
+  [100s] units 58251562/118876626  nodes 3.712e+09  classes 0
+  [160s] units 78096442/118876626  nodes 8.215e+09  classes 0
+  [220s] units 86018362/118876626  nodes 1.215e+10  classes 0
+  [280s] units 93439402/118876626  nodes 1.647e+10  classes 0
+  [340s] units 100142362/118876626  nodes 2.064e+10  classes 0
+  [400s] units 102099082/118876626  nodes 2.476e+10  classes 0
+  [460s] units 104301802/118876626  nodes 2.972e+10  classes 0
+  [520s] units 107588602/118876626  nodes 3.363e+10  classes 0
+  [580s] units 109007002/118876626  nodes 3.689e+10  classes 0
+  [640s] units 109965802/118876626  nodes 4.054e+10  classes 0
+  [700s] units 114810922/118876626  nodes 4.398e+10  classes 0
+  [760s] units 115290202/118876626  nodes 4.602e+10  classes 0
+  [820s] units 115565482/118876626  nodes 4.826e+10  classes 0
+  [880s] units 116623642/118876626  nodes 5.018e+10  classes 0
+  [940s] units 117082042/118876626  nodes 5.273e+10  classes 0
+  [1000s] units 117357562/118876626  nodes 5.450e+10  classes 0
+  [1061s] units 117860362/118876626  nodes 5.679e+10  classes 0
+  [1121s] units 118876578/118876626  nodes 5.874e+10  classes 0
+  [1181s] units 118876595/118876626  nodes 6.088e+10  classes 0
+  [1241s] units 118876602/118876626  nodes 6.239e+10  classes 0
+  [1301s] units 118876607/118876626  nodes 6.328e+10  classes 0
+  [1361s] units 118876612/118876626  nodes 6.482e+10  classes 0
+  [1421s] units 118876613/118876626  nodes 6.502e+10  classes 0
+  [1481s] units 118876613/118876626  nodes 6.502e+10  classes 0
+  [1541s] units 118876616/118876626  nodes 6.712e+10  classes 0
+  [1601s] units 118876620/118876626  nodes 6.943e+10  classes 0
+  [1661s] units 118876624/118876626  nodes 7.287e+10  classes 0
+  [1721s] units 118876625/118876626  nodes 7.401e+10  classes 0
+exit 0
+Tue Nov 10 18:47:19 UTC 2026

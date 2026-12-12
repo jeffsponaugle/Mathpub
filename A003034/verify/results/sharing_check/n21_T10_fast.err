@@ -1,0 +1,14 @@
+n=21 T=10: 27010 class-size sequences (18810 within budget), 1232793 work units (split depth 2), 44 thread(s)
+  [61s] units 659796/1232793  nodes 2.756e+09  classes 0
+  [121s] units 860696/1232793  nodes 5.299e+09  classes 0
+  [181s] units 908784/1232793  nodes 7.896e+09  classes 0
+  [241s] units 1000007/1232793  nodes 1.033e+10  classes 0
+  [301s] units 1027082/1232793  nodes 1.191e+10  classes 0
+  [361s] units 1040478/1232793  nodes 1.364e+10  classes 0
+  [421s] units 1130487/1232793  nodes 1.531e+10  classes 0
+  [481s] units 1141007/1232793  nodes 1.691e+10  classes 0
+  [541s] units 1170044/1232793  nodes 1.870e+10  classes 0
+  [601s] units 1181745/1232793  nodes 2.008e+10  classes 0
+  [661s] units 1188725/1232793  nodes 2.167e+10  classes 0
+  [721s] units 1232781/1232793  nodes 2.334e+10  classes 0
+  [733s] done: units 1232793/1232793  nodes 2.399e+10  classes 0; 10019 subtrees were handed from thread to thread

@@ -1,0 +1,37 @@
+# a137468: e=5, decades m=1..17, K=12 w=5 H=6, 6 threads
+FOUND n = 1  n^5 = 1
+# e=5 m= 1 (n < 10^1): blocks 0 nodes 0 leaves 0 cand 0 s1 0 s2 0 found 1  0.00 s
+FOUND n = 15  n^5 = 759375
+FOUND n = 33  n^5 = 39135393
+# e=5 m= 2 (n < 10^2): blocks 0 nodes 0 leaves 0 cand 0 s1 0 s2 0 found 2  0.00 s
+# e=5 m= 3 (n < 10^3): blocks 0 nodes 0 leaves 0 cand 0 s1 0 s2 0 found 0  0.21 s
+# e=5 m= 4 (n < 10^4): blocks 0 nodes 0 leaves 0 cand 0 s1 0 s2 0 found 0  0.21 s
+# e=5 m= 5 (n < 10^5): blocks 0 nodes 0 leaves 0 cand 0 s1 0 s2 0 found 0  0.21 s
+# e=5 m= 6 (n < 10^6): blocks 0 nodes 0 leaves 0 cand 0 s1 0 s2 0 found 0  0.20 s
+# e=5 m= 7 (n < 10^7): blocks 0 nodes 0 leaves 0 cand 0 s1 0 s2 0 found 0  0.20 s
+# e=5 m= 8 (n < 10^8): blocks 0 nodes 0 leaves 0 cand 0 s1 0 s2 0 found 0  0.21 s
+# e=5 m= 9 (n < 10^9): blocks 0 nodes 0 leaves 0 cand 0 s1 0 s2 0 found 0  0.63 s
+# table e=5 K=6 w=3 H=6: 15625 residues (5^K = 15625), 0.1 MB, 0.0 s
+# e=5 m=10: 2007 units (prefixes of 4 digits), table K=6 w=3 H=6
+# e=5 m=10 (n < 10^10): blocks 2007 nodes 58829 leaves 248142 cand 3877993 s1 60412 s2 5474 found 0  0.22 s
+# table e=5 K=7 w=3 H=6: 78125 residues (5^K = 78125), 0.7 MB, 0.0 s
+# e=5 m=11: 2007 units (prefixes of 4 digits), table K=7 w=3 H=6
+# e=5 m=11 (n < 10^11): blocks 2007 nodes 294954 leaves 1240987 cand 9693985 s1 151745 s2 13393 found 0  0.23 s
+# table e=5 K=8 w=3 H=6: 390625 residues (5^K = 390625), 3.5 MB, 0.0 s
+# e=5 m=12: 2007 units (prefixes of 4 digits), table K=8 w=3 H=6
+# e=5 m=12 (n < 10^12): blocks 2007 nodes 1475961 leaves 6202211 cand 24231013 s1 378590 s2 33333 found 0  0.24 s
+# table e=5 K=9 w=4 H=6: 1953125 residues (5^K = 1953125), 16.0 MB, 0.1 s
+# e=5 m=13: 2007 units (prefixes of 4 digits), table K=9 w=4 H=6
+# e=5 m=13 (n < 10^13): blocks 2007 nodes 1475961 leaves 6202211 cand 121141079 s1 1894332 s2 167843 found 0  0.30 s
+# table e=5 K=10 w=4 H=6: 9765625 residues (5^K = 9765625), 82.1 MB, 0.2 s
+# e=5 m=14: 2007 units (prefixes of 4 digits), table K=10 w=4 H=6
+# e=5 m=14 (n < 10^14): blocks 2007 nodes 7378215 leaves 31008727 cand 302819668 s1 4727988 s2 418517 found 0  0.87 s
+# table e=5 K=11 w=5 H=6: 48828125 residues (5^K = 48828125), 394.6 MB, 1.2 s
+# e=5 m=15: 2007 units (prefixes of 4 digits), table K=11 w=5 H=6
+# e=5 m=15 (n < 10^15): blocks 2007 nodes 7378215 leaves 31008727 cand 1514144469 s1 23659896 s2 2094850 found 0  3.07 s
+# table e=5 K=12 w=5 H=6: 244140625 residues (5^K = 244140625), 1993.1 MB, 5.5 s
+# e=5 m=16: 2007 units (prefixes of 4 digits), table K=12 w=5 H=6
+# e=5 m=16 (n < 10^16): blocks 2007 nodes 36887243 leaves 155051190 cand 3785417591 s1 59150722 s2 5233287 found 0  10.11 s
+# e=5 m=17: 10014 units (prefixes of 5 digits), table K=12 w=5 H=6
+# e=5 m=17: 23.24% of 10014 units, 5 s elapsed, ETA 17 s   # e=5 m=17: 46.50% of 10014 units, 10 s elapsed, ETA 12 s   # e=5 m=17: 68.89% of 10014 units, 15 s elapsed, ETA 7 s   # e=5 m=17: 91.21% of 10014 units, 20 s elapsed, ETA 2 s                                                                                   # e=5 m=17 (n < 10^17): blocks 10014 nodes 184442565 leaves 775238072 cand 18926857108 s1 295732553 s2 26165253 found 0  22.49 s
+# done: all n < 10^17 searched (n^5 < 10^85), 39.4 s; 3 solutions: 1 15 33

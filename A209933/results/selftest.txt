@@ -1,0 +1,7 @@
+selftest
+  theorem step (2), all 30 digit sets:         OK
+  brute force to 10^7 vs OEIS data:            OK (24 terms)
+  theorem (< 10^7) vs OEIS data:               OK (24 terms)
+  dfs (< 10^30) vs theorem:                    OK (46 terms)
+  b-file terms (<= 1000 digits) pass definition: OK (57 terms)
+selftest PASSED

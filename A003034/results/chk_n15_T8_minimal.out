@@ -1,0 +1,7 @@
+n=15 T=8: 148765210 work units (split depth 8), 96 thread(s)
+  [60s] units 17084355/148765210  nodes 5.514e+08  classes 0
+  [120s] units 60919574/148765210  nodes 2.565e+09  classes 0
+  [180s] units 104525930/148765210  nodes 4.791e+09  classes 0
+  [240s] units 146579445/148765210  nodes 8.300e+09  classes 0
+n=15 T=8: sweeps found 0, isomorphism classes 0, nodes 8354988601, 242.9s
+no arrangement of 15 pseudolines has <= 8 simple points

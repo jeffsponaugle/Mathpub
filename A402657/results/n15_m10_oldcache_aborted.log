@@ -1,0 +1,31 @@
+  phase 1: 14 rows left, 1244 states
+  phase 1: 13 rows left, 5625 states
+  phase 1: 12 rows left, 20481 states
+  phase 1: 11 rows left, 65113 states
+  phase 1: 10 rows left, 502405 states
+  cut: 502405 states with 10 rows left; cache 2048 shards x 2 x (2113726 bytes + 65536 slots); 10 threads; 64-bit counts
+  [      31s] cut states done 41286 / 502405 (8.22%), cache rotations 0
+  [      61s] cut states done 64081 / 502405 (12.75%), cache rotations 0
+  [      92s] cut states done 76025 / 502405 (15.13%), cache rotations 2048
+  [     122s] cut states done 85294 / 502405 (16.98%), cache rotations 2048
+  [     152s] cut states done 90472 / 502405 (18.01%), cache rotations 2048
+  [     182s] cut states done 96033 / 502405 (19.11%), cache rotations 4096
+  [     212s] cut states done 99738 / 502405 (19.85%), cache rotations 4096
+  [     242s] cut states done 103193 / 502405 (20.54%), cache rotations 4096
+  [     272s] cut states done 104160 / 502405 (20.73%), cache rotations 4096
+  [     302s] cut states done 105297 / 502405 (20.96%), cache rotations 4096
+  [     332s] cut states done 107000 / 502405 (21.30%), cache rotations 4096
+  [     363s] cut states done 108009 / 502405 (21.50%), cache rotations 6144
+  [     393s] cut states done 108717 / 502405 (21.64%), cache rotations 6144
+  [     423s] cut states done 109591 / 502405 (21.81%), cache rotations 6144
+  [     453s] cut states done 113416 / 502405 (22.57%), cache rotations 6144
+  [     483s] cut states done 117492 / 502405 (23.39%), cache rotations 6144
+  [     513s] cut states done 123565 / 502405 (24.59%), cache rotations 8192
+  [     543s] cut states done 126818 / 502405 (25.24%), cache rotations 8192
+  [     573s] cut states done 134004 / 502405 (26.67%), cache rotations 8192
+  [     603s] cut states done 136334 / 502405 (27.14%), cache rotations 10178
+  [     634s] cut states done 137854 / 502405 (27.44%), cache rotations 10240
+  [     664s] cut states done 139554 / 502405 (27.78%), cache rotations 10240
+  [     694s] cut states done 141175 / 502405 (28.10%), cache rotations 10240
+  [     724s] cut states done 142741 / 502405 (28.41%), cache rotations 12288
+  [     754s] cut states done 143760 / 502405 (28.61%), cache rotations 12288

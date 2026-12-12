@@ -1,0 +1,36 @@
+Wed Nov 11 21:10:19 UTC 2026
+n=21 T=13: 27010 class-size sequences (25982 within budget), 135029974 work units (split depth 4), 44 thread(s)
+part 245/400: only the 337575 work units with index = 245 mod 400 are searched
+  [101s] units 23168/337575  nodes 2.303e+09  classes 0
+  [161s] units 25707/337575  nodes 4.119e+09  classes 0
+  [221s] units 27141/337575  nodes 7.311e+09  classes 0
+  [281s] units 56671/337575  nodes 1.011e+10  classes 0
+  [341s] units 61241/337575  nodes 1.231e+10  classes 0
+  [402s] units 87265/337575  nodes 1.397e+10  classes 0
+  [462s] units 102070/337575  nodes 1.672e+10  classes 0
+  [522s] units 107397/337575  nodes 1.881e+10  classes 0
+  [582s] units 120911/337575  nodes 2.140e+10  classes 0
+  [642s] units 129143/337575  nodes 2.428e+10  classes 0
+  [702s] units 131082/337575  nodes 2.607e+10  classes 0
+  [762s] units 136083/337575  nodes 2.799e+10  classes 0
+  [822s] units 137897/337575  nodes 3.189e+10  classes 0
+  [882s] units 139647/337575  nodes 3.434e+10  classes 0
+  [942s] units 145775/337575  nodes 3.642e+10  classes 0
+  [1002s] units 163638/337575  nodes 3.945e+10  classes 0
+  [1062s] units 195304/337575  nodes 4.133e+10  classes 0
+  [1122s] units 243596/337575  nodes 4.431e+10  classes 0
+  [1182s] units 254979/337575  nodes 4.612e+10  classes 0
+  [1242s] units 337557/337575  nodes 4.767e+10  classes 0
+  [1302s] units 337563/337575  nodes 4.980e+10  classes 0
+  [1362s] units 337566/337575  nodes 5.184e+10  classes 0
+  [1422s] units 337567/337575  nodes 5.418e+10  classes 0
+  [1482s] units 337569/337575  nodes 5.774e+10  classes 0
+  [1542s] units 337569/337575  nodes 6.014e+10  classes 0
+  [1602s] units 337572/337575  nodes 6.449e+10  classes 0
+  [1662s] units 337573/337575  nodes 6.775e+10  classes 0
+  [1722s] units 337575/337575  nodes 7.269e+10  classes 0
+  [1783s] units 337575/337575  nodes 7.640e+10  classes 0
+  [1843s] units 337575/337575  nodes 8.015e+10  classes 0
+  [1859s] done: units 337575/337575  nodes 8.190e+10  classes 0; 9898 subtrees were handed from thread to thread
+exit 0
+Wed Nov 11 21:41:18 UTC 2026

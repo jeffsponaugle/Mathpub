@@ -1,0 +1,27 @@
+# jeff-model1 (2 x AMD EPYC 7B13, 96 vCPU, 94 GiB RAM, Debian 13, gcc 14.2.0), 2026-12-09T18:44:16Z
+# MALLOC_MMAP_THRESHOLD_=65536 MALLOC_MMAP_MAX_=4000000 ./a401435 -t 96 -m 84 -v -T 14
+  [    0.0s] 14 rows left:            1 states,           1763 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s] 13 rows left:         1763 states,          27100 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s] 12 rows left:         8691 states,         443395 rows placed on them (0.0s), tables 0.00 GB
+  [    0.1s] 11 rows left:        60599 states,        1246813 rows placed on them (0.0s), tables 0.01 GB
+  [    1.2s] 10 rows left:       215079 states,       20917758 rows placed on them (1.2s), tables 0.08 GB
+  [    2.1s]  9 rows left:      2058633 states,       60059644 rows placed on them (0.8s), tables 0.21 GB
+  [    5.3s]  8 rows left:      5294959 states,      464070298 rows placed on them (3.3s), tables 0.91 GB
+  [   17.0s]  7 rows left:     24464089 states,     1164917801 rows placed on them (11.7s), tables 3.29 GB
+  [   64.1s]  6 rows left:     74568561 states,     6449544235 rows placed on them (47.1s), tables 10.41 GB
+  [  150.9s]  5 rows left:    229497211 states,    15103176014 rows placed on them (86.8s), tables 13.17 GB
+  [  275.6s]  4 rows left:    270995667 states,    28381744550 rows placed on them (124.8s), tables 13.17 GB
+  [  395.0s]  3 rows left:    259973571 states,    32438020282 rows placed on them (119.3s), tables 13.17 GB
+  [  546.8s]  2 rows left:    325639259 states,    43018608386 rows placed on them (151.8s), tables 13.17 GB
+  [  551.4s]  1 rows left:    298440810 states,              0 rows placed on them (4.6s), tables 0.00 GB, total 944268584093373443654401083211677823
+a(14) by the transpose count (-T) = 944268584093373443654401083211677823
+  every tiling counted 0, 1 or 2 times: bottom-left rectangle taller than wide, square, lower than wide;
+  this is a(14) again exactly if the first and the last kind are equally many, as transposing says
+  transfer matrix, time 551.4s, 96 threads
+  states 1491218893 (largest layer 325639259), rows placed on them 127102778039, tables peaked at 20.54 GB
+  peak memory of the process 17.59 GB
+
+real	9m11.372s
+user	800m41.625s
+sys	37m41.809s
+# exit status 0  2026-12-09T18:53:28Z

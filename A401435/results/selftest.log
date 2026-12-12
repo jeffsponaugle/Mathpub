@@ -1,0 +1,14 @@
+selftest
+  all tilings by rectangles, filtered by the definition, n = 1..5: ok
+  brute force with early tests, n = 1..6 and all boards up to 5 x 5: ok  (3.7s)
+  transfer matrix, n = 1..11 (OEIS for n <= 7): ok  (1.7s)
+  plain transfer matrix (no shortcuts), n = 1..7: ok  (0.8s)
+  n x m boards up to 8 x 8: T(n,m) = T(m,n), = brute force (area <= 30), = plain (up to 6 x 6): ok  (0.2s)
+  every bottom row for n = 1..5 (4457 rows): transfer matrix = brute force, sums = a(n): ok  (0.0s)
+  last-row formula against enumeration, n = 2..8: ok
+  bottom-left rectangle w x h versus h x w, completions, n = 2..9: ok  (0.1s)
+  prescribed bottom-left rectangle, width, or height, n = 2..6: sums = a(n): ok  (0.0s)
+  transpose count (-T) = a(n) for n = 1..11, = 2 * (w x h, h < w) + (w x w) for n <= 7: ok  (1.1s)
+  slices of n = 9 add up (2, 7, and 1/7 + 2-5/7 + 6-7/7): ok  (0.1s)
+selftest PASSED
+nice ./a401435 -t 6 -s  31.76s user 0.08s system 285% cpu 11.143 total

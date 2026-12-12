@@ -100,8 +100,8 @@ Discussion text for a(17):
   lines, 2 S lines.  Both optimal sets re-scored in Python (D = 117, R = 19).
   A 1/10000 sample (242 tasks, 240 GPU-computed) re-run on atom1's CPU (`a399997_w3`,
   chk17_s10000.log) matches the logs task by task.  An independent a399997_vd check
-  (192-bit build, `17 18 -s 8`, about 2-3.5 days on both Sparks' CPUs) is prepared
-  and validated but paused (README: "n = 17 independent check").
+  (192-bit build, `17 18 -s 8`) ran 18 hours on both Sparks' CPUs and is paused about
+  a third done, with no ruler with R <= 18 so far (README: "n = 17 independent check").
 - Independent check (a399997_vd.c, value-driven branching, no shared code):
   agrees with all counts for n <= 13, proves a(14) <= 79; for n = 15 (K=14) finds
   exactly the same 5 optimal sets; for n = 16 (K=16) all 56,835 tasks, 1.266e12

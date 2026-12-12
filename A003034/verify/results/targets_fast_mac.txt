@@ -1,0 +1,32 @@
+mode fast (-fast -key 3,0,7), 4 threads
+
+smallest number of simple points, n = 3..16
+   n expected    found           nodes    secs   
+   3        3        3               2     0.0   ok (none with t2 <= 2: 0 nodes, 0.0s)
+   4        3        3               3     0.0   ok (none with t2 <= 2: 0 nodes, 0.0s)
+   5        4        4              13     0.0   ok (none with t2 <= 3: 3 nodes, 0.0s)
+   6        3        3               5     0.0   ok (none with t2 <= 2: 0 nodes, 0.0s)
+   7        3        3               8     0.0   ok (none with t2 <= 2: 0 nodes, 0.0s)
+   8        4        4              27     0.0   ok (none with t2 <= 3: 0 nodes, 0.0s)
+   9        6        6            1006     0.0   ok (none with t2 <= 5: 234 nodes, 0.0s)
+  10        5        5             330     0.0   ok (none with t2 <= 4: 37 nodes, 0.0s)
+  11        6        6            4339     0.0   ok (none with t2 <= 5: 711 nodes, 0.0s)
+  12        6        6            5616     0.1   ok (none with t2 <= 5: 640 nodes, 0.0s)
+  13        6        6           15646     0.2   ok (none with t2 <= 5: 1822 nodes, 0.0s)
+  14        7        7          136977     0.1   ok (none with t2 <= 6: 14029 nodes, 0.2s)
+  15        9        9        19304438     0.9   ok (none with t2 <= 8: 3073382 nodes, 0.3s)
+  16        8        8         4399200     0.2   ok (none with t2 <= 7: 417500 nodes, 0.1s)
+
+classes with t2 <= T
+  (n,T)    expected  found           nodes   sweeps    secs   
+  (12, 6)        2      2            5616        3     0.1   ok, same profiles
+  (13, 6)        1      1           15646        1     0.2   ok, same profiles
+  (14, 7)        2      2          136977        7     0.1   ok, same profiles
+  (15, 8)        0      0         3073382        0     0.3   ok, same profiles
+  (15, 9)        6      6        19304438       15     0.9   ok, same profiles
+  (16, 8)        1      1         4399200        1     0.2   ok, same profiles
+  (17, 9)        0      0       111208161        0     5.3   ok, same profiles
+  (17,10)        3      3       806765379       14    37.2   ok, same profiles
+  (17,11)  not run in this mode on this machine
+
+ALL TARGETS REPRODUCED

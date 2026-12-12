@@ -1,0 +1,7 @@
+a(10) by the transpose count (-T) = 50757998060446538011
+  value found before (see README.md): 50757998060446538011  (matches)
+  every tiling counted 0, 1 or 2 times: bottom-left rectangle taller than wide, square, lower than wide;
+  this is a(10) again exactly if the first and the last kind are equally many, as transposing says
+  transfer matrix, time 0.1s, 6 threads
+  states 663864 (largest layer 195461), rows placed on them 13445262, tables peaked at 0.01 GB
+  peak memory of the process 0.03 GB

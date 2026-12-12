@@ -1,0 +1,10 @@
+# n13_arena1: MALLOC_ARENA_MAX=1 ./a401435 -t 96 -m 8 13
+a(13) = 33150987365510857612264841069117
+  value found before (see README.md): 33150987365510857612264841069117  (matches)
+  transfer matrix, time 95.0s, 96 threads
+  states 272094875 (largest layer 59994743), rows placed on them 15927980437, tables peaked at 4.34 GB
+  peak memory of the process 4.97 GB
+
+real	1m35.506s
+user	130m32.816s
+sys	3m30.928s

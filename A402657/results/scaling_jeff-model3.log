@@ -1,0 +1,100 @@
+== selftest 23:23:24
+selftest PASSED
+real	1m40.073s
+user	4m38.888s
+sys	0m5.053s
+== n=14 23:25:04
+44 threads:   peak memory of the process 3.03 GB   wall 42.8 s
+22 threads, one per core:   peak memory of the process 2.98 GB   wall 46.9 s
+44 threads, old locking:   peak memory of the process 3.07 GB   wall 44.3 s
+== n=14 with 0.43 GB (the share a(17) would get), -a 23:27:18
+-a 0.3:   peak memory of the process 0.81 GB   wall 123.6 s
+       phase 1: 13 rows left, 915 states
+       phase 1: 12 rows left, 3984 states
+       phase 1: 11 rows left, 13994 states
+       phase 1: 10 rows left, 42958 states
+       phase 1:  9 rows left, 309479 states
+       cut: 309479 states with 9 rows left (1.0s on one thread); streaming down to 4 rows left with 0.323 GB for tables, then a 0.108 GB cache; 44 threads; 64-bit counts
+       [      31s] 0.11 GB in tables, 1.271e+08 states pushed; rows left:done 9:100% 8:78% 7:62% 6:0%
+       [      61s] 0.13 GB in tables, 2.568e+08 states pushed; rows left:done 9:100% 8:100% 7:35% 6:33% 5:100% 4:50%
+       [      91s] 0.15 GB in tables, 3.722e+08 states pushed; rows left:done 9:100% 8:100% 7:100% 6:48% 5:7% 4:0%
+       [     121s] 0.04 GB in tables, 4.501e+08 states pushed; rows left:done 9:100% 8:100% 7:100% 6:100% 5:100% 4:0%
+       rows left  9:         309479 states expanded ( 13.1 rows each, at most 915), streamed in 1 batch; 0.1s, and 0.0s choosing key ranges
+       rows left  8:        1004645 states expanded ( 23.1 rows each, at most 915), streamed in 1 batch; 1.0s, and 0.0s choosing key ranges
+       rows left  7:        5493639 states expanded ( 14.0 rows each, at most 915), streamed in 2 batches; 3.2s, and 0.0s choosing key ranges
+       rows left  6:       24904275 states expanded ( 14.8 rows each, at most 915), streamed in 9 batches; 17.9s, and 0.1s choosing key ranges
+       rows left  5:      143781064 states expanded (  8.5 rows each, at most 915), streamed in 60 batches; 45.7s, and 0.2s choosing key ranges
+       rows left  4:      276103151 states expanded ( 10.1 rows each, at most 915), streamed in 60 batches; 54.1s including the rows above it
+       rows left  3:       21281824 states expanded ( 13.3 rows each, at most 915), through the cache
+       rows left  2:         453417 states expanded ( 59.0 rows each, at most 915), through the cache
+       time 123.6s, 44 threads, cut 309479 states at 9 rows left, phase-1 states 371331
+       states expanded 473331494, rows tried 4805079454, dead 1316688607, transitions 3488390847
+       streaming engine: tables + cache peaked at 0.36 GB (limit 0.43 GB); meet at 4 rows left
+       peak memory of the process 0.81 GB
+-a 0.5:   peak memory of the process 0.97 GB   wall 101.1 s
+       phase 1: 13 rows left, 915 states
+       phase 1: 12 rows left, 3984 states
+       phase 1: 11 rows left, 13994 states
+       phase 1: 10 rows left, 42958 states
+       phase 1:  9 rows left, 309479 states
+       cut: 309479 states with 9 rows left (1.0s on one thread); streaming down to 4 rows left with 0.323 GB for tables, then a 0.108 GB cache; 44 threads; 64-bit counts
+       [      31s] 0.23 GB in tables, 1.091e+08 states pushed; rows left:done 9:100% 8:100% 7:37% 6:100% 5:96% 4:0%
+       [      61s] 0.23 GB in tables, 2.342e+08 states pushed; rows left:done 9:100% 8:100% 7:78% 6:35% 5:100% 4:18%
+       [      91s] 0.05 GB in tables, 3.480e+08 states pushed; rows left:done 9:100% 8:100% 7:100% 6:82% 5:0%
+       rows left  9:         309479 states expanded ( 13.1 rows each, at most 915), streamed in 1 batch; 0.1s, and 0.0s choosing key ranges
+       rows left  8:        1004645 states expanded ( 23.1 rows each, at most 915), streamed in 1 batch; 1.0s, and 0.0s choosing key ranges
+       rows left  7:        5200015 states expanded ( 14.3 rows each, at most 915), streamed in 1 batch; 2.4s, and 0.0s choosing key ranges
+       rows left  6:       22409329 states expanded ( 15.1 rows each, at most 915), streamed in 5 batches; 14.1s, and 0.1s choosing key ranges
+       rows left  5:      125302454 states expanded (  8.5 rows each, at most 915), streamed in 39 batches; 37.6s, and 0.1s choosing key ranges
+       rows left  4:      214323408 states expanded ( 10.2 rows each, at most 915), streamed in 39 batches; 44.4s including the rows above it
+       rows left  3:       12634979 states expanded ( 14.7 rows each, at most 915), through the cache
+       rows left  2:         268623 states expanded ( 64.9 rows each, at most 915), through the cache
+       time 101.1s, 44 threads, cut 309479 states at 9 rows left, phase-1 states 371331
+       states expanded 381452932, rows tried 3905937875, dead 1081893066, transitions 2824044809
+       streaming engine: tables + cache peaked at 0.42 GB (limit 0.43 GB); meet at 4 rows left
+       peak memory of the process 0.97 GB
+-a 0.7:   peak memory of the process 1.16 GB   wall 109.8 s
+       phase 1: 13 rows left, 915 states
+       phase 1: 12 rows left, 3984 states
+       phase 1: 11 rows left, 13994 states
+       phase 1: 10 rows left, 42958 states
+       phase 1:  9 rows left, 309479 states
+       cut: 309479 states with 9 rows left (1.0s on one thread); streaming down to 4 rows left with 0.323 GB for tables, then a 0.108 GB cache; 44 threads; 64-bit counts
+       [      31s] 0.25 GB in tables, 1.068e+08 states pushed; rows left:done 9:100% 8:100% 7:56% 6:19% 5:100% 4:0%
+       [      61s] 0.19 GB in tables, 2.177e+08 states pushed; rows left:done 9:100% 8:100% 7:83% 6:21% 5:100% 4:44%
+       [      91s] 0.28 GB in tables, 3.272e+08 states pushed; rows left:done 9:100% 8:100% 7:100% 6:87% 5:50% 4:0%
+       rows left  9:         309479 states expanded ( 13.1 rows each, at most 915), streamed in 1 batch; 0.1s, and 0.0s choosing key ranges
+       rows left  8:        1004645 states expanded ( 23.1 rows each, at most 915), streamed in 1 batch; 1.1s, and 0.0s choosing key ranges
+       rows left  7:        5200015 states expanded ( 14.3 rows each, at most 915), streamed in 1 batch; 2.4s, and 0.0s choosing key ranges
+       rows left  6:       22014148 states expanded ( 15.2 rows each, at most 915), streamed in 4 batches; 14.8s, and 0.1s choosing key ranges
+       rows left  5:      120763582 states expanded (  8.5 rows each, at most 915), streamed in 32 batches; 37.2s, and 0.1s choosing key ranges
+       rows left  4:      208497586 states expanded ( 10.2 rows each, at most 915), streamed in 53 batches; 52.7s including the rows above it
+       rows left  3:       12132202 states expanded ( 14.8 rows each, at most 915), through the cache
+       rows left  2:         249515 states expanded ( 65.2 rows each, at most 915), through the cache
+       time 109.8s, 44 threads, cut 309479 states at 9 rows left, phase-1 states 371331
+       states expanded 370171172, rows tried 3786220179, dead 1049302330, transitions 2736917849
+       streaming engine: tables + cache peaked at 0.43 GB (limit 0.43 GB); meet at 4 rows left
+       peak memory of the process 1.16 GB
+-a 0.85:   peak memory of the process 1.11 GB   wall 110.4 s
+       phase 1: 13 rows left, 915 states
+       phase 1: 12 rows left, 3984 states
+       phase 1: 11 rows left, 13994 states
+       phase 1: 10 rows left, 42958 states
+       phase 1:  9 rows left, 309479 states
+       cut: 309479 states with 9 rows left (1.0s on one thread); streaming down to 4 rows left with 0.323 GB for tables, then a 0.108 GB cache; 44 threads; 64-bit counts
+       [      31s] 0.10 GB in tables, 8.791e+07 states pushed; rows left:done 9:100% 8:100% 7:32% 6:0%
+       [      61s] 0.15 GB in tables, 1.992e+08 states pushed; rows left:done 9:100% 8:100% 7:58% 6:54% 5:100% 4:59%
+       [      91s] 0.18 GB in tables, 2.918e+08 states pushed; rows left:done 9:100% 8:100% 7:100% 6:57% 5:30% 4:100%
+       rows left  9:         309479 states expanded ( 13.1 rows each, at most 915), streamed in 1 batch; 0.1s, and 0.0s choosing key ranges
+       rows left  8:        1004645 states expanded ( 23.1 rows each, at most 915), streamed in 1 batch; 1.0s, and 0.0s choosing key ranges
+       rows left  7:        5200015 states expanded ( 14.3 rows each, at most 915), streamed in 1 batch; 2.3s, and 0.0s choosing key ranges
+       rows left  6:       21503801 states expanded ( 15.3 rows each, at most 915), streamed in 3 batches; 12.8s, and 0.1s choosing key ranges
+       rows left  5:      115553247 states expanded (  8.5 rows each, at most 915), streamed in 27 batches; 36.9s, and 0.1s choosing key ranges
+       rows left  4:      198249774 states expanded ( 10.2 rows each, at most 915), streamed in 60 batches; 55.8s including the rows above it
+       rows left  3:       10799621 states expanded ( 15.2 rows each, at most 915), through the cache
+       rows left  2:         220871 states expanded ( 65.6 rows each, at most 915), through the cache
+       time 110.4s, 44 threads, cut 309479 states at 9 rows left, phase-1 states 371331
+       states expanded 352841453, rows tried 3614934940, dead 1009788414, transitions 2605146526
+       streaming engine: tables + cache peaked at 0.43 GB (limit 0.43 GB); meet at 4 rows left
+       peak memory of the process 1.11 GB
+T3-DONE 23:34:43

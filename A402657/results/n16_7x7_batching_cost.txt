@@ -1,0 +1,21 @@
+# Batching cost on a small case, Dec 9 2026 (laptop, 6 threads): class 7 x 7 of n = 16 with less and less memory.
+# ./a402657 -t 6 -m GB -v -F 7x7 16; the table budget is 75% of -m, the cache of the last phase 25%.
+# rows, stream, states, time: relative to the run with 8 GB, which builds every layer in one batch;
+# stream = rows of the layers that are streamed (4 or more rows left), i.e. without the cached last phase,
+# which a small cache makes more expensive (rot = times a cache table was dropped) and batching does not.
+reference n16_7x7_m8.log: 53190195 states, 634752267 rows (6.002e+08 stream, 3.45e+07 cache), 44.1 s
+-m GB     batches by level 8/7/6/5/4    rows  stream  states    time  states by level, relative
+8         1/1/1/1/1                    1.000   1.000   1.000   1.000  8:1.000 7:1.000 6:1.000 5:1.000 4:1.000 3:1.000  ok rot 0
+1         1/1/1/2/2                    1.045   1.048   1.064   1.045  8:1.000 7:1.000 6:1.000 5:1.043 4:1.122 3:0.999  ok rot 608
+0.5       1/1/1/4/4                    1.120   1.127   1.165   1.129  8:1.000 7:1.000 6:1.000 5:1.104 4:1.318 3:1.003  ok rot 1844
+0.25      1/1/2/11/13                  1.298   1.277   1.402   1.259  8:1.000 7:1.000 6:1.002 5:1.187 4:1.703 3:1.652  ok rot 7433
+0.12      1/2/5/29/48                  1.746   1.607   1.977   1.664  8:1.000 7:1.000 6:1.020 5:1.373 4:2.498 3:4.001  ok rot 31098
+0.06      1/6/22/139/327               2.770   2.310   3.261   2.737  8:1.000 7:1.002 6:1.059 5:1.647 4:4.184 3:10.295  ok rot 159217
+
+# The same class with 0.094 GB for the tables and a 0.25 GB cache (-m 0.344 -C 0.727) and four values of -a,
+# the share of the free memory that one batch may take: 0.5 (default), 0.35, 0.65, 0.8, in this order.
+8         1/1/1/1/1                    1.000   1.000   1.000   1.000  8:1.000 7:1.000 6:1.000 5:1.000 4:1.000 3:1.000  ok rot 0
+0.34      1/2/5/30/48                  1.592   1.627   1.750   1.673  8:1.000 7:1.000 6:1.022 5:1.380 4:2.516 3:0.999  ok rot 608
+0.34      1/3/7/37/45                  1.638   1.675   1.805   1.737  8:1.000 7:1.000 6:1.021 5:1.391 4:2.640 3:0.999  ok rot 608
+0.34      1/2/4/26/54                  1.523   1.553   1.686   1.585  8:1.000 7:1.001 6:1.014 5:1.324 4:2.406 3:0.999  ok rot 608
+0.34      1/2/5/27/75                  1.563   1.595   1.741   1.660  8:1.000 7:1.000 6:1.016 5:1.331 4:2.535 3:0.999  ok rot 608

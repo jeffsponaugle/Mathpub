@@ -1,0 +1,47 @@
+# jeff-model1 (2 x AMD EPYC 7B13, 96 vCPU, 94 GiB RAM, Debian 13, gcc 14.2.0), 2026-12-09T18:58:07Z
+# MALLOC_MMAP_THRESHOLD_=65536 MALLOC_MMAP_MAX_=4000000 taskset -c 24-47,72-95 ./a401435 -t 48 -m 44 -v -W 64 14
+  [    0.0s] 14 rows left:            1 states,           1155 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s] 13 rows left:         1155 states,          20442 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s] 12 rows left:         8279 states,         517927 rows placed on them (0.0s), tables 0.00 GB
+  [    0.1s] 11 rows left:        77031 states,        1953804 rows placed on them (0.0s), tables 0.01 GB
+  [    1.5s] 10 rows left:       340729 states,       35946667 rows placed on them (1.5s), tables 0.13 GB
+  [    2.9s]  9 rows left:      3612872 states,      135722416 rows placed on them (1.4s), tables 0.31 GB
+  [   12.4s]  8 rows left:     10575242 states,     1031574510 rows placed on them (9.5s), tables 2.09 GB
+  [   38.4s]  7 rows left:     54299256 states,     3453582850 rows placed on them (26.1s), tables 6.58 GB
+  [   60.0s]      6 rows left: 2602 of 8192 parts done, tables 20.61 GB
+  [  120.0s]      6 rows left: 5883 of 8192 parts done, tables 23.49 GB
+  [  200.7s]  6 rows left:    194652113 states,    19400379791 rows placed on them (162.2s), tables 20.83 GB
+  [   60.0s]      5 rows left: 2414 of 16384 parts done, tables 28.06 GB
+  [  120.0s]      5 rows left: 4955 of 16384 parts done, tables 28.50 GB
+  [  180.0s]      5 rows left: 7529 of 16384 parts done, tables 25.23 GB
+  [  240.0s]      5 rows left: 9820 of 16384 parts done, tables 24.46 GB
+  [  300.0s]      5 rows left: 12354 of 16384 parts done, tables 21.24 GB
+  [  360.0s]      5 rows left: 14891 of 16384 parts done, tables 18.02 GB
+  [  596.1s]  5 rows left:    646213716 states,    52291796447 rows placed on them (395.4s), tables 15.32 GB
+  [   60.0s]      4 rows left: 2922 of 16384 parts done, tables 19.36 GB
+  [  120.0s]      4 rows left: 5820 of 16384 parts done, tables 17.75 GB
+  [  180.0s]      4 rows left: 8826 of 16384 parts done, tables 17.37 GB
+  [  240.0s]      4 rows left: 11830 of 16384 parts done, tables 14.56 GB
+  [  300.0s]      4 rows left: 14828 of 16384 parts done, tables 11.76 GB
+  [  927.0s]  4 rows left:    479108301 states,    54483328829 rows placed on them (330.9s), tables 11.87 GB
+  [   60.0s]      3 rows left: 3699 of 16384 parts done, tables 15.97 GB
+  [  120.0s]      3 rows left: 7377 of 16384 parts done, tables 16.84 GB
+  [  180.0s]      3 rows left: 11153 of 16384 parts done, tables 17.76 GB
+  [  240.0s]      3 rows left: 14918 of 16384 parts done, tables 15.04 GB
+  [ 1192.9s]  3 rows left:    331523770 states,    48811798558 rows placed on them (265.9s), tables 14.45 GB
+  [   60.0s]      2 rows left: 3723 of 16384 parts done, tables 17.94 GB
+  [  120.1s]      2 rows left: 7384 of 16384 parts done, tables 18.24 GB
+  [  180.0s]      2 rows left: 11104 of 16384 parts done, tables 14.96 GB
+  [  240.0s]      2 rows left: 14840 of 16384 parts done, tables 15.34 GB
+  [ 1457.4s]  2 rows left:    403276491 states,    59707046650 rows placed on them (264.6s), tables 13.17 GB
+  [ 1461.1s]  1 rows left:    363007537 states,              0 rows placed on them (3.7s), tables 0.00 GB, total 2664164920268062847
+a(14) mod 2^64 = 2664164920268062847
+  a(14) = 944268584093373443654401083211677823 is known, and this is its residue (matches)
+  transfer matrix, time 1461.1s, 48 threads
+  states 2486696493 (largest layer 646213716), rows placed on them 239353670046, tables peaked at 29.24 GB
+  peak memory of the process 25.25 GB
+
+real	24m21.154s
+user	1139m4.736s
+sys	19m15.331s
+# exit status 0  2026-12-09T19:22:28Z

@@ -1,0 +1,33 @@
+  reduced 14x14: after row  0:     48228521 states,      61755545 transitions,    23.7 s, state storage peak 2048 MB, peak RSS 2085 MB
+  reduced 14x14: after row  1:     48228401 states,      48387371 transitions,    29.1 s, state storage peak 2161 MB, peak RSS 2204 MB
+  reduced 14x14: after row  2:     46640444 states,      92805124 transitions,    37.0 s, state storage peak 2189 MB, peak RSS 2263 MB
+  reduced 14x14: after row  3:     76886290 states,     133679323 transitions,    48.4 s, state storage peak 3352 MB, peak RSS 3418 MB
+  reduced 14x14: after row  4:    120323881 states,     433012466 transitions,    81.7 s, state storage peak 5459 MB, peak RSS 5527 MB
+  reduced 14x14: after row  5:    169746889 states,     615901879 transitions,   136.3 s, state storage peak 7792 MB, peak RSS 7646 MB
+  reduced 14x14: after row  6:    176823960 states,    2134082054 transitions,   274.7 s, state storage peak 9051 MB, peak RSS 8399 MB
+  reduced 14x14: after row  7:    113418582 states,    2970370803 transitions,   442.9 s, state storage peak 9051 MB, peak RSS 8399 MB
+  reduced 14x14: after row  8:     45331060 states,    1885301786 transitions,   553.8 s, state storage peak 9051 MB, peak RSS 8399 MB
+  reduced 14x14: after row  9:      6230510 states,     812460147 transitions,   603.3 s, state storage peak 9051 MB, peak RSS 8399 MB
+  reduced 14x14: after row 10:       444637 states,      73827063 transitions,   608.3 s, state storage peak 9051 MB, peak RSS 8399 MB
+  reduced 14x14: after row 11:         7053 states,       4381408 transitions,   608.5 s, state storage peak 9051 MB, peak RSS 8399 MB
+  reduced 14x14: after row 12:          270 states,        210461 transitions,   608.5 s, state storage peak 9051 MB, peak RSS 8399 MB
+  reduced 14x14: after row 13:            1 states,          6563 transitions,   608.5 s, state storage peak 9051 MB, peak RSS 8399 MB
+reduced 14x14: 260523318894904   (largest level 176823960 states, 852310499 states in all levels, 9266181993 transitions, 6 threads, 608.55 s, state storage peak 9051 MB, peak RSS 8399 MB)
+      608.57 real      3303.79 user        58.82 sys
+          8806580224  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            13487587  page reclaims
+                   2  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+             1373361  involuntary context switches
+      37467472336866  instructions retired
+      10032939857696  cycles elapsed
+          9578586368  peak memory footprint

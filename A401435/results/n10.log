@@ -1,0 +1,33 @@
+  [    0.0s] 10 rows left:            1 states,            197 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s]  9 rows left:          197 states,           1848 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s]  8 rows left:          776 states,          19796 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s]  7 rows left:         4374 states,          55019 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s]  6 rows left:        13202 states,         472010 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s]  5 rows left:        75595 states,        1245005 rows placed on them (0.0s), tables 0.01 GB
+  [    0.1s]  4 rows left:       172722 states,        6025137 rows placed on them (0.1s), tables 0.01 GB
+  [    0.1s]  3 rows left:       207178 states,        4897750 rows placed on them (0.0s), tables 0.01 GB
+  [    0.2s]  2 rows left:       243701 states,        8741406 rows placed on them (0.1s), tables 0.01 GB
+  [    0.2s]  1 rows left:       211984 states,              0 rows placed on them (0.0s), tables 0.00 GB, total 50757998060446538011
+a(10) = 50757998060446538011
+  value found before (see README.md): 50757998060446538011  (matches)
+  transfer matrix, time 0.2s, 6 threads
+  states 929730 (largest layer 243701), rows placed on them 21458168, tables peaked at 0.01 GB
+  peak memory of the process 0.03 GB
+        0.22 real         1.16 user         0.00 sys
+            32358400  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                2420  page reclaims
+                   2  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                 116  involuntary context switches
+         13678028345  instructions retired
+          3588644113  cycles elapsed
+            31785416  peak memory footprint

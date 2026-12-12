@@ -1,0 +1,20 @@
+a(12) slice 1/4 = 117173364401180768196130224
+  transfer matrix, time 6.4s, 6 threads
+  states 12026687 (largest layer 2566975), rows placed on them 541890325, tables peaked at 0.28 GB
+  sliced a layer of 5705612 states with 5 rows left
+  peak memory of the process 0.50 GB
+a(12) slice 2/4 = 2064409779029586942425075165
+  transfer matrix, time 9.8s, 6 threads
+  states 21681049 (largest layer 5703022), rows placed on them 917771975, tables peaked at 0.32 GB
+  sliced a layer of 5705612 states with 5 rows left
+  peak memory of the process 0.58 GB
+a(12) slice 3/4 = 1177396077406983267633722
+  transfer matrix, time 8.0s, 6 threads
+  states 14650818 (largest layer 3057415), rows placed on them 719863574, tables peaked at 0.28 GB
+  sliced a layer of 5705612 states with 5 rows left
+  peak memory of the process 0.52 GB
+a(12) slice 4/4 = 1659341199323045291056478
+  transfer matrix, time 9.5s, 6 threads
+  states 21344624 (largest layer 5619111), rows placed on them 873046877, tables peaked at 0.34 GB
+  sliced a layer of 5705612 states with 5 rows left
+  peak memory of the process 0.59 GB

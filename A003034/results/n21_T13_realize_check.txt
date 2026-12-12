@@ -1,0 +1,7 @@
+verify/results/n21_T13_fast_merged.out  #1  (21 points, 13 ordinary lines, has a certificate): not realizable, 20 frame(s) agree
+    frame 1,6,18,20: point 4 = (point 6) + t*(point 18); 0,6,14 collinear: 3*t^4 + 3*t^3 - t^2 - 5*t + 2 = 0; 0,8,12 collinear: 2*t^3 - 5*t^2 + 4*t - 1 = 0; these have no common root
+verify/results/n21_T13_fast_merged.out  #2  (21 points, 13 ordinary lines, has a certificate): not realizable, 20 frame(s) agree
+    frame 0,3,9,10: point 2 = (point 3) + t*(point 9); 0,11,17 collinear: t^2 = 0; 0,12,17 collinear: t^2 - t = 0; 0,13,18 collinear: t^3 + t^2 - 3*t + 1 = 0; these have no common root
+verify/results/n21_T13_fast_merged.out  #3  (21 points, 13 ordinary lines, has a certificate): not realizable, 20 frame(s) agree
+    frame 10,17,19,20: point 0 = (point 19) + t*(point 20); 0,1,11 collinear: t^6 + 2*t^5 - t^4 - 3*t^3 + t = 0; 0,12,13 collinear: 2*t^9 + 5*t^8 - 3*t^7 - 11*t^6 + 5*t^5 + 11*t^4 - 5*t^3 - 4*t^2 + 2*t = 0; 1,4,13 collinear: t^8 + 2*t^7 - 2*t^6 - 5*t^5 + 2*t^4 + 5*t^3 - t^2 - 2*t = 0; 1,8,14 collinear: t^6 + 2*t^5 - t^4 - 2*t^3 + 2*t^2 + t - 1 = 0; 3,14,18 collinear: t^9 - 3*t^7 + 5*t^5 - 2*t^4 - 3*t^3 + 3*t^2 - t = 0; these have no common root
+3 structure(s): 3 with a Pappus or Desargues certificate; algebra: 0 realizable, 3 not realizable, 0 undecided

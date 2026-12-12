@@ -1,0 +1,8 @@
+[2026-11-06 22:36:12] note: this is jeff-model2 = machine 3 (11 workers). Its r1/r2 lists are empty; runs/r3_m3.txt (md5 4656e32a9513783ef70f86cd9ce034a1, 3152 cands) = all of [2000000, 2060000) plus blocks of 11000 from 2060000+47000 every 58000 (model1 25000 / model3 22000 / model2 11000).
+[2026-11-06 22:36:12] start: machine 3, blocks 25000/22000, 11 workers
+[2026-11-06 22:36:12] prp r1: 0 candidates, 11 workers, stop_at 999999999999
+[2026-11-06 22:37:12] prp r1: finished (gwprp: 0 tests, 0 hits total, 0s wall, 0 cpu-s)
+[2026-11-06 22:37:12] prp r2: 0 candidates, 11 workers, stop_at 999999999999
+[2026-11-06 22:38:12] prp r2: finished (gwprp: 0 tests, 0 hits total, 0s wall, 0 cpu-s)
+[2026-11-06 22:38:12] prp r3: 3152 candidates, 11 workers, stop_at 999999999999
+[2026-11-09 21:48:45] note: stopped at 21:46 UTC at Jeff's request (moving on to another sequence): driver and gwprp killed by PID; r3 incomplete. All three machines together: every candidate in [700000, 2139832) is composite, so a(19) > 2139831 (r1, r2 complete; r3 2416 of 13391 tested, the 546 above the bound reach 2224054). No hits. Results copied to the Mac (src/math/A248757/results/). To resume, rerun the same run_split.sh command; it restarts r3 from runs/gw_r3.ckpt. This machine: r3 1133/3152 tested.

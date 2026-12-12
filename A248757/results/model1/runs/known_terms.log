@@ -1,0 +1,6 @@
+P(155957): 152089 bits, base 3: PRP RES64=0000000000000001 33.54s (build 0.00s) maxerr 0.0098 retries 0
+  Montgomery reduction FMA3 FFT length 2x8K, Pass1=128, Pass2=64, clm=4
+P(642083): 626171 bits, base 3: PRP RES64=0000000000000001 605.67s (build 0.03s) maxerr 0.0859 retries 0
+  Montgomery reduction FMA3 FFT length 2x32K, Pass1=128, Pass2=256, clm=4
+P(642083): 626171 bits, base 5: PRP RES64=0000000000000001 724.20s (build 0.04s) maxerr 0.0017 retries 0
+  Montgomery reduction FMA3 FFT length 2x36K, Pass1=768, Pass2=48, clm=4

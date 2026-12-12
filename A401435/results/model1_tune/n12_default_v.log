@@ -1,0 +1,22 @@
+# n12_default_v: ./a401435 -t 96 -m 8 -v 12
+  [    0.0s] 12 rows left:            1 states,            487 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s] 11 rows left:          487 states,           6270 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s] 10 rows left:         2575 states,         103079 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s]  9 rows left:        18682 states,         333160 rows placed on them (0.0s), tables 0.00 GB
+  [    0.2s]  8 rows left:        68138 states,        4184739 rows placed on them (0.1s), tables 0.02 GB
+  [    0.6s]  7 rows left:       530083 states,       13128018 rows placed on them (0.4s), tables 0.05 GB
+  [    2.0s]  6 rows left:      1372416 states,       80121998 rows placed on them (1.4s), tables 0.23 GB
+  [    2.9s]  5 rows left:      5705612 states,      221336086 rows placed on them (0.9s), tables 0.37 GB
+  [    4.5s]  4 rows left:      9639379 states,      524473856 rows placed on them (1.7s), tables 0.34 GB
+  [   12.7s]  3 rows left:      7260563 states,      429232115 rows placed on them (8.2s), tables 0.37 GB
+  [   41.9s]  2 rows left:      8749819 states,      619724047 rows placed on them (29.1s), tables 0.37 GB
+  [   42.0s]  1 rows left:      7684152 states,              0 rows placed on them (0.1s), tables 0.00 GB, total 2184419880707497739179895589
+a(12) = 2184419880707497739179895589
+  value found before (see README.md): 2184419880707497739179895589  (matches)
+  transfer matrix, time 42.0s, 96 threads
+  states 41031907 (largest layer 9639379), rows placed on them 1892643855, tables peaked at 0.70 GB
+  peak memory of the process 1.23 GB
+
+real	0m41.988s
+user	61m36.717s
+sys	0m33.570s

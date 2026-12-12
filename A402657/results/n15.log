@@ -1,0 +1,53 @@
+  phase 1: 14 rows left, 1244 states
+  phase 1: 13 rows left, 5625 states
+  phase 1: 12 rows left, 20481 states
+  phase 1: 11 rows left, 65113 states
+  phase 1: 10 rows left, 502405 states
+  cut: 502405 states with 10 rows left; streaming down to 4 rows left with 8.983 GB for tables, then a 1.017 GB cache; 6 threads; 64-bit counts
+  [      32s] 2.25 GB in tables, 1.966e+07 states pushed; rows left:done 10:100% 9:100% 8:100% 7:7% 6:0%
+  [      62s] 4.83 GB in tables, 3.768e+07 states pushed; rows left:done 10:100% 9:100% 8:100% 7:56% 6:0%
+  [      92s] 5.91 GB in tables, 7.813e+07 states pushed; rows left:done 10:100% 9:100% 8:100% 7:57% 6:7% 5:0%
+  [     122s] 5.68 GB in tables, 1.180e+08 states pushed; rows left:done 10:100% 9:100% 8:100% 7:57% 6:7% 5:5% 4:0%
+  [     152s] 5.24 GB in tables, 1.496e+08 states pushed; rows left:done 10:100% 9:100% 8:100% 7:57% 6:7% 5:8% 4:0%
+  [     182s] 4.91 GB in tables, 1.774e+08 states pushed; rows left:done 10:100% 9:100% 8:100% 7:57% 6:7% 5:11% 4:0%
+  [     212s] 3.62 GB in tables, 2.203e+08 states pushed; rows left:done 10:100% 9:100% 8:100% 7:57% 6:7% 5:100% 4:52%
+  [     243s] 3.89 GB in tables, 2.565e+08 states pushed; rows left:done 10:100% 9:100% 8:100% 7:57% 6:7% 5:0%
+  [     273s] 5.80 GB in tables, 2.876e+08 states pushed; rows left:done 10:100% 9:100% 8:100% 7:57% 6:28% 5:0%
+  [     303s] 4.54 GB in tables, 3.331e+08 states pushed; rows left:done 10:100% 9:100% 8:100% 7:57% 6:31% 5:6% 4:0%
+  [     333s] 4.44 GB in tables, 3.560e+08 states pushed; rows left:done 10:100% 9:100% 8:100% 7:57% 6:31% 5:6% 4:0%
+  [     363s] 4.55 GB in tables, 3.768e+08 states pushed; rows left:done 10:100% 9:100% 8:100% 7:57% 6:31% 5:32% 4:0%
+  [     393s] 4.28 GB in tables, 4.098e+08 states pushed; rows left:done 10:100% 9:100% 8:100% 7:57% 6:31% 5:52% 4:0%
+  [     423s] 2.36 GB in tables, 4.665e+08 states pushed; rows left:done 10:100% 9:100% 8:100% 7:57% 6:31% 5:100% 4:44%
+  [     453s] 3.08 GB in tables, 5.087e+08 states pushed; rows left:done 10:100% 9:100% 8:100% 7:57% 6:32% 5:0%
+  [     484s] 5.30 GB in tables, 5.381e+08 states pushed; rows left:done 10:100% 9:100% 8:100% 7:57% 6:61% 5:0%
+  [     514s] 4.50 GB in tables, 5.653e+08 states pushed; rows left:done 10:100% 9:100% 8:100% 7:57% 6:61% 5:8% 4:0%
+  [     544s] 3.92 GB in tables, 6.057e+08 states pushed; rows left:done 10:100% 9:100% 8:100% 7:57% 6:61% 5:25% 4:0%
+  [     574s] 3.52 GB in tables, 6.359e+08 states pushed; rows left:done 10:100% 9:100% 8:100% 7:57% 6:61% 5:28% 4:0%
+  [     604s] 3.48 GB in tables, 6.541e+08 states pushed; rows left:done 10:100% 9:100% 8:100% 7:57% 6:61% 5:34% 4:0%
+  [     634s] 2.67 GB in tables, 6.890e+08 states pushed; rows left:done 10:100% 9:100% 8:100% 7:57% 6:61% 5:100% 4:5%
+  [     664s] 1.03 GB in tables, 7.551e+08 states pushed; rows left:done 10:100% 9:100% 8:100% 7:57% 6:61% 5:100% 4:40%
+  [     694s] 0.54 GB in tables, 7.945e+08 states pushed; rows left:done 10:100% 9:100% 8:100% 7:57% 6:100% 5:100% 4:10%
+  [     724s] 1.76 GB in tables, 8.216e+08 states pushed; rows left:done 10:100% 9:100% 8:100% 7:100% 6:16% 5:0%
+  [     754s] 3.50 GB in tables, 8.462e+08 states pushed; rows left:done 10:100% 9:100% 8:100% 7:100% 6:45% 5:0%
+  [     785s] 3.92 GB in tables, 8.725e+08 states pushed; rows left:done 10:100% 9:100% 8:100% 7:100% 6:100% 5:3% 4:0%
+  [     815s] 3.75 GB in tables, 9.031e+08 states pushed; rows left:done 10:100% 9:100% 8:100% 7:100% 6:100% 5:22% 4:0%
+  [     845s] 3.22 GB in tables, 9.428e+08 states pushed; rows left:done 10:100% 9:100% 8:100% 7:100% 6:100% 5:43% 4:0%
+  [     875s] 3.20 GB in tables, 9.600e+08 states pushed; rows left:done 10:100% 9:100% 8:100% 7:100% 6:100% 5:53% 4:0%
+  [     905s] 2.83 GB in tables, 9.918e+08 states pushed; rows left:done 10:100% 9:100% 8:100% 7:100% 6:100% 5:79% 4:0%
+  [     935s] 1.87 GB in tables, 1.024e+09 states pushed; rows left:done 10:100% 9:100% 8:100% 7:100% 6:100% 5:100% 4:12%
+  [     965s] 0.44 GB in tables, 1.085e+09 states pushed; rows left:done 10:100% 9:100% 8:100% 7:100% 6:100% 5:100% 4:75%
+  rows left 10:         502405 states expanded ( 14.6 rows each), streamed in 1 batch
+  rows left  9:        1708127 states expanded ( 26.3 rows each), streamed in 1 batch
+  rows left  8:        9469081 states expanded ( 15.8 rows each), streamed in 1 batch
+  rows left  7:       38211648 states expanded ( 17.7 rows each), streamed in 1 batch
+  rows left  6:      190152057 states expanded ( 10.4 rows each), streamed in 2 batches
+  rows left  5:      515635768 states expanded ( 15.1 rows each), streamed in 5 batches
+  rows left  4:      349184654 states expanded (  9.5 rows each), streamed in 5 batches
+  rows left  3:       14552893 states expanded ( 21.0 rows each), through the cache
+  rows left  2:         173263 states expanded ( 65.9 rows each), through the cache
+  cache: 0 rotations (0 = nothing was ever dropped)
+a(15) = 5976336218659988
+  time 978.4s, 6 threads, cut 502405 states at 10 rows left, phase-1 states 594869
+  states expanded 1119589896, rows tried 14295172149, dead 3808781452, transitions 10486390697
+  streaming engine: tables + cache peaked at 7.64 GB (limit 10.00 GB); meet at 4 rows left
+  peak memory of the process 7.23 GB

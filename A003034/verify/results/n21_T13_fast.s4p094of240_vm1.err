@@ -1,0 +1,38 @@
+Tue Nov 10 23:24:05 UTC 2026
+n=21 T=13: 27010 class-size sequences (26044 within budget), 118876626 work units (split depth 4), 96 thread(s)
+part 94/240: only the work units with index = 94 mod 240 are searched
+  [99s] units 71811359/118876626  nodes 6.342e+09  classes 0
+  [159s] units 87075119/118876626  nodes 1.354e+10  classes 0
+  [219s] units 96083519/118876626  nodes 1.755e+10  classes 0
+  [279s] units 100477919/118876626  nodes 2.278e+10  classes 0
+  [339s] units 102649439/118876626  nodes 2.658e+10  classes 0
+  [399s] units 106741439/118876626  nodes 3.057e+10  classes 0
+  [459s] units 108690959/118876626  nodes 3.599e+10  classes 0
+  [520s] units 110586239/118876626  nodes 4.174e+10  classes 0
+  [580s] units 115068239/118876626  nodes 4.571e+10  classes 0
+  [640s] units 116620079/118876626  nodes 5.002e+10  classes 0
+  [700s] units 117525119/118876626  nodes 5.560e+10  classes 0
+  [760s] units 118876605/118876626  nodes 6.042e+10  classes 0
+  [820s] units 118876615/118876626  nodes 6.300e+10  classes 0
+  [880s] units 118876617/118876626  nodes 6.373e+10  classes 0
+  [940s] units 118876618/118876626  nodes 6.451e+10  classes 0
+  [1000s] units 118876619/118876626  nodes 6.486e+10  classes 0
+  [1060s] units 118876619/118876626  nodes 6.486e+10  classes 0
+  [1120s] units 118876620/118876626  nodes 6.545e+10  classes 0
+  [1180s] units 118876622/118876626  nodes 6.701e+10  classes 0
+  [1240s] units 118876622/118876626  nodes 6.701e+10  classes 0
+  [1300s] units 118876622/118876626  nodes 6.701e+10  classes 0
+  [1361s] units 118876622/118876626  nodes 6.701e+10  classes 0
+  [1421s] units 118876623/118876626  nodes 6.802e+10  classes 0
+  [1481s] units 118876623/118876626  nodes 6.802e+10  classes 0
+  [1541s] units 118876623/118876626  nodes 6.802e+10  classes 0
+  [1601s] units 118876624/118876626  nodes 6.958e+10  classes 0
+  [1661s] units 118876624/118876626  nodes 6.958e+10  classes 0
+  [1721s] units 118876624/118876626  nodes 6.958e+10  classes 0
+  [1781s] units 118876624/118876626  nodes 6.958e+10  classes 0
+  [1841s] units 118876625/118876626  nodes 7.074e+10  classes 0
+  [1901s] units 118876625/118876626  nodes 7.074e+10  classes 0
+  [1961s] units 118876625/118876626  nodes 7.074e+10  classes 0
+  [2021s] units 118876625/118876626  nodes 7.074e+10  classes 0
+exit 0
+Tue Nov 10 23:58:37 UTC 2026

@@ -1,0 +1,93 @@
+# jeff-model3 (44 threads, 3 runners side by side)
+21 9 fast -fast -key 3,0,7
+21 10 fast -fast -key 3,0,7
+21 11 fast -fast -key 3,0,7
+# positive controls / extremal sets: the search at T = a(n) must find the known examples
+17 12 fast -fast -key 3,0,7
+18 8 fast -fast -key 3,0,7
+18 9 fast -fast -key 3,0,7
+20 9 fast -fast -key 3,0,7
+20 10 fast -fast -key 3,0,7
+19 12 fast -fast -key 3,0,7
+# level 12 in 40 parts (split depth 2): 0..8 here, 39 down to 9 on jeff-model1
+21 12 fast.p00of40 -fast -key 3,0,7 -split 2 -part 0/40
+21 12 fast.p01of40 -fast -key 3,0,7 -split 2 -part 1/40
+21 12 fast.p02of40 -fast -key 3,0,7 -split 2 -part 2/40
+21 12 fast.p03of40 -fast -key 3,0,7 -split 2 -part 3/40
+21 12 fast.p04of40 -fast -key 3,0,7 -split 2 -part 4/40
+21 12 fast.p05of40 -fast -key 3,0,7 -split 2 -part 5/40
+21 12 fast.p06of40 -fast -key 3,0,7 -split 2 -part 6/40
+21 12 fast.p07of40 -fast -key 3,0,7 -split 2 -part 7/40
+21 12 fast.p08of40 -fast -key 3,0,7 -split 2 -part 8/40
+# level 13 in 240 parts (split depth 4: smaller work units, shorter tails; 4.5 GB per run):
+# 132..207 here, 0..131 on jeff-model1, 208..239 on jeff-model2
+21 13 fast.s4p132of240 -fast -key 3,0,7 -split 4 -part 132/240
+21 13 fast.s4p133of240 -fast -key 3,0,7 -split 4 -part 133/240
+21 13 fast.s4p134of240 -fast -key 3,0,7 -split 4 -part 134/240
+21 13 fast.s4p135of240 -fast -key 3,0,7 -split 4 -part 135/240
+21 13 fast.s4p136of240 -fast -key 3,0,7 -split 4 -part 136/240
+21 13 fast.s4p137of240 -fast -key 3,0,7 -split 4 -part 137/240
+21 13 fast.s4p138of240 -fast -key 3,0,7 -split 4 -part 138/240
+21 13 fast.s4p139of240 -fast -key 3,0,7 -split 4 -part 139/240
+21 13 fast.s4p140of240 -fast -key 3,0,7 -split 4 -part 140/240
+21 13 fast.s4p141of240 -fast -key 3,0,7 -split 4 -part 141/240
+21 13 fast.s4p142of240 -fast -key 3,0,7 -split 4 -part 142/240
+21 13 fast.s4p143of240 -fast -key 3,0,7 -split 4 -part 143/240
+21 13 fast.s4p144of240 -fast -key 3,0,7 -split 4 -part 144/240
+21 13 fast.s4p145of240 -fast -key 3,0,7 -split 4 -part 145/240
+21 13 fast.s4p146of240 -fast -key 3,0,7 -split 4 -part 146/240
+21 13 fast.s4p147of240 -fast -key 3,0,7 -split 4 -part 147/240
+21 13 fast.s4p148of240 -fast -key 3,0,7 -split 4 -part 148/240
+21 13 fast.s4p149of240 -fast -key 3,0,7 -split 4 -part 149/240
+21 13 fast.s4p150of240 -fast -key 3,0,7 -split 4 -part 150/240
+21 13 fast.s4p151of240 -fast -key 3,0,7 -split 4 -part 151/240
+21 13 fast.s4p152of240 -fast -key 3,0,7 -split 4 -part 152/240
+21 13 fast.s4p153of240 -fast -key 3,0,7 -split 4 -part 153/240
+21 13 fast.s4p154of240 -fast -key 3,0,7 -split 4 -part 154/240
+21 13 fast.s4p155of240 -fast -key 3,0,7 -split 4 -part 155/240
+21 13 fast.s4p156of240 -fast -key 3,0,7 -split 4 -part 156/240
+21 13 fast.s4p157of240 -fast -key 3,0,7 -split 4 -part 157/240
+21 13 fast.s4p158of240 -fast -key 3,0,7 -split 4 -part 158/240
+21 13 fast.s4p159of240 -fast -key 3,0,7 -split 4 -part 159/240
+21 13 fast.s4p160of240 -fast -key 3,0,7 -split 4 -part 160/240
+21 13 fast.s4p161of240 -fast -key 3,0,7 -split 4 -part 161/240
+21 13 fast.s4p162of240 -fast -key 3,0,7 -split 4 -part 162/240
+21 13 fast.s4p163of240 -fast -key 3,0,7 -split 4 -part 163/240
+21 13 fast.s4p164of240 -fast -key 3,0,7 -split 4 -part 164/240
+21 13 fast.s4p165of240 -fast -key 3,0,7 -split 4 -part 165/240
+21 13 fast.s4p166of240 -fast -key 3,0,7 -split 4 -part 166/240
+21 13 fast.s4p167of240 -fast -key 3,0,7 -split 4 -part 167/240
+21 13 fast.s4p168of240 -fast -key 3,0,7 -split 4 -part 168/240
+21 13 fast.s4p169of240 -fast -key 3,0,7 -split 4 -part 169/240
+21 13 fast.s4p170of240 -fast -key 3,0,7 -split 4 -part 170/240
+21 13 fast.s4p171of240 -fast -key 3,0,7 -split 4 -part 171/240
+21 13 fast.s4p172of240 -fast -key 3,0,7 -split 4 -part 172/240
+21 13 fast.s4p173of240 -fast -key 3,0,7 -split 4 -part 173/240
+21 13 fast.s4p174of240 -fast -key 3,0,7 -split 4 -part 174/240
+21 13 fast.s4p175of240 -fast -key 3,0,7 -split 4 -part 175/240
+21 13 fast.s4p176of240 -fast -key 3,0,7 -split 4 -part 176/240
+21 13 fast.s4p177of240 -fast -key 3,0,7 -split 4 -part 177/240
+21 13 fast.s4p178of240 -fast -key 3,0,7 -split 4 -part 178/240
+21 13 fast.s4p179of240 -fast -key 3,0,7 -split 4 -part 179/240
+21 13 fast.s4p180of240 -fast -key 3,0,7 -split 4 -part 180/240
+21 13 fast.s4p181of240 -fast -key 3,0,7 -split 4 -part 181/240
+21 13 fast.s4p182of240 -fast -key 3,0,7 -split 4 -part 182/240
+21 13 fast.s4p183of240 -fast -key 3,0,7 -split 4 -part 183/240
+21 13 fast.s4p184of240 -fast -key 3,0,7 -split 4 -part 184/240
+21 13 fast.s4p185of240 -fast -key 3,0,7 -split 4 -part 185/240
+21 13 fast.s4p186of240 -fast -key 3,0,7 -split 4 -part 186/240
+21 13 fast.s4p187of240 -fast -key 3,0,7 -split 4 -part 187/240
+21 13 fast.s4p188of240 -fast -key 3,0,7 -split 4 -part 188/240
+21 13 fast.s4p189of240 -fast -key 3,0,7 -split 4 -part 189/240
+21 13 fast.s4p190of240 -fast -key 3,0,7 -split 4 -part 190/240
+21 13 fast.s4p191of240 -fast -key 3,0,7 -split 4 -part 191/240
+21 13 fast.s4p192of240 -fast -key 3,0,7 -split 4 -part 192/240
+21 13 fast.s4p193of240 -fast -key 3,0,7 -split 4 -part 193/240
+21 13 fast.s4p194of240 -fast -key 3,0,7 -split 4 -part 194/240
+21 13 fast.s4p195of240 -fast -key 3,0,7 -split 4 -part 195/240
+21 13 fast.s4p196of240 -fast -key 3,0,7 -split 4 -part 196/240
+21 13 fast.s4p197of240 -fast -key 3,0,7 -split 4 -part 197/240
+21 13 fast.s4p198of240 -fast -key 3,0,7 -split 4 -part 198/240
+21 13 fast.s4p199of240 -fast -key 3,0,7 -split 4 -part 199/240
+21 13 fast.s4p200of240 -fast -key 3,0,7 -split 4 -part 200/240
+21 13 fast.s4p201of240 -fast -key 3,0,7 -split 4 -part 201/240

@@ -1,0 +1,29 @@
+# ./a402657 -t 44 -m 60 -v -F 13x10 19   (the run that went into a(19) had 7.33 GB and 896 cache rotations; same value)
+== jeff-model3 2026-12-03 20:45:24
+  phase 1: 18 rows left, 46 states
+  phase 1: 17 rows left, 130 states
+  phase 1: 16 rows left, 304 states
+  phase 1: 15 rows left, 631 states
+  phase 1: 14 rows left, 2149 states
+  phase 1: 13 rows left, 4193 states
+  phase 1: 12 rows left, 10581 states
+  phase 1: 11 rows left, 21725 states
+  phase 1: 10 rows left, 47922 states
+  phase 1:  9 rows left, 64168 states
+  phase 1:  8 rows left, 8440451 states
+  cut: 8440451 states with 8 rows left (17.7s on one thread); streaming down to 4 rows left with 45.000 GB for tables, then a 15.000 GB cache; 44 threads; 128-bit counts
+  [      52s] 1.78 GB in tables, 7.806e+07 states pushed; rows left:done 8:100% 7:100% 6:100% 5:100% 4:0%
+  rows left  8:        8440451 states expanded (  3.9 rows each, at most 443), streamed in 1 batch; 1.4s, and 0.0s choosing key ranges
+  rows left  7:       12107008 states expanded (  5.6 rows each, at most 3771), streamed in 1 batch; 1.9s, and 0.0s choosing key ranges
+  rows left  6:       19824276 states expanded (  9.4 rows each, at most 3771), streamed in 1 batch; 5.3s, and 0.1s choosing key ranges
+  rows left  5:       37427448 states expanded ( 21.4 rows each, at most 3771), streamed in 1 batch; 20.9s, and 0.3s choosing key ranges
+  rows left  4:       54946713 states expanded ( 17.5 rows each, at most 3771), streamed in 1 batch; 23.2s including the rows above it
+  rows left  3:       24174940 states expanded ( 14.4 rows each, at most 3771), through the cache
+  rows left  2:         402020 states expanded ( 70.9 rows each, at most 3771), through the cache
+  cache: 0 rotations (0 = nothing was ever dropped)
+tilings of 19 X 19 with bottom-left rectangle 13 x 10 = 624666847446599332
+  time 75.4s, 44 threads, cut 8440451 states at 8 rows left, phase-1 states 8592301
+  states expanded 157322856, rows tried 2464464252, dead 689143429, transitions 1775316881
+  streaming engine: tables + cache peaked at 17.13 GB (limit 60.00 GB); meet at 4 rows left
+  peak memory of the process 4.93 GB
+EXIT 0

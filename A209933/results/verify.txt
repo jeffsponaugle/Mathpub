@@ -1,0 +1,13 @@
+verify.py
+  brute force to 10^6 = theorem (24 terms)                   OK
+  number of admissible digit sets is 30                      OK
+  automaton: accepted m = repunits / {2} / {1} / none, fixed pt OK
+  b-file has 57 lines, indices 1..n                          OK
+  b-file values = theorem (terms with <= 1000 digits)        OK
+  R2, R19, R23 prime (deterministic Miller-Rabin)            OK
+  R317 strong probable prime, 20 bases (proven prime 1978)   OK
+  R1031 has 1031 digits (a(58), too long for a b-file)       OK
+  every b-file term satisfies the definition                 OK
+  12*R_j = 13..32 and 24*R_j = 26..64 for 2 <= j <= 400      OK
+  R_j/R_t has a 0 digit for all t | j, 1 < t < j <= 400      OK
+verify.py PASSED

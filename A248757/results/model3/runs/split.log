@@ -1,0 +1,35 @@
+[2026-11-04 01:19:47] start: machine 2, blocks 30000/20000, 22 workers
+[2026-11-04 01:19:47] prp r1: 4274 candidates, 22 workers, stop_at 999999999999
+[2026-11-04 01:27:12] start: machine 2, blocks 30000/22000, 22 workers
+[2026-11-04 01:27:12] prp r1: 4387 candidates, 22 workers, stop_at 999999999999
+[2026-11-04 15:03:49] start: machine 2, blocks 26400/22000, 22 workers
+[2026-11-04 15:03:49] prp r1: waiting for the gwprp already running on runs/r1_m2.txt (pid 3804)
+[2026-11-04 15:07:25] start: machine 2, blocks 23100/22000, 22 workers
+[2026-11-04 15:07:25] prp r1: waiting for the gwprp already running on runs/r1_m2.txt (pid 3804)
+[2026-11-05 09:15:29] prp r1: 4387 candidates, 22 workers, stop_at 999999999999
+[2026-11-05 09:16:29] prp r1: finished (gwprp: 0 tests, 0 hits total, 0s wall, 0 cpu-s)
+[2026-11-05 09:16:29] sieve r2 block [1400000, 1421600) to 5e10
+[2026-11-05 09:38:26] sieve r2 block [1444700, 1466700) to 5e10
+[2026-11-05 10:00:47] sieve r2 block [1489800, 1511800) to 5e10
+[2026-11-05 10:23:01] sieve r2 block [1534900, 1556900) to 5e10
+[2026-11-05 10:45:19] sieve r2 block [1580000, 1602000) to 5e10
+[2026-11-05 11:07:35] sieve r2 block [1625100, 1647100) to 5e10
+[2026-11-05 11:29:55] sieve r2 block [1670200, 1692200) to 5e10
+[2026-11-05 11:52:07] sieve r2 block [1715300, 1737300) to 5e10
+[2026-11-05 12:14:25] sieve r2 block [1760400, 1782400) to 5e10
+[2026-11-05 12:36:37] sieve r2 block [1805500, 1827500) to 5e10
+[2026-11-05 12:58:57] sieve r2 block [1850600, 1872600) to 5e10
+[2026-11-05 13:21:10] sieve r2 block [1895700, 1917700) to 5e10
+[2026-11-05 13:43:28] sieve r2 block [1940800, 1962800) to 5e10
+[2026-11-05 14:05:42] sieve r2 block [1985900, 2000000) to 5e10
+[2026-11-05 14:20:30] sieve r2: 4258 candidates
+[2026-11-05 14:20:30] prp r2: 4258 candidates, 22 workers, stop_at 999999999999
+[2026-11-05 17:57:57] start: machine 2, blocks 25500/22000, 22 workers
+[2026-11-05 17:57:57] prp r1: 4387 candidates, 22 workers, stop_at 999999999999
+[2026-11-05 17:58:57] prp r1: finished (gwprp: 0 tests, 0 hits total, 0s wall, 0 cpu-s)
+[2026-11-05 17:58:57] prp r2: waiting for the gwprp already running on runs/r2_m2.txt (pid 60448)
+[2026-11-06 22:28:51] note: jeff-model2 joined as machine 3 (11 workers). r3 lists precomputed on the Mac (md5 r3_m1 202784add57f0d33e20af9bfcd29aae3, r3_m2 f1c8b422c9739299ab5b3866e2b9b65a, r3_m3 4656e32a9513783ef70f86cd9ce034a1): model2 alone on [2000000, 2060000), then blocks 25000 (model1) / 22000 (model3) / 11000 (model2) from 2060000. This driver takes runs/r3_m.txt as it is.
+[2026-11-08 21:04:14] prp r2: 4258 candidates, 22 workers, stop_at 999999999999
+[2026-11-08 21:05:14] prp r2: finished (gwprp: 0 tests, 0 hits total, 0s wall, 0 cpu-s)
+[2026-11-08 21:05:14] prp r3: 4735 candidates, 22 workers, stop_at 999999999999
+[2026-11-09 21:48:39] note: stopped at 21:46 UTC at Jeff's request (moving on to another sequence): driver and gwprp killed by PID; r3 incomplete. All three machines together: every candidate in [700000, 2139832) is composite, so a(19) > 2139831 (r1, r2 complete; r3 2416 of 13391 tested, the 546 above the bound reach 2224054). No hits. Results copied to the Mac (src/math/A248757/results/). To resume, rerun the same run_split.sh command; it restarts r3 from runs/gw_r3.ckpt. This machine: r3 699/4735 tested.

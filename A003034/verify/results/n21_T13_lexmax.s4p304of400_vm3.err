@@ -1,0 +1,32 @@
+Thu Nov 12 09:21:41 UTC 2026
+n=21 T=13: 27010 class-size sequences (25982 within budget), 135029974 work units (split depth 4), 44 thread(s)
+part 304/400: only the 337575 work units with index = 304 mod 400 are searched
+  [102s] units 22530/337575  nodes 2.160e+09  classes 0
+  [162s] units 25733/337575  nodes 4.458e+09  classes 0
+  [222s] units 26747/337575  nodes 6.419e+09  classes 0
+  [282s] units 36699/337575  nodes 8.558e+09  classes 0
+  [342s] units 59811/337575  nodes 1.093e+10  classes 0
+  [402s] units 83908/337575  nodes 1.349e+10  classes 0
+  [462s] units 99593/337575  nodes 1.510e+10  classes 0
+  [522s] units 106490/337575  nodes 1.707e+10  classes 0
+  [582s] units 111614/337575  nodes 1.825e+10  classes 0
+  [642s] units 122405/337575  nodes 1.997e+10  classes 0
+  [702s] units 128965/337575  nodes 2.384e+10  classes 0
+  [762s] units 130892/337575  nodes 2.620e+10  classes 0
+  [822s] units 136132/337575  nodes 2.818e+10  classes 0
+  [882s] units 137946/337575  nodes 3.043e+10  classes 0
+  [942s] units 139217/337575  nodes 3.239e+10  classes 0
+  [1002s] units 140005/337575  nodes 3.481e+10  classes 0
+  [1062s] units 146117/337575  nodes 3.746e+10  classes 0
+  [1123s] units 162413/337575  nodes 4.088e+10  classes 0
+  [1183s] units 189197/337575  nodes 4.369e+10  classes 0
+  [1243s] units 230057/337575  nodes 4.571e+10  classes 0
+  [1303s] units 248675/337575  nodes 4.787e+10  classes 0
+  [1363s] units 278997/337575  nodes 5.089e+10  classes 0
+  [1423s] units 337563/337575  nodes 5.372e+10  classes 0
+  [1483s] units 337569/337575  nodes 5.819e+10  classes 0
+  [1543s] units 337573/337575  nodes 6.355e+10  classes 0
+  [1603s] units 337574/337575  nodes 6.669e+10  classes 0
+  [1628s] done: units 337575/337575  nodes 6.992e+10  classes 0; 11938 subtrees were handed from thread to thread
+exit 0
+Thu Nov 12 09:48:49 UTC 2026

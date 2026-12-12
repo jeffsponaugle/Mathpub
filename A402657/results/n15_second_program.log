@@ -1,0 +1,19 @@
+Wed Dec  2 21:59:08 UTC 2026
+  reduced 15x15: after row  0:    187414299 states,     240461367 transitions,   128.9 s, state storage peak 7860 MB, peak RSS 7875 MB
+  reduced 15x15: after row  1:    187414163 states,     187772635 transitions,   168.3 s, state storage peak 8445 MB, peak RSS 8474 MB
+  reduced 15x15: after row  2:    182721616 states,     359229100 transitions,   220.5 s, state storage peak 8715 MB, peak RSS 8747 MB
+  reduced 15x15: after row  3:    308698365 states,     519465431 transitions,   298.9 s, state storage peak 13244 MB, peak RSS 13275 MB
+  reduced 15x15: after row  4:    508507266 states,    1711776794 transitions,   498.3 s, state storage peak 23353 MB, peak RSS 23383 MB
+  reduced 15x15: after row  5:    783587326 states,    2443499356 transitions,   801.5 s, state storage peak 35464 MB, peak RSS 35495 MB
+  reduced 15x15: after row  6:    978726976 states,    8879371799 transitions,  1571.0 s, state storage peak 47857 MB, peak RSS 47892 MB
+  reduced 15x15: after row  7:    832519469 states,   11826152734 transitions,  2570.1 s, state storage peak 47857 MB, peak RSS 47892 MB
+  reduced 15x15: after row  8:    462344584 states,   14990462555 transitions,  3756.6 s, state storage peak 47857 MB, peak RSS 47892 MB
+  reduced 15x15: after row  9:    153811502 states,    7880062410 transitions,  4396.6 s, state storage peak 47857 MB, peak RSS 47892 MB
+  reduced 15x15: after row 10:     14324248 states,    2062138194 transitions,  4573.5 s, state storage peak 47857 MB, peak RSS 47892 MB
+  reduced 15x15: after row 11:       884228 states,     155853485 transitions,  4587.2 s, state storage peak 47857 MB, peak RSS 47892 MB
+  reduced 15x15: after row 12:        10006 states,       8394660 transitions,  4587.9 s, state storage peak 47857 MB, peak RSS 47892 MB
+  reduced 15x15: after row 13:          352 states,        372991 transitions,  4587.9 s, state storage peak 47857 MB, peak RSS 47892 MB
+  reduced 15x15: after row 14:            1 states,         10730 transitions,  4587.9 s, state storage peak 47857 MB, peak RSS 47892 MB
+reduced 15x15: 5976336218659988   (largest level 978726976 states, 4600964401 states in all levels, 51265024241 transitions, 6 threads, 4587.90 s, state storage peak 47857 MB, peak RSS 47892 MB)
+EXIT 0
+Wed Dec  2 23:15:36 UTC 2026

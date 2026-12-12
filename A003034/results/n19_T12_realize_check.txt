@@ -1,0 +1,85 @@
+verify/results/n19_T12_fast_vm3.out  #1  (19 points, 11 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 0,1,6,10: point 3 = (point 0) + t*(point 10); 0,9,13 collinear: t^4 + 3*t^3 - 5*t - 1 = 0; 1,2,18 collinear: t^6 + 7*t^5 + 15*t^4 + 6*t^3 - 10*t^2 - 3*t = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #2  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 9,10,15,18: point 4 = (point 15) + t*(point 18); 0,1,11 collinear: t^4 + t^3 = 0; 0,4,7 collinear: 2*t^5 + t^4 = 0; 0,9,17 collinear: 2*t^3 + 3*t^2 + 3*t + 1 = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #3  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 0,1,7,13: point 2 = (point 0) + t*(point 1); 1,10,16 collinear: 2*t^4 - 10*t^3 + 14*t^2 - 9*t + 2 = 0; 1,14,17 collinear: 16*t^8 - 124*t^7 + 392*t^6 - 662*t^5 + 656*t^4 - 390*t^3 + 137*t^2 - 26*t + 2 = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #4  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 5,7,10,18: point 0 = (point 7) + t*(point 18); 0,2,9 collinear: 2*t^11 + 13*t^10 + 45*t^9 + 106*t^8 + 180*t^7 + 230*t^6 + 225*t^5 + 168*t^4 + 94*t^3 + 37*t^2 + 9*t + 1 = 0; 0,4,13 collinear: 3*t^17 + 32*t^16 + 162*t^15 + 531*t^14 + 1280*t^13 + 2423*t^12 + 3741*t^11 + 4816*t^10 + 5236*t^9 + 4837*t^8 + 3796*t^7 + 2517*t^6 + 1394*t^5 + 632*t^4 + 227*t^3 + 61*t^2 + 11*t + 1 = 0; 1,10,14 collinear: 2*t^17 + 23*t^16 + 120*t^15 + 399*t^14 + 977*t^13 + 1887*t^12 + 2994*t^11 + 3987*t^10 + 4513*t^9 + 4364*t^8 + 3600*t^7 + 2514*t^6 + 1464*t^5 + 693*t^4 + 256*t^3 + 69*t^2 + 12*t + 1 = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #5  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 2,4,8,10: point 1 = (point 8) + t*(point 10); 0,7,14 collinear: 7*t^5 + 17*t^4 + 23*t^3 + 22*t^2 + 11*t + 2 = 0; 0,12,16 collinear: 6*t^10 + 65*t^9 + 315*t^8 + 934*t^7 + 1808*t^6 + 2310*t^5 + 1946*t^4 + 1066*t^3 + 365*t^2 + 71*t + 6 = 0; 1,7,12 collinear: t^2 - t = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #6  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 0,1,10,18: point 5 = (point 0) + t*(point 1); 0,2,3 collinear: 4*t^5 - 15*t^4 + 15*t^3 - 4*t^2 = 0; 0,6,9 collinear: 13*t^4 - 52*t^3 + 72*t^2 - 40*t + 8 = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #7  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 0,1,7,17: point 4 = (point 0) + t*(point 1); 0,2,15 collinear: 5*t^6 - 24*t^5 + 34*t^4 - 29*t^3 + 16*t^2 = 0; 0,3,18 collinear: 27*t^7 - 225*t^6 + 756*t^5 - 1267*t^4 + 987*t^3 - 138*t^2 - 160*t = 0; 0,11,14 collinear: 5*t^2 - 11*t - 16 = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #8  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 1,2,9,12: two blocks through point 16 are always the same line
+verify/results/n19_T12_fast_vm3.out  #9  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 3,5,7,16: point 1 = (point 5) + t*(point 7); 0,1,13 collinear: 2*t^7 + 5*t^6 - 11*t^5 + 2*t^4 + 7*t^3 - 5*t^2 + t = 0; 0,2,14 collinear: 8*t^10 - 28*t^9 + 40*t^8 - 28*t^7 + 5*t^6 + 7*t^5 - 5*t^4 + t^3 = 0; 0,7,9 collinear: 4*t^6 - 12*t^5 + 10*t^4 + 4*t^3 - 11*t^2 + 6*t - 1 = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #10  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 0,1,9,11: point 4 = (point 1) + t*(point 11); 0,2,8 collinear: t^7 + 9*t^6 + 33*t^5 + 61*t^4 + 56*t^3 + 26*t^2 + 14*t = 0; 0,3,10 collinear: t^14 + 16*t^13 + 113*t^12 + 473*t^11 + 1351*t^10 + 2911*t^9 + 5029*t^8 + 6973*t^7 + 7458*t^6 + 5881*t^5 + 3214*t^4 + 1078*t^3 + 146*t^2 - 84*t = 0; 0,5,15 collinear: t^7 + 7*t^6 + 16*t^5 + 20*t^4 + 43*t^3 + 57*t^2 - 4*t - 12 = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #11  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 2,10,11,17: point 0 = (point 1) + t*(point 8); 0,4,15 collinear: 2*t^8 - 3*t^7 - 4*t^6 + 3*t^5 + 8*t^4 - 2*t^3 - 6*t^2 + t + 1 = 0; 0,5,18 collinear: t^11 - 3*t^10 - 7*t^9 + 2*t^8 + 16*t^7 + 8*t^6 - 5*t^5 - 6*t^4 - 6*t^3 - 4*t^2 - t = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #12  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 0,11,12,16: point 1 = (point 0) + t*(point 12); 0,2,6 collinear: 3*t^2 - t = 0; 0,10,17 collinear: 6*t^3 - 7*t^2 + 2*t = 0; 3,7,15 collinear: 4*t^3 - 8*t^2 + 5*t - 1 = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #13  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 4,7,10,13: point 0 = (point 7) + t*(point 13); 0,1,14 collinear: t = 0; 1,12,17 collinear: t^2 + 2*t + 1 = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #14  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 2,4,8,10: point 0 = (point 1) + t*(point 14); 0,4,16 collinear: t^6 + t^5 - 6*t^4 - 2*t^3 + 9*t^2 - 4*t = 0; 0,6,13 collinear: t^5 + t^4 - 4*t^3 - 2*t^2 + 4*t = 0; 2,4,18 collinear: 2*t^13 + 8*t^12 - 3*t^11 - 35*t^10 + 14*t^9 + 88*t^8 - 67*t^7 - 131*t^6 + 143*t^5 + 73*t^4 - 146*t^3 + 26*t^2 + 40*t - 16 = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #15  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 3,6,7,13: two blocks through point 11 are always the same line
+verify/results/n19_T12_fast_vm3.out  #16  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 4,10,12,13: point 7 = (point 2) + t*(point 10); 0,5,7 collinear: t^3 + 3*t^2 + 3*t + 1 = 0; 0,8,15 collinear: t^2 + 2*t + 1 = 0; 1,5,16 collinear: t^2 + t = 0; 2,5,11 collinear: t^3 + 3*t^2 + 3*t + 2 = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #17  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 1,9,12,13: point 2 = (point 12) + t*(point 13); 0,4,16 collinear: 2*t^7 + 28*t^6 + 77*t^5 + 95*t^4 + 64*t^3 + 24*t^2 + 4*t = 0; 0,9,14 collinear: 6*t^8 + 49*t^7 + 189*t^6 + 439*t^5 + 624*t^4 + 535*t^3 + 268*t^2 + 72*t + 8 = 0; 1,5,11 collinear: t^8 + 2*t^7 - t^6 - 8*t^5 - 33*t^4 - 49*t^3 - 29*t^2 - 6*t = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #18  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 0,1,6,14: point 5 = (point 0) + t*(point 6); 0,4,12 collinear: t^8 - 2*t^7 + 3*t^6 - 2*t^5 + 3*t^3 - 4*t^2 + 3*t - 1 = 0; 0,7,17 collinear: t^9 - 4*t^8 + 7*t^7 - 8*t^6 + 6*t^5 - t^4 - 3*t^3 + 3*t^2 - t = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #19  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 1,3,4,10: point 6 = (point 3) + t*(point 10); 0,1,7 collinear: 2*t^4 + 6*t^3 + 3*t^2 - 2*t - 1 = 0; 0,11,15 collinear: t^9 + 10*t^8 + 39*t^7 + 78*t^6 + 88*t^5 + 57*t^4 + 20*t^3 + 3*t^2 = 0; 1,13,18 collinear: 2*t^9 + 14*t^8 + 32*t^7 + 17*t^6 - 31*t^5 - 37*t^4 + 2*t^3 + 18*t^2 + 6*t + 1 = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #20  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 0,1,7,8: point 9 = (point 0) + t*(point 7); 0,1,16 collinear: t + 1 = 0; 0,2,4 collinear: t^7 + 3*t^6 + 2*t^5 - t^3 - 3*t^2 + 1 = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #21  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 2,4,12,18: point 6 = (point 4) + t*(point 12); 0,2,5 collinear: t^9 - t^8 - 3*t^7 + 2*t^6 + 3*t^5 - t^4 - 2*t^3 + 2*t + 1 = 0; 0,4,9 collinear: t^8 + t^7 - 2*t^6 - 4*t^5 + 3*t^3 + t^2 = 0; 2,12,13 collinear: t^10 - 5*t^8 - 2*t^7 + 9*t^6 + 7*t^5 - 4*t^4 - 8*t^3 - 2*t^2 + 2*t + 1 = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #22  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 7,11,13,17: point 0 = (point 7) + t*(point 11); 0,1,15 collinear: 1 = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #23  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 7,9,13,15: two blocks through point 14 are always the same line
+verify/results/n19_T12_fast_vm3.out  #24  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 7,10,13,14: point 1 = (point 7) + t*(point 10); 0,6,13 collinear: t^5 - 3*t^4 + 5*t^2 - 4*t + 1 = 0; 0,8,18 collinear: 2*t^8 - 11*t^6 + 5*t^5 + 11*t^4 - 11*t^3 + 4*t^2 = 0; 1,8,12 collinear: t^3 - t^2 - 1 = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #25  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 0,1,3,12: point 8 = (point 0) + t*(point 12); 0,6,13 collinear: t^12 + 7*t^11 + 25*t^10 + 57*t^9 + 91*t^8 + 107*t^7 + 95*t^6 + 65*t^5 + 31*t^4 + 6*t^3 - 6*t^2 - 5*t - 1 = 0; 0,7,16 collinear: 2*t^18 + 22*t^17 + 124*t^16 + 465*t^15 + 1284*t^14 + 2751*t^13 + 4714*t^12 + 6583*t^11 + 7579*t^10 + 7242*t^9 + 5760*t^8 + 3813*t^7 + 2097*t^6 + 955*t^5 + 357*t^4 + 105*t^3 + 21*t^2 + 2*t = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #26  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 2,5,6,12: point 0 = (point 8) + t*(point 18); 0,1,15 collinear: t^10 - 13*t^9 + 70*t^8 - 204*t^7 + 355*t^6 - 386*t^5 + 262*t^4 - 97*t^3 + 10*t^2 - t + 1 = 0; 0,2,17 collinear: t^19 - 24*t^18 + 264*t^17 - 1768*t^16 + 8077*t^15 - 26731*t^14 + 66419*t^13 - 126641*t^12 + 187558*t^11 - 216546*t^10 + 193850*t^9 - 132437*t^8 + 67301*t^7 - 25053*t^6 + 7783*t^5 - 3289*t^4 + 1790*t^3 - 665*t^2 + 118*t - 7 = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #27  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 4,10,13,17: point 2 = (point 13) + t*(point 17); 0,4,18 collinear: 2*t^11 + 16*t^10 + 61*t^9 + 149*t^8 + 255*t^7 + 320*t^6 + 300*t^5 + 210*t^4 + 108*t^3 + 39*t^2 + 9*t + 1 = 0; 0,5,6 collinear: 7*t^10 + 32*t^9 + 68*t^8 + 93*t^7 + 86*t^6 + 56*t^5 + 25*t^4 + 7*t^3 + t^2 = 0; 0,11,14 collinear: 2*t^10 + 15*t^9 + 45*t^8 + 81*t^7 + 102*t^6 + 90*t^5 + 57*t^4 + 25*t^3 + 7*t^2 + t = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #28  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 7,10,11,16: point 1 = (point 10) + t*(point 11); 0,1,18 collinear: 4*t^12 - 4*t^11 - 39*t^10 + 64*t^9 - 6*t^8 - 62*t^7 + 43*t^6 + 26*t^5 - 37*t^4 + 15*t^2 - 7*t + 1 = 0; 0,7,14 collinear: t^10 + 3*t^9 - 2*t^8 - 4*t^7 + 6*t^6 - 2*t^5 - 4*t^4 + 4*t^3 - t^2 = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #29  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 3,10,14,17: point 0 = (point 3) + t*(point 14); 0,1,8 collinear: t^5 - 3*t^4 + t^3 + 5*t^2 - 5*t = 0; 0,2,16 collinear: t^9 - 9*t^8 + 34*t^7 - 71*t^6 + 91*t^5 - 76*t^4 + 41*t^3 - 7*t^2 - 8*t + 3 = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #30  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 5,7,11,16: point 0 = (point 11) + t*(point 16); 0,1,18 collinear: 2*t^10 + 7*t^9 - 13*t^8 - 66*t^7 - 33*t^6 + 108*t^5 + 169*t^4 + 101*t^3 + 28*t^2 + 3*t = 0; 0,4,15 collinear: 2*t^5 + 3*t^4 - 3*t^3 - 4*t^2 - t = 0; 1,2,13 collinear: t^7 - 2*t^6 - 7*t^5 - t^4 + 3*t^3 + t^2 = 0; 1,5,10 collinear: t^5 - 3*t^4 - 18*t^3 - 24*t^2 - 12*t - 2 = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #31  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 3,10,12,16: point 4 = (point 3) + t*(point 9); 0,2,10 collinear: t^3 + t^2 - t - 1 = 0; 0,6,11 collinear: t^6 - t^4 = 0; 1,3,11 collinear: t^3 + t^2 = 0; 1,9,17 collinear: t^5 - t^4 + 2*t^3 - t^2 - t = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #32  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 0,1,6,18: point 2 = (point 0) + t*(point 18); 0,3,14 collinear: t^6 + 5*t^5 + 6*t^4 + 4*t^3 + t^2 = 0; 0,4,11 collinear: t^5 + t^4 + t^3 = 0; 1,2,15 collinear: t^6 + 6*t^5 + 11*t^4 + 10*t^3 + 5*t^2 + t = 0; 1,9,14 collinear: t^7 + 7*t^6 + 19*t^5 + 29*t^4 + 28*t^3 + 17*t^2 + 6*t + 1 = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #33  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 0,7,8,9: point 1 = (point 0) + t*(point 7); 0,2,16 collinear: t^15 - 9*t^14 + 40*t^13 - 116*t^12 + 245*t^11 - 398*t^10 + 512*t^9 - 529*t^8 + 441*t^7 - 295*t^6 + 156*t^5 - 64*t^4 + 20*t^3 - 4*t^2 = 0; 0,4,18 collinear: 2*t^14 - 20*t^13 + 95*t^12 - 287*t^11 + 616*t^10 - 987*t^9 + 1199*t^8 - 1086*t^7 + 675*t^6 - 190*t^5 - 128*t^4 + 202*t^3 - 129*t^2 + 44*t - 6 = 0; 1,3,12 collinear: t^5 - 2*t^4 + 3*t^3 - 3*t^2 + 3*t - 1 = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #34  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 0,6,16,18: point 3 = (point 0) + t*(point 6); 0,1,13 collinear: t^7 - 8*t^5 - 5*t^4 + 12*t^3 + 14*t^2 + 8*t + 4 = 0; 0,5,8 collinear: 2*t^6 + 3*t^5 - 6*t^4 - 14*t^3 - 7*t^2 + 2*t + 2 = 0; 0,9,11 collinear: t^3 - t^2 - 2*t - 1 = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #35  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 0,1,3,12: point 6 = (point 1) + t*(point 12); 0,1,18 collinear: 2*t^12 + 6*t^11 - 24*t^10 - 35*t^9 + 15*t^8 + 51*t^7 + 27*t^6 - 18*t^5 - 45*t^4 - 45*t^3 - 26*t^2 - 8*t - 1 = 0; 0,3,15 collinear: t^7 + 3*t^6 - 5*t^5 - 13*t^4 - 17*t^3 - 18*t^2 - 10*t - 2 = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #36  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 6,11,15,16: point 5 = (point 6) + t*(point 15); 0,1,17 collinear: t^3 = 0; 0,2,14 collinear: 2*t^4 - 2*t^3 + t^2 = 0; 0,7,18 collinear: t^5 - 3*t^3 + 3*t^2 - t = 0; 1,3,5 collinear: t^3 - 2*t^2 + 2*t - 1 = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #37  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 0,5,11,14: point 3 = (point 11) + t*(point 14); 0,1,12 collinear: 12*t^8 + 108*t^7 + 375*t^6 + 664*t^5 + 669*t^4 + 399*t^3 + 139*t^2 + 26*t + 2 = 0; 0,2,10 collinear: 23*t^7 + 154*t^6 + 417*t^5 + 603*t^4 + 509*t^3 + 253*t^2 + 69*t + 8 = 0; 1,3,6 collinear: 156*t^7 + 680*t^6 + 1179*t^5 + 1055*t^4 + 518*t^3 + 133*t^2 + 14*t = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #38  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 3,4,6,15: point 0 = (point 6) + t*(point 15); 0,1,13 collinear: 2*t^4 + 4*t^3 + t^2 - 2*t - 1 = 0; 0,2,9 collinear: 4*t^5 + 5*t^4 + 2*t^3 - 2*t^2 - 3*t - 1 = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #39  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 0,1,14,17: point 2 = (point 0) + t*(point 14); 0,2,18 collinear: t^4 + t^3 - t^2 = 0; 0,3,12 collinear: t^6 + 2*t^5 - 2*t^3 - t^2 + t = 0; 0,7,13 collinear: t^6 + t^5 - t^4 - 2*t^3 + t = 0; 0,8,10 collinear: t^4 + t^3 - 1 = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #40  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 0,4,16,18: point 3 = (point 4) + t*(point 16); 0,1,14 collinear: t^9 - 3*t^8 + 7*t^7 - 11*t^6 + 9*t^5 - 3*t^4 - 3*t^3 + 3*t^2 - t = 0; 0,2,6 collinear: t^6 - 3*t^4 + 4*t^3 - 3*t^2 = 0; 0,10,17 collinear: t^10 - 6*t^9 + 11*t^8 - 2*t^7 - 14*t^6 + 9*t^5 + 12*t^4 - 20*t^3 + 7*t^2 + 6*t - 3 = 0; 0,12,14 collinear: t^8 - 3*t^7 + 6*t^6 - 9*t^5 + 5*t^4 + 2*t^3 - 3*t^2 + t = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #41  (19 points, 12 ordinary lines, has a certificate): not realizable, 6 frame(s) agree
+    frame 3,7,11,15: point 1 = (point 11) + t*(point 15); 0,1,12 collinear: 3*t^4 + 2*t^3 - 3*t^2 = 0; 0,2,6 collinear: 2*t^5 + 10*t^4 + 17*t^3 + 11*t^2 + 2*t = 0; 0,3,16 collinear: t^5 + 17*t^4 + 63*t^3 + 91*t^2 + 53*t + 9 = 0; these have no common root
+verify/results/n19_T12_fast_vm3.out  #42  (19 points, 12 ordinary lines): REALIZABLE, 6 frame(s) agree
+    frame 4,6,9,15: point 0 = (point 4) + t*(point 8); t is a root of t^2 - 5*t + 5 (2 real root(s))
+42 structure(s): 41 with a Pappus or Desargues certificate; algebra: 1 realizable, 41 not realizable, 0 undecided

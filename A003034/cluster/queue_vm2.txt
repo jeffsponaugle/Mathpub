@@ -1,0 +1,31 @@
+# jeff-model2 (22 threads)
+19 11 pure
+21 10 lexmax -fast -key 3,0,7 -lexmax
+21 11 lexmax -fast -key 3,0,7 -lexmax
+# level 13 in 240 parts (split depth 4): 208..239 here
+21 13 fast.s4p208of240 -fast -key 3,0,7 -split 4 -part 208/240
+21 13 fast.s4p209of240 -fast -key 3,0,7 -split 4 -part 209/240
+21 13 fast.s4p210of240 -fast -key 3,0,7 -split 4 -part 210/240
+21 13 fast.s4p211of240 -fast -key 3,0,7 -split 4 -part 211/240
+21 13 fast.s4p212of240 -fast -key 3,0,7 -split 4 -part 212/240
+21 13 fast.s4p213of240 -fast -key 3,0,7 -split 4 -part 213/240
+21 13 fast.s4p214of240 -fast -key 3,0,7 -split 4 -part 214/240
+21 13 fast.s4p215of240 -fast -key 3,0,7 -split 4 -part 215/240
+21 13 fast.s4p216of240 -fast -key 3,0,7 -split 4 -part 216/240
+21 13 fast.s4p217of240 -fast -key 3,0,7 -split 4 -part 217/240
+21 13 fast.s4p218of240 -fast -key 3,0,7 -split 4 -part 218/240
+21 13 fast.s4p219of240 -fast -key 3,0,7 -split 4 -part 219/240
+21 13 fast.s4p220of240 -fast -key 3,0,7 -split 4 -part 220/240
+21 13 fast.s4p221of240 -fast -key 3,0,7 -split 4 -part 221/240
+21 13 fast.s4p222of240 -fast -key 3,0,7 -split 4 -part 222/240
+21 13 fast.s4p223of240 -fast -key 3,0,7 -split 4 -part 223/240
+21 13 fast.s4p202of240 -fast -key 3,0,7 -split 4 -part 202/240
+21 13 fast.s4p203of240 -fast -key 3,0,7 -split 4 -part 203/240
+21 13 fast.s4p204of240 -fast -key 3,0,7 -split 4 -part 204/240
+21 13 fast.s4p205of240 -fast -key 3,0,7 -split 4 -part 205/240
+21 13 fast.s4p206of240 -fast -key 3,0,7 -split 4 -part 206/240
+21 13 fast.s4p207of240 -fast -key 3,0,7 -split 4 -part 207/240
+21 13 fast.s4p236of240 -fast -key 3,0,7 -split 4 -part 236/240
+21 13 fast.s4p237of240 -fast -key 3,0,7 -split 4 -part 237/240
+21 13 fast.s4p238of240 -fast -key 3,0,7 -split 4 -part 238/240
+21 13 fast.s4p239of240 -fast -key 3,0,7 -split 4 -part 239/240

@@ -1,0 +1,16 @@
+# jeff-model1 (2 x AMD EPYC 7B13, 96 vCPU, 94 GiB RAM, Debian 13, gcc 14.2.0), 2026-12-09T18:55:26Z
+# MALLOC_MMAP_THRESHOLD_=65536 MALLOC_MMAP_MAX_=4000000 timeout 2400 python3 verify/bottom_rows.py 14 8 96
+n=14  3x9,3x12,2x12,1x8,1x13,1x9,1x14,1x2,1x4  transfer matrix 110788447  brute force 110788447  ok
+n=14  6x11,3x12,3x11,1x12,1x6                  transfer matrix 15095834  brute force 15095834  ok
+n=14  7x11,7x11                                transfer matrix 161595181  brute force 161595181  ok
+n=14  2x12,2x14,2x9,2x10,2x9,1x9,1x14,1x9,1x11 transfer matrix 31321290  brute force 31321290  ok
+n=14  2x13,2x10,2x11,1x11,1x2,1x14,1x1,1x14,1x10,1x11,1x1 transfer matrix 401445  brute force 401445  ok
+n=14  4x14,2x10,2x12,2x12,2x10,1x8,1x3         transfer matrix 8246589  brute force 8246589  ok
+n=14  1x13,1x1,1x11,1x5,1x1,1x1,1x14,1x7,1x10,1x12,1x13,1x8,1x11,1x5 transfer matrix 53737200  brute force 53737200  ok
+n=14  4x13,4x11,2x11,1x6,1x10,1x9,1x13         transfer matrix 40734406  brute force 40734406  ok
+n=14: 8 rows, 0 mismatches
+
+real	0m2.119s
+user	2m23.353s
+sys	0m0.471s
+# exit status 0  2026-12-09T18:55:28Z

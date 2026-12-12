@@ -1,0 +1,3 @@
+n=17 T=10: 2248 class-size sequences (1997 within budget), 132801 work units (split depth 2), 22 thread(s)
+part 0/3: only the 44267 work units with index = 0 mod 3 are searched
+  [12s] done: units 44267/44267  nodes 2.759e+08  classes 0; 1566 subtrees were handed from thread to thread

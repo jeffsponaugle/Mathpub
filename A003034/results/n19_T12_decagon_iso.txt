@@ -1,0 +1,5 @@
+/private/tmp/claude-503/-Users-Jeff-Sponaugle--claude-spares-spare-baHSGq/0e427e5b-b776-48a3-820f-6404c86cb6e9/scratchpad/ex19.txt: 1 structures;  /private/tmp/claude-503/-Users-Jeff-Sponaugle--claude-spares-spare-baHSGq/0e427e5b-b776-48a3-820f-6404c86cb6e9/scratchpad/s19.txt: 1 structures;  n = 19
+A[0] t2=12 t3=41 t9=1
+   isomorphic to B[0] t2=12 t3=41 t9=1
+   line map A -> B: 0>11 1>5 2>17 3>13 4>15 5>12 6>6 7>18 8>14 9>16 10>8 11>3 12>1 13>10 14>2 15>7 16>0 17>9 18>4
+RESULT: the two lists are the same up to isomorphism

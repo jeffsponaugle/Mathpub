@@ -1,0 +1,7 @@
+n=19 T=9: 246085 work units (split depth 6, unit limit 50000000 nodes), 96 thread(s)
+  [60s] units 15828/246085  nodes 9.730e+09  classes 0  (split further 20, queued 231792)
+  [120s] units 38378/246085  nodes 1.994e+10  classes 0  (split further 56, queued 212090)
+  [180s] units 245962/246085  nodes 3.049e+10  classes 0  (split further 107, queued 7567)
+  [240s] units 246081/246085  nodes 4.097e+10  classes 0  (split further 161, queued 0)
+n=19 T=9: sweeps found 0, isomorphism classes 0, nodes 41442721450, 248.1s
+no arrangement of 19 pseudolines has <= 9 simple points

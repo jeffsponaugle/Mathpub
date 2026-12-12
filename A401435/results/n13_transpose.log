@@ -1,0 +1,37 @@
+  [    0.0s] 13 rows left:            1 states,           1108 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s] 12 rows left:         1108 states,          14241 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s] 11 rows left:         4537 states,         171390 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s] 10 rows left:        27164 states,         447314 rows placed on them (0.0s), tables 0.00 GB
+  [    0.1s]  9 rows left:        83799 states,        5587972 rows placed on them (0.1s), tables 0.02 GB
+  [    0.3s]  8 rows left:       655792 states,       14686443 rows placed on them (0.2s), tables 0.08 GB
+  [    1.4s]  7 rows left:      1581196 states,       97935613 rows placed on them (1.1s), tables 0.32 GB
+  [    4.1s]  6 rows left:      6342116 states,      220940510 rows placed on them (2.8s), tables 0.82 GB
+  [   16.4s]  5 rows left:     17131623 states,     1020258241 rows placed on them (12.2s), tables 1.65 GB
+  [   38.3s]  4 rows left:     33273932 states,     1705323109 rows placed on them (21.9s), tables 1.49 GB
+  [   74.9s]  3 rows left:     37363178 states,     3361754460 rows placed on them (36.6s), tables 2.11 GB
+  [  116.2s]  2 rows left:     49217598 states,     3487374425 rows placed on them (41.3s), tables 1.90 GB
+  [  117.0s]  1 rows left:     43891969 states,              0 rows placed on them (0.8s), tables 0.00 GB, total 33150987365510857612264841069117
+a(13) by the transpose count (-T) = 33150987365510857612264841069117
+  every tiling counted 0, 1 or 2 times: bottom-left rectangle taller than wide, square, lower than wide;
+  this is a(13) again exactly if the first and the last kind are equally many, as transposing says
+  transfer matrix, time 117.0s, 6 threads
+  states 189574013 (largest layer 49217598), rows placed on them 9914494826, tables peaked at 2.74 GB
+  peak memory of the process 4.76 GB
+      117.06 real       689.84 user         2.21 sys
+          4756144128  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              297250  page reclaims
+                   3  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+               79275  involuntary context switches
+       6410703337786  instructions retired
+       2116648767775  cycles elapsed
+          2437713616  peak memory footprint

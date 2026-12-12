@@ -1,0 +1,22 @@
+# jeff-model1 (2 x AMD EPYC 7B13, 96 vCPU, 94 GiB RAM, Debian 13, gcc 14.2.0), 2026-12-09T18:55:28Z
+# MALLOC_MMAP_THRESHOLD_=65536 MALLOC_MMAP_MAX_=4000000 make test   (build with counts in rings)
+./a401435 -s
+selftest
+  all tilings by rectangles, filtered by the definition, n = 1..5: ok
+  brute force with early tests, n = 1..6 and all boards up to 5 x 5: ok  (3.0s)
+  transfer matrix, n = 1..11 (OEIS for n <= 7): ok  (5.8s)
+  plain transfer matrix (no shortcuts), n = 1..7: ok  (2.2s)
+  n x m boards up to 8 x 8: T(n,m) = T(m,n), = brute force (area <= 30), = plain (up to 6 x 6): ok  (0.4s)
+  every bottom row for n = 1..5 (4457 rows): transfer matrix = brute force, sums = a(n): ok  (0.0s)
+  last-row formula against enumeration, n = 2..8: ok
+  bottom-left rectangle w x h versus h x w, completions, n = 2..9: ok  (0.2s)
+  prescribed bottom-left rectangle, width, or height, n = 2..6: sums = a(n): ok  (0.0s)
+  transpose count (-T) = a(n) for n = 1..11, = 2 * (w x h, h < w) + (w x w) for n <= 7: ok  (3.7s)
+  slices of n = 9 add up (2, 7, and 1/7 + 2-5/7 + 6-7/7): ok  (0.4s)
+  counts modulo two primes and modulo 2^64 (-M, -W 64), n = 1..10: a(n), -T, and -S for n <= 8: ok  (6.8s)
+selftest PASSED
+
+real	0m25.472s
+user	15m40.416s
+sys	0m14.961s
+# exit status 0  2026-12-09T18:55:53Z

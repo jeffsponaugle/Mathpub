@@ -1,0 +1,47 @@
+sieve: n in [1805500, 1827500), q < 50000000000, 44 threads, AVX2 kernels (2x8 / 2x4 lanes)
+sieve: q < 2.544e+09 done (5.1% of range), 123476634 primes, 4.11e+06 primes/s, 9.05e+10 lane-steps/s, 30s
+sieve: q < 3.556e+09 done (7.1% of range), 169827583 primes, 2.83e+06 primes/s, 6.22e+10 lane-steps/s, 60s
+sieve: q < 4.576e+09 done (9.2% of range), 215932749 primes, 2.4e+06 primes/s, 5.28e+10 lane-steps/s, 90s
+sieve: q < 5.62e+09 done (11.2% of range), 262643205 primes, 2.19e+06 primes/s, 4.81e+10 lane-steps/s, 120s
+sieve: q < 6.636e+09 done (13.3% of range), 307729460 primes, 2.05e+06 primes/s, 4.51e+10 lane-steps/s, 150s
+sieve: q < 7.69e+09 done (15.4% of range), 354176007 primes, 1.97e+06 primes/s, 4.33e+10 lane-steps/s, 180s
+sieve: q < 8.712e+09 done (17.4% of range), 398949927 primes, 1.9e+06 primes/s, 4.18e+10 lane-steps/s, 210s
+sieve: q < 9.762e+09 done (19.5% of range), 444710611 primes, 1.85e+06 primes/s, 4.07e+10 lane-steps/s, 240s
+sieve: q < 1.082e+10 done (21.6% of range), 490471957 primes, 1.82e+06 primes/s, 3.99e+10 lane-steps/s, 270s
+sieve: q < 1.187e+10 done (23.7% of range), 536126362 primes, 1.79e+06 primes/s, 3.93e+10 lane-steps/s, 300s
+sieve: q < 1.294e+10 done (25.9% of range), 581779158 primes, 1.76e+06 primes/s, 3.88e+10 lane-steps/s, 330s
+sieve: q < 1.401e+10 done (28.0% of range), 627953798 primes, 1.74e+06 primes/s, 3.84e+10 lane-steps/s, 360s
+sieve: q < 1.508e+10 done (30.2% of range), 673722472 primes, 1.73e+06 primes/s, 3.8e+10 lane-steps/s, 390s
+sieve: q < 1.614e+10 done (32.3% of range), 718927265 primes, 1.71e+06 primes/s, 3.76e+10 lane-steps/s, 420s
+sieve: q < 1.723e+10 done (34.5% of range), 765235826 primes, 1.7e+06 primes/s, 3.74e+10 lane-steps/s, 450s
+sieve: q < 1.83e+10 done (36.6% of range), 810401955 primes, 1.69e+06 primes/s, 3.71e+10 lane-steps/s, 480s
+sieve: q < 1.939e+10 done (38.8% of range), 856600103 primes, 1.68e+06 primes/s, 3.69e+10 lane-steps/s, 510s
+sieve: q < 2.047e+10 done (40.9% of range), 902054847 primes, 1.67e+06 primes/s, 3.67e+10 lane-steps/s, 540s
+sieve: q < 2.155e+10 done (43.1% of range), 947621401 primes, 1.66e+06 primes/s, 3.66e+10 lane-steps/s, 570s
+sieve: q < 2.265e+10 done (45.3% of range), 993552963 primes, 1.65e+06 primes/s, 3.64e+10 lane-steps/s, 600s
+sieve: q < 2.374e+10 done (47.5% of range), 1039263548 primes, 1.65e+06 primes/s, 3.63e+10 lane-steps/s, 630s
+sieve: q < 2.483e+10 done (49.7% of range), 1084968886 primes, 1.64e+06 primes/s, 3.61e+10 lane-steps/s, 660s
+sieve: q < 2.593e+10 done (51.9% of range), 1130715765 primes, 1.64e+06 primes/s, 3.6e+10 lane-steps/s, 691s
+sieve: q < 2.702e+10 done (54.0% of range), 1176217601 primes, 1.63e+06 primes/s, 3.59e+10 lane-steps/s, 721s
+sieve: q < 2.812e+10 done (56.2% of range), 1221976784 primes, 1.63e+06 primes/s, 3.58e+10 lane-steps/s, 751s
+sieve: q < 2.922e+10 done (58.4% of range), 1267740359 primes, 1.62e+06 primes/s, 3.57e+10 lane-steps/s, 781s
+sieve: q < 3.032e+10 done (60.6% of range), 1313435334 primes, 1.62e+06 primes/s, 3.56e+10 lane-steps/s, 811s
+sieve: q < 3.143e+10 done (62.9% of range), 1359391186 primes, 1.62e+06 primes/s, 3.56e+10 lane-steps/s, 841s
+sieve: q < 3.254e+10 done (65.1% of range), 1404992442 primes, 1.61e+06 primes/s, 3.55e+10 lane-steps/s, 871s
+sieve: q < 3.365e+10 done (67.3% of range), 1450815608 primes, 1.61e+06 primes/s, 3.54e+10 lane-steps/s, 901s
+sieve: q < 3.475e+10 done (69.5% of range), 1496372628 primes, 1.61e+06 primes/s, 3.54e+10 lane-steps/s, 931s
+sieve: q < 3.586e+10 done (71.7% of range), 1542118471 primes, 1.61e+06 primes/s, 3.53e+10 lane-steps/s, 961s
+sieve: q < 3.698e+10 done (74.0% of range), 1587887569 primes, 1.6e+06 primes/s, 3.53e+10 lane-steps/s, 991s
+sieve: q < 3.809e+10 done (76.2% of range), 1633641496 primes, 1.6e+06 primes/s, 3.52e+10 lane-steps/s, 1021s
+sieve: q < 3.92e+10 done (78.4% of range), 1679252537 primes, 1.6e+06 primes/s, 3.52e+10 lane-steps/s, 1051s
+sieve: q < 4.032e+10 done (80.6% of range), 1725019677 primes, 1.6e+06 primes/s, 3.51e+10 lane-steps/s, 1081s
+sieve: q < 4.144e+10 done (82.9% of range), 1770774150 primes, 1.59e+06 primes/s, 3.51e+10 lane-steps/s, 1111s
+sieve: q < 4.255e+10 done (85.1% of range), 1816443407 primes, 1.59e+06 primes/s, 3.5e+10 lane-steps/s, 1141s
+sieve: q < 4.367e+10 done (87.3% of range), 1862136443 primes, 1.59e+06 primes/s, 3.5e+10 lane-steps/s, 1171s
+sieve: q < 4.479e+10 done (89.6% of range), 1907788238 primes, 1.59e+06 primes/s, 3.49e+10 lane-steps/s, 1201s
+sieve: q < 4.592e+10 done (91.8% of range), 1953637737 primes, 1.59e+06 primes/s, 3.49e+10 lane-steps/s, 1231s
+sieve: q < 4.704e+10 done (94.1% of range), 1999193551 primes, 1.59e+06 primes/s, 3.49e+10 lane-steps/s, 1261s
+sieve: q < 4.816e+10 done (96.3% of range), 2044989137 primes, 1.58e+06 primes/s, 3.48e+10 lane-steps/s, 1291s
+sieve: q < 4.929e+10 done (98.6% of range), 2090786011 primes, 1.58e+06 primes/s, 3.48e+10 lane-steps/s, 1321s
+sieve: done, 2119654577 primes in 1340.0s (3.48e+10 lane-steps/s)
+sieve: 332 survivors, expected primes 0.012

@@ -1,0 +1,35 @@
+Step (2): accepted cofactors m for each digit set A (k = L*m)
+  L    A          #div states start period  accepted m (explicit)          accepted/length  verdict
+    1  1            1     1     1     1   1,11                           1                repunits
+    2  12           2     1     1     1   1,11                           1                repunits
+    3  13           2     1     1     1   1,11                           1                repunits
+    4  124          3     1     1     1   1,11                           1                repunits
+    5  15           2     2     1     1   1,11                           1                repunits
+    6  1236         4     1     1     1   1,11                           1                repunits
+    7  17           2     1     1     1   1,11                           1                repunits
+    8  1248         4     1     1     1   1,11                           1                repunits
+    9  139          3     1     1     1   1,11                           1                repunits
+   12  12346        6     1     1     1   1,11                           1                repunits
+   14  127          4     1     1     1   -                              0                ok
+   15  135          4     2     2     1   1                              0                ok
+   18  12369        6     1     1     1   -                              0                ok
+   21  137          4     1     1     1   -                              0                ok
+   24  123468       8     5     2     1   1,2,11,111                     1                repunits
+   28  1247         6     1     1     1   -                              0                ok
+   35  157          4     2     2     1   -                              0                ok
+   36  123469       9     1     1     1   -                              0                ok
+   42  12367        8     1     1     1   -                              0                ok
+   45  1359         6     2     2     1   -                              0                ok
+   56  12478        8     1     1     1   -                              0                ok
+   63  1379         6     7     2     1   -                              0                ok
+   72  1234689     12     5     2     1   -                              0                ok
+   84  123467      12     1     1     1   -                              0                ok
+  105  1357         8     2     2     1   -                              0                ok
+  126  123679      12     1     1     1   -                              0                ok
+  168  1234678     16     5     2     1   -                              0                ok
+  252  1234679     18     1     1     1   -                              0                ok
+  315  13579       12     5     2     1   -                              0                ok
+  504  12346789    24     8     2     1   -                              0                ok
+(start/period: the count vector satisfies v_{j+period} = v_j for j >= start;
+ accepted m are listed explicitly for all lengths up to start+period.)
+THEOREM step (2) VERIFIED: every term other than 15 and 48 is c*R_j, c in {1..9,12,24}.

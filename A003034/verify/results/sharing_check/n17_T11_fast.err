@@ -1,0 +1,3 @@
+n=17 T=11: 2248 class-size sequences (2132 within budget), 175906 work units (split depth 2), 44 thread(s)
+  [60s] units 144422/175906  nodes 3.027e+09  classes 0
+  [109s] done: units 175906/175906  nodes 5.415e+09  classes 4; 4233 subtrees were handed from thread to thread

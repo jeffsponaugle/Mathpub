@@ -1,0 +1,25 @@
+# jeff-model1 (2 x AMD EPYC 7B13, 96 vCPU, 94 GiB RAM, Debian 13, gcc 14.2.0), 2026-12-09T18:27:06Z
+# MALLOC_MMAP_THRESHOLD_=65536 MALLOC_MMAP_MAX_=4000000 ./a401435 -t 96 -m 84 -v 14
+  [    0.0s] 14 rows left:            1 states,           1155 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s] 13 rows left:         1155 states,          20442 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s] 12 rows left:         8279 states,         517927 rows placed on them (0.0s), tables 0.00 GB
+  [    0.1s] 11 rows left:        77031 states,        1953804 rows placed on them (0.1s), tables 0.01 GB
+  [    2.4s] 10 rows left:       340729 states,       35946667 rows placed on them (2.3s), tables 0.18 GB
+  [    3.9s]  9 rows left:      3612872 states,      135722416 rows placed on them (1.4s), tables 0.41 GB
+  [   16.2s]  8 rows left:     10575242 states,     1031574510 rows placed on them (12.3s), tables 2.86 GB
+  [   45.4s]  7 rows left:     54299256 states,     3453582850 rows placed on them (29.2s), tables 9.34 GB
+  [  166.5s]  6 rows left:    194652113 states,    19400379791 rows placed on them (121.1s), tables 29.09 GB
+  [  429.5s]  5 rows left:    646213716 states,    52291796447 rows placed on them (263.0s), tables 20.83 GB
+  [  640.9s]  4 rows left:    479108301 states,    54483328829 rows placed on them (211.4s), tables 13.17 GB
+  [  828.1s]  3 rows left:    331523770 states,    48811798558 rows placed on them (187.3s), tables 19.96 GB
+  [ 1024.6s]  2 rows left:    403276491 states,    59707046650 rows placed on them (196.5s), tables 17.71 GB
+  [ 1030.0s]  1 rows left:    363007537 states,              0 rows placed on them (5.4s), tables 0.00 GB, total 944268584093373443654401083211677823
+a(14) = 944268584093373443654401083211677823
+  transfer matrix, time 1030.0s, 96 threads
+  states 2486696493 (largest layer 646213716), rows placed on them 239353670046, tables peaked at 40.52 GB
+  peak memory of the process 32.43 GB
+
+real	17m10.054s
+user	1525m54.924s
+sys	63m48.699s
+# exit status 0  2026-12-09T18:44:16Z

@@ -1,0 +1,23 @@
+# n13_mmap64k_t48_v: MALLOC_MMAP_THRESHOLD_=65536 MALLOC_MMAP_MAX_=4000000 taskset -c 0-47 ./a401435 -t 48 -m 8 -v 13
+  [    0.0s] 13 rows left:            1 states,            716 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s] 12 rows left:          716 states,          10173 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s] 11 rows left:         4121 states,         187369 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s] 10 rows left:        32420 states,         625238 rows placed on them (0.0s), tables 0.00 GB
+  [    0.4s]  9 rows left:       122996 states,        8621699 rows placed on them (0.3s), tables 0.05 GB
+  [    0.8s]  8 rows left:      1026204 states,       27301976 rows placed on them (0.5s), tables 0.10 GB
+  [    2.5s]  7 rows left:      2737531 states,      180363136 rows placed on them (1.6s), tables 0.45 GB
+  [    6.3s]  6 rows left:     11905412 states,      494278122 rows placed on them (3.8s), tables 1.65 GB
+  [   20.4s]  5 rows left:     36668080 states,     2433957473 rows placed on them (14.1s), tables 2.37 GB
+  [   36.8s]  4 rows left:     58616545 states,     3218731038 rows placed on them (16.4s), tables 1.90 GB
+  [   56.8s]  3 rows left:     47905575 states,     4921660554 rows placed on them (20.0s), tables 2.99 GB
+  [   73.5s]  2 rows left:     59994743 states,     4642242943 rows placed on them (16.7s), tables 2.17 GB
+  [   74.5s]  1 rows left:     53080531 states,              0 rows placed on them (1.0s), tables 0.00 GB, total 33150987365510857612264841069117
+a(13) = 33150987365510857612264841069117
+  value found before (see README.md): 33150987365510857612264841069117  (matches)
+  transfer matrix, time 74.5s, 48 threads
+  states 272094875 (largest layer 59994743), rows placed on them 15927980437, tables peaked at 3.94 GB
+  peak memory of the process 3.95 GB
+
+real	1m14.519s
+user	54m9.224s
+sys	2m46.295s

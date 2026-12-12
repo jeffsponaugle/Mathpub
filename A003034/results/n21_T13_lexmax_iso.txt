@@ -1,0 +1,11 @@
+verify/results/n21_T13_lexmax_merged.out: 3 structures;  verify/results/n21_T13_fast_merged.out: 3 structures;  n = 21
+A[0] t2=13 t3=48 t4=3 t5=2 t6=1
+   isomorphic to B[0] t2=13 t3=48 t4=3 t5=2 t6=1
+   line map A -> B: 0>0 1>1 2>2 3>3 4>4 5>5 6>6 7>7 8>8 9>9 10>10 11>11 12>12 13>13 14>14 15>15 16>16 17>17 18>18 19>19 20>20
+A[1] t2=13 t3=53 t4=3 t5=2
+   isomorphic to B[1] t2=13 t3=53 t4=3 t5=2
+   line map A -> B: 0>0 1>1 2>2 3>3 4>4 5>5 6>6 7>7 8>8 9>9 10>10 11>11 12>12 13>13 14>14 15>15 16>16 17>17 18>18 19>19 20>20
+A[2] t2=13 t3=51 t4=4 t5=2
+   isomorphic to B[2] t2=13 t3=51 t4=4 t5=2
+   line map A -> B: 0>0 1>1 2>2 3>3 4>4 5>5 6>6 7>7 8>8 9>9 10>10 11>11 12>12 13>13 14>14 15>15 16>16 17>17 18>18 19>19 20>20
+RESULT: the two lists are the same up to isomorphism

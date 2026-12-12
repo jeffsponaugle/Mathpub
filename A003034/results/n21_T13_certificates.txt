@@ -1,0 +1,44 @@
+Incidence structures that cannot be drawn with straight lines: Pappus certificates.
+
+Each structure is given in point form: the numbers 0 .. n-1 are points, every block {..}
+is a line containing three or more of them, and every pair of points in no block spans an
+ordinary line (a line with exactly two of the points).  Dually: n pseudolines, the blocks
+are the points where three or more of them cross, the other pairs cross in simple points.
+
+Pappus's theorem: if A1, A2, A3 lie on a line and B1, B2, B3 on another line (six different
+points, none on both lines), then the three points  C3 = A1B2.A2B1,  C2 = A1B3.A3B1,
+C1 = A2B3.A3B2  are collinear.  In each certificate all nine points are points of the
+structure and all the lines used are blocks, but no block contains C1, C2 and C3; so no
+set of n points in the real projective plane has exactly these collinearities.
+
+verify/results/n21_T13_fast_merged.out  #1:  21 points, 13 ordinary lines, 48 lines with 3 points, 3 lines with 4 points, 2 lines with 5 points, 1 lines with 6 points
+  lines with three or more points: {5,6,7} {2,6,8} {2,7,9} {5,8,9} {0,1,2,3,4,10} {1,7,11} {0,9,11} {1,6,12} {0,8,12} {5,10,11,12} {0,7,13} {4,8,13} {9,12,13} {0,6,14} {4,9,14} {8,11,14} {3,5,13,14} {3,6,15} {1,9,15} {7,12,15} {2,13,15} {10,14,15} {3,7,16} {1,8,16} {6,11,16} {10,13,16} {2,14,16} {4,5,15,16} {4,7,17} {3,11,17} {1,14,17} {8,15,17} {12,16,17} {4,6,18} {3,12,18} {1,13,18} {11,15,18} {9,16,18} {5,17,18} {3,8,19} {4,12,19} {11,13,19} {7,14,19} {0,15,19} {6,9,10,17,19} {2,18,19} {3,9,20} {4,11,20} {6,13,20} {12,14,20} {0,16,20} {2,17,20} {7,8,10,18,20} {5,19,20}
+  NOT realizable with straight lines.  Pappus certificate:
+  A1,A2,A3 = 5,6,7 on the line {5,6,7};   B1,B2,B3 = 15,14,10 on the line {10,14,15}
+  C3 =  3: the lines 5-14 = {3,5,13,14} and 6-15 = {3,6,15} meet there
+  C2 = 12: the lines 5-10 = {5,10,11,12} and 7-15 = {7,12,15} meet there
+  C1 = 19: the lines 6-10 = {6,9,10,17,19} and 7-14 = {7,14,19} meet there
+  Pappus forces 19, 12, 3 onto one line, but no line of the structure contains all three
+  (19,12 on {4,12,19}; 19,3 on {3,8,19}; 12,3 on {3,12,18}).
+
+verify/results/n21_T13_fast_merged.out  #2:  21 points, 13 ordinary lines, 53 lines with 3 points, 3 lines with 4 points, 2 lines with 5 points
+  lines with three or more points: {1,2,4} {0,2,5} {0,4,6} {3,5,8} {4,7,8} {2,3,9} {0,8,9} {1,6,10} {0,7,10} {1,3,11} {6,7,11} {3,7,12} {4,9,12} {5,10,12} {6,8,13} {5,9,13} {3,10,13} {4,11,13} {0,3,14} {4,5,14} {9,10,14} {8,12,14} {7,13,14} {5,6,15} {2,7,15} {8,11,15} {1,12,13,15} {5,7,16} {1,8,16} {6,9,16} {2,11,14,16} {10,15,16} {4,10,17} {0,11,12,17} {2,13,17} {1,14,17} {9,15,17} {3,16,17} {5,11,18} {0,13,18} {3,15,18} {4,16,18} {6,17,18} {10,11,19} {2,12,19} {6,14,19} {4,15,19} {13,16,19} {8,17,19} {1,7,9,18,19} {1,5,20} {3,6,20} {9,11,20} {14,15,20} {12,16,20} {7,17,20} {2,8,10,18,20} {0,19,20}
+  NOT realizable with straight lines.  Pappus certificate:
+  A1,A2,A3 = 1,2,4 on the line {1,2,4};   B1,B2,B3 = 11,8,15 on the line {8,11,15}
+  C3 = 16: the lines 1-8 = {1,8,16} and 2-11 = {2,11,14,16} meet there
+  C2 = 13: the lines 1-15 = {1,12,13,15} and 4-11 = {4,11,13} meet there
+  C1 =  7: the lines 2-15 = {2,7,15} and 4-8 = {4,7,8} meet there
+  Pappus forces 7, 13, 16 onto one line, but no line of the structure contains all three
+  (7,13 on {7,13,14}; 7,16 on {5,7,16}; 13,16 on {13,16,19}).
+
+verify/results/n21_T13_fast_merged.out  #3:  21 points, 13 ordinary lines, 51 lines with 3 points, 4 lines with 4 points, 2 lines with 5 points
+  lines with three or more points: {0,4,5} {0,6,7} {3,7,8} {3,6,9} {0,8,9} {0,1,2,11} {4,6,11} {5,7,11} {2,5,12} {4,8,12} {9,11,12} {1,4,13} {5,9,13} {8,11,13} {0,12,13} {4,7,14} {1,8,14} {10,13,14} {5,6,15} {2,9,15} {10,12,15} {0,14,15} {5,8,16} {4,9,16} {3,10,11,16} {1,12,16} {2,13,16} {6,14,16} {7,15,16} {1,5,17} {2,7,17} {4,10,17} {6,12,17} {9,14,17} {3,13,15,17} {2,4,18} {1,6,18} {5,10,18} {7,13,18} {3,12,14,18} {8,15,18} {0,17,18} {2,3,19} {1,7,9,10,19} {6,13,19} {5,14,19} {11,15,19} {8,17,19} {16,18,19} {1,3,20} {2,6,8,10,20} {7,12,20} {11,14,20} {4,15,20} {16,17,20} {9,18,20} {0,19,20}
+  NOT realizable with straight lines.  Pappus certificate:
+  A1,A2,A3 = 3,7,8 on the line {3,7,8};   B1,B2,B3 = 13,14,10 on the line {10,13,14}
+  C3 = 18: the lines 3-14 = {3,12,14,18} and 7-13 = {7,13,18} meet there
+  C2 = 11: the lines 3-10 = {3,10,11,16} and 8-13 = {8,11,13} meet there
+  C1 =  1: the lines 7-10 = {1,7,9,10,19} and 8-14 = {1,8,14} meet there
+  Pappus forces 1, 11, 18 onto one line, but no line of the structure contains all three
+  (1,11 on {0,1,2,11}; 1,18 on {1,6,18}; 11,18 on an ordinary line).
+
+3 structure(s), 3 with a Pappus certificate

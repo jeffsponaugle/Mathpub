@@ -1,0 +1,104 @@
+1. simple sweeps up to commutation vs A006245
+   m=2: 1 sequences (expect 1) ok
+   m=3: 2 sequences (expect 2) ok
+   m=4: 8 sequences (expect 8) ok
+   m=5: 62 sequences (expect 62) ok
+   m=6: 908 sequences (expect 908) ok
+   m=7: 24698 sequences (expect 24698) ok
+   m=8: 1232944 sequences (expect 1232944) ok
+   m=9: 112018190 sequences (expect 112018190) ok
+2. canonical form under random relabelling
+   3000 trials, 0 failures ok
+3. complete enumeration, n <= 9: frame rules and budgets lose nothing
+   n=3: 1 classes of incidence structures from 1 sweeps [2 nodes, 0.0s]
+        one rotation/reflection per orbit: 1 classes, 1 sweeps ok
+        same, largest representative:       1 classes, 1 sweeps ok
+        + L maximises key 1,0,0:            1 classes, 1 sweeps ok
+        + L maximises key 3,0,7:            1 classes, 1 sweeps ok
+        + L maximises key 0,0,1:            1 classes, 1 sweeps ok
+        + L maximises key 2,0,1:            1 classes, 1 sweeps ok
+        + L maximises key 0,1,0:            1 classes, 1 sweeps ok
+        dead-end test -live, no budget:      1 classes, 1 sweeps (must be 1) ok
+        key 3,0,7 with all bounds, T = 0..16: ok
+        budgeted searches T = 0..3, each with all 48 combinations of the extra bounds
+        (192 runs; same classes and same number of sweeps as the complete enumeration): ok
+   n=4: 2 classes of incidence structures from 5 sweeps [14 nodes, 0.0s]
+        one rotation/reflection per orbit: 2 classes, 4 sweeps ok
+        same, largest representative:       2 classes, 4 sweeps ok
+        + L maximises key 1,0,0:            2 classes, 3 sweeps ok
+        + L maximises key 3,0,7:            2 classes, 3 sweeps ok
+        + L maximises key 0,0,1:            2 classes, 4 sweeps ok
+        + L maximises key 2,0,1:            2 classes, 3 sweeps ok
+        + L maximises key 0,1,0:            2 classes, 3 sweeps ok
+        dead-end test -live, no budget:      2 classes, 3 sweeps (must be 3) ok
+        key 3,0,7 with all bounds, T = 0..16: ok
+        budgeted searches T = 0..6, each with all 48 combinations of the extra bounds
+        (336 runs; same classes and same number of sweeps as the complete enumeration): ok
+   n=5: 4 classes of incidence structures from 35 sweeps [138 nodes, 0.0s]
+        one rotation/reflection per orbit: 4 classes, 24 sweeps ok
+        same, largest representative:       4 classes, 24 sweeps ok
+        + L maximises key 1,0,0:            4 classes, 19 sweeps ok
+        + L maximises key 3,0,7:            4 classes, 19 sweeps ok
+        + L maximises key 0,0,1:            4 classes, 23 sweeps ok
+        + L maximises key 2,0,1:            4 classes, 19 sweeps ok
+        + L maximises key 0,1,0:            4 classes, 14 sweeps ok
+        dead-end test -live, no budget:      4 classes, 19 sweeps (must be 19) ok
+        key 3,0,7 with all bounds, T = 0..16: ok
+        budgeted searches T = 0..10, each with all 48 combinations of the extra bounds
+        (528 runs; same classes and same number of sweeps as the complete enumeration): ok
+   n=6: 9 classes of incidence structures from 487 sweeps [2582 nodes, 0.0s]
+        one rotation/reflection per orbit: 9 classes, 280 sweeps ok
+        same, largest representative:       9 classes, 280 sweeps ok
+        + L maximises key 1,0,0:            9 classes, 215 sweeps ok
+        + L maximises key 3,0,7:            9 classes, 216 sweeps ok
+        + L maximises key 0,0,1:            9 classes, 267 sweeps ok
+        + L maximises key 2,0,1:            9 classes, 215 sweeps ok
+        + L maximises key 0,1,0:            9 classes, 117 sweeps ok
+        dead-end test -live, no budget:      9 classes, 215 sweeps (must be 215) ok
+        key 3,0,7 with all bounds, T = 0..16: ok
+        budgeted searches T = 0..15, each with all 48 combinations of the extra bounds
+        (768 runs; same classes and same number of sweeps as the complete enumeration): ok
+   n=7: 22 classes of incidence structures from 14351 sweeps [99338 nodes, 0.1s]
+        one rotation/reflection per orbit: 22 classes, 7335 sweeps ok
+        same, largest representative:       22 classes, 7335 sweeps ok
+        + L maximises key 1,0,0:            22 classes, 5452 sweeps ok
+        + L maximises key 3,0,7:            22 classes, 5448 sweeps ok
+        + L maximises key 0,0,1:            22 classes, 6926 sweeps ok
+        + L maximises key 2,0,1:            22 classes, 5452 sweeps ok
+        + L maximises key 0,1,0:            22 classes, 2225 sweeps ok
+        dead-end test -live, no budget:      22 classes, 5452 sweeps (must be 5452) ok
+        key 3,0,7 with all bounds, T = 0..16: ok
+        budgeted searches T = 0..16, each with all 48 combinations of the extra bounds
+        (816 runs; same classes and same number of sweeps as the complete enumeration): ok
+   n=8: 65 classes of incidence structures from 883415 sweeps [7941934 nodes, 0.2s]
+        one rotation/reflection per orbit: 65 classes, 382616 sweeps ok
+        same, largest representative:       65 classes, 382616 sweeps ok
+        + L maximises key 1,0,0:            65 classes, 286476 sweeps ok
+        + L maximises key 3,0,7:            65 classes, 285753 sweeps ok
+        + L maximises key 0,0,1:            65 classes, 355302 sweeps ok
+        + L maximises key 2,0,1:            65 classes, 286464 sweeps ok
+        + L maximises key 0,1,0:            65 classes, 74967 sweeps ok
+        dead-end test -live, no budget:      65 classes, 286476 sweeps (must be 286476) ok
+        key 3,0,7 with all bounds, T = 0..16: ok
+        budgeted searches T = 0..16, each with all 48 combinations of the extra bounds
+        (816 runs; same classes and same number of sweeps as the complete enumeration): ok
+   n=9: 365 classes of incidence structures from 112149615 sweeps [1314443370 nodes, 13.9s]
+        + L maximises key 1,0,0:            365 classes, 31169460 sweeps ok
+        + L maximises key 3,0,7:            365 classes, 31056405 sweeps ok
+        dead-end test -live, no budget:      365 classes, 31169460 sweeps (must be 31169460) ok
+        key 3,0,7 with all bounds, T = 0..16: ok
+        budgeted searches T = 0..16, each with all 48 combinations of the extra bounds
+        (816 runs; same classes and same number of sweeps as the complete enumeration): ok
+4. smallest t2 vs A003034(n), n = 3..13
+   n= 3: min t2 = 3 (expect 3), 1 class(es) [2 nodes, 0.0s]; none with t2 < 3 [0 nodes, 0.0s] ok
+   n= 4: min t2 = 3 (expect 3), 1 class(es) [3 nodes, 0.0s]; none with t2 < 3 [0 nodes, 0.0s] ok
+   n= 5: min t2 = 4 (expect 4), 2 class(es) [11 nodes, 0.0s]; none with t2 < 4 [4 nodes, 0.0s] ok
+   n= 6: min t2 = 3 (expect 3), 1 class(es) [6 nodes, 0.0s]; none with t2 < 3 [0 nodes, 0.0s] ok
+   n= 7: min t2 = 3 (expect 3), 1 class(es) [9 nodes, 0.0s]; none with t2 < 3 [0 nodes, 0.0s] ok
+   n= 8: min t2 = 4 (expect 4), 1 class(es) [58 nodes, 0.0s]; none with t2 < 4 [9 nodes, 0.0s] ok
+   n= 9: min t2 = 6 (expect 6), 5 class(es) [2957 nodes, 0.0s]; none with t2 < 6 [672 nodes, 0.0s] ok
+   n=10: min t2 = 5 (expect 5), 1 class(es) [1453 nodes, 0.0s]; none with t2 < 5 [198 nodes, 0.0s] ok
+   n=11: min t2 = 6 (expect 6), 1 class(es) [22334 nodes, 0.0s]; none with t2 < 6 [3759 nodes, 0.0s] ok
+   n=12: min t2 = 6 (expect 6), 2 class(es) [49126 nodes, 0.1s]; none with t2 < 6 [6602 nodes, 0.0s] ok
+   n=13: min t2 = 6 (expect 6), 1 class(es) [142985 nodes, 0.1s]; none with t2 < 6 [17490 nodes, 0.1s] ok
+self test passed

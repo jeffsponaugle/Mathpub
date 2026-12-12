@@ -1,0 +1,34 @@
+  [    0.0s] 11 rows left:            1 states,            293 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s] 10 rows left:          293 states,           3031 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s]  9 rows left:         1250 states,          36597 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s]  8 rows left:         7708 states,         105737 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s]  7 rows left:        24301 states,        1009063 rows placed on them (0.0s), tables 0.01 GB
+  [    0.0s]  6 rows left:       151033 states,        2712447 rows placed on them (0.0s), tables 0.01 GB
+  [    0.2s]  5 rows left:       358538 states,       14447611 rows placed on them (0.2s), tables 0.05 GB
+  [    0.5s]  4 rows left:      1280515 states,       33606523 rows placed on them (0.3s), tables 0.05 GB
+  [    1.0s]  3 rows left:      1145047 states,       49402346 rows placed on them (0.5s), tables 0.07 GB
+  [    1.5s]  2 rows left:      1471888 states,       54238705 rows placed on them (0.5s), tables 0.06 GB
+  [    1.5s]  1 rows left:      1264125 states,              0 rows placed on them (0.0s), tables 0.00 GB, total 234290761453902144267966
+a(11) = 234290761453902144267966
+  value found before (see README.md): 234290761453902144267966  (matches)
+  transfer matrix, time 1.5s, 6 threads
+  states 5704699 (largest layer 1471888), rows placed on them 155562353, tables peaked at 0.08 GB
+  peak memory of the process 0.15 GB
+        1.52 real         8.74 user         0.02 sys
+           151224320  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                9776  page reclaims
+                   2  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                 884  involuntary context switches
+        103511018083  instructions retired
+         26758459439  cycles elapsed
+           150716968  peak memory footprint

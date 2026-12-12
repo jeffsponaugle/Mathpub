@@ -152,11 +152,14 @@ This sequence is not in the OEIS (search of Oct 28 2026).
   tasks, 240 of them computed by the GPUs in production, 8.7e9 nodes) re-run on
   atom1's CPU with `a399997_w3` gives calls, nodes and solution counts identical, task
   by task, to the logs (8 minutes).
-- **n = 17 independent check (running since Oct 28 20:13):** `a399997_vd_w3 17 18 -s 8`
-  will show that no 17-set has R <= 18, i.e. a(17) <= 117, with the value-driven
-  algorithm (1,730,540 tasks; log header hash b24b1980621dd23d).  Paused at 15:00 for
-  other work, resumed at 20:13 on both Sparks' CPUs (19 threads each): atom2 runs the
-  even tasks (`-p 0/2`, the 1,730 sample tasks skipped), atom1 the odd ones (`-p 1/2`).  The 192-bit build
+- **n = 17 independent check (about a third done, paused Oct 29):**
+  `a399997_vd_w3 17 18 -s 8` will show that no 17-set has R <= 18, i.e. a(17) <= 117,
+  with the value-driven algorithm (1,730,540 tasks; log header hash b24b1980621dd23d).
+  It ran on both Sparks' CPUs (19 threads each; atom2 the even tasks, `-p 0/2`, atom1
+  the odd ones, `-p 1/2`) from Oct 28 20:13 to Oct 29 14:25: 49,407 + 47,835 tasks done,
+  largest spans first, 2.39e12 nodes on each Spark, no ruler with R <= 18 so far.
+  Against the sizing sample below that is about a third of the work, with 1.3-2 days
+  on both CPUs left (the ~19 tasks per Spark that were running restart from scratch).  The 192-bit build
   writes logs identical to those of the 128-bit build that confirmed n = 16 (n = 8..13
   in full, a 1/20 sample of n = 15, and a 1/200 sample of n = 16 whose 285 tasks also
   match the production logs of the n = 16 check task by task); and a unit test checks

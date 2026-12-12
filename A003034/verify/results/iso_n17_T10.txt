@@ -1,0 +1,11 @@
+../results/n17_T10.out: 3 structures;  results/n17_T10_fast.out: 3 structures;  n = 17
+A[0] t2=10 t3=32 t4=5
+   isomorphic to B[2] t2=10 t3=32 t4=5
+   line map A -> B: 0>14 1>11 2>12 3>13 4>10 5>9 6>6 7>5 8>7 9>8 10>15 11>16 12>0 13>2 14>1 15>4 16>3
+A[1] t2=10 t3=34 t4=4
+   isomorphic to B[1] t2=10 t3=34 t4=4
+   line map A -> B: 0>16 1>6 2>10 3>7 4>8 5>9 6>11 7>12 8>5 9>1 10>3 11>2 12>4 13>13 14>14 15>15 16>0
+A[2] t2=10 t3=36 t4=3
+   isomorphic to B[0] t2=10 t3=36 t4=3
+   line map A -> B: 0>10 1>11 2>12 3>7 4>9 5>8 6>3 7>4 8>6 9>5 10>15 11>16 12>14 13>13 14>1 15>2 16>0
+RESULT: the two lists are the same up to isomorphism

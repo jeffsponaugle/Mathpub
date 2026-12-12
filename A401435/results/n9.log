@@ -1,0 +1,32 @@
+  [    0.0s]  9 rows left:            1 states,            116 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s]  8 rows left:          116 states,            871 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s]  7 rows left:          370 states,           6940 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s]  6 rows left:         1774 states,          17357 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s]  5 rows left:         4662 states,         114397 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s]  4 rows left:        21611 states,         263744 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s]  3 rows left:        29106 states,         648679 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s]  2 rows left:        37775 states,         632556 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s]  1 rows left:        32428 states,              0 rows placed on them (0.0s), tables 0.00 GB, total 18622601145153885
+a(9) = 18622601145153885
+  value found before (see README.md): 18622601145153885  (matches)
+  transfer matrix, time 0.0s, 6 threads
+  states 127843 (largest layer 37775), rows placed on them 1684660, tables peaked at 0.00 GB
+  peak memory of the process 0.01 GB
+        0.03 real         0.12 user         0.00 sys
+             9633792  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                 968  page reclaims
+                   2  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                  89  involuntary context switches
+          1183600423  instructions retired
+           317602058  cycles elapsed
+             9044400  peak memory footprint

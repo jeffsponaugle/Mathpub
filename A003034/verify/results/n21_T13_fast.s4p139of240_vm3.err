@@ -1,0 +1,46 @@
+Tue Nov 10 12:29:19 UTC 2026
+n=21 T=13: 27010 class-size sequences (26044 within budget), 118876626 work units (split depth 4), 44 thread(s)
+part 139/240: only the work units with index = 139 mod 240 are searched
+  [97s] units 50858256/118876626  nodes 2.578e+09  classes 0
+  [157s] units 59666736/118876626  nodes 4.988e+09  classes 0
+  [217s] units 70840416/118876626  nodes 6.581e+09  classes 0
+  [277s] units 76534416/118876626  nodes 7.944e+09  classes 0
+  [337s] units 79452336/118876626  nodes 9.652e+09  classes 0
+  [397s] units 80230896/118876626  nodes 1.120e+10  classes 0
+  [457s] units 84077376/118876626  nodes 1.307e+10  classes 0
+  [518s] units 86012496/118876626  nodes 1.493e+10  classes 0
+  [578s] units 86609136/118876626  nodes 1.622e+10  classes 0
+  [638s] units 88340976/118876626  nodes 1.803e+10  classes 0
+  [698s] units 91117776/118876626  nodes 1.939e+10  classes 0
+  [758s] units 96931056/118876626  nodes 2.083e+10  classes 0
+  [818s] units 97941456/118876626  nodes 2.215e+10  classes 0
+  [878s] units 99989136/118876626  nodes 2.369e+10  classes 0
+  [938s] units 100451376/118876626  nodes 2.508e+10  classes 0
+  [998s] units 101086416/118876626  nodes 2.629e+10  classes 0
+  [1058s] units 101944416/118876626  nodes 2.827e+10  classes 0
+  [1118s] units 102396576/118876626  nodes 2.997e+10  classes 0
+  [1178s] units 102675696/118876626  nodes 3.191e+10  classes 0
+  [1238s] units 103162896/118876626  nodes 3.313e+10  classes 0
+  [1298s] units 104317536/118876626  nodes 3.397e+10  classes 0
+  [1358s] units 106243776/118876626  nodes 3.686e+10  classes 0
+  [1418s] units 107623536/118876626  nodes 3.940e+10  classes 0
+  [1478s] units 107890896/118876626  nodes 4.095e+10  classes 0
+  [1538s] units 108681936/118876626  nodes 4.313e+10  classes 0
+  [1598s] units 109504416/118876626  nodes 4.528e+10  classes 0
+  [1658s] units 109803696/118876626  nodes 4.742e+10  classes 0
+  [1718s] units 112059456/118876626  nodes 5.014e+10  classes 0
+  [1779s] units 114499536/118876626  nodes 5.237e+10  classes 0
+  [1839s] units 115021296/118876626  nodes 5.492e+10  classes 0
+  [1899s] units 115367856/118876626  nodes 5.623e+10  classes 0
+  [1959s] units 115571616/118876626  nodes 5.787e+10  classes 0
+  [2019s] units 116597856/118876626  nodes 6.006e+10  classes 0
+  [2079s] units 117081696/118876626  nodes 6.265e+10  classes 0
+  [2139s] units 117366816/118876626  nodes 6.466e+10  classes 0
+  [2199s] units 118787136/118876626  nodes 6.688e+10  classes 0
+  [2259s] units 118876615/118876626  nodes 6.855e+10  classes 0
+  [2319s] units 118876622/118876626  nodes 7.029e+10  classes 0
+  [2379s] units 118876623/118876626  nodes 7.085e+10  classes 0
+  [2439s] units 118876624/118876626  nodes 7.130e+10  classes 0
+  [2499s] units 118876625/118876626  nodes 7.205e+10  classes 0
+exit 0
+Tue Nov 10 13:11:22 UTC 2026

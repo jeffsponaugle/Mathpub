@@ -1,0 +1,10 @@
+# n13_mmap64k: MALLOC_MMAP_THRESHOLD_=65536 MALLOC_MMAP_MAX_=4000000 ./a401435 -t 96 -m 8 13
+a(13) = 33150987365510857612264841069117
+  value found before (see README.md): 33150987365510857612264841069117  (matches)
+  transfer matrix, time 89.8s, 96 threads
+  states 272094875 (largest layer 59994743), rows placed on them 15927980437, tables peaked at 4.34 GB
+  peak memory of the process 4.34 GB
+
+real	1m29.820s
+user	123m43.649s
+sys	7m26.239s

@@ -1,0 +1,21 @@
+== selftest 23:23:20
+selftest PASSED
+real	1m40.197s
+user	6m36.754s
+sys	0m17.349s
+== n=14 23:25:00
+96 threads, all:   peak memory of the process 3.17 GB   wall 29.0 s
+48 threads, socket 0 with SMT:   peak memory of the process 3.09 GB   wall 38.3 s
+48 threads, socket 1 with SMT:   peak memory of the process 3.05 GB   wall 38.3 s
+48 threads, one per core, both sockets:   peak memory of the process 2.98 GB   wall 27.3 s
+== two at once, one per socket 23:27:13
+socket 0:   peak memory of the process 2.98 GB wall 38.2 s
+socket 1:   peak memory of the process 3.04 GB wall 38.3 s
+both done after 38.3 s
+== four at once, 24 threads each (two per socket) 23:27:52
+cpus 12-23,60-71:   peak memory of the process 2.93 GB wall 68.8 s
+cpus 36-47,84-95:   peak memory of the process 2.94 GB wall 69.4 s
+cpus 0-11,48-59:   peak memory of the process 2.92 GB wall 69.5 s
+cpus 24-35,72-83:   peak memory of the process 2.95 GB wall 69.9 s
+all four done after 70.0 s
+T1-DONE 23:29:02

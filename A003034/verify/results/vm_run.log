@@ -1,0 +1,37 @@
+   n=11: min t2 = 6 (expect 6), 1 class(es) [22334 nodes, 0.0s]; none with t2 < 6 [3759 nodes, 0.0s] ok
+   n=12: min t2 = 6 (expect 6), 2 class(es) [49126 nodes, 0.1s]; none with t2 < 6 [6602 nodes, 0.0s] ok
+self test passed
+n=17 T=9: 2248 class-size sequences (1743 within budget), 285956 work units (split depth 3), 44 thread(s)
+n=17 T=9: sweeps found 0, isomorphism classes 0, nodes 111208161, 1.6s
+no arrangement of 17 pseudolines has <= 9 simple points
+n=17 T=10: 2248 class-size sequences (1997 within budget), 132801 work units (split depth 2), 44 thread(s)
+n=17 T=10: sweeps found 14, isomorphism classes 3, nodes 806765379, 9.7s
+smallest number of simple points found: 10
+n=17 T=11: 2248 class-size sequences (2132 within budget), 175906 work units (split depth 2), 44 thread(s)
+n=17 T=11: sweeps found 16, isomorphism classes 4, nodes 5415119509, 59.8s
+smallest number of simple points found: 10
+n=17 T=9: 2248 class-size sequences (1887 within budget), 131757 work units (split depth 2), 44 thread(s)
+n=17 T=9: sweeps found 0, isomorphism classes 0, nodes 3516176273, 21.3s
+no arrangement of 17 pseudolines has <= 9 simple points
+n=17 T=10: 2248 class-size sequences (2051 within budget), 170932 work units (split depth 2), 44 thread(s)
+  [60s] units 142497/170932  nodes 1.301e+10  classes 0
+  [120s] units 170927/170932  nodes 2.513e+10  classes 3
+n=17 T=10: sweeps found 26, isomorphism classes 3, nodes 25691991418, 134.7s
+smallest number of simple points found: 10
+n=17 T=11: 2248 class-size sequences (2153 within budget), 197078 work units (split depth 2), 44 thread(s)
+  [60s] units 92423/197078  nodes 1.322e+10  classes 0
+  [120s] units 120222/197078  nodes 2.613e+10  classes 0
+  [180s] units 131266/197078  nodes 3.949e+10  classes 0
+  [240s] units 148097/197078  nodes 5.240e+10  classes 0
+  [300s] units 154187/197078  nodes 6.503e+10  classes 0
+  [360s] units 157008/197078  nodes 7.825e+10  classes 0
+  [420s] units 160661/197078  nodes 9.115e+10  classes 0
+  [480s] units 167140/197078  nodes 1.047e+11  classes 0
+  [540s] units 169625/197078  nodes 1.164e+11  classes 0
+  [600s] units 174738/197078  nodes 1.293e+11  classes 0
+  [660s] units 184360/197078  nodes 1.423e+11  classes 0
+  [720s] units 186160/197078  nodes 1.545e+11  classes 0
+  [781s] units 193217/197078  nodes 1.673e+11  classes 0
+n=17 T=11: sweeps found 28, isomorphism classes 4, nodes 172213708713, 830.5s
+smallest number of simple points found: 10
+done

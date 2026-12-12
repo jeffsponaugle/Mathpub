@@ -1,0 +1,10 @@
+# n13_t48_cores: taskset -c 0-47 ./a401435 -t 48 -m 8 13
+a(13) = 33150987365510857612264841069117
+  value found before (see README.md): 33150987365510857612264841069117  (matches)
+  transfer matrix, time 66.3s, 48 threads
+  states 272094875 (largest layer 59994743), rows placed on them 15927980437, tables peaked at 3.94 GB
+  peak memory of the process 8.19 GB
+
+real	1m6.355s
+user	49m21.553s
+sys	1m21.477s

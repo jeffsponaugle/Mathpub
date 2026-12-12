@@ -1,0 +1,9 @@
+Tue Nov 10 06:46:52 UTC 2026
+n=21 T=10: 27010 class-size sequences (18810 within budget), 1232793 work units (split depth 2), 44 thread(s)
+  [60s] units 830295/1232793  nodes 4.994e+09  classes 0
+  [120s] units 996963/1232793  nodes 9.920e+09  classes 0
+  [180s] units 1119910/1232793  nodes 1.459e+10  classes 0
+  [240s] units 1171205/1232793  nodes 1.908e+10  classes 0
+  [301s] units 1232788/1232793  nodes 2.338e+10  classes 0
+exit 0
+Tue Nov 10 06:52:38 UTC 2026

@@ -1,0 +1,8 @@
+T(11,12) = 18936169606711212857591850
+  transfer matrix, time 3.6s, 6 threads
+  states 12208666 (largest layer 3000475), rows placed on them 388548466, tables peaked at 0.17 GB
+  peak memory of the process 0.29 GB
+T(12,11) = 18936169606711212857591850
+  transfer matrix, time 6.9s, 6 threads
+  states 18664482 (largest layer 5705612), rows placed on them 738609308, tables peaked at 0.29 GB
+  peak memory of the process 0.54 GB

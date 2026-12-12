@@ -1,0 +1,10 @@
+# n12_default: ./a401435 -t 96 -m 8 12
+a(12) = 2184419880707497739179895589
+  value found before (see README.md): 2184419880707497739179895589  (matches)
+  transfer matrix, time 37.3s, 96 threads
+  states 41031907 (largest layer 9639379), rows placed on them 1892643855, tables peaked at 0.70 GB
+  peak memory of the process 1.14 GB
+
+real	0m37.329s
+user	51m50.002s
+sys	0m27.881s

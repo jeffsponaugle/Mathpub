@@ -1,0 +1,35 @@
+Wed Nov 11 20:40:03 UTC 2026
+n=21 T=13: 27010 class-size sequences (25982 within budget), 135029974 work units (split depth 4), 44 thread(s)
+part 243/400: only the 337575 work units with index = 243 mod 400 are searched
+  [103s] units 23064/337575  nodes 2.500e+09  classes 0
+  [163s] units 26016/337575  nodes 4.679e+09  classes 0
+  [223s] units 35813/337575  nodes 6.684e+09  classes 0
+  [283s] units 59717/337575  nodes 8.659e+09  classes 0
+  [343s] units 86649/337575  nodes 1.067e+10  classes 0
+  [403s] units 102840/337575  nodes 1.304e+10  classes 0
+  [463s] units 108454/337575  nodes 1.546e+10  classes 0
+  [523s] units 124050/337575  nodes 1.752e+10  classes 0
+  [583s] units 130298/337575  nodes 2.048e+10  classes 0
+  [644s] units 137032/337575  nodes 2.301e+10  classes 0
+  [704s] units 138781/337575  nodes 2.456e+10  classes 0
+  [764s] units 139890/337575  nodes 2.828e+10  classes 0
+  [824s] units 145276/337575  nodes 2.986e+10  classes 0
+  [884s] units 163410/337575  nodes 3.283e+10  classes 0
+  [944s] units 203271/337575  nodes 3.502e+10  classes 0
+  [1004s] units 242910/337575  nodes 3.697e+10  classes 0
+  [1064s] units 248874/337575  nodes 3.838e+10  classes 0
+  [1124s] units 269566/337575  nodes 4.004e+10  classes 0
+  [1184s] units 337554/337575  nodes 4.175e+10  classes 0
+  [1244s] units 337560/337575  nodes 4.350e+10  classes 0
+  [1304s] units 337562/337575  nodes 4.480e+10  classes 0
+  [1364s] units 337566/337575  nodes 4.817e+10  classes 0
+  [1424s] units 337568/337575  nodes 5.012e+10  classes 0
+  [1484s] units 337569/337575  nodes 5.263e+10  classes 0
+  [1544s] units 337569/337575  nodes 5.563e+10  classes 0
+  [1604s] units 337573/337575  nodes 6.251e+10  classes 0
+  [1664s] units 337574/337575  nodes 6.690e+10  classes 0
+  [1724s] units 337575/337575  nodes 7.031e+10  classes 0
+  [1784s] units 337575/337575  nodes 7.489e+10  classes 0
+  [1816s] done: units 337575/337575  nodes 7.818e+10  classes 0; 9457 subtrees were handed from thread to thread
+exit 0
+Wed Nov 11 21:10:19 UTC 2026

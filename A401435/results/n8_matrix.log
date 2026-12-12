@@ -1,0 +1,78 @@
+  [    0.0s]  8 rows left:            1 states,             77 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s]  7 rows left:           77 states,            524 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s]  6 rows left:          228 states,           3657 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s]  5 rows left:          984 states,           8698 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s]  4 rows left:         2458 states,          50795 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s]  3 rows left:         5343 states,          71296 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s]  2 rows left:         7725 states,         133266 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s] completions for the layer with 1 rows left: sum of ways * completions = 14256856133161
+  [    0.0s] completions for the layer with 2 rows left: sum of ways * completions = 14256856133161
+  [    0.0s] completions for the layer with 3 rows left: sum of ways * completions = 14256856133161
+  [    0.0s] completions for the layer with 4 rows left: sum of ways * completions = 14256856133161
+  [    0.0s] completions for the layer with 5 rows left: sum of ways * completions = 14256856133161
+  [    0.0s] completions for the layer with 6 rows left: sum of ways * completions = 14256856133161
+  [    0.0s] completions for the layer with 7 rows left: sum of ways * completions = 14256856133161
+  [    0.0s] completions for the layer with 8 rows left: sum of ways * completions = 14256856133161
+  [    0.0s] bottom-left rectangles of width 1 done
+  [    0.0s] bottom-left rectangles of width 2 done
+  [    0.0s] bottom-left rectangles of width 3 done
+  [    0.0s] bottom-left rectangles of width 4 done
+  [    0.0s] bottom-left rectangles of width 5 done
+  [    0.0s] bottom-left rectangles of width 6 done
+  [    0.0s] bottom-left rectangles of width 7 done
+  [    0.0s] bottom-left rectangles of width 8 done
+  bottom-left  1 x 1  (and  1 x 1 ): 2705797510710
+  bottom-left  2 x 1  (and  1 x 2 ): 2273074899437
+  bottom-left  2 x 2  (and  2 x 2 ): 1521798868836
+  bottom-left  3 x 1  (and  1 x 3 ): 1048214077044
+  bottom-left  3 x 2  (and  2 x 3 ): 583017349549
+  bottom-left  3 x 3  (and  3 x 3 ): 168349537710
+  bottom-left  4 x 1  (and  1 x 4 ): 461276825817
+  bottom-left  4 x 2  (and  2 x 4 ): 203098525456
+  bottom-left  4 x 3  (and  3 x 4 ): 43208396990
+  bottom-left  4 x 4  (and  4 x 4 ): 7604144357
+  bottom-left  5 x 1  (and  1 x 5 ): 151220168497
+  bottom-left  5 x 2  (and  2 x 5 ): 60005170351
+  bottom-left  5 x 3  (and  3 x 5 ): 9859135544
+  bottom-left  5 x 4  (and  4 x 5 ): 1183266123
+  bottom-left  5 x 5  (and  5 x 5 ): 103622508
+  bottom-left  6 x 1  (and  1 x 6 ): 51977042325
+  bottom-left  6 x 2  (and  2 x 6 ): 17723178753
+  bottom-left  6 x 3  (and  3 x 6 ): 2377323782
+  bottom-left  6 x 4  (and  4 x 6 ): 209432281
+  bottom-left  6 x 5  (and  5 x 6 ): 10527975
+  bottom-left  6 x 6  (and  6 x 6 ): 620382
+  bottom-left  7 x 1  (and  1 x 7 ): 11682502273
+  bottom-left  7 x 2  (and  2 x 7 ): 4255871504
+  bottom-left  7 x 3  (and  3 x 7 ): 504035551
+  bottom-left  7 x 4  (and  4 x 7 ): 33675489
+  bottom-left  7 x 5  (and  5 x 7 ): 877401
+  bottom-left  7 x 6  (and  6 x 7 ): 26153
+  bottom-left  7 x 7  (and  7 x 7 ): 435
+  bottom-left  8 x 1  (and  1 x 8 ): 2494357888
+  bottom-left  8 x 2  (and  2 x 8 ): 1043034334
+  bottom-left  8 x 3  (and  3 x 8 ): 123638980
+  bottom-left  8 x 4  (and  4 x 8 ): 7453450
+  bottom-left  8 x 5  (and  5 x 8 ): 118790
+  bottom-left  8 x 6  (and  6 x 8 ): 2352
+  bottom-left  8 x 7  (and  7 x 8 ): 22
+  bottom-left  8 x 8  (and  8 x 8 ): 1
+a(8) = 14256856133161   (sum over the 64 bottom-left rectangles; w x h and h x w counts agree, layers consistent; 0.0s, tables 0.00 GB)
+        0.04 real         0.05 user         0.00 sys
+             4915200  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                 693  page reclaims
+                   2  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                 108  involuntary context switches
+           422088556  instructions retired
+           109998153  cycles elapsed
+             4309424  peak memory footprint

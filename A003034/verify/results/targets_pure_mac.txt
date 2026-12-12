@@ -1,0 +1,32 @@
+mode pure (Euler bound only), 4 threads
+
+smallest number of simple points, n = 3..16
+   n expected    found           nodes    secs   
+   3        3        3               2     0.0   ok (none with t2 <= 2: 0 nodes, 0.0s)
+   4        3        3               3     0.0   ok (none with t2 <= 2: 0 nodes, 0.0s)
+   5        4        4              11     0.0   ok (none with t2 <= 3: 4 nodes, 0.0s)
+   6        3        3               6     0.0   ok (none with t2 <= 2: 0 nodes, 0.0s)
+   7        3        3               9     0.0   ok (none with t2 <= 2: 0 nodes, 0.0s)
+   8        4        4              58     0.0   ok (none with t2 <= 3: 9 nodes, 0.0s)
+   9        6        6            2957     0.0   ok (none with t2 <= 5: 672 nodes, 0.0s)
+  10        5        5            1453     0.0   ok (none with t2 <= 4: 198 nodes, 0.0s)
+  11        6        6           22334     0.0   ok (none with t2 <= 5: 3759 nodes, 0.0s)
+  12        6        6           49126     0.2   ok (none with t2 <= 5: 6602 nodes, 0.0s)
+  13        6        6          142985     0.1   ok (none with t2 <= 5: 17490 nodes, 0.1s)
+  14        7        7         2373249     0.1   ok (none with t2 <= 6: 294222 nodes, 0.1s)
+  15        9        9       333592309     6.5   ok (none with t2 <= 8: 52328570 nodes, 1.1s)
+  16        8        8       150636266     3.2   ok (none with t2 <= 7: 17518247 nodes, 0.5s)
+
+classes with t2 <= T
+  (n,T)    expected  found           nodes   sweeps    secs   
+  (12, 6)        2      2           49126        3     0.2   ok, same profiles
+  (13, 6)        1      1          142985        1     0.1   ok, same profiles
+  (14, 7)        2      2         2373249        9     0.1   ok, same profiles
+  (15, 8)        0      0        52328570        0     1.1   ok, same profiles
+  (15, 9)        6      6       333592309       52     6.6   ok, same profiles
+  (16, 8)        1      1       150636266        1     3.2   ok, same profiles
+  (17, 9)        0      0      3516176273        0    72.0   ok, same profiles
+  (17,10)  not run in this mode on this machine
+  (17,11)  not run in this mode on this machine
+
+ALL TARGETS REPRODUCED

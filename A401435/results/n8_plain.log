@@ -1,0 +1,23 @@
+a(8) = 14256856133161
+  value found before (see README.md): 14256856133161  (matches)
+  plain transfer matrix, time 44.5s, 6 threads
+  states 80260557 (largest layer 19520264), rows placed on them 996640124, tables peaked at 1.25 GB
+  peak memory of the process 1.94 GB
+       44.53 real       250.59 user         0.56 sys
+          1944961024  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              186456  page reclaims
+                   2  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                5072  involuntary context switches
+        967154515505  instructions retired
+        769833695491  cycles elapsed
+          1633749032  peak memory footprint

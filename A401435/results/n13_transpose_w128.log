@@ -1,0 +1,28 @@
+# jeff-model1 (2 x AMD EPYC 7B13, 96 vCPU, 94 GiB RAM, Debian 13, gcc 14.2.0), 2026-12-09T18:57:15Z
+# MALLOC_MMAP_THRESHOLD_=65536 MALLOC_MMAP_MAX_=4000000 ./a401435 -t 96 -m 20 -v -T -W 128 13
+  [    0.0s] 13 rows left:            1 states,           1108 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s] 12 rows left:         1108 states,          14241 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s] 11 rows left:         4537 states,         171390 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s] 10 rows left:        27164 states,         447314 rows placed on them (0.0s), tables 0.00 GB
+  [    0.3s]  9 rows left:        83799 states,        5587972 rows placed on them (0.3s), tables 0.02 GB
+  [    1.0s]  8 rows left:       655792 states,       14686443 rows placed on them (0.7s), tables 0.08 GB
+  [    2.7s]  7 rows left:      1581196 states,       97935613 rows placed on them (1.7s), tables 0.32 GB
+  [    5.7s]  6 rows left:      6342116 states,      220940510 rows placed on them (3.0s), tables 0.82 GB
+  [   13.3s]  5 rows left:     17131623 states,     1020258241 rows placed on them (7.6s), tables 1.65 GB
+  [   22.7s]  4 rows left:     33273932 states,     1705323109 rows placed on them (9.4s), tables 1.49 GB
+  [   36.0s]  3 rows left:     37363178 states,     3361754460 rows placed on them (13.3s), tables 2.11 GB
+  [   51.4s]  2 rows left:     49217598 states,     3487374425 rows placed on them (15.4s), tables 1.90 GB
+  [   52.2s]  1 rows left:     43891969 states,              0 rows placed on them (0.8s), tables 0.00 GB, total 33150987365510857612264841069117
+a(13) by the transpose count (-T) mod 2^128 = 33150987365510857612264841069117
+  no count passed 2^128: this is the number itself
+  a(13) = 33150987365510857612264841069117 is known, and this is its residue (matches)
+  every tiling counted 0, 1 or 2 times: bottom-left rectangle taller than wide, square, lower than wide;
+  this is a(13) again exactly if the first and the last kind are equally many, as transposing says
+  transfer matrix, time 52.2s, 96 threads
+  states 189574013 (largest layer 49217598), rows placed on them 9914494826, tables peaked at 3.49 GB
+  peak memory of the process 3.36 GB
+
+real	0m52.220s
+user	68m14.045s
+sys	5m8.916s
+# exit status 0  2026-12-09T18:58:07Z

@@ -1,0 +1,186 @@
+# jeff-model1 (2 x AMD EPYC 7B13, 96 vCPU, 94 GiB RAM, Debian 13, gcc 14.2.0), 2026-12-09T19:22:28Z
+# MALLOC_MMAP_THRESHOLD_=65536 MALLOC_MMAP_MAX_=4000000 ./a401435 -t 96 -m 100 -v -S -M 2305843009213693951 14
+  [    0.0s] 14 rows left:            1 states,           1155 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s] 13 rows left:         1155 states,          20442 rows placed on them (0.0s), tables 0.00 GB
+  [    0.0s] 12 rows left:         8279 states,         517927 rows placed on them (0.0s), tables 0.00 GB
+  [    0.1s] 11 rows left:        77031 states,        1953804 rows placed on them (0.1s), tables 0.01 GB
+  [    2.1s] 10 rows left:       340729 states,       35946667 rows placed on them (2.0s), tables 0.14 GB
+  [    3.4s]  9 rows left:      3612872 states,      135722416 rows placed on them (1.3s), tables 0.45 GB
+  [   14.7s]  8 rows left:     10575242 states,     1031574510 rows placed on them (11.3s), tables 2.54 GB
+  [   38.6s]  7 rows left:     54299256 states,     3453582850 rows placed on them (23.9s), tables 9.12 GB
+  [   60.0s]      6 rows left: 2196 of 8192 parts done, tables 25.67 GB
+  [  120.0s]      6 rows left: 7786 of 8192 parts done, tables 31.56 GB
+  [  162.4s]  6 rows left:    194652113 states,    19400379791 rows placed on them (123.8s), tables 29.95 GB
+  [   60.0s]      5 rows left: 3250 of 16384 parts done, tables 41.05 GB
+  [  120.0s]      5 rows left: 7948 of 16384 parts done, tables 44.73 GB
+  [  180.0s]      5 rows left: 11577 of 16384 parts done, tables 46.87 GB
+  [  240.0s]      5 rows left: 16315 of 16384 parts done, tables 46.45 GB
+  [  403.2s]  5 rows left:    646213716 states,    52291796447 rows placed on them (240.8s), tables 45.26 GB
+  [   60.0s]      4 rows left: 3977 of 16384 parts done, tables 52.84 GB
+  [  120.0s]      4 rows left: 9302 of 16384 parts done, tables 56.37 GB
+  [  180.0s]      4 rows left: 15021 of 16384 parts done, tables 56.37 GB
+  [  597.7s]  4 rows left:    479108301 states,    54483328829 rows placed on them (194.6s), tables 57.13 GB
+  [   60.0s]      3 rows left: 4302 of 16384 parts done, tables 65.50 GB
+  [  120.0s]      3 rows left: 9988 of 16384 parts done, tables 68.24 GB
+  [  180.0s]      3 rows left: 16280 of 16384 parts done, tables 72.87 GB
+  [  782.3s]  3 rows left:    331523770 states,    48811798558 rows placed on them (184.6s), tables 71.58 GB
+  [   60.0s]      2 rows left: 4491 of 16384 parts done, tables 79.16 GB
+  [  120.2s]      2 rows left: 9712 of 16384 parts done, tables 82.69 GB
+  [  180.0s]      2 rows left: 15879 of 16384 parts done, tables 86.36 GB
+  [  966.9s]  2 rows left:    403276491 states,    59707046650 rows placed on them (184.6s), tables 84.75 GB
+  [  969.1s] completions for the layer with 1 rows left: sum of ways * completions = 767833131167907584
+  [   60.0s]      2 rows left: 4733 of 16384 parts done, tables 84.75 GB
+  [  120.0s]      2 rows left: 9758 of 16384 parts done, tables 84.75 GB
+  [  180.0s]      2 rows left: 14835 of 16384 parts done, tables 84.75 GB
+  [ 1167.2s] completions for the layer with 2 rows left: sum of ways * completions = 767833131167907584
+  [   60.0s]      3 rows left: 4742 of 16384 parts done, tables 84.75 GB
+  [  120.0s]      3 rows left: 9839 of 16384 parts done, tables 84.75 GB
+  [  180.0s]      3 rows left: 14982 of 16384 parts done, tables 84.75 GB
+  [ 1363.7s] completions for the layer with 3 rows left: sum of ways * completions = 767833131167907584
+  [   60.1s]      4 rows left: 3709 of 16384 parts done, tables 84.75 GB
+  [  120.0s]      4 rows left: 7587 of 16384 parts done, tables 84.75 GB
+  [  180.0s]      4 rows left: 11441 of 16384 parts done, tables 84.75 GB
+  [  240.0s]      4 rows left: 15287 of 16384 parts done, tables 84.75 GB
+  [ 1622.4s] completions for the layer with 4 rows left: sum of ways * completions = 767833131167907584
+  [   60.0s]      5 rows left: 2820 of 16384 parts done, tables 84.75 GB
+  [  120.0s]      5 rows left: 5762 of 16384 parts done, tables 84.75 GB
+  [  180.0s]      5 rows left: 8697 of 16384 parts done, tables 84.75 GB
+  [  240.0s]      5 rows left: 11654 of 16384 parts done, tables 84.75 GB
+  [  300.0s]      5 rows left: 14565 of 16384 parts done, tables 84.75 GB
+  [ 1959.9s] completions for the layer with 5 rows left: sum of ways * completions = 767833131167907584
+  [   60.0s]      6 rows left: 3630 of 8192 parts done, tables 84.75 GB
+  [  120.0s]      6 rows left: 7499 of 8192 parts done, tables 84.75 GB
+  [ 2091.3s] completions for the layer with 6 rows left: sum of ways * completions = 767833131167907584
+  [ 2115.6s] completions for the layer with 7 rows left: sum of ways * completions = 767833131167907584
+  [ 2123.8s] completions for the layer with 8 rows left: sum of ways * completions = 767833131167907584
+  [ 2125.1s] completions for the layer with 9 rows left: sum of ways * completions = 767833131167907584
+  [ 2125.4s] completions for the layer with 10 rows left: sum of ways * completions = 767833131167907584
+  [ 2125.5s] completions for the layer with 11 rows left: sum of ways * completions = 767833131167907584
+  [ 2125.5s] completions for the layer with 12 rows left: sum of ways * completions = 767833131167907584
+  [ 2125.5s] completions for the layer with 13 rows left: sum of ways * completions = 767833131167907584
+  [ 2125.5s] completions for the layer with 14 rows left: sum of ways * completions = 767833131167907584
+  [ 2129.3s] bottom-left rectangles of width 1 done
+  [ 2519.9s] bottom-left rectangles of width 2 done
+  [ 2729.5s] bottom-left rectangles of width 3 done
+  [ 2848.7s] bottom-left rectangles of width 4 done
+  [ 2878.9s] bottom-left rectangles of width 5 done
+  [ 2885.3s] bottom-left rectangles of width 6 done
+  [ 2886.5s] bottom-left rectangles of width 7 done
+  [ 2887.0s] bottom-left rectangles of width 8 done
+  [ 2887.1s] bottom-left rectangles of width 9 done
+  [ 2887.1s] bottom-left rectangles of width 10 done
+  [ 2887.1s] bottom-left rectangles of width 11 done
+  [ 2887.1s] bottom-left rectangles of width 12 done
+  [ 2887.1s] bottom-left rectangles of width 13 done
+  [ 2887.1s] bottom-left rectangles of width 14 done
+  bottom-left  1 x 1  (and  1 x 1 ): 1071290299730621360
+  bottom-left  2 x 1  (and  1 x 2 ): 1969194110570080912
+  bottom-left  2 x 2  (and  2 x 2 ): 295204560958024685
+  bottom-left  3 x 1  (and  1 x 3 ): 2087912964190945757
+  bottom-left  3 x 2  (and  2 x 3 ): 1019971432935133672
+  bottom-left  3 x 3  (and  3 x 3 ): 1500597445263594137
+  bottom-left  4 x 1  (and  1 x 4 ): 29754816240186849
+  bottom-left  4 x 2  (and  2 x 4 ): 1730718706269729806
+  bottom-left  4 x 3  (and  3 x 4 ): 255744758481085744
+  bottom-left  4 x 4  (and  4 x 4 ): 1841643467286668311
+  bottom-left  5 x 1  (and  1 x 5 ): 2059077526622773269
+  bottom-left  5 x 2  (and  2 x 5 ): 943481838815677031
+  bottom-left  5 x 3  (and  3 x 5 ): 398321033081391539
+  bottom-left  5 x 4  (and  4 x 5 ): 1086175900050507733
+  bottom-left  5 x 5  (and  5 x 5 ): 1592896367763541359
+  bottom-left  6 x 1  (and  1 x 6 ): 1214756470356965696
+  bottom-left  6 x 2  (and  2 x 6 ): 1953749164118719425
+  bottom-left  6 x 3  (and  3 x 6 ): 1744046318686259379
+  bottom-left  6 x 4  (and  4 x 6 ): 517877222768007482
+  bottom-left  6 x 5  (and  5 x 6 ): 757275074827110475
+  bottom-left  6 x 6  (and  6 x 6 ): 362477265747588809
+  bottom-left  7 x 1  (and  1 x 7 ): 110000095247654865
+  bottom-left  7 x 2  (and  2 x 7 ): 1502782744538941432
+  bottom-left  7 x 3  (and  3 x 7 ): 1981164611642526229
+  bottom-left  7 x 4  (and  4 x 7 ): 1244581923837107711
+  bottom-left  7 x 5  (and  5 x 7 ): 783190082790522251
+  bottom-left  7 x 6  (and  6 x 7 ): 147026072223531022
+  bottom-left  7 x 7  (and  7 x 7 ): 144617518333721540
+  bottom-left  8 x 1  (and  1 x 8 ): 605447141885699414
+  bottom-left  8 x 2  (and  2 x 8 ): 1452719733174345772
+  bottom-left  8 x 3  (and  3 x 8 ): 377577922710682687
+  bottom-left  8 x 4  (and  4 x 8 ): 2196712084753492589
+  bottom-left  8 x 5  (and  5 x 8 ): 334561607831979172
+  bottom-left  8 x 6  (and  6 x 8 ): 1953239818732535198
+  bottom-left  8 x 7  (and  7 x 8 ): 831996631583300875
+  bottom-left  8 x 8  (and  8 x 8 ): 1879366190914572997
+  bottom-left  9 x 1  (and  1 x 9 ): 1077693494951433497
+  bottom-left  9 x 2  (and  2 x 9 ): 1210043422112352307
+  bottom-left  9 x 3  (and  3 x 9 ): 252378149029874333
+  bottom-left  9 x 4  (and  4 x 9 ): 1274611892016164899
+  bottom-left  9 x 5  (and  5 x 9 ): 533878776649338171
+  bottom-left  9 x 6  (and  6 x 9 ): 1117094873648659871
+  bottom-left  9 x 7  (and  7 x 9 ): 1438420338799715242
+  bottom-left  9 x 8  (and  8 x 9 ): 1940651236945152688
+  bottom-left  9 x 9  (and  9 x 9 ): 2264019811480451974
+  bottom-left 10 x 1  (and  1 x 10): 644246505338983040
+  bottom-left 10 x 2  (and  2 x 10): 261422252943035068
+  bottom-left 10 x 3  (and  3 x 10): 1126709798970719762
+  bottom-left 10 x 4  (and  4 x 10): 1195475368961763150
+  bottom-left 10 x 5  (and  5 x 10): 178034812472569231
+  bottom-left 10 x 6  (and  6 x 10): 1078724098772049325
+  bottom-left 10 x 7  (and  7 x 10): 148963672243715923
+  bottom-left 10 x 8  (and  8 x 10): 819467668094833693
+  bottom-left 10 x 9  (and  9 x 10): 1881965692122007332
+  bottom-left 10 x 10 (and 10 x 10): 525574346619718687
+  bottom-left 11 x 1  (and  1 x 11): 960592685080084661
+  bottom-left 11 x 2  (and  2 x 11): 378951576150176806
+  bottom-left 11 x 3  (and  3 x 11): 619337565376865453
+  bottom-left 11 x 4  (and  4 x 11): 2223867486721355005
+  bottom-left 11 x 5  (and  5 x 11): 1126626952600630577
+  bottom-left 11 x 6  (and  6 x 11): 1394211692679052973
+  bottom-left 11 x 7  (and  7 x 11): 1376509678711895509
+  bottom-left 11 x 8  (and  8 x 11): 1522838082852140479
+  bottom-left 11 x 9  (and  9 x 11): 1080189851420014691
+  bottom-left 11 x 10 (and 10 x 11): 10195677563556221
+  bottom-left 11 x 11 (and 11 x 11): 79036200646190
+  bottom-left 12 x 1  (and  1 x 12): 544897089351646925
+  bottom-left 12 x 2  (and  2 x 12): 1115031965159340456
+  bottom-left 12 x 3  (and  3 x 12): 1933644963718721272
+  bottom-left 12 x 4  (and  4 x 12): 1631901102514035092
+  bottom-left 12 x 5  (and  5 x 12): 250294505785931345
+  bottom-left 12 x 6  (and  6 x 12): 1753621714793566813
+  bottom-left 12 x 7  (and  7 x 12): 1456545151929710429
+  bottom-left 12 x 8  (and  8 x 12): 920368223759360845
+  bottom-left 12 x 9  (and  9 x 12): 45586225640069786
+  bottom-left 12 x 10 (and 10 x 12): 260270873927011
+  bottom-left 12 x 11 (and 11 x 12): 909597525401
+  bottom-left 12 x 12 (and 12 x 12): 5058909946
+  bottom-left 13 x 1  (and  1 x 13): 489776415546406246
+  bottom-left 13 x 2  (and  2 x 13): 1633534552137596766
+  bottom-left 13 x 3  (and  3 x 13): 961441131634538241
+  bottom-left 13 x 4  (and  4 x 13): 569049750072420058
+  bottom-left 13 x 5  (and  5 x 13): 516186763845011722
+  bottom-left 13 x 6  (and  6 x 13): 1782870334955370181
+  bottom-left 13 x 7  (and  7 x 13): 131902250097725741
+  bottom-left 13 x 8  (and  8 x 13): 606797679500202665
+  bottom-left 13 x 9  (and  9 x 13): 1543367378571487
+  bottom-left 13 x 10 (and 10 x 13): 5004538595331
+  bottom-left 13 x 11 (and 11 x 13): 7342770854
+  bottom-left 13 x 12 (and 12 x 13): 16834864
+  bottom-left 13 x 13 (and 13 x 13): 17069
+  bottom-left 14 x 1  (and  1 x 14): 1112951971955775241
+  bottom-left 14 x 2  (and  2 x 14): 1123071274858688263
+  bottom-left 14 x 3  (and  3 x 14): 277110140036453601
+  bottom-left 14 x 4  (and  4 x 14): 2184740820275804379
+  bottom-left 14 x 5  (and  5 x 14): 855294899270833428
+  bottom-left 14 x 6  (and  6 x 14): 1133367101410193533
+  bottom-left 14 x 7  (and  7 x 14): 2177225757716475660
+  bottom-left 14 x 8  (and  8 x 14): 48727209273548095
+  bottom-left 14 x 9  (and  9 x 14): 79411866830971
+  bottom-left 14 x 10 (and 10 x 14): 183420773576
+  bottom-left 14 x 11 (and 11 x 14): 161595181
+  bottom-left 14 x 12 (and 12 x 14): 246886
+  bottom-left 14 x 13 (and 13 x 14): 135
+  bottom-left 14 x 14 (and 14 x 14): 1
+a(14) mod 2305843009213693951 = 767833131167907584   (sum over the 196 bottom-left rectangles; w x h and h x w counts agree, layers consistent; 2902.0s, tables 87.14 GB)
+
+real	48m22.033s
+user	4140m35.359s
+sys	107m14.595s
+# exit status 0  2026-12-09T20:10:50Z
