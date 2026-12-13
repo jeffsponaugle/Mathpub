@@ -1,0 +1,12 @@
+2026-12-01 14:25:26 queue start (1e18 1e20), waiting for the 10^32 parts (work.atom2_32.log)
+2026-12-01 15:02:00 queue replaced: c5time.sh first (user asked to time a 10^36 a(5) re-run), then this queue
+2026-12-01 15:33:01 queue start (1e18 1e20), waiting for the 10^32 parts (work.atom2_32.log)
+2026-12-01 15:33:01 start ladder U=1e18: 420 jobs on 20 cores
+2026-12-01 15:33:39 end   ladder U=1e18: 420/420 jobs, 0 solutions, 0 failed, 420 warnings, wall 38 s
+2026-12-01 15:33:39 start ladder U=1e20: 469 jobs on 20 cores
+2026-12-01 15:35:13 end   ladder U=1e20: 469/469 jobs, 0 solutions, 0 failed, 469 warnings, wall 94 s
+2026-12-01 15:35:13 queue finished
+2026-12-01 15:44:24 queue start (1e22 1e24), waiting for the 10^32 parts (work.atom2_32.log)
+2026-12-01 15:44:24 start ladder U=1e22: 518 jobs on 20 cores
+2026-12-01 16:01:34 end   ladder U=1e22: 518/518 jobs, 0 solutions, 0 failed, 518 warnings, wall 1030 s
+2026-12-01 16:01:34 start ladder U=1e24: 560 jobs on 20 cores

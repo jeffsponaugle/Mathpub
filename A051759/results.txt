@@ -1,0 +1,38 @@
+k=2 n=12 N=23 parts=140/140 orbits=0 wall=0s
+k=2 n=12 N=22 parts=140/140 orbits=5 wall=15s
+k=2 n=13 N=25 parts=140/140 orbits=0 wall=1s
+k=2 n=13 N=24 parts=140/140 orbits=83 wall=59s
+k=2 n=14 N=27 parts=140/140 orbits=0 wall=1s
+k=2 n=14 N=26 parts=140/140 orbits=9 wall=251s
+k=2 n=15 N=29 parts=140/140 orbits=0 wall=3s
+k=2 n=15 N=28 parts=140/140 orbits=177 wall=1117s
+k=2 n=16 N=31 parts=140/140 orbits=0 wall=9s
+k=2 n=16 N=30 parts=280/280 orbits=17 wall=5822s
+k=2 n=17 N=33 parts=140/140 orbits=0 wall=25s
+k=3 n=11 N=24 parts=560/560 orbits=2652241 (q3s)
+k=2 n=17 N=32 parts=560/560 orbits=367 wall=33457s
+FINAL k=2 n=17 N=32 parts=560/560 orbits=367 (validated by dispatch.py)
+k=3 n=13 N=30 parts=280/280 orbits=13080 wall=20124s
+NOTE: the 'k=3 n=13 ... orbits=13080' line above (from run.sh) is partial: 11 parts were still running on studio. Use the validated dispatcher line for n=13 instead.
+FINAL k=3 n=13 N=30 parts=280/280 orbits=13697 (validated by dispatch.py)
+FINAL k=3 n=11 N=24 nosym parts=1120/1120 orbits=2652241 labeled_total=21213456 (validated by dispatch3.py)
+FINAL k=2 n=18 N=35 parts=140/140 orbits=0 (validated by dispatch3.py)
+FINAL k=3 n=13 N=30 nosym parts=840/840 orbits=13697 labeled_total=109176 (validated by dispatch3.py)
+FINAL k=2 n=2 N=3 nosym parts=1/1 orbits=1 labeled_total=4 (validated by dispatch3.py)
+FINAL k=2 n=3 N=5 nosym parts=1/1 orbits=0 labeled_total=0 (validated by dispatch3.py)
+FINAL k=2 n=4 N=7 nosym parts=1/1 orbits=0 labeled_total=0 (validated by dispatch3.py)
+FINAL k=2 n=5 N=9 nosym parts=1/1 orbits=0 labeled_total=0 (validated by dispatch3.py)
+FINAL k=2 n=6 N=11 nosym parts=1/1 orbits=0 labeled_total=0 (validated by dispatch3.py)
+FINAL k=2 n=7 N=13 nosym parts=1/1 orbits=0 labeled_total=0 (validated by dispatch3.py)
+FINAL k=2 n=8 N=15 nosym parts=1/1 orbits=0 labeled_total=0 (validated by dispatch3.py)
+FINAL k=2 n=9 N=17 nosym parts=1/1 orbits=0 labeled_total=0 (validated by dispatch3.py)
+FINAL k=2 n=10 N=19 nosym parts=1/1 orbits=0 labeled_total=0 (validated by dispatch3.py)
+FINAL k=2 n=11 N=21 nosym parts=1/1 orbits=0 labeled_total=0 (validated by dispatch3.py)
+FINAL k=2 n=12 N=23 nosym parts=1/1 orbits=0 labeled_total=0 (validated by dispatch3.py)
+FINAL k=2 n=13 N=25 nosym parts=8/8 orbits=0 labeled_total=0 (validated by dispatch3.py)
+FINAL k=2 n=14 N=27 nosym parts=8/8 orbits=0 labeled_total=0 (validated by dispatch3.py)
+FINAL k=2 n=15 N=29 nosym parts=8/8 orbits=0 labeled_total=0 (validated by dispatch3.py)
+FINAL k=2 n=16 N=31 nosym parts=28/28 orbits=0 labeled_total=0 (validated by dispatch3.py)
+FINAL k=2 n=17 N=33 nosym parts=56/56 orbits=0 labeled_total=0 (validated by dispatch3.py)
+FINAL k=2 n=18 N=35 nosym parts=112/112 orbits=0 labeled_total=0 (validated by dispatch3.py)
+FINAL k=2 n=18 N=34 parts=1120/1120 orbits=33 (validated by dispatch3.py)

@@ -1,6 +1,6 @@
-# A061961: all terms below 10^11.
-# Every n < 10^11 was tested; terms beyond the previously published ones were
-# each confirmed by direct evaluation of the concatenation mod n. Oct 04 2026.
+# A061961: all terms below 10^12.
+# Every n < 10^12 was tested; terms beyond the previously published ones were
+# each confirmed by direct evaluation of the concatenation mod n. Nov 11 2026.
 1 1
 2 7
 3 21
@@ -24,3 +24,5 @@
 21 1697840767
 22 3474792755
 23 11047182311
+24 477046076579
+25 724920508445

@@ -1,0 +1,34 @@
+  top half row  0 ->  1:         5779 patterns  (per pattern: 406.0 left steps, 5779.0 inserts; 0.0s)
+  top half row  1 ->  2:       896460 patterns  (per pattern: 51.6 left steps, 166.9 inserts; 0.0s)
+  top half row  2 ->  3:     11367622 patterns  (per pattern: 23.7 left steps, 30.8 inserts; 0.3s)
+  top half row  3 ->  4:     35225896 patterns  (per pattern: 16.5 left steps, 12.2 inserts; 1.5s)
+  top half row  4 ->  5:     46294714 patterns  (per pattern: 12.7 left steps, 6.5 inserts; 3.9s)
+  projections built  (4.1s)
+  target 71: deep row  6:     105805 candidates  (3.1s)
+  target 71: deep row  7:      80871 candidates  (3.1s)
+  target 71: deep row  8:     116335 candidates  (3.2s)
+  target 71: deep row  9:     131959 candidates  (3.2s)
+  target 71: deep row 10:       3888 candidates  (3.2s)
+  target 71: middle row  5:      86094 candidates
+  target 71: bound row  0:        1 useful patterns, Hmax=76
+  target 71: bound row  1:      239 useful patterns, Hmax=68
+  target 71: bound row  2:      557 useful patterns, Hmax=61
+  target 71: bound row  3:      631 useful patterns, Hmax=54
+  target 71: bound row  4:      650 useful patterns, Hmax=46
+  target 71: bound row  5:      556 useful patterns, Hmax=38
+  target 71: bound row  6:      592 useful patterns, Hmax=30
+  target 71: bound row  7:      667 useful patterns, Hmax=21
+  target 71: bound row  8:      677 useful patterns, Hmax=13
+  target 71: bound row  9:      438 useful patterns, Hmax=5
+  target 71: bound row 10:      127 useful patterns, Hmax=0
+  row  0:            1 states ->          239  (leaves 5728, kept 239)  best so far 0  (0.0s)
+  row  1:          239 states ->          535  (leaves 37718, kept 535)  best so far 10  (0.0s)
+  row  2:          535 states ->          504  (leaves 35125, kept 696)  best so far 10  (0.0s)
+  row  3:          504 states ->          294  (leaves 29890, kept 348)  best so far 10  (0.0s)
+  row  4:          294 states ->          210  (leaves 8288, kept 260)  best so far 10  (0.0s)
+  row  5:          210 states ->          134  (leaves 8030, kept 152)  best so far 10  (0.0s)
+  row  6:          134 states ->           84  (leaves 5992, kept 94)  best so far 10  (0.0s)
+  row  7:           84 states ->           40  (leaves 1946, kept 46)  best so far 10  (0.0s)
+  row  8:           40 states ->           22  (leaves 2060, kept 26)  best so far 10  (0.0s)
+  row  9:           22 states ->            0  (leaves 0, kept 0)  best so far 10  (0.0s)
+  row 10:            0 states ->            0  (leaves 0, kept 0)  best so far 10  (0.0s)

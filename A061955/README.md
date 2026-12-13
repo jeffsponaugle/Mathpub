@@ -7,10 +7,22 @@ direct computation used for the published data (most of which stops at 10^7, 201
 New terms, what OEIS still needs, and the edits to make: **[submissions.md](submissions.md)**; b-files in `bfiles/`.
 Refresh it after OEIS changes with `./oeis_status.py --fetch && ./oeis_status.py`.
 
-**Result (Oct 4 2026):** all 96 reversed-digit sequences searched completely to 10^11, giving
-1,215 new terms. Every new term was confirmed by direct evaluation, and the search
+**Result:** all 96 reversed-digit sequences searched completely to 10^11 (Oct 4 2026), the
+four base-2 ones (A061955, A029519, A029495, A061931) to 10^12 (Nov 1 2026), and the other 92
+to 10^12 as well (Nov 11 2026; the search is finished): 1,517 new terms
+in all, 302 of them above 10^11 (in 90 sequences; four of those in base 2: A029495 a(8), a(9);
+A061931 a(25); A029519 a(12)). Base-2 edits to 10^11 were approved Oct 22, edits to
+A029496–A029515 on Nov 3–10 (with bounds below 10^12), and complete edits at 10^12 to
+A029516–A029518 and A029520–A029528 on Nov 14, and A029529 on Nov 27: as of Dec 7 2026 those 13
+are done. Another contributor, Dev Ambaram-Barth, extended A061954 (to a(26), < 8·10^8) and A061978
+(to a(33), < 1.2·10^10) on Dec 6, approved Dec 7, and proposed a(25)–a(29) of A029542 (reviewed,
+not yet approved); all those terms agree with ours, and our edits build on theirs (EXTENSIONS from
+the first term after theirs). `submissions.md` lists what each of the 83 others needs.
+Every new term was confirmed by direct evaluation, and the search
 reproduces every published term (including the four existing OEIS b-files) exactly.
-56 sequences now need a b-file because their full list no longer fits in the data field.
+54 sequences now need a b-file because their full list no longer fits in DATA (260 characters as OEIS shows it);
+12 of those b-files are in OEIS and complete (A029505, A029508–A029512, A029515–A029518, A029524,
+A029528), and 42 are still to upload (35) or replace (7).
 
 ## The sequences
 
@@ -67,7 +79,7 @@ evaluation is O(n) per n, which caps a search near 10^7.
   q = round(h·(1/n)), r = fma(−q, n, h) + l. For |a|, |b| ≤ 4n the quotient is never off
   by more than 1, so |r| < 0.52n and every intermediate is an exact integer below 2^53;
   sums are re-reduced before they can exceed 4n. Eight moduli go in one zmm register
-  (NEON: 2), with per-lane masks where the digits of n differ in the last block. It runs
+  (AVX2+FMA: 4, NEON: 2), with per-lane masks where the digits of n differ in the last block. It runs
   2.6–6× faster than the 64-bit Montgomery integer engine on the Xeons (which do only one
   64×64→128 multiply per cycle); `-x 0` selects the integer engine.
 * **Prefilters** from the last word. Left: V ≡ 1 (mod b), so gcd(n, b) = 1.
@@ -81,15 +93,22 @@ family and base, versus about 10^10 operations for the direct method.
 | file | purpose |
 |---|---|
 | `concat.c` | the search tool: all 6 families, bases 2..36, multithreaded; integer and AVX-512/NEON engines |
-| `brute2.c` | independent reference from the definition; `-v N` verifies one large N on all cores |
+| `brute2.c` | independent reference from the definition; `-v N` verifies one large N on all cores (`-V N`: the original plain path) |
+| `vrun.sh` | `vrun.sh FAM B N`: `brute2 -v N` with that machine's search paused meanwhile (resumed on any exit); `collect.py --verify` runs every check through it |
 | `run_jobs.sh` | runs a queue file of `A-number LO HI` jobs; resumable, skips finished jobs (`done_LO_HI` markers) |
 | `run_pool.sh` | runs jobs from a pool shared by all boxes (atomic claims on mathb) |
 | `work.sh`, `restart.sh` | a box's whole workload (own queue, then the pool), and how to (re)start it |
-| `jobs_base2_1e12.txt` | the shared pool: base-2 sequences over [1e11, 1e12) |
+| `jobs_base2_1e12.txt` | the base-2 pool over [1e11, 1e12) (done) |
+| `jobs_general_1e12.txt`, `pool.conf` | the general-base pool over [1e11, 1e12), and which pool/coordinator `work.sh` uses |
 | `validate.sh` | checks a build: brute2 vs concat (`res`, `resl`, `resv`) for all 144 sequences, n < N |
 | `collect.py` | pulls results from all machines, checks them against OEIS, verifies new terms, writes `bfiles/` |
-| `oeis_status.py` | checks what OEIS shows now (`--fetch` downloads entries, revision histories, b-files) and writes submissions.md with a status per sequence: 🔴 not started, 🟡 partly done, 🔵 in review, 🟢 done |
+| `newterms.py` | lists every new term found above 10^11 (index once the range below is complete, brute-force status, machine, first seen); keeps `results/new_terms.tsv` |
+| `watch/` | `ssh_to.sh NAME [CMD]` runs a command on math1, mathi, math2 or math3. `resolve.sh NAME` finds math2/math3's current address (mDNS, or the last address seen, kept in `hosts.cache`); collect.py, newterms.py and the watcher connect by that IP, checking the `.local` name's host key. The run's watcher: `sh watch/watch_general.sh` polls the machines every 20 min and exits with a message when a round completes, a machine stops, goes unreachable or stays paused; `parked.txt` lists machines idle on purpose (kept in the project because macOS clears /tmp of files untouched for 3 days) |
+| `make_edits.py` | writes the EXAMPLE (`%e`) and Python PROG (`%o`) blocks of `edits/` for all 96 sequences from `bfiles/` (A029496's are hand-written). It runs every program and recomputes every example before writing. Re-run it after the b-files change, then `./oeis_status.py` |
+| `oeis_status.py` | checks what OEIS shows now (`--fetch` downloads entries, revision histories, b-files) and writes submissions.md with a status per sequence: 🔴 not started, 🟡 partly done, 🔵 in review, 🟢 done. Each edit is written field by field as copy-and-paste boxes for the OEIS edit form (NAME, DATA, COMMENTS, LINKS, EXAMPLE, PROG, KEYWORD, EXTENSIONS), each labelled with what to do. Each example sits on one line, since OEIS joins an example's lines and a pasted line break can lose a space (A029503's “divisibleby”); a published copy of our example with a stray A-number or a lost space is flagged with a fix box. It follows what the OEIS editors asked for on the published edits (their comments are in each sequence's history): DATA holds the first terms within 260 characters *as OEIS shows them*, spaces and commas included (M. S. Branicky on A029501 and A029507; a list of up to 270 stays whole rather than needing a b-file for a term or two, and an approved DATA of up to 270 is left alone), and the b-file has the rest; keyword `more` is removed once DATA is full; examples are not signed (A029497); names use k (“Numbers k such that k divides …”), as on the published edits; a new b-file needs no LINKS box, since the upload writes its own line (“Jeff Sponaugle, Table of n, a(n) for n = 1..N”); EXTENSIONS read “a(K) onward from …” when there is a b-file (so later terms need no new line), “a(K)-a(M) from …” otherwise |
+| `check_oeis.py` | an independent check, without `oeis_status.py`'s logic, of each published entry in `data/oeis_now/` against our final lists and `edits/` (terms, DATA or b-file complete, the 10^12 comment, EXAMPLE, Python PROG, keyword, name, credit, nothing pending in review), and of the boxes in submissions.md; run it after `./oeis_status.py --fetch && ./oeis_status.py` |
 | `data/oeis_now/` | OEIS as last fetched by `oeis_status.py --fetch` (entries, histories, b-files) |
+| `edits/<A-number>.txt` | hand-written extra lines (comments, examples, `%o` programs) for a sequence; `oeis_status.py` adds them to its proposed edit and checklist until they appear on OEIS. An example's `%e` lines and a program's `%o` lines are each kept or dropped as a whole, and each is also shown as plain text for its box (EXAMPLE, PROG) of the edit form (A029496 has both) |
 | `jobs_<machine>_all.txt` | the queue each x86 box is running |
 | `data/oeis/` | the 144 OEIS entries (text format) the results are compared against |
 | `data/oeis_bfiles/` | the 4 existing OEIS b-files (A029512, A029515, A029518, A061951; Lars Blomberg, terms below 10^7) |
@@ -125,7 +144,24 @@ On a new machine: build, run `./validate.sh` (must print 144/144), then
 * The same validation (`validate.sh`, now including the AVX-512/NEON path) passed on every
   machine before it ran searches.
 * Every new term is confirmed by `brute2 -v` (results/verified.json); a sample was also
-  re-checked through brute2's plain per-word path. `collect.py` reports any contradiction
+  re-checked through brute2's plain per-word path.
+* `brute2 -v` (Nov 2 2026) stays a word-by-word evaluation of the definition but no longer
+  divides: each word comes from the previous one, using only the carry over the trailing
+  digits. The left families walk k downward, so every step appends one word on the right
+  (V ← V·b^len + w). Each step is reduced with a double-precision quotient estimate and an
+  exact 64-bit remainder (n < 2^43), and each thread runs 4 ranges side by side. On math1
+  it is 16× faster than before (192627388223: 45 s instead of 735 s); on mathi 8×. It
+  checks itself while it runs: one step in 65536, and both ends of every range, are
+  redone the plain way (word rebuilt from its digits, `%` reduction). Any difference stops
+  it with exit code 2. Before it was installed:
+  * the reduction matched `%` on 10^8 random cases;
+  * the incremental words matched `word()` up and down, on [1, 2·10^6), around every
+    power of b up to 2^43, and near 10^12 (2,256 ranges, 144 sequences);
+  * the new path agreed with the plain mode for every n < 3000 (144 sequences) and with
+    the original `-v` on 288 random n up to 3·10^7 (1–16 threads);
+  * all 1,238 known terms in [10^5, 2·10^9) gave 0;
+  * on math1 and mathi, the 4 base-2 terms above 10^11 gave 0 again, and
+    192627388221 and 314386745821 gave the same residues as `concat res`. `collect.py` reports any contradiction
   with OEIS (a published term missed inside the searched range, or an extra hit below the
   largest published term); there have been none.
 
@@ -149,6 +185,55 @@ All searching runs on the three Linux x86 boxes (user `jbs`, `~/src/math/A061955
 | mathb `10.1.30.21` | 2x Xeon Platinum 8268, 48c/96t | base-2 to 1e11; 18 general [1, 1e10); 40 general [1e10, 1e11) |
 | mathd `10.1.30.23` | 2x Xeon Platinum 8168, 48c/96t | 53 general [1, 1e10); 37 general [1e10, 1e11) |
 | mathg `10.1.30.26` | 2x Xeon Gold 5315Y, 16c/32t | 20 general [1, 1e10); 15 general [1e10, 1e11) |
+| math1 `10.1.30.2` | 2x Xeon E5-2699 v4 (Broadwell), 44c/88t, AVX2 (no AVX-512) | Oct 31–Nov 1: base-2 [1e11, 1e12) (done). Nov 1–2: general-base pool (below), 48 pieces. Parked Nov 2 17:30 – Nov 4 08:28 PST (user request); back on the general-base pool, claiming from mathi. **Parked again since Nov 6 22:07 PST** (user request; stopped after A029503 [5e11, 6e11)); restart with `sh restart.sh math1 88`. While parked, run checks without it: `VERIFY_HOSTS=jbs@10.1.30.28,jbs@math2.local,jbs@math3.local ./collect.py ... --verify` (vrun.sh pauses every process named `concat`) |
+| mathi `10.1.30.28` | 2x Xeon Gold 5315Y (Ice Lake), 16c/32t, AVX-512 | Nov 1: base-2 [1e11, 1e12) (done). Since Nov 1: general-base pool (below); ~0.77x math1. Claim coordinator since Nov 2 17:35 PST (it must stay on and reachable) |
+| math2 `math2.local` (DHCP: 10.1.1.63, then 10.1.1.67 from Nov 9) | 2x Xeon E5-2697A v4 (Broadwell), 32c/64t, AVX2, 499 GB | Since Nov 6 10:36 PST: general-base pool, 64 threads, claiming from mathi (validate.sh 144/144) |
+| math3 `math3.local` (DHCP: 10.1.1.84, then 10.1.1.87 from Nov 9) | 2x Xeon E5-2697A v4 (Broadwell), 32c/64t, AVX2, 499 GB | Since Nov 6 10:36 PST: general-base pool, 64 threads, claiming from mathi (validate.sh 144/144) |
+
+math1 (added Oct 31) runs the AVX2 build of the floating-point engine (4 moduli per ymm
+register): 1.9–3.2x faster than the integer engine there. Measured with all 88 threads near
+5·10^10: 4.6·10^7 n/s on A061955 and 7.2·10^7 n/s on A061957, about 0.5–0.6 of mathb.
+Hyperthreading adds ~60% on this CPU, so use all 88 threads. To join the shared pool it would
+need ssh access to mathb (the claim coordinator).
+
+**General-base run (Nov 1–11 2026, finished):** the 92 sequences with bases 3..25 over
+[10^11, 10^12), as 828 pieces of 10^11 in `jobs_general_1e12.txt`, round by round (round k =
+[k·10^11, (k+1)·10^11) for all 92; about a day per round). math1, mathi, math2 and math3 (from Nov 6) share it through
+`run_pool.sh`; `pool.conf` on each names the pool and the coordinator (mathi since Nov 2;
+claims in `~/src/math/A061955/pool/claims_general`; math1's old copy, from before the move,
+is `pool/claims_general.moved_to_mathi`). `work.sh` reads `pool.conf`, so `restart.sh`
+works as before. At each finished round: `./collect.py --snapshot results/final_collect.txt
+--verify && ./oeis_status.py`.
+To free a machine (e.g. for a reboot) without losing work: list it in `watch/parked.txt`, then
+on it `pkill -f '^sh work.sh'; pkill -f '^sh run_pool.sh'` — the piece it is on (`run_jobs.sh`
+and `concat`) finishes, and it claims no more. A reboot in mid-piece is safe too (`concat`
+checkpoints every minute and resumes). Afterwards `sh restart.sh NAME THREADS` on it, and take it
+out of `parked.txt`. math2/math3 can come back with a new IPv4 address, so `watch/resolve.sh`
+reaches them by IPv6 (their fd… addresses come from the network card, so they stay the same; they
+are also in `watch/hosts.cache` for when the Mac's mDNS does not answer). This also avoids IPv4
+conflicts: on Nov 10 another device answered for math2's 10.1.1.65, cutting the Mac off from math2.
+The Mac sleeps at night, which breaks long ssh sessions: `collect.py --verify` then waits for
+answers that never come. Run such checks detached on the machine instead, e.g.
+`setsid nohup sh -c './brute2 Rd 24 -v N > runs/verify_N.out' &`, and read the file later
+(as for the last four terms, Nov 11). Copies of math2's and math3's `runs/` and `pool/` after the
+run are in `results/hosts/`.
+
+Progress: round 1 (all 92 sequences to 2·10^11) finished at 15:37 PST on Nov 2, 24 h
+after the start; rounds 1–8 (all 92 to 9·10^11) at 01:09 PST on Nov 10. Round 9 (the last)
+ran on mathi, math2 and math3 (math1 parked): a piece took 17–89 min in round 8 (40 on average),
+the three finished about 5 an hour. math2 and math3 were drained and rebooted on Nov 10 (offline
+09:49–17:13 PST, no work lost). The last piece finished at 01:46 PST on Nov 11, so the whole
+run took 9 days 10 h.
+New general-base terms per round: 80, 56, 52, 37, 16, 17, 21, 9, 10 (298 in 87 of the 92 sequences),
+all confirmed by `brute2 -v` (`./newterms.py` lists them, with verification status; the ledger
+is `results/new_terms.tsv`). At the end of each round, `./collect.py --snapshot results/final_collect.txt --verify`
+confirms them with `brute2 -v` (via `vrun.sh`, minutes per round since the faster `-v`).
+Then run `./oeis_status.py`.
+
+The Linux scheduler on math1 and mathi splits CPU time between login sessions (autogroups),
+so the search's `nice 10` gives no priority to work started over ssh: anything else run
+there gets only about half the machine. `vrun.sh` therefore pauses the search while
+`brute2` runs.
 
 Finished jobs leave `runs/<A>/done_<LO>_<HI>`; `runs/jobs.log` records starts, ends and
 pool claims. To stop or restart a box: `sh restart.sh MACHINE THREADS` (restarts `work.sh`;
@@ -178,8 +263,13 @@ the 92 general-base sequences, base 2 to 10^11, then all 92 general-base sequenc
 finish in roughly 8–10 h. A [1, 10^10) job now takes 1.5–3 min on mathd; a
 [10^10, 10^11) job ~10–15 min.
 
-The base-2 stage to 10^12 (shared pool, see above) was not started: on Oct 4 we chose
-to stop once every sequence is complete to 10^11. The pool file is parked as
+The base-2 stage to 10^12 was held back on Oct 4 (we stopped once every sequence was complete
+to 10^11). On Oct 31, with only math1 online, it started there as math1's own queue
+(`jobs_math1_all.txt`, same 36 pieces in the same order; ~40 min per piece, ~30 h in all).
+While mathb, mathd and mathg are offline, collect with
+`./collect.py --snapshot results/final_collect.txt --verify`, which combines the complete
+Oct 4 results with math1's live data, then run `./oeis_status.py`. If the other boxes come back,
+math1's unstarted pieces can be moved to them. The pool file is parked as
 `jobs_base2_1e12.txt.disabled` on each box. To run it later, rename it back to
 `jobs_base2_1e12.txt` and start `sh run_pool.sh jobs_base2_1e12.txt THREADS` on each box
 (or `sh restart.sh MACHINE THREADS`, which skips the finished queue). Estimate: ~18

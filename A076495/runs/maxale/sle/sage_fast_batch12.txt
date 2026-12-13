@@ -1,0 +1,183 @@
+WARNING: setting SAGE_NUM_THREADS = 1.
+sigma_linear_eq.sage ver. 20260707
+	Sage ver. 10.10
+WARNING: using GAP engine for modular roots
+
+WARNING: (1, 1, 1, 1, 2, {}) is skipped; solutions are given by p for any prime p.
+
+WARNING: (1, 1, 1, 1, 2, {}) is skipped; solutions are given by p for any prime p.
+
+WARNING: (1, 1, 1, 1, 2, {}) is skipped; solutions are given by p for any prime p.
+k=1 c=1 ok  nodes 0 sols 0 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 0, 'II_fast': 0, 'II_fact': 0}
+k=1 c=2 ok  nodes 1 sols 0 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 1, 'II_fast': 0, 'II_fact': 0}
+k=1 c=3 ok  nodes 1 sols 1 orig 0.01s fast 0.00s {'I_fast': 0, 'I_fact': 1, 'II_fast': 0, 'II_fact': 0}
+k=1 c=4 ok  nodes 1 sols 1 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 1, 'II_fast': 0, 'II_fact': 0}
+k=1 c=5 ok  nodes 1 sols 0 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 1, 'II_fast': 0, 'II_fact': 0}
+k=1 c=6 ok  nodes 1 sols 2 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 1, 'II_fast': 0, 'II_fact': 0}
+k=1 c=7 ok  nodes 3 sols 1 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 3, 'II_fast': 2, 'II_fact': 0}
+k=1 c=8 ok  nodes 2 sols 2 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 2, 'II_fast': 1, 'II_fact': 0}
+k=1 c=9 ok  nodes 2 sols 1 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 2, 'II_fast': 1, 'II_fact': 0}
+k=1 c=10 ok  nodes 2 sols 1 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 2, 'II_fast': 1, 'II_fact': 0}
+k=1 c=11 ok  nodes 3 sols 1 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 3, 'II_fast': 2, 'II_fact': 0}
+k=1 c=12 ok  nodes 2 sols 1 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 2, 'II_fast': 1, 'II_fact': 0}
+k=1 c=13 ok  nodes 5 sols 2 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 5, 'II_fast': 4, 'II_fact': 0}
+k=1 c=14 ok  nodes 3 sols 2 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 3, 'II_fast': 2, 'II_fact': 0}
+k=1 c=15 ok  nodes 5 sols 2 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 5, 'II_fast': 4, 'II_fact': 0}
+k=1 c=16 ok  nodes 3 sols 2 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 3, 'II_fast': 2, 'II_fact': 0}
+k=1 c=17 ok  nodes 4 sols 2 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 4, 'II_fast': 3, 'II_fact': 0}
+k=1 c=18 ok  nodes 3 sols 1 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 3, 'II_fast': 2, 'II_fact': 0}
+k=1 c=19 ok  nodes 4 sols 2 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 4, 'II_fast': 3, 'II_fact': 0}
+k=1 c=20 ok  nodes 3 sols 2 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 3, 'II_fast': 2, 'II_fact': 0}
+k=1 c=21 ok  nodes 5 sols 3 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 5, 'II_fast': 4, 'II_fact': 0}
+k=1 c=22 ok  nodes 4 sols 2 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 4, 'II_fast': 3, 'II_fact': 0}
+k=1 c=23 ok  nodes 6 sols 2 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 6, 'II_fast': 5, 'II_fact': 0}
+k=1 c=24 ok  nodes 3 sols 1 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 3, 'II_fast': 2, 'II_fact': 0}
+k=1 c=25 ok  nodes 6 sols 3 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 6, 'II_fast': 5, 'II_fact': 0}
+k=1 c=26 ok  nodes 4 sols 1 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 4, 'II_fast': 3, 'II_fact': 0}
+k=1 c=27 ok  nodes 5 sols 2 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 5, 'II_fast': 4, 'II_fact': 0}
+k=1 c=28 ok  nodes 3 sols 1 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 3, 'II_fast': 2, 'II_fact': 0}
+k=1 c=29 ok  nodes 7 sols 2 orig 0.11s fast 0.00s {'I_fast': 0, 'I_fact': 7, 'II_fast': 6, 'II_fact': 0}
+k=1 c=30 ok  nodes 6 sols 1 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 6, 'II_fast': 5, 'II_fact': 0}
+k=1 c=31 ok  nodes 9 sols 5 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 9, 'II_fast': 8, 'II_fact': 0}
+k=1 c=32 ok  nodes 4 sols 2 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 4, 'II_fast': 3, 'II_fact': 0}
+k=1 c=33 ok  nodes 6 sols 3 orig 0.02s fast 0.00s {'I_fast': 0, 'I_fact': 6, 'II_fast': 5, 'II_fact': 0}
+k=1 c=34 ok  nodes 4 sols 1 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 4, 'II_fast': 3, 'II_fact': 0}
+k=1 c=35 ok  nodes 7 sols 3 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 7, 'II_fast': 6, 'II_fact': 0}
+k=1 c=36 ok  nodes 5 sols 1 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 5, 'II_fast': 4, 'II_fact': 0}
+k=1 c=37 ok  nodes 7 sols 4 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 7, 'II_fast': 6, 'II_fact': 0}
+k=1 c=38 ok  nodes 5 sols 1 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 5, 'II_fast': 4, 'II_fact': 0}
+k=1 c=39 ok  nodes 7 sols 1 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 7, 'II_fast': 6, 'II_fact': 0}
+k=1 c=40 ok  nodes 6 sols 3 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 6, 'II_fast': 5, 'II_fact': 0}
+k=2 c=1 ok  nodes 5 sols 0 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 0, 'II_fast': 0, 'II_fact': 2}
+k=2 c=2 ok  nodes 2604 sols 10 orig 0.32s fast 0.71s {'I_fast': 1272, 'I_fact': 5, 'II_fast': 1682, 'II_fact': 53}
+k=2 c=3 ok  nodes 35 sols 1 orig 0.01s fast 0.01s {'I_fast': 8, 'I_fact': 1, 'II_fast': 2, 'II_fact': 9}
+k=2 c=4 ok  nodes 14866 sols 13 orig 0.80s fast 1.97s {'I_fast': 9077, 'I_fact': 6, 'II_fast': 12927, 'II_fact': 78}
+k=2 c=5 ok  nodes 43 sols 0 orig 0.02s fast 0.03s {'I_fast': 8, 'I_fact': 0, 'II_fast': 2, 'II_fact': 10}
+k=2 c=6 ok  nodes 6832 sols 3 orig 0.34s fast 0.58s {'I_fast': 4071, 'I_fact': 3, 'II_fast': 6091, 'II_fact': 63}
+k=2 c=7 ok  nodes 18 sols 1 orig 0.01s fast 0.01s {'I_fast': 3, 'I_fact': 1, 'II_fast': 2, 'II_fact': 3}
+k=2 c=8 ok  nodes 16567 sols 27 orig 1.17s fast 2.02s {'I_fast': 10415, 'I_fact': 9, 'II_fast': 14587, 'II_fact': 90}
+k=2 c=9 ok  nodes 12 sols 0 orig 0.01s fast 0.01s {'I_fast': 4, 'I_fact': 0, 'II_fast': 0, 'II_fact': 5}
+k=2 c=10 ok  nodes 2293 sols 4 orig 0.30s fast 0.57s {'I_fast': 1275, 'I_fact': 2, 'II_fast': 1667, 'II_fact': 51}
+k=2 c=11 ok  nodes 32 sols 0 orig 0.02s fast 0.03s {'I_fast': 10, 'I_fact': 0, 'II_fast': 1, 'II_fact': 10}
+
+WARNING: (3, 4, 12, 2, 3, {}) has solution 6*p for any prime p not in [2, 3].
+
+WARNING: (12, 12, 12, 6, 3, {}) is skipped; solutions are given by 6 * p for any prime p > 2 not from [2, 3].
+
+WARNING: (3, 4, 12, 2, 3, {}) has solution 6*p for any prime p not in [2, 3].
+
+WARNING: (12, 12, 12, 6, 3, {}) is skipped; solutions are given by 6 * p for any prime p > 2 not from [2, 3].
+
+WARNING: (3, 4, 12, 2, 3, {}) has solution 6*p for any prime p not in [2, 3].
+
+WARNING: (12, 12, 12, 6, 3, {}) is skipped; solutions are given by 6 * p for any prime p > 2 not from [2, 3].
+k=2 c=12 ok  nodes 967 sols 6 orig 0.15s fast 0.24s {'I_fast': 535, 'I_fact': 3, 'II_fast': 678, 'II_fact': 31}
+k=2 c=13 ok  nodes 15 sols 0 orig 0.01s fast 0.01s {'I_fast': 3, 'I_fact': 0, 'II_fast': 0, 'II_fact': 3}
+k=2 c=14 ok  nodes 2048 sols 6 orig 0.25s fast 0.49s {'I_fast': 1020, 'I_fact': 2, 'II_fast': 1437, 'II_fact': 44}
+k=2 c=15 ok  nodes 34 sols 0 orig 0.02s fast 0.02s {'I_fast': 7, 'I_fact': 0, 'II_fast': 2, 'II_fact': 9}
+k=2 c=16 ok  nodes 12947 sols 28 orig 1.04s fast 2.54s {'I_fast': 8244, 'I_fact': 9, 'II_fast': 11175, 'II_fact': 84}
+k=2 c=17 ok  nodes 47 sols 1 orig 0.03s fast 0.03s {'I_fast': 11, 'I_fact': 1, 'II_fast': 3, 'II_fact': 11}
+k=2 c=18 ok  nodes 7474 sols 11 orig 0.35s fast 0.76s {'I_fast': 4604, 'I_fact': 6, 'II_fast': 6739, 'II_fact': 58}
+k=2 c=19 ok  nodes 21 sols 1 orig 0.01s fast 0.01s {'I_fast': 4, 'I_fact': 1, 'II_fast': 1, 'II_fact': 5}
+k=2 c=20 ok  nodes 15994 sols 21 orig 0.77s fast 1.84s {'I_fast': 10382, 'I_fact': 8, 'II_fast': 14759, 'II_fact': 82}
+k=2 c=21 ok  nodes 25 sols 0 orig 0.01s fast 0.01s {'I_fast': 10, 'I_fact': 0, 'II_fast': 0, 'II_fact': 10}
+k=2 c=22 ok  nodes 2167 sols 5 orig 0.37s fast 0.69s {'I_fast': 1028, 'I_fact': 1, 'II_fast': 1338, 'II_fact': 53}
+k=2 c=23 ok  nodes 35 sols 0 orig 0.02s fast 0.03s {'I_fast': 7, 'I_fact': 0, 'II_fast': 2, 'II_fact': 7}
+k=2 c=24 ok  nodes 1649 sols 5 orig 0.16s fast 0.29s {'I_fast': 978, 'I_fact': 3, 'II_fast': 1360, 'II_fact': 35}
+k=2 c=25 ok  nodes 5 sols 0 orig 0.00s fast 0.00s {'I_fast': 1, 'I_fact': 0, 'II_fast': 0, 'II_fact': 2}
+k=2 c=26 ok  nodes 2267 sols 9 orig 0.36s fast 0.68s {'I_fast': 1106, 'I_fact': 4, 'II_fast': 1444, 'II_fact': 54}
+k=2 c=27 ok  nodes 34 sols 0 orig 0.02s fast 0.02s {'I_fast': 9, 'I_fact': 0, 'II_fast': 1, 'II_fact': 9}
+k=2 c=28 ok  nodes 12501 sols 6 orig 0.61s fast 1.33s {'I_fast': 7938, 'I_fact': 4, 'II_fast': 11487, 'II_fact': 63}
+k=2 c=29 ok  nodes 34 sols 0 orig 0.02s fast 0.08s {'I_fast': 9, 'I_fact': 0, 'II_fast': 2, 'II_fact': 7}
+k=2 c=30 ok  nodes 10761 sols 12 orig 0.43s fast 0.94s {'I_fast': 6798, 'I_fact': 5, 'II_fast': 10000, 'II_fact': 71}
+k=2 c=31 ok  nodes 25 sols 1 orig 0.01s fast 0.02s {'I_fast': 7, 'I_fact': 1, 'II_fast': 4, 'II_fact': 7}
+k=2 c=32 ok  nodes 11936 sols 38 orig 1.08s fast 2.25s {'I_fast': 8030, 'I_fact': 8, 'II_fast': 10102, 'II_fact': 82}
+k=2 c=33 ok  nodes 20 sols 0 orig 0.01s fast 0.02s {'I_fast': 7, 'I_fact': 0, 'II_fast': 2, 'II_fact': 6}
+k=2 c=34 ok  nodes 2475 sols 3 orig 0.39s fast 0.71s {'I_fast': 1221, 'I_fact': 1, 'II_fast': 1615, 'II_fact': 54}
+k=2 c=35 ok  nodes 31 sols 0 orig 0.02s fast 0.02s {'I_fast': 10, 'I_fact': 0, 'II_fast': 2, 'II_fact': 10}
+k=2 c=36 ok  nodes 1038 sols 2 orig 0.17s fast 0.27s {'I_fast': 551, 'I_fact': 3, 'II_fast': 696, 'II_fact': 33}
+k=2 c=37 ok  nodes 29 sols 0 orig 0.01s fast 0.02s {'I_fast': 5, 'I_fact': 0, 'II_fast': 2, 'II_fact': 6}
+k=2 c=38 ok  nodes 2229 sols 3 orig 0.35s fast 0.67s {'I_fast': 1060, 'I_fact': 1, 'II_fast': 1417, 'II_fact': 49}
+k=2 c=39 ok  nodes 14 sols 1 orig 0.01s fast 0.01s {'I_fast': 5, 'I_fact': 1, 'II_fast': 2, 'II_fact': 4}
+k=2 c=40 ok  nodes 8481 sols 5 orig 0.63s fast 1.05s {'I_fast': 5466, 'I_fact': 3, 'II_fast': 7411, 'II_fact': 73}
+k=3 c=1 ok  nodes 94 sols 0 orig 0.04s fast 0.10s {'I_fast': 6, 'I_fact': 0, 'II_fast': 4, 'II_fact': 9}
+k=3 c=2 ok  nodes 623 sols 0 orig 0.10s fast 0.19s {'I_fast': 329, 'I_fact': 0, 'II_fast': 437, 'II_fact': 13}
+k=3 c=3 ok  nodes 65 sols 0 orig 0.02s fast 0.03s {'I_fast': 1, 'I_fact': 0, 'II_fast': 2, 'II_fact': 13}
+k=3 c=4 ok  nodes 1622 sols 0 orig 0.15s fast 0.31s {'I_fast': 936, 'I_fact': 0, 'II_fast': 1348, 'II_fact': 23}
+k=3 c=5 ok  nodes 53 sols 0 orig 0.01s fast 0.02s {'I_fast': 1, 'I_fact': 0, 'II_fast': 1, 'II_fact': 6}
+k=3 c=6 ok  nodes 2284 sols 1 orig 0.31s fast 0.61s {'I_fast': 1135, 'I_fact': 1, 'II_fast': 1591, 'II_fact': 43}
+k=3 c=7 ok  nodes 53 sols 0 orig 0.02s fast 0.02s {'I_fast': 2, 'I_fact': 0, 'II_fast': 1, 'II_fact': 7}
+k=3 c=8 ok  nodes 1305 sols 0 orig 0.18s fast 0.37s {'I_fast': 743, 'I_fact': 0, 'II_fast': 994, 'II_fact': 25}
+k=3 c=9 ok  nodes 155 sols 0 orig 0.08s fast 0.19s {'I_fast': 10, 'I_fact': 0, 'II_fast': 6, 'II_fact': 18}
+k=3 c=10 ok  nodes 613 sols 0 orig 0.13s fast 0.22s {'I_fast': 317, 'I_fact': 0, 'II_fast': 430, 'II_fact': 13}
+k=3 c=11 ok  nodes 51 sols 0 orig 0.03s fast 0.05s {'I_fast': 3, 'I_fact': 0, 'II_fast': 2, 'II_fact': 7}
+k=3 c=12 ok  nodes 5939 sols 4 orig 0.73s fast 1.19s {'I_fast': 3308, 'I_fact': 2, 'II_fast': 4718, 'II_fact': 59}
+k=3 c=13 ok  nodes 59 sols 0 orig 0.02s fast 0.03s {'I_fast': 2, 'I_fact': 0, 'II_fast': 1, 'II_fact': 7}
+k=3 c=14 ok  nodes 353 sols 0 orig 0.06s fast 0.10s {'I_fast': 200, 'I_fact': 0, 'II_fast': 264, 'II_fact': 11}
+k=3 c=15 ok  nodes 105 sols 0 orig 0.04s fast 0.05s {'I_fast': 1, 'I_fact': 0, 'II_fast': 2, 'II_fact': 14}
+k=3 c=16 ok  nodes 2134 sols 1 orig 0.22s fast 0.48s {'I_fast': 1350, 'I_fact': 1, 'II_fast': 1837, 'II_fact': 27}
+k=3 c=17 ok  nodes 41 sols 0 orig 0.02s fast 0.03s {'I_fast': 2, 'I_fact': 0, 'II_fast': 1, 'II_fact': 7}
+k=3 c=18 ok  nodes 6750 sols 3 orig 0.60s fast 1.09s {'I_fast': 3870, 'I_fact': 3, 'II_fast': 5685, 'II_fact': 69}
+k=3 c=19 ok  nodes 57 sols 0 orig 0.03s fast 0.04s {'I_fast': 2, 'I_fact': 0, 'II_fast': 1, 'II_fact': 7}
+k=3 c=20 ok  nodes 1242 sols 0 orig 0.17s fast 0.34s {'I_fast': 706, 'I_fact': 0, 'II_fast': 995, 'II_fact': 21}
+k=3 c=21 ok  nodes 101 sols 0 orig 0.04s fast 0.06s {'I_fast': 4, 'I_fact': 0, 'II_fast': 3, 'II_fact': 14}
+k=3 c=22 ok  nodes 541 sols 0 orig 0.08s fast 0.16s {'I_fast': 286, 'I_fact': 0, 'II_fast': 389, 'II_fact': 13}
+k=3 c=23 ok  nodes 45 sols 0 orig 0.02s fast 0.08s {'I_fast': 5, 'I_fact': 0, 'II_fast': 4, 'II_fact': 7}
+k=3 c=24 ok  nodes 5806 sols 3 orig 0.73s fast 1.16s {'I_fast': 3205, 'I_fact': 3, 'II_fast': 4477, 'II_fact': 72}
+k=3 c=25 ok  nodes 108 sols 0 orig 0.04s fast 0.10s {'I_fast': 7, 'I_fact': 0, 'II_fast': 4, 'II_fact': 9}
+k=3 c=26 ok  nodes 420 sols 1 orig 0.06s fast 0.14s {'I_fast': 214, 'I_fact': 1, 'II_fast': 296, 'II_fact': 14}
+k=3 c=27 ok  nodes 69 sols 0 orig 0.02s fast 0.03s {'I_fast': 1, 'I_fact': 0, 'II_fast': 2, 'II_fact': 13}
+k=3 c=28 ok  nodes 1231 sols 4 orig 0.11s fast 0.36s {'I_fast': 779, 'I_fact': 2, 'II_fast': 1053, 'II_fact': 27}
+k=3 c=29 ok  nodes 43 sols 0 orig 0.01s fast 0.04s {'I_fast': 4, 'I_fact': 0, 'II_fast': 2, 'II_fact': 8}
+k=3 c=30 ok  nodes 2361 sols 0 orig 0.39s fast 0.74s {'I_fast': 1235, 'I_fact': 0, 'II_fast': 1715, 'II_fact': 46}
+k=3 c=31 ok  nodes 43 sols 0 orig 0.01s fast 0.02s {'I_fast': 1, 'I_fact': 0, 'II_fast': 1, 'II_fact': 6}
+k=3 c=32 ok  nodes 1903 sols 1 orig 0.20s fast 0.43s {'I_fast': 1177, 'I_fact': 1, 'II_fast': 1554, 'II_fact': 26}
+k=3 c=33 ok  nodes 81 sols 0 orig 0.03s fast 0.04s {'I_fast': 3, 'I_fact': 0, 'II_fast': 2, 'II_fact': 15}
+k=3 c=34 ok  nodes 627 sols 0 orig 0.10s fast 0.19s {'I_fast': 329, 'I_fact': 0, 'II_fast': 437, 'II_fact': 13}
+k=3 c=35 ok  nodes 73 sols 0 orig 0.02s fast 0.03s {'I_fast': 4, 'I_fact': 0, 'II_fast': 1, 'II_fact': 9}
+k=3 c=36 ok  nodes 10429 sols 4 orig 0.72s fast 1.38s {'I_fast': 6323, 'I_fact': 3, 'II_fast': 9075, 'II_fact': 72}
+k=3 c=37 ok  nodes 36 sols 0 orig 0.01s fast 0.02s {'I_fast': 1, 'I_fact': 0, 'II_fast': 1, 'II_fact': 6}
+k=3 c=38 ok  nodes 533 sols 0 orig 0.08s fast 0.16s {'I_fast': 292, 'I_fact': 0, 'II_fast': 392, 'II_fact': 13}
+k=3 c=39 ok  nodes 134 sols 0 orig 0.04s fast 0.07s {'I_fast': 9, 'I_fact': 0, 'II_fast': 3, 'II_fact': 19}
+k=3 c=40 ok  nodes 1236 sols 0 orig 0.16s fast 0.35s {'I_fast': 696, 'I_fact': 0, 'II_fast': 953, 'II_fact': 24}
+k=4 c=1 ok  nodes 2 sols 0 orig 0.00s fast 0.00s {'I_fast': 0, 'I_fact': 0, 'II_fast': 0, 'II_fact': 1}
+k=4 c=2 ok  nodes 512 sols 0 orig 0.05s fast 0.07s {'I_fast': 259, 'I_fact': 0, 'II_fast': 395, 'II_fact': 5}
+k=4 c=3 ok  nodes 61 sols 0 orig 0.03s fast 0.04s {'I_fast': 2, 'I_fact': 0, 'II_fast': 1, 'II_fact': 3}
+k=4 c=4 ok  nodes 604 sols 0 orig 0.07s fast 0.14s {'I_fast': 292, 'I_fact': 0, 'II_fast': 437, 'II_fact': 8}
+k=4 c=5 ok  nodes 9 sols 0 orig 0.00s fast 0.00s {'I_fast': 1, 'I_fact': 0, 'II_fast': 0, 'II_fact': 1}
+k=4 c=6 ok  nodes 895 sols 0 orig 0.10s fast 0.18s {'I_fast': 383, 'I_fact': 0, 'II_fast': 652, 'II_fact': 15}
+k=4 c=7 ok  nodes 27 sols 0 orig 0.01s fast 0.02s {'I_fast': 1, 'I_fact': 0, 'II_fast': 1, 'II_fact': 1}
+k=4 c=8 ok  nodes 897 sols 0 orig 0.09s fast 0.19s {'I_fast': 408, 'I_fact': 0, 'II_fast': 667, 'II_fact': 11}
+k=4 c=9 ok  nodes 4 sols 0 orig 0.00s fast 0.00s {'I_fast': 1, 'I_fact': 0, 'II_fast': 0, 'II_fact': 2}
+k=4 c=10 ok  nodes 572 sols 0 orig 0.06s fast 0.10s {'I_fast': 269, 'I_fact': 0, 'II_fast': 435, 'II_fact': 9}
+k=4 c=11 ok  nodes 11 sols 0 orig 0.01s fast 0.01s {'I_fast': 1, 'I_fact': 0, 'II_fast': 0, 'II_fact': 2}
+k=4 c=12 ok  nodes 1277 sols 0 orig 0.17s fast 0.32s {'I_fast': 577, 'I_fact': 0, 'II_fast': 895, 'II_fact': 26}
+k=4 c=13 ok  nodes 37 sols 0 orig 0.02s fast 0.02s {'I_fast': 1, 'I_fact': 0, 'II_fast': 0, 'II_fact': 2}
+k=4 c=14 ok  nodes 392 sols 0 orig 0.03s fast 0.04s {'I_fast': 206, 'I_fact': 0, 'II_fast': 326, 'II_fact': 6}
+k=4 c=15 ok  nodes 51 sols 0 orig 0.03s fast 0.03s {'I_fast': 3, 'I_fact': 0, 'II_fast': 1, 'II_fact': 4}
+k=4 c=16 ok  nodes 1001 sols 0 orig 0.07s fast 0.17s {'I_fast': 446, 'I_fact': 0, 'II_fast': 801, 'II_fact': 11}
+k=4 c=17 ok  nodes 29 sols 0 orig 0.01s fast 0.02s {'I_fast': 2, 'I_fact': 0, 'II_fast': 1, 'II_fact': 2}
+k=4 c=18 ok  nodes 1247 sols 0 orig 0.19s fast 0.29s {'I_fast': 468, 'I_fact': 0, 'II_fast': 806, 'II_fact': 18}
+k=4 c=19 ok  nodes 13 sols 0 orig 0.01s fast 0.01s {'I_fast': 1, 'I_fact': 0, 'II_fast': 0, 'II_fact': 1}
+k=4 c=20 ok  nodes 719 sols 0 orig 0.10s fast 0.19s {'I_fast': 302, 'I_fact': 0, 'II_fast': 493, 'II_fact': 13}
+k=4 c=21 ok  nodes 33 sols 0 orig 0.02s fast 0.03s {'I_fast': 2, 'I_fact': 0, 'II_fast': 1, 'II_fact': 2}
+k=4 c=22 ok  nodes 417 sols 0 orig 0.03s fast 0.05s {'I_fast': 195, 'I_fact': 0, 'II_fast': 318, 'II_fact': 5}
+k=4 c=23 ok  nodes 19 sols 0 orig 0.01s fast 0.02s {'I_fast': 2, 'I_fact': 0, 'II_fast': 1, 'II_fact': 1}
+k=4 c=24 ok  nodes 2302 sols 0 orig 0.30s fast 0.66s {'I_fast': 1013, 'I_fact': 0, 'II_fast': 1595, 'II_fact': 39}
+k=4 c=25 ok  nodes 7 sols 0 orig 0.00s fast 0.00s {'I_fast': 1, 'I_fact': 0, 'II_fast': 0, 'II_fact': 1}
+k=4 c=26 ok  nodes 411 sols 0 orig 0.05s fast 0.07s {'I_fast': 169, 'I_fact': 0, 'II_fast': 282, 'II_fact': 7}
+k=4 c=27 ok  nodes 64 sols 0 orig 0.03s fast 0.04s {'I_fast': 2, 'I_fact': 0, 'II_fast': 1, 'II_fact': 4}
+k=4 c=28 ok  nodes 444 sols 0 orig 0.05s fast 0.11s {'I_fast': 210, 'I_fact': 0, 'II_fast': 340, 'II_fact': 8}
+k=4 c=29 ok  nodes 21 sols 0 orig 0.01s fast 0.02s {'I_fast': 2, 'I_fact': 0, 'II_fast': 1, 'II_fact': 2}
+k=4 c=30 ok  nodes 1058 sols 0 orig 0.14s fast 0.23s {'I_fast': 496, 'I_fact': 0, 'II_fast': 760, 'II_fact': 17}
+k=4 c=31 ok  nodes 15 sols 0 orig 0.01s fast 0.01s {'I_fast': 1, 'I_fact': 0, 'II_fast': 0, 'II_fact': 1}
+k=4 c=32 ok  nodes 1076 sols 0 orig 0.09s fast 0.19s {'I_fast': 453, 'I_fact': 0, 'II_fast': 848, 'II_fact': 12}
+k=4 c=33 ok  nodes 38 sols 0 orig 0.02s fast 0.02s {'I_fast': 1, 'I_fact': 0, 'II_fast': 0, 'II_fact': 3}
+k=4 c=34 ok  nodes 524 sols 0 orig 0.05s fast 0.07s {'I_fast': 259, 'I_fact': 0, 'II_fast': 401, 'II_fact': 6}
+k=4 c=35 ok  nodes 13 sols 0 orig 0.01s fast 0.01s {'I_fast': 1, 'I_fact': 0, 'II_fast': 1, 'II_fact': 1}
+k=4 c=36 ok  nodes 2044 sols 0 orig 0.29s fast 0.44s {'I_fast': 946, 'I_fact': 0, 'II_fast': 1400, 'II_fact': 29}
+k=4 c=37 ok  nodes 11 sols 0 orig 0.01s fast 0.01s {'I_fast': 1, 'I_fact': 0, 'II_fast': 0, 'II_fact': 1}
+k=4 c=38 ok  nodes 499 sols 0 orig 0.04s fast 0.06s {'I_fast': 248, 'I_fact': 0, 'II_fast': 386, 'II_fact': 5}
+k=4 c=39 ok  nodes 19 sols 0 orig 0.01s fast 0.01s {'I_fast': 1, 'I_fact': 0, 'II_fast': 0, 'II_fact': 1}
+k=4 c=40 ok  nodes 1097 sols 0 orig 0.11s fast 0.28s {'I_fast': 479, 'I_fact': 0, 'II_fast': 821, 'II_fact': 16}
+batch 10^12 k<=4 c<=40: 0 mismatches; orig 18.6 s, fast 36.2 s

@@ -1,0 +1,25 @@
+--- a/sigma_linear_eq.sage	2026-12-01 08:25:54
++++ b/sigma_linear_eq.sage	2026-12-01 09:14:54
+@@ -720,7 +720,7 @@
+                         print(f'\nWARNING: {t} has solution {M//coprime_to*p}*p for any prime p not in {prime_divisors(M*p)}.')
+                 else:   # elif (mAB := (A*min_prime + B < 0)) or (A*min_prime + B)^2 < C:
+                     for d in divisors(C):
+-                        if d*d >= C:
++                        if C > 0 and d*d >= C:
+                             break
+                         if (d-B)%A==0 and is_pseudoprime(p:=(d-B)//A) and M%p and is_pseudoprime(q:=(C//d-B)//A) and M%q and min(p,q)>=min_prime:
+                             res.update( f_proc(M//coprime_to*p*q) )
+--- a/par_setup.sage	2026-12-01 08:25:54
++++ b/par_setup.sage	2026-12-01 09:18:58
+@@ -20,7 +20,10 @@
+ 
+ # Increase thread stack size
+ soft, hard = resource.getrlimit(resource.RLIMIT_STACK)
+-resource.setrlimit(resource.RLIMIT_STACK, (64 * 1024 * 1024, hard))
++try:
++    resource.setrlimit(resource.RLIMIT_STACK, (64 * 1024 * 1024 if hard == resource.RLIM_INFINITY else min(64 * 1024 * 1024, hard), hard))
++except ValueError:
++    pass    # macOS: a running process cannot raise its stack limit; run `ulimit -s 65520` before sage
+ 
+ # Increase alternate signal stack size
+ SIGSTKSZ = 256 * 1024  # 256 KB

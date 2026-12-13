@@ -1,0 +1,23 @@
+# Hand-written additions/replacements, folded into submissions.md by oeis_status.py.
+# One OEIS line per entry; {NAME} and {DATE} are filled in; "##replaces: TEXT" marks a line
+# that replaces the published one beginning with TEXT.  Delete a line to drop it.
+# The %e lines are one example and the %o lines one program (from make_edits.py): each is
+# shown in the proposed edit, and again as plain text for its box (EXAMPLE, PROG) of the
+# OEIS edit form.
+%e A029500 a(3) = 11: 1..11 in base 7 are 1, 2, 3, 4, 5, 6, 10, 11, 12, 13, 14. Written ##replaces: See A029495 for example.
+%e A029500 with the most significant digit on the right, zeros kept, they are 1, 2, 3, 4,
+%e A029500 5, 6, 01, 11, 21, 31, 41, and their concatenation 1234560111213141 in base 7 is
+%e A029500 6461628063990 = 11*587420733090.
+%o A029500 (Python)
+%o A029500 from itertools import count, islice
+%o A029500 def A029500_gen(): # generator of terms
+%o A029500     c = 0
+%o A029500     for n in count(1):
+%o A029500         v, k, l = 0, n, 0
+%o A029500         while k:
+%o A029500             k, r = divmod(k, 7)
+%o A029500             v, l = 7*v+r, l+1 # n in base 7 backwards: value v, l digits
+%o A029500         c = c*7**l+v # append it on the right
+%o A029500         if c % n == 0:
+%o A029500             yield n
+%o A029500 A029500_list = list(islice(A029500_gen(), 15)) # {NAME}, {DATE}

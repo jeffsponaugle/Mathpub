@@ -1,0 +1,297 @@
+<meta charset="utf-8">
+<title>Full Array to Layer 30</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one dark instrument panel — header + legend, a tabbed viewport (3D / 2D layer), counts table underneath. */
+:root {
+  --bg: #07080a;
+  --panel: #101216;
+  --line: #23262d;
+  --fg: #e8eaee;
+  --muted: #8a909c;
+  --blue: #1f6cb8;
+  --green: #27a463;
+  --orange: #f0913a;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+[hidden] { display: none !important; }
+html, body { background: var(--bg); color: var(--fg); }
+body { font-family: var(--display); padding-inline: 16px; padding-block: 20px 40px; }
+.wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 18px; }
+header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+h1 { margin: 0; font-weight: 800; font-size: clamp(26px, 4vw, 40px); letter-spacing: 0.02em; text-transform: uppercase; text-wrap: balance; }
+.sub { margin: 6px 0 0; color: var(--muted); font-size: 13px; font-family: var(--mono); }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; font-weight: 700; }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.sw { width: 26px; height: 16px; border-radius: 3px; display: inline-block; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; font-size: 13px; }
+.tabs, .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.tabs button, .seg button { background: transparent; color: var(--muted); border: 0; padding: 7px 14px; font: 600 13px var(--display); cursor: pointer; }
+.tabs button[aria-pressed="true"], .seg button[aria-pressed="true"] { background: var(--panel); color: var(--fg); box-shadow: inset 0 -2px 0 var(--orange); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+label.rng { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); }
+label.rng output { font-family: var(--mono); color: var(--fg); min-width: 2.5ch; }
+input[type=range] { accent-color: var(--orange); width: 180px; max-width: 40vw; }
+.view { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+#gl { height: min(78vh, 820px); min-height: 420px; }
+#gl canvas { display: block; }
+#v2 { overflow: auto; max-height: min(80vh, 900px); padding: 18px; }
+.tip { position: absolute; pointer-events: none; background: rgba(7, 8, 10, 0.94); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; font: 12px/1.55 var(--mono); max-width: 320px; z-index: 5; }
+.tip b { font-family: var(--display); font-size: 13px; }
+.tip .k { color: var(--muted); }
+.hint { position: absolute; left: 12px; bottom: 10px; color: var(--muted); font: 11px var(--mono); pointer-events: none; }
+.note { color: var(--muted); font-size: 13px; line-height: 1.6; max-width: 80ch; margin: 0; }
+.note code { font-family: var(--mono); color: var(--fg); }
+.grid2d { display: flex; gap: 0; align-items: flex-start; width: max-content; margin: 0 auto; }
+.col2d { display: flex; flex-direction: column; }
+.cell { width: var(--cs); height: var(--cs); display: grid; place-items: center; font: 700 var(--fs) var(--mono); color: #0b0c0e; border: 1px solid rgba(0,0,0,0.35); box-sizing: border-box; }
+.cell.B { background: var(--blue); color: #e9f1fb; } .cell.G { background: var(--green); } .cell.O { background: var(--orange); }
+#towers { display: block; }
+table { border-collapse: collapse; font: 12px var(--mono); font-variant-numeric: tabular-nums; width: 100%; }
+th, td { padding: 5px 10px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--muted); font: 600 11px var(--display); letter-spacing: 0.06em; text-transform: uppercase; position: sticky; top: 0; background: var(--panel); }
+.tablebox { overflow: auto; max-height: 360px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+td.ok { color: var(--green); }
+h2 { margin: 6px 0 0; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Full Array / A401638</h1>
+      <p class="sub">Layers n = 1 … 30 · 2,147,483,646 cells · 28,628 columns · colors by Ali Sada's rule</p>
+    </div>
+    <div class="legend" aria-label="Legend">
+      <span><i class="sw" style="background:var(--blue)"></i>Blue · first cell of a column</span>
+      <span><i class="sw" style="background:var(--green)"></i>Green · cell above was once a last cell</span>
+      <span><i class="sw" style="background:var(--orange)"></i>Orange · otherwise</span>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="tabs" role="group" aria-label="View">
+      <button id="t3" aria-pressed="true">3D, all layers</button>
+      <button id="t2" aria-pressed="false">2D, one layer</button>
+    </div>
+    <span id="c3" class="controls">
+      <label class="rng" for="maxn">Layers 1 to <input id="maxn" type="range" min="1" max="30" value="30"><output id="maxnv">30</output></label>
+      <span class="seg" role="group" aria-label="Column spacing">
+        <button id="lyS" aria-pressed="true">Stretch each layer</button>
+        <button id="lyI" aria-pressed="false">True column index</button>
+      </span>
+    </span>
+    <span id="c2" class="controls" hidden>
+      <label class="rng" for="layer">Layer n = <input id="layer" type="range" min="1" max="30" value="7"><output id="layerv">7</output></label>
+    </span>
+  </div>
+
+  <div class="view" id="v3"><div id="gl"></div><div class="hint">drag to rotate · scroll to zoom · right-drag to pan · hover a column</div></div>
+  <div class="view" id="v2" hidden></div>
+
+  <p class="note" id="enc3">Each tower is one column (one partition of n). It stands on its Blue first cell and rises toward its last cell, as in the cube picture. Height is <code>log₂</code> of row position: row r (row 0 is the first cell) spans log₂(r+1) to log₂(r+2) cell units. Green bands sit at their true row positions and are drawn at least a sliver thick so deep ones stay visible. Layer 30's biggest column has 14,702,688 cells and only 4 of them are Green.</p>
+
+  <h2>Counts per layer</h2>
+  <div class="tablebox"><table id="tbl"><thead><tr><th>n</th><th>Blue = p(n)</th><th>Green</th><th>A000070(n−1)</th><th>Orange</th><th>A208740(n+1)</th><th>2ⁿ</th><th>tallest column</th></tr></thead><tbody></tbody></table></div>
+  <p class="note">Computed by <code>full_array.c</code>: layer n holds labels 1…2ⁿ; label L goes in the column of the run-length multiset of L−1 written with n bits; columns are ordered by smallest label. The first cell of each column is Blue; any other cell is Green when the cell immediately above it was the last cell of some column in an earlier layer (the seed 1 counts), otherwise Orange. Through n = 30 no label ever changes from Orange, and Orange is exactly the set of L with L−1 in A175021.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+// D[n-1] = list of columns [minLabel, size, orangeCount, [greenRows]] (row 0 = the Blue first cell)
+const D = /*DATA*/;
+const NMAX = D.length;
+
+// ---------- helpers ----------
+const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+const sup = k => String(k).split("").map(d => SUP[d]).join("");
+function runs(x, n) { const r = []; let i = 0; while (i < n) { const b = (x >> (n - 1 - i)) & 1; let j = i; while (j < n && ((x >> (n - 1 - j)) & 1) === b) j++; r.push(j - i); i = j; } return r; }
+function partition(minLabel, n) {
+  const r = runs(minLabel - 1, n).sort((a, b) => b - a), m = new Map();
+  r.forEach(v => m.set(v, (m.get(v) || 0) + 1));
+  return [...m].map(([v, k]) => k > 1 ? v + sup(k) : String(v)).join(" ");
+}
+const fmt = x => x.toLocaleString("en-US");
+function tipHTML(n, c, col) {
+  const [mn, size, o, g] = col;
+  const max = 2 ** n + 1 - mn;
+  const gr = g.length > 8 ? g.slice(0, 8).join(", ") + ", …" : g.join(", ");
+  return `<b>Layer ${n} · column ${c + 1}</b><br><span class="k">partition</span> ${partition(mn, n)}<br>` +
+    `<span class="k">cells</span> ${fmt(size)} <span class="k">labels</span> ${fmt(mn)} … ${fmt(max)}<br>` +
+    `<span class="k">Blue</span> 1 <span class="k">Green</span> ${g.length} <span class="k">Orange</span> ${fmt(o)}<br>` +
+    `<span class="k">Green rows</span> ${gr || "none"}`;
+}
+
+// ---------- counts table ----------
+(function () {
+  const tb = document.querySelector("#tbl tbody"); let cum = 1, rows = "";
+  for (let n = 1; n <= NMAX; n++) {
+    const L = D[n - 1]; let G = 0, O = 0, tall = 0;
+    for (const c of L) { G += c[3].length; O += c[2]; tall = Math.max(tall, c[1]); }
+    const p = L.length, a70 = cum; cum += p;
+    const a208 = 2 ** n - cum;
+    rows += `<tr><td>${n}</td><td>${fmt(p)}</td><td class="${G === a70 ? "ok" : ""}">${fmt(G)}</td><td>${fmt(a70)}</td><td class="${O === a208 ? "ok" : ""}">${fmt(O)}</td><td>${fmt(a208)}</td><td>${fmt(2 ** n)}</td><td>${fmt(tall)}</td></tr>`;
+  }
+  tb.innerHTML = rows;
+})();
+
+// ---------- 3D ----------
+const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true;
+const host = document.getElementById("gl"); document.getElementById("v3").appendChild(tip);
+let three = null;
+function init3D() {
+  if (!window.THREE) { host.innerHTML = '<p class="note" style="padding:20px">The 3D library did not load. The 2D view and the table still work.</p>'; return; }
+  const W = 140, DZ = 4.2, K = 3.2, MAXC = D[NMAX - 1].length;
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  host.appendChild(renderer.domElement);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue("--panel").trim());
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.5, 2000);
+  camera.position.set(170, 130, -95);
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.target.set(0, 22, 55); controls.enableDamping = true;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 0.75));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.75); sun.position.set(80, 140, -60); scene.add(sun);
+
+  const css = v => new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue(v).trim());
+  const box = new THREE.BoxGeometry(1, 1, 1); box.translate(0, 0.5, 0);
+  const mk = (count, color) => { const m = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ color }), count); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(m); return m; };
+  let nCols = 0, nG = 0; const colOff = [0], gOff = [0];
+  for (const L of D) { nCols += L.length; for (const c of L) nG += c[3].length; colOff.push(nCols); gOff.push(nG); }
+  const blue = mk(nCols, css("--blue")), orange = mk(nCols, css("--orange")), green = mk(nG, css("--green"));
+  const ref = []; // instance -> [n, c]
+  D.forEach((L, i) => L.forEach((_, c) => ref.push([i + 1, c])));
+
+  // layer labels
+  const labels = [];
+  for (let n = 1; n <= NMAX; n++) {
+    const cv = document.createElement("canvas"); cv.width = 128; cv.height = 64; const g = cv.getContext("2d");
+    g.fillStyle = "#e8eaee"; g.font = "600 34px JetBrains Mono, monospace"; g.textBaseline = "middle"; g.fillText("n=" + n, 4, 32);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), depthWrite: false }));
+    s.scale.set(6, 3, 1); scene.add(s); labels.push(s);
+  }
+
+  const M = new THREE.Matrix4(), P = new THREE.Vector3(), Q = new THREE.Quaternion(), S = new THREE.Vector3();
+  const set = (mesh, i, x, y, z, sx, sy, sz) => { P.set(x, y, z); S.set(sx, Math.max(sy, 1e-4), sz); M.compose(P, Q, S); mesh.setMatrixAt(i, M); };
+  let mode = "S";
+  function layout() {
+    let bi = 0, gi = 0;
+    D.forEach((L, i) => {
+      const n = i + 1, z = (n - 1) * DZ, dz = DZ * 0.78;
+      const w = mode === "S" ? W / L.length : W / MAXC;
+      L.forEach((col, c) => {
+        const x = mode === "S" ? -W / 2 + (c + 0.5) * w : -W / 2 + (c + 0.5) * w;
+        const bw = w * 0.86, top = K * Math.log2(col[1] + 1);
+        set(blue, bi, x, 0, z, bw, K, dz);
+        set(orange, bi, x, K, z, bw * 0.999, top - K, dz * 0.999);
+        for (const r of col[3]) {
+          const y0 = K * Math.log2(r + 1), h = Math.max(K * (Math.log2(r + 2) - Math.log2(r + 1)), 0.22);
+          set(green, gi++, x, Math.min(y0, top - h), z, bw * 1.04, h, dz * 1.04);
+        }
+        bi++;
+      });
+      labels[i].position.set(mode === "S" ? -W / 2 - 5 : -W / 2 + L.length * w + 5, 1, z);
+    });
+    [blue, orange, green].forEach(m => { m.instanceMatrix.needsUpdate = true; m.computeBoundingSphere && m.computeBoundingSphere(); });
+  }
+  function showUpTo(k) {
+    blue.count = orange.count = colOff[k]; green.count = gOff[k];
+    labels.forEach((s, i) => s.visible = i < k);
+  }
+  layout(); showUpTo(NMAX);
+
+  function resize() { const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); renderer.domElement.style.width = w + "px"; renderer.domElement.style.height = h + "px"; camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  new ResizeObserver(resize).observe(host); resize();
+
+  const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let pending = null;
+  renderer.domElement.addEventListener("pointermove", e => { pending = e; });
+  renderer.domElement.addEventListener("pointerleave", () => { pending = null; tip.hidden = true; });
+  function pick() {
+    const e = pending; pending = null; if (!e) return;
+    const r = renderer.domElement.getBoundingClientRect();
+    mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(mouse, camera);
+    const hit = ray.intersectObjects([orange, blue], false)[0];
+    if (!hit) { tip.hidden = true; return; }
+    const [n, c] = ref[hit.instanceId]; tip.innerHTML = tipHTML(n, c, D[n - 1][c]); tip.hidden = false;
+    const pr = document.getElementById("v3").getBoundingClientRect();
+    let lx = e.clientX - pr.left + 14, ly = e.clientY - pr.top + 14;
+    if (lx + 330 > pr.width) lx -= 350; if (ly + 130 > pr.height) ly -= 150;
+    tip.style.left = lx + "px"; tip.style.top = ly + "px";
+  }
+  (function loop() { requestAnimationFrame(loop); controls.update(); pick(); renderer.render(scene, camera); })();
+  three = { showUpTo, setMode: m => { mode = m; layout(); } };
+}
+init3D();
+
+const maxn = document.getElementById("maxn"), maxnv = document.getElementById("maxnv");
+maxn.addEventListener("input", () => { maxnv.value = maxn.value; three && three.showUpTo(+maxn.value); });
+const lyS = document.getElementById("lyS"), lyI = document.getElementById("lyI");
+[lyS, lyI].forEach(b => b.addEventListener("click", () => { lyS.setAttribute("aria-pressed", b === lyS); lyI.setAttribute("aria-pressed", b === lyI); three && three.setMode(b === lyS ? "S" : "I"); }));
+
+// ---------- 2D ----------
+// Exact per-cell coloring for small layers, recomputed here from the definition.
+const SMALL = 10;
+const small = (function () {
+  const everLast = new Set([1]), out = [];
+  for (let n = 1; n <= SMALL; n++) {
+    const cols = new Map();
+    for (let L = 1; L <= 2 ** n; L++) { const k = runs(L - 1, n).sort((a, b) => a - b).join(","); if (!cols.has(k)) cols.set(k, []); cols.get(k).push(L); }
+    const layer = [...cols.values()].map(col => col.map((L, i) => [L, i === 0 ? "B" : everLast.has(col[i - 1]) ? "G" : "O"]));
+    layer.forEach(col => everLast.add(col[col.length - 1][0]));
+    out.push(layer);
+  }
+  return out;
+})();
+const v2 = document.getElementById("v2");
+function draw2D(n) {
+  tip.hidden = true;
+  if (n <= SMALL) {
+    const cs = n <= 5 ? 44 : n <= 7 ? 30 : n <= 8 ? 26 : 22, fs = n <= 5 ? 16 : n <= 7 ? 10 : 8;
+    v2.innerHTML = `<div class="grid2d" style="--cs:${cs}px;--fs:${fs}px">` + small[n - 1].map(col =>
+      `<div class="col2d">${col.map(([L, k]) => `<div class="cell ${k}" title="${L}">${L}</div>`).join("")}</div>`).join("") + "</div>";
+    return;
+  }
+  // Large layers: hanging towers on a log2 row scale, Green at true rows.
+  const L = D[n - 1], w = Math.max(v2.clientWidth - 36, 320), h = 520, top = 24, K = (h - top - 10) / Math.log2(15000000);
+  v2.innerHTML = `<canvas id="towers"></canvas>`;
+  const cv = document.getElementById("towers"), dpr = Math.min(devicePixelRatio, 2);
+  cv.width = w * dpr; cv.height = h * dpr; cv.style.width = w + "px"; cv.style.height = h + "px";
+  const g = cv.getContext("2d"); g.scale(dpr, dpr);
+  const st = getComputedStyle(document.documentElement), C = v => st.getPropertyValue(v).trim();
+  const gx = 58, cw = (w - gx) / L.length, y = r => top + K * Math.log2(r + 1);
+  g.fillStyle = C("--muted"); g.font = "11px JetBrains Mono, monospace";
+  for (let p = 0; p <= 24; p += 4) { const yy = y(p ? 2 ** p : 0); g.fillText(p ? "row 2" + sup(p) : "row 0", 0, yy - 3); g.fillStyle = C("--line"); g.fillRect(gx, yy, w - gx, 1); g.fillStyle = C("--muted"); }
+  L.forEach((col, c) => {
+    const x = gx + c * cw, bw = Math.max(cw * 0.85, 0.6);
+    g.fillStyle = C("--orange"); g.fillRect(x, y(1), bw, y(col[1]) - y(1));
+    g.fillStyle = C("--blue"); g.fillRect(x, y(0), bw, Math.max(y(1) - y(0), 2));
+    g.fillStyle = C("--green"); for (const r of col[3]) g.fillRect(x, y(r), bw, Math.max(y(r + 1) - y(r), 2));
+  });
+  cv.onpointermove = e => {
+    const r = cv.getBoundingClientRect(), c = Math.floor((e.clientX - r.left - gx) / cw);
+    if (c < 0 || c >= L.length) { tip.hidden = true; return; }
+    tip.innerHTML = tipHTML(n, c, L[c]); tip.hidden = false;
+    const pr = v2.getBoundingClientRect(); let lx = e.clientX - pr.left + 14, ly = e.clientY - pr.top + 14;
+    if (lx + 330 > pr.width) lx -= 350; tip.style.left = lx + "px"; tip.style.top = ly + "px";
+  };
+  cv.onpointerleave = () => tip.hidden = true;
+}
+const layer = document.getElementById("layer"), layerv = document.getElementById("layerv");
+layer.addEventListener("input", () => { layerv.value = layer.value; draw2D(+layer.value); });
+
+const t3 = document.getElementById("t3"), t2 = document.getElementById("t2");
+function tab(is3) {
+  t3.setAttribute("aria-pressed", is3); t2.setAttribute("aria-pressed", !is3);
+  document.getElementById("v3").hidden = !is3; document.getElementById("v2").hidden = is3;
+  document.getElementById("c3").hidden = !is3; document.getElementById("c2").hidden = is3;
+  document.getElementById("enc3").hidden = !is3;
+  (is3 ? document.getElementById("v3") : v2).appendChild(tip); tip.hidden = true;
+  if (!is3) draw2D(+layer.value);
+}
+t3.onclick = () => tab(true); t2.onclick = () => tab(false);
+</script>

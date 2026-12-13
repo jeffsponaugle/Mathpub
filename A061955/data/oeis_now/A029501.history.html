@@ -4,7 +4,7 @@
   
   <head>
   
-  <link rel="stylesheet" href="/styles.css?v=20260826">
+  <link rel="stylesheet" href="/styles.css?v=20260927">
   <meta name="format-detection" content="telephone=no">
   <meta http-equiv="content-type" content="text/html; charset=utf-8">
   <meta name=viewport content="width=device-width, initial-scale=1">
@@ -22,7 +22,7 @@
   var myURL = "\/history?seq=A029501"
   function redir() {
       var host = document.location.hostname;
-      if(host != "oeis.org" && host != "127.0.0.1" && !/^([0-9.]+)$/.test(host) && host != "localhost" && host != "localhost.localdomain") {
+      if(host != "oeis.org" && host != "edit.oeis.org" && host != "127.0.0.1" && !/^([0-9.]+)$/.test(host) && host != "localhost" && host != "edit.localhost" && host != "localhost.localdomain") {
           document.location = "https"+":"+"//"+"oeis"+".org/" + myURL;
       }
   }
@@ -53,6 +53,37 @@
     </picture></a>
     </div>
 
+    
+    
+    
+    <div class="motdbox" style="justify-content: center;">
+        
+        <div class="motd">
+            <p>Year-end appeal: Please make a donation to the OEIS Foundation
+            to support ongoing development and maintenance of the OEIS.
+            We are now in our 62nd year, we have over 400,000 sequences,
+            and we’ve reached 13,400 citations (which often say “discovered thanks to the OEIS”).</p>
+        </div>
+        <div class="donate">
+            <div id="donate-button-container">
+                <div id="donate-button"></div>
+                <script src="https://www.paypalobjects.com/donate/sdk/donate-sdk.js" charset="UTF-8"></script>
+                <script>
+                PayPal.Donation.Button({
+                env:'production',
+                hosted_button_id:'SVPGSDDCJ734A',
+                image: {
+                src:'https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif',
+                alt:'Donate with PayPal button',
+                title:'PayPal - The safer, easier way to pay online!',
+                }
+                }).render('#donate-button');
+                </script>
+            </div>
+            <a href="https://oeisf.org/donate/"> <strong>Other ways to Give</strong> </a>
+        </div>
+        
+    </div>
     
     </center>
     </div></div>
@@ -136,7 +167,7 @@
                         <div class=seqnumname>
                             <div class=seqnum><a href="/A029501">A029501</a></div>
                             <div class=seqname>
-                                   Numbers n such that n divides the (right) concatenation of all numbers &lt;= n written in base 8 (most significant digit on right).
+                                   Numbers k such that k divides the (right) concatenation of all numbers &lt;= k written in base 8 (most significant digit on right).
                                     <br>
                                     <font size=-1>(<a rel="nofollow" href="/history?seq=A029501">history</a>;
                                     
@@ -148,6 +179,455 @@
                 
 
                 
+            
+
+            <div class=resultline></div>
+            
+                <div class="revbar">
+                    
+                    
+                        <a rel="nofollow" href="/history/view?seq=A029501&v=27">#27</a> by <a rel="nofollow" href="/history?user=Sean%20A.%20Irvine">Sean A. Irvine</a> at Wed Nov 04 22:44:21 EST 2026
+                    
+                </div>
+            
+
+            
+    
+    <div>
+        <div class=entry>
+            
+            
+                
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>STATUS</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><del>proposed</del></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>approved</ins></tt></p>
+            
+            
+                </div> 
+                </div> 
+            
+        </div> 
+    </div>
+
+
+            
+            <div class=space4></div>
+        
+            
+            
+
+            <div class=resultline></div>
+            
+                <div class="revbar">
+                    
+                    
+                        <a rel="nofollow" href="/history/view?seq=A029501&v=26">#26</a> by <a rel="nofollow" href="/history?user=Michael%20S.%20Branicky">Michael S. Branicky</a> at Wed Nov 04 19:45:00 EST 2026
+                    
+                </div>
+            
+
+            
+    
+    <div>
+        <div class=entry>
+            
+            
+                
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>STATUS</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><del>editing</del></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>proposed</ins></tt></p>
+            
+            
+                </div> 
+                </div> 
+            
+        </div> 
+    </div>
+
+
+            
+            <div class=space4></div>
+        
+            
+            
+
+            <div class=resultline></div>
+            
+                <div class="revbar">
+                    
+                    
+                        <a rel="nofollow" href="/history/view?seq=A029501&v=25">#25</a> by <a rel="nofollow" href="/history?user=Michael%20S.%20Branicky">Michael S. Branicky</a> at Wed Nov 04 19:44:29 EST 2026
+                    
+                </div>
+            
+
+            
+    
+    <div>
+        <div class=entry>
+            
+            
+                
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>KEYWORD</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><span title="a sequence of nonnegative numbers">nonn</span>,<span title="dependent on base used for sequence">base</span>,<del><span title="more terms are needed! please extend this sequence">more</span></del><del>,</del><span title="edited within the last two weeks">changed</span></tt></p>
+            
+                
+                    
+                        </div> 
+                        </div> 
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>STATUS</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><del>proposed</del></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>editing</ins></tt></p>
+            
+            
+                </div> 
+                </div> 
+            
+        </div> 
+    </div>
+
+
+            
+                <div class="space4"></div>
+                <div class=discussbar>
+                    <div class=discusshead>Discussion</div>
+                        
+                        
+                        
+                        
+                            
+
+                            
+                            
+                            
+                                
+                            
+
+                            <div class=discussnote>
+                                <div class=date>Wed Nov 04</div>
+                                <div class=time>19:45</div>
+                                <pre class=note><span class=user>Michael S. Branicky</span>: Once Data goes over 260 characters (inclusive of spaces and commas), keyword:more should be removed.</pre>
+                            </div>
+                        
+                </div>
+            
+            <div class=space4></div>
+        
+            
+            
+
+            <div class=resultline></div>
+            
+                <div class="revbar">
+                    
+                    
+                        <a rel="nofollow" href="/history/view?seq=A029501&v=24">#24</a> by <a rel="nofollow" href="/history?user=Jeff%20Sponaugle">Jeff Sponaugle</a> at Wed Nov 04 19:01:14 EST 2026
+                    
+                </div>
+            
+
+            
+    
+    <div>
+        <div class=entry>
+            
+            
+                
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>STATUS</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><del>editing</del></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>proposed</ins></tt></p>
+            
+            
+                </div> 
+                </div> 
+            
+        </div> 
+    </div>
+
+
+            
+            <div class=space4></div>
+        
+            
+            
+
+            <div class=resultline></div>
+            
+                <div class="revbar">
+                    
+                    
+                        <a rel="nofollow" href="/history/view?seq=A029501&v=23">#23</a> by <a rel="nofollow" href="/history?user=Jeff%20Sponaugle">Jeff Sponaugle</a> at Wed Nov 04 19:00:22 EST 2026
+                    
+                </div>
+            
+
+            
+    
+    <div>
+        <div class=entry>
+            
+            
+                
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>DATA</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt>1, 2, 4, 6, 7, 11, 182, 427, 649, 859, 1559, 5579, 10577, 11830, 19915, 533022, 546690, 569462, 673682, 1050721, 1233092, 1621270, 1771002, 9151954, 23073631, 27468769, 370545197, 5273108978, 22220368849, 39189501884, 54679804025<ins>, </ins><ins>56182657334</ins><ins>, </ins><ins>76946985385</ins><ins>, </ins><ins>288160590364</ins></tt></p>
+            
+            
+                </div> 
+                </div> 
+            
+        </div> 
+    </div>
+
+
+            
+                <div class="space4"></div>
+                <div class=discussbar>
+                    <div class=discusshead>Discussion</div>
+                        
+                        
+                        
+                        
+                            
+
+                            
+                            
+                            
+                                
+                            
+
+                            <div class=discussnote>
+                                <div class=date>Wed Nov 04</div>
+                                <div class=time>19:01</div>
+                                <pre class=note><span class=user>Jeff Sponaugle</span>: new terms to 34, example and prog, new search bound.</pre>
+                            </div>
+                        
+                </div>
+            
+            <div class=space4></div>
+        
+            
+            
+
+            <div class=resultline></div>
+            
+                <div class="revbar">
+                    
+                    
+                        <a rel="nofollow" href="/history/view?seq=A029501&v=22">#22</a> by <a rel="nofollow" href="/history?user=Jeff%20Sponaugle">Jeff Sponaugle</a> at Wed Nov 04 18:59:49 EST 2026
+                    
+                </div>
+            
+
+            
+    
+    <div>
+        <div class=entry>
+            
+            
+                
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>NAME</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt>Numbers <del>n</del><del> </del><ins>k</ins><ins> </ins>such that <del>n</del><del> </del><ins>k</ins><ins> </ins>divides the (right) concatenation of all numbers &lt;= <del>n</del><del> </del><ins>k</ins><ins> </ins>written in base 8 (most significant digit on right).</tt></p>
+            
+                
+                    
+                        </div> 
+                        </div> 
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>DATA</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt>1, 2, 4, 6, 7, 11, 182, 427, 649, 859, 1559, 5579, 10577, 11830, 19915, 533022, 546690, 569462, 673682, 1050721, 1233092, 1621270, 1771002, 9151954<ins>, </ins><ins>23073631</ins><ins>, </ins><ins>27468769</ins><ins>, </ins><ins>370545197</ins><ins>, </ins><ins>5273108978</ins><ins>, </ins><ins>22220368849</ins><ins>, </ins><ins>39189501884</ins><ins>, </ins><ins>54679804025</ins></tt></p>
+            
+                
+                    
+                        </div> 
+                        </div> 
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>COMMENTS</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><ins>No other terms &lt; 3*10^11. - <a href="/wiki/User:Jeff_Sponaugle">Jeff Sponaugle</a>, Nov 04 2026</ins></tt></p>
+            
+                
+                    
+                        </div> 
+                        </div> 
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>EXAMPLE</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><del>See <a href="/A029495" title="Numbers k such that k divides the (right) concatenation of all numbers &lt;= k written in base 2 (most significant digit on right).">A029495</a> for example.</del></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>a(6) = 11: 1..11 in base 8 are 1, 2, 3, 4, 5, 6, 7, 10, 11, 12, 13. Written with the most significant digit on the right, zeros kept, they are 1, 2, 3, 4, 5, 6, 7, 01, 11, 21, 31, and their concatenation 123456701112131 in base 8 is 5744368063577 = 11*522215278507.</ins></tt></p>
+            
+                
+                    
+                        </div> 
+                        </div> 
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>PROG</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><ins>(Python)</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>from itertools import count, islice</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>def <a href="/A029501" title="Numbers k such that k divides the (right) concatenation of all numbers &lt;= k written in base 8 (most significant digit on right).">A029501</a>_gen(): # generator of terms</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>    c = 0</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>    for n in count(1):</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>        v, k, l = 0, n, 0</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>        while k:</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>            k, r = divmod(k, 8)</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>            v, l = 8*v+r, l+1 # n in base 8 backwards: value v, l digits</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>        c = c*8**l+v # append it on the right</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>        if c % n == 0:</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>            yield n</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins><a href="/A029501" title="Numbers k such that k divides the (right) concatenation of all numbers &lt;= k written in base 8 (most significant digit on right).">A029501</a>_list = list(islice(<a href="/A029501" title="Numbers k such that k divides the (right) concatenation of all numbers &lt;= k written in base 8 (most significant digit on right).">A029501</a>_gen(), 15)) # <a href="/wiki/User:Jeff_Sponaugle">Jeff Sponaugle</a>, Nov 04 2026</ins></tt></p>
+            
+                
+                    
+                        </div> 
+                        </div> 
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>EXTENSIONS</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><ins>a(25)-a(34) from <a href="/wiki/User:Jeff_Sponaugle">Jeff Sponaugle</a>, Nov 04 2026</ins></tt></p>
+            
+                
+                    
+                        </div> 
+                        </div> 
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>STATUS</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><del>approved</del></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>editing</ins></tt></p>
+            
+            
+                </div> 
+                </div> 
+            
+        </div> 
+    </div>
+
+
+            
+            <div class=space4></div>
+        
+            
             
 
             <div class=resultline></div>
@@ -336,334 +816,6 @@
             
             <div class=space4></div>
         
-            
-            
-
-            <div class=resultline></div>
-            
-                <div class="revbar">
-                    
-                    
-                        <a rel="nofollow" href="/history/view?seq=A029501&v=17">#17</a> by <a rel="nofollow" href="/history?user=Jinyuan%20Wang">Jinyuan Wang</a> at Thu Mar 12 21:23:05 EDT 2020
-                    
-                </div>
-            
-
-            
-    
-    <div>
-        <div class=entry>
-            
-            
-                
-                    
-                    
-                    <div class=section>
-                        <div class=sectname>STATUS</div>
-                        <div class=sectbody>
-                
-
-                <p class="diffs"><tt><del>editing</del></tt></p>
-            
-                
-
-                <p class="diffs"><tt><ins>proposed</ins></tt></p>
-            
-            
-                </div> 
-                </div> 
-            
-        </div> 
-    </div>
-
-
-            
-            <div class=space4></div>
-        
-            
-            
-
-            <div class=resultline></div>
-            
-                <div class="revbar">
-                    
-                    
-                        <a rel="nofollow" href="/history/view?seq=A029501&v=16">#16</a> by <a rel="nofollow" href="/history?user=Jinyuan%20Wang">Jinyuan Wang</a> at Thu Mar 12 21:23:00 EDT 2020
-                    
-                </div>
-            
-
-            
-    
-    <div>
-        <div class=entry>
-            
-            
-                
-                    
-                    
-                    <div class=section>
-                        <div class=sectname>COMMENTS</div>
-                        <div class=sectbody>
-                
-
-                <p class="diffs"><tt>No more terms &lt; 10^7. <del>[</del><ins>-</ins><ins> </ins><ins>_</ins>Lars Blomberg<del>,</del><del> </del><ins>_</ins><ins>,</ins><ins> </ins>Oct 04 2011<del>]</del></tt></p>
-            
-                
-                    
-                        </div> 
-                        </div> 
-                    
-                    
-                    <div class=section>
-                        <div class=sectname>STATUS</div>
-                        <div class=sectbody>
-                
-
-                <p class="diffs"><tt><del>proposed</del></tt></p>
-            
-                
-
-                <p class="diffs"><tt><ins>editing</ins></tt></p>
-            
-            
-                </div> 
-                </div> 
-            
-        </div> 
-    </div>
-
-
-            
-            <div class=space4></div>
-        
-            
-            
-
-            <div class=resultline></div>
-            
-                <div class="revbar">
-                    
-                    
-                        <a rel="nofollow" href="/history/view?seq=A029501&v=15">#15</a> by <a rel="nofollow" href="/history?user=Robert%20Price">Robert Price</a> at Thu Mar 12 19:26:28 EDT 2020
-                    
-                </div>
-            
-
-            
-    
-    <div>
-        <div class=entry>
-            
-            
-                
-                    
-                    
-                    <div class=section>
-                        <div class=sectname>STATUS</div>
-                        <div class=sectbody>
-                
-
-                <p class="diffs"><tt><del>editing</del></tt></p>
-            
-                
-
-                <p class="diffs"><tt><ins>proposed</ins></tt></p>
-            
-            
-                </div> 
-                </div> 
-            
-        </div> 
-    </div>
-
-
-            
-            <div class=space4></div>
-        
-            
-            
-
-            <div class=resultline></div>
-            
-                <div class="revbar">
-                    
-                    
-                        <a rel="nofollow" href="/history/view?seq=A029501&v=14">#14</a> by <a rel="nofollow" href="/history?user=Robert%20Price">Robert Price</a> at Thu Mar 12 19:26:26 EDT 2020
-                    
-                </div>
-            
-
-            
-    
-    <div>
-        <div class=entry>
-            
-            
-                
-                    
-                    
-                    <div class=section>
-                        <div class=sectname>MATHEMATICA</div>
-                        <div class=sectbody>
-                
-
-                <p class="diffs"><tt><ins>b = 8; c = {}; Select[Range[10^4], Divisible[FromDigits[c = Join[c, Reverse[IntegerDigits[#, b]]], b], #] &amp;] (* <a href="/wiki/User:Robert_Price">Robert Price</a>, Mar 12 2020 *)</ins></tt></p>
-            
-                
-                    
-                        </div> 
-                        </div> 
-                    
-                    
-                    <div class=section>
-                        <div class=sectname>STATUS</div>
-                        <div class=sectbody>
-                
-
-                <p class="diffs"><tt><del>approved</del></tt></p>
-            
-                
-
-                <p class="diffs"><tt><ins>editing</ins></tt></p>
-            
-            
-                </div> 
-                </div> 
-            
-        </div> 
-    </div>
-
-
-            
-            <div class=space4></div>
-        
-            
-            
-
-            <div class=resultline></div>
-            
-                <div class="revbar">
-                    
-                    
-                        <a rel="nofollow" href="/history/view?seq=A029501&v=13">#13</a> by <a rel="nofollow" href="/history?user=Charles%20R%20Greathouse%20IV">Charles R Greathouse IV</a> at Mon Mar 09 11:38:02 EDT 2015
-                    
-                </div>
-            
-
-            
-    
-    <div>
-        <div class=entry>
-            
-            
-                
-                    
-                    
-                    <div class=section>
-                        <div class=sectname>EXTENSIONS</div>
-                        <div class=sectbody>
-                
-
-                <p class="diffs"><tt>Edited and updated by Larry Reeves (larryr(AT)acm.org), Apr 12<del>,</del><del> </del><ins> </ins>2002; Aug 25, 2002</tt></p>
-            
-            
-                </div> 
-                </div> 
-            
-        </div> 
-    </div>
-
-
-            
-                <div class="space4"></div>
-                <div class=discussbar>
-                    <div class=discusshead>Discussion</div>
-                        
-                        
-                        
-                        
-                            
-
-                            
-                            
-                            
-                                
-                            
-
-                            <div class=discussnote>
-                                <div class=date>Mon Mar 09</div>
-                                <div class=time>11:38</div>
-                                <pre class=note><span class=user>OEIS Server</span>: https://oeis.org/edit/global/2363</pre>
-                            </div>
-                        
-                </div>
-            
-            <div class=space4></div>
-        
-            
-            
-
-            <div class=resultline></div>
-            
-                <div class="revbar">
-                    
-                    
-                        <a rel="nofollow" href="/history/view?seq=A029501&v=12">#12</a> by <a rel="nofollow" href="/history?user=Russ%20Cox">Russ Cox</a> at Sat Mar 31 10:28:26 EDT 2012
-                    
-                </div>
-            
-
-            
-    
-    <div>
-        <div class=entry>
-            
-            
-                
-                    
-                    
-                    <div class=section>
-                        <div class=sectname>EXTENSIONS</div>
-                        <div class=sectbody>
-                
-
-                <p class="diffs"><tt>a(19)-a(24) from <ins>_</ins>Lars Blomberg<del> </del><del>(</del><del>lars</del><del>.</del><del>blomberg</del><del>(</del><del>AT</del><del>)</del><del>visit</del><del>.</del><del>se</del><del>)</del><del>,</del><del> </del><ins>_</ins><ins>,</ins><ins> </ins>Oct 04 2011</tt></p>
-            
-            
-                </div> 
-                </div> 
-            
-        </div> 
-    </div>
-
-
-            
-                <div class="space4"></div>
-                <div class=discussbar>
-                    <div class=discusshead>Discussion</div>
-                        
-                        
-                        
-                        
-                            
-
-                            
-                            
-                            
-                                
-                            
-
-                            <div class=discussnote>
-                                <div class=date>Sat Mar 31</div>
-                                <div class=time>10:28</div>
-                                <pre class=note><span class=user>OEIS Server</span>: https://oeis.org/edit/global/546</pre>
-                            </div>
-                        
-                </div>
-            
-            <div class=space4></div>
-        
 
         <div class=space10></div>
     </div>
@@ -713,7 +865,7 @@
       Maintained by <a href="http://oeisf.org">The OEIS Foundation Inc.</a>
     </div>
 
-    <div class=dbinfo>Last modified October 19 16:52 EDT 2026.  Contains 400478 sequences.</div>
+    <div class=dbinfo>Last modified December  7 11:30 EST 2026.  Contains 402483 sequences.</div>
     <div class=legal>
     <a href="/wiki/Legal_Documents">License Agreements, Terms of Use, Privacy Policy</a>
     </div>
@@ -721,6 +873,6 @@
     </div>
     </center>
     </div>
-  <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a4d2ac59da6bcf0a',t:'MTc5MjQ0MzIxNg=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"781e3e2683624a28a850394a171c1b83","r":1,"spa":2}' crossorigin="anonymous"></script>
+  <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a664f2029c07f3b4',t:'MTc5NjY2MTM0NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a664f2029c07f3b4',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"781e3e2683624a28a850394a171c1b83","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

@@ -1,0 +1,1 @@
+./ref_stream $(cat random_bases.txt) > refcheck_random.txt  3683.74s user 7.95s system 972% cpu 6:19.79 total

@@ -1,0 +1,6 @@
+primes up to 100000000: 5761455 (0.2s), threads=4
+listening for a worker on 127.0.0.1:5599
+[11-30 20:46:58] remote worker connected: P sync ok, 4 threads
+[11-30 20:47:04] *** remote worker dropped (connection closed); continuing locally
+[11-30 20:47:07] remote worker connected: P sync ok, 4 threads
+PRP tests: local 13226, remote 6373

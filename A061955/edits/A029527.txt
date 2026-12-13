@@ -1,0 +1,27 @@
+# Hand-written additions/replacements, folded into submissions.md by oeis_status.py.
+# One OEIS line per entry; {NAME} and {DATE} are filled in; "##replaces: TEXT" marks a line
+# that replaces the published one beginning with TEXT.  Delete a line to drop it.
+# The %e lines are one example and the %o lines one program (from make_edits.py): each is
+# shown in the proposed edit, and again as plain text for its box (EXAMPLE, PROG) of the
+# OEIS edit form.
+%e A029527 a(4) = 27: written in base 10 with the most significant digit on the right, ##replaces: See A029519 for example.
+%e A029527 least significant zeros dropped, 1..27 are 1, 2, ..., 9, 1, 11, ..., 72;
+%e A029527 concatenated from 27 down to 1 they give
+%e A029527 7262524232221229181716151413121111987654321 in base 10, which is
+%e A029527 7262524232221229181716151413121111987654321 =
+%e A029527 27*268982378971156636359857459745226369913123.
+%o A029527 (Python)
+%o A029527 from itertools import count, islice
+%o A029527 def A029527_gen(): # generator of terms
+%o A029527     c, p = 0, 1 # p = 10**(digits so far)
+%o A029527     for n in count(1):
+%o A029527         v, k, l = 0, n, 0
+%o A029527         while k % 10 == 0:
+%o A029527             k //= 10 # drop the least significant zeros
+%o A029527         while k:
+%o A029527             k, r = divmod(k, 10)
+%o A029527             v, l = 10*v+r, l+1 # n in base 10 backwards: value v, l digits
+%o A029527         c, p = c+v*p, p*10**l # put it on the left
+%o A029527         if c % n == 0:
+%o A029527             yield n
+%o A029527 A029527_list = list(islice(A029527_gen(), 6)) # {NAME}, {DATE}

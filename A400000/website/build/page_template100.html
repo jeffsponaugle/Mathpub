@@ -1,0 +1,471 @@
+<title>The 100-Trillion City</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The first 10^14 terms of OEIS A400000, the city-building sequence, in pictures, with the data and tools to explore them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: one column read like a walk through the city at night; prose at ~64ch, figures as wide plates (max 1180px) */
+:root {
+  --night: #0d0c18;
+  --plate: #14122a;
+  --ink: #ece7f5;
+  --mute: #a49dbd;
+  --faint: rgba(236, 231, 245, 0.13);
+  --lamp: #f6b15c;
+  --rose: #ec5b7e;
+  --display: "Big Shoulders Display", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --s-1: 0.82rem; --s0: 1rem; --s1: 1.2rem; --s2: 1.65rem; --s3: 2.6rem; --s4: clamp(3rem, 9vw, 6.2rem);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--night); color: var(--ink); font-family: var(--body); font-size: var(--s0); line-height: 1.6; margin: 0; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 40px); padding-block: 0 72px; }
+header { padding-block: clamp(36px, 7vw, 84px) 12px; }
+.eyebrow { font-family: var(--mono); font-size: var(--s-1); letter-spacing: 0.08em; text-transform: uppercase; color: var(--lamp); margin: 0 0 10px; }
+h1 { font-family: var(--display); font-weight: 800; font-size: var(--s4); line-height: 0.92; letter-spacing: 0.01em; margin: 0; text-wrap: balance; text-transform: uppercase; }
+h2 { font-family: var(--display); font-weight: 800; font-size: var(--s3); line-height: 1; margin: 0; text-transform: uppercase; letter-spacing: 0.01em; text-wrap: balance; }
+.lede { max-width: 64ch; font-size: var(--s1); color: var(--ink); margin: 18px 0 0; }
+p { max-width: 64ch; margin: 0; }
+.mute { color: var(--mute); }
+.facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 26px 0 0; padding: 0; list-style: none; font-family: var(--mono); font-size: var(--s-1); color: var(--mute); }
+.facts b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--s2); color: var(--ink); letter-spacing: 0.02em; line-height: 1.1; }
+section { display: grid; gap: 16px; margin-top: clamp(48px, 8vw, 88px); }
+section > .text { display: grid; gap: 12px; }
+figure { margin: 0; display: grid; gap: 10px; }
+.plate { position: relative; background: var(--plate); border-radius: 6px; padding: 14px 10px 8px 6px; }
+.plate canvas { display: block; width: 100%; }
+figcaption { font-size: var(--s-1); color: var(--mute); max-width: 80ch; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.tip { position: absolute; pointer-events: none; background: rgba(13, 12, 24, 0.94); border: 1px solid var(--faint); color: var(--ink); font-family: var(--mono); font-size: 0.78rem; line-height: 1.45; padding: 7px 9px; border-radius: 4px; white-space: nowrap; transform: translate(-50%, calc(-100% - 12px)); z-index: 2; }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-family: var(--mono); font-size: 0.76rem; color: var(--mute); }
+.bar { width: min(260px, 60vw); height: 10px; border-radius: 2px; background: linear-gradient(90deg, #641a80 0%, #8c2981 14%, #b73779 29%, #de4968 43%, #f7705c 57%, #fe9f6d 71%, #fecf92 86%, #fcfdbf 100%); }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: -1px; margin-right: 6px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 0.8rem; }
+th, td { padding: 4px 7px; text-align: right; border-bottom: 1px solid var(--faint); white-space: nowrap; }
+th { color: var(--mute); font-weight: 400; text-align: left; position: sticky; left: 0; background: var(--plate); }
+td.hit { color: var(--night); background: var(--rose); font-weight: 500; }
+td.tall { color: var(--lamp); }
+.echo-table { background: var(--plate); border-radius: 6px; padding: 10px; }
+.towers td:first-child, .towers th:first-child { text-align: right; }
+.towers th { position: static; background: none; text-align: right; }
+.towers td.l, .towers th.l { text-align: left; }
+nav.site { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; padding: 14px 0 0; font-family: var(--mono); font-size: var(--s-1); }
+nav.site .home { color: var(--ink); text-decoration: none; letter-spacing: 0.06em; margin-right: auto; }
+nav.site a { color: var(--mute); text-decoration: none; }
+nav.site a:hover, nav.site a[aria-current] { color: var(--lamp); }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-block; padding: 9px 16px; border: 1px solid var(--faint); border-radius: 4px; background: var(--plate); color: var(--ink); text-decoration: none; font-family: var(--mono); font-size: var(--s-1); }
+.btn:hover { border-color: var(--lamp); color: var(--lamp); }
+footer { margin-top: clamp(56px, 9vw, 96px); padding-top: 18px; border-top: 1px solid var(--faint); display: grid; gap: 10px; font-size: var(--s-1); color: var(--mute); }
+footer p { max-width: 90ch; }
+a { color: var(--lamp); }
+:focus-visible { outline: 2px solid var(--lamp); outline-offset: 2px; }
+@media (max-width: 560px) { .plate { padding: 10px 4px 6px 2px; } }
+</style>
+
+<div class="wrap">
+<nav class="site" aria-label="Site"><a class="home" href="index.html">A400000 &middot; THE CITY-BUILDING SEQUENCE</a><a href="index.html" aria-current="page">The city</a><a href="scale-model.html">3D scale model</a><a href="first-million.html">First million in 3D</a><a href="data.html">Data &amp; tools</a></nav>
+<header>
+  <p class="eyebrow">OEIS A400000 &middot; the first <span class="num" id="f-n"></span> terms</p>
+  <h1>The 100-Trillion City</h1>
+  <p class="lede">Put up buildings one at a time along a street. Each new building gets the smallest height from which it can see exactly that many of the earlier buildings. These are the first hundred trillion buildings, computed in two and a half days on a Mac Studio.</p>
+  <ul class="facts">
+    <li><b class="num" id="f-terms"></b>buildings</li>
+    <li><b class="num" id="f-max"></b><span id="f-maxn"></span></li>
+    <li><b class="num" id="f-distinct"></b>different heights</li>
+    <li><b class="num" id="f-mex"></b>lowest height never built</li>
+  </ul>
+</header>
+
+<section id="skyline">
+  <div class="text">
+    <h2>The skyline</h2>
+    <p>For its first 148 billion buildings the city never rose above 1,998 storeys. Then came a(147,875,405,265) = 296,961, and the city changed. Since then <span class="num" id="t-20k"></span> towers of 20,000+ storeys have gone up, <span class="num" id="t-100k"></span> of them above 100,000. Only three of those were records.</p>
+  </div>
+  <figure>
+    <div class="plate"><canvas id="c-sky" height="380" aria-label="Skyline: tallest building in each block of 2.1 billion terms"></canvas><div class="tip" id="tip-sky" hidden></div></div>
+    <figcaption>The tallest building in each block of 10&middot;2<sup>31</sup> &asymp; 21.5 billion terms, on a log scale. The lighter inner bar is the block's fifth-tallest. Hover a block for its five tallest buildings.</figcaption>
+  </figure>
+</section>
+
+<section id="density">
+  <div class="text">
+    <h2>Every building, counted</h2>
+    <p>Each column is one block of 85.9 billion terms; each row is a band of heights. The bands hardly change from left to right: over a hundred trillion terms <span class="num" id="t-p1"></span> of all buildings have height 1 and <span class="num" id="t-p2"></span> have height 2. Above about 2,000 the map turns into scattered points: the towers.</p>
+  </div>
+  <figure>
+    <div class="plate"><canvas id="c-heat" height="440" aria-label="Heat map of building heights by position"></canvas><div class="tip" id="tip-heat" hidden></div></div>
+    <figcaption class="legend"><span>buildings per block and height band:</span><span>1</span><span class="bar" aria-hidden="true"></span><span id="heat-max"></span><span><span class="swatch" style="background: var(--lamp); border-radius: 1px"></span>the five tallest of each 21.5-billion block, where 2,000 or taller</span></figcaption>
+  </figure>
+</section>
+
+<section id="first">
+  <div class="text">
+    <h2>When each height first appeared</h2>
+    <p>Every height from 0 to <span class="num" id="t-mex1"></span> has been built; <span class="num" id="t-mex2"></span> never has. OEIS listed first appearances up to height 55. The giants matter here too: within a few million terms of the first record giant, dozens of heights appeared for the first time, among them 58, 82, 83 and 89.</p>
+  </div>
+  <figure>
+    <div class="plate"><canvas id="c-first" height="400" aria-label="Height versus position of first appearance"></canvas><div class="tip" id="tip-first" hidden></div></div>
+    <figcaption class="legend"><span><span class="swatch" style="background: var(--lamp)"></span>heights 0&ndash;<span id="t-mex3"></span> (all built)</span><span><span class="swatch" style="background: #8f86b8"></span>taller heights</span><span><span class="swatch" style="background: var(--rose)"></span>records</span><span>both axes logarithmic</span></figcaption>
+  </figure>
+</section>
+
+<section id="echo">
+  <div class="text">
+    <h2>The echo</h2>
+    <p>A comment by R. Sigrist in the OEIS entry says that the k terms following a record a(n) &ge; k(k&minus;1) repeat the start of the sequence one storey taller: a(n+i) = a(i)+1 for i = 1..k. Applying that inequality to 296,961 gives k = 545, since 545&middot;544 = 296,480 &le; 296,961 &lt; 546&middot;545. The city actually repeats itself for <b>2,721</b> buildings, after all three record giants.</p>
+    <p>The k(k&minus;1) form allows for the tallest early buildings possible. Redoing the argument with the actual heights of the early buildings proves an echo of at least 2,721 buildings for any record from 138,418 to 402,856 storeys. This proof is computer-assisted: it depends on the computed early terms.</p>
+    <p>At i = 2,722 the echo breaks once. The original city has a 148-storey building at position 2,721; its echo is 149 storeys, right next door to position 2,722. From there it hides the giant, so a(n+2,722) = 1 instead of 2. Any giant under about 402,000 storeys loses its echo at exactly this step. Then the echo picks up again. <span id="echo-more"></span></p>
+  </div>
+  <figure>
+    <div class="plate"><canvas id="c-echo" height="300" aria-label="The first 3000 terms above the waterline, the 3000 terms after the giant reflected below"></canvas><div class="tip" id="tip-echo" hidden></div></div>
+    <figcaption>Above the line: a(i)+1 for i = 1&ndash;3,000, the start of the city one storey taller. Below, reflected: a(147,875,405,265 + i), the 3,000 buildings after the first giant. The two halves mirror each other exactly except at the red mark, i = 2,722.</figcaption>
+  </figure>
+  <div class="echo-table scroll"><table id="t-echo" aria-label="Terms around the break of the echo"></table></div>
+</section>
+
+<section id="runup">
+  <div class="text">
+    <h2>The same street</h2>
+    <p id="runup-text">The record giants stand trillions of buildings apart, yet the buildings leading up to them are the same.</p>
+  </div>
+  <div class="echo-table scroll"><table class="towers" id="t-towers" aria-label="Buildings of 100,000 storeys or more"></table></div>
+</section>
+
+<section id="dist">
+  <div class="text">
+    <h2>How tall buildings get</h2>
+    <p>Counts fall steadily up to about 1,000 storeys and then drop off a cliff. Below 2,000 every height is built millions of times; above 2,000 almost every height is built once or not at all. The points out to the right are the towers from the skyline.</p>
+  </div>
+  <figure>
+    <div class="plate"><canvas id="c-dist" height="360" aria-label="Number of buildings of each height, log-log"></canvas><div class="tip" id="tip-dist" hidden></div></div>
+    <figcaption>Number of buildings of each height among the first <span class="num" id="f-n2"></span>, both axes logarithmic.</figcaption>
+  </figure>
+</section>
+
+<section id="mean">
+  <div class="text">
+    <h2>The average building</h2>
+    <p>Paolo Xausa conjectured that the running mean of the heights, S(n)/n with S(n) = a(1) + &hellip; + a(n) (A397740), has limsup at most 3. Over the first hundred trillion terms it never comes close. Checking every n up to 1.1&middot;10<sup>11</sup>, the largest value is 2.935191, at n = 429,540,755. After that, the exact sums logged every 2<sup>30</sup> terms prove it stays below 2.9637, and at those points it never exceeds 2.9351552.</p>
+    <p>Since about 10<sup>11</sup> the mean has been drifting down very slowly, and it now stands at <span class="num" id="t-mean-now"></span>. Even the giants barely register: adding 296,961 storeys at n = 1.48&middot;10<sup>11</sup> moved it by 2&middot;10<sup>&minus;6</sup>.</p>
+  </div>
+  <figure>
+    <div class="plate"><canvas id="c-mean" height="320" aria-label="Running mean S(n)/n against n on a log scale, with the conjectured bound 3"></canvas><div class="tip" id="tip-mean" hidden></div></div>
+    <figcaption>S(n)/n for n = 1 to <span class="num" id="f-mean-n"></span>, with n on a log scale. The dashed line is the conjectured bound, 3.</figcaption>
+  </figure>
+  <figure>
+    <div class="plate"><canvas id="c-meanzoom" height="300" aria-label="Running mean from n = 10^8, vertical scale magnified"></canvas><div class="tip" id="tip-meanzoom" hidden></div></div>
+    <figcaption>The same curve from n = 10<sup>8</sup>, with the vertical scale magnified about 15,000 times. Red dot: the largest value. Dashed lines: the three record giants.</figcaption>
+  </figure>
+</section>
+
+<section id="getdata">
+  <div class="text">
+    <h2>Explore it yourself</h2>
+    <p>All hundred trillion terms are in a single compressed file of 16.5 GB, with a small command-line program that prints any stretch of the street: a single building, a b-file of a billion terms, the records, or where each height first appears. The program can also read the file straight from this web site, downloading only the few hundred kilobytes a question needs.</p>
+  </div>
+  <div class="cta"><a class="btn" href="data.html">Data, viewer and notes &rarr;</a><a class="btn" href="scale-model.html">The 100-trillion scale model in 3D &rarr;</a><a class="btn" href="first-million.html">The first million buildings in 3D &rarr;</a></div>
+</section>
+
+<footer>
+  <p>Computed with an accelerated version of R. Sigrist's method: sight lines kept in tiers by level, and memoized replays of the short runs between tall buildings. One sequential run on a Mac Studio took about 2.2 ns per term, 10<sup>14</sup> terms in 2.6 days. The sequence is stored at one byte per term and compressed to 16.5 GB for all hundred trillion terms (<a href="data.html">download</a>). Every published OEIS term agrees with it. __VERIFY__ The record giants were confirmed independently from the upper convex hull of all earlier buildings.</p>
+  <p>Data as of n = <span class="num" id="f-n3"></span>. Everything beyond the published OEIS terms is new and unreviewed. OEIS A400000: <a href="https://oeis.org/A400000">oeis.org/A400000</a>.</p>
+</footer>
+</div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(() => {
+const D = JSON.parse(document.getElementById("data").textContent);
+const css = getComputedStyle(document.documentElement);
+const C = k => css.getPropertyValue(k).trim();
+const INK = C("--ink"), MUTE = C("--mute"), FAINT = C("--faint"), LAMP = C("--lamp"), ROSE = C("--rose"), PLATE = C("--plate");
+const MONO = '11px "IBM Plex Mono", ui-monospace, Menlo, monospace';
+const fmt = x => Math.round(x).toLocaleString("en-US");
+const sci = x => { if (x < 1e6) return fmt(x); const e = Math.floor(Math.log10(x)); return (x / 10 ** e).toFixed(2) + "·10" + sup(e); };
+const sup = e => String(e).split("").map(c => "⁰¹²³⁴⁵⁶⁷⁸⁹"["0123456789".indexOf(c)]).join("");
+const tera = n => (n / 1e12).toFixed(n < 1e12 ? 3 : 2) + "T";
+const MAGMA = [[0,[0,0,4]],[.1,[20,14,54]],[.2,[59,15,112]],[.3,[100,26,128]],[.4,[140,41,129]],[.5,[183,55,121]],[.6,[222,73,104]],[.7,[247,112,92]],[.8,[254,159,109]],[.9,[254,207,146]],[1,[252,253,191]]];
+const magma = t => { t = Math.max(0, Math.min(1, t)); for (let k = 1; k < MAGMA.length; k++) if (t <= MAGMA[k][0]) { const [a, ca] = MAGMA[k - 1], [b, cb] = MAGMA[k], u = (t - a) / (b - a); return `rgb(${ca.map((c, j) => Math.round(c + u * (cb[j] - c))).join(",")})`; } return "rgb(252,253,191)"; };
+
+// ---- facts
+const total = D.dist.reduce((s, d) => s + d[1], 0);
+const dmap = new Map(D.dist); let mex = 0; while (dmap.has(mex)) mex++;
+const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+set("f-n", fmt(D.nEnd)); set("f-n2", fmt(D.nEnd) + " terms"); set("f-n3", fmt(D.nEnd));
+set("f-terms", fmt(D.nEnd / 1e12) + " trillion"); set("f-distinct", fmt(D.dist.length)); set("f-mex", fmt(mex));
+set("t-20k", fmt(D.tall.filter(t => t[0] >= 20000).length)); set("t-100k", fmt(D.tall.filter(t => t[0] >= 100000).length));
+set("t-p1", (100 * dmap.get(1) / total).toFixed(1) + "%"); set("t-p2", (100 * dmap.get(2) / total).toFixed(1) + "%");
+set("t-mex1", fmt(mex - 1)); set("t-mex2", fmt(mex)); set("t-mex3", fmt(mex - 1));
+{ const top = D.records[D.records.length - 1]; set("f-max", fmt(top[0])); set("f-maxn", "tallest (n = " + fmt(top[1]) + ")"); }
+
+// ---- canvas helpers
+function plot(id, draw, hover) {
+  const cv = document.getElementById(id), tip = document.getElementById("tip-" + id.slice(2)), H = +cv.getAttribute("height");
+  let st = null;
+  function render() {
+    const w = cv.clientWidth || cv.parentElement.clientWidth - 16, dpr = window.devicePixelRatio || 1;
+    const h = Math.round(Math.min(H, Math.max(220, w * 0.62)));
+    cv.style.height = h + "px"; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+    st = draw(g, w, h) || {};
+  }
+  if (hover) {
+    const move = ev => {
+      const r = cv.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+      const s = st && hover(st, x, y);
+      if (!s) { tip.hidden = true; return; }
+      tip.innerHTML = s; tip.hidden = false;
+      const pr = cv.parentElement.getBoundingClientRect();
+      const tx = Math.max(110, Math.min(pr.width - 110, ev.clientX - pr.left));
+      tip.style.left = tx + "px"; tip.style.top = (ev.clientY - pr.top) + "px";
+    };
+    cv.addEventListener("pointermove", move); cv.addEventListener("pointerdown", move);
+    cv.addEventListener("pointerleave", () => { tip.hidden = true; });
+  }
+  render();
+  let t; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(render, 60); }).observe(cv.parentElement);
+}
+const logy = (v, lo, hi, top, bot) => bot - (Math.log10(v) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo)) * (bot - top);
+function yAxis(g, x0, x1, top, bot, lo, hi, ticks, label) {
+  g.font = MONO; g.textAlign = "right"; g.textBaseline = "middle";
+  for (const v of ticks) {
+    const y = logy(v, lo, hi, top, bot); if (y < top - 1 || y > bot + 1) continue;
+    g.strokeStyle = FAINT; g.lineWidth = 1; g.beginPath(); g.moveTo(x0, Math.round(y) + 0.5); g.lineTo(x1, Math.round(y) + 0.5); g.stroke();
+    g.fillStyle = MUTE; g.fillText(v >= 1e6 ? "10" + sup(Math.round(Math.log10(v))) : v >= 1000 ? (v / 1000) + "k" : String(v), x0 - 6, y);
+  }
+  if (label) { g.save(); g.translate(10, (top + bot) / 2); g.rotate(-Math.PI / 2); g.textAlign = "center"; g.fillStyle = MUTE; g.fillText(label, 0, 0); g.restore(); }
+}
+function xAxisT(g, x0, x1, bot, nEnd, step) {
+  g.font = MONO; g.fillStyle = MUTE; g.textAlign = "center"; g.textBaseline = "top";
+  for (let v = 0; v <= nEnd; v += step) { const x = x0 + v / nEnd * (x1 - x0); g.fillText(v === 0 ? "0" : (v / 1e12) + "T", x, bot + 6); }
+}
+
+// ---- 1. skyline
+plot("c-sky", (g, w, h) => {
+  const L = 44, R = w - 6, T = 16, B = h - 26, lo = 1000, hi = 500000, seg = D.seg, n = D.sky.length;
+  const cols = Math.max(1, Math.round(R - L)), m0 = new Float64Array(cols), m4 = new Float64Array(cols);
+  for (let k = 0; k < n; k++) { const c = Math.min(cols - 1, Math.floor((k * seg) / D.nEnd * cols)); m0[c] = Math.max(m0[c], D.sky[k][0]); m4[c] = Math.max(m4[c], D.sky[k][4]); }
+  yAxis(g, L, R, T, B, lo, hi, [1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000], "storeys");
+  const pw = (R - L) / cols;
+  for (let c = 0; c < cols; c++) {
+    if (!m0[c]) continue;
+    const x = L + c * pw, y0 = logy(Math.max(m0[c], lo), lo, hi, T, B), y4 = logy(Math.max(m4[c], lo), lo, hi, T, B);
+    g.fillStyle = magma(0.25 + 0.75 * (Math.log10(m0[c]) - 3) / (Math.log10(hi) - 3)); g.fillRect(x, y0, Math.max(pw, 1), B - y0);
+    g.fillStyle = "rgba(252,253,191,0.18)"; g.fillRect(x, y4, Math.max(pw, 1), B - y4);
+  }
+  g.fillStyle = INK; g.fillRect(L, B, R - L, 1);
+  xAxisT(g, L, R, B, D.nEnd, w < 520 ? 5e13 : 1e13);
+  const marks = D.tall.filter(t => t[0] >= 200000).sort((a, b) => a[1] - b[1]);
+  g.font = MONO; g.textBaseline = "alphabetic";
+  // labels: try right of the dot, then left, then lower lines, avoiding earlier labels and every tower's dot and mast
+  const pts = marks.map(([hv, nn]) => [L + nn / D.nEnd * (R - L), logy(hv, lo, hi, T, B)]), placed = [];
+  marks.forEach(([hv, nn], i) => {
+    const [x, y] = pts[i], rec = D.records.some(r => r[0] === hv), txt = fmt(hv) + (rec ? " record" : ""), tw = g.measureText(txt).width;
+    const free = (x0, ty) => x0 >= L && x0 + tw <= R &&
+      !placed.some(p => x0 < p[1] + 6 && x0 + tw > p[0] - 6 && Math.abs(ty - p[2]) < 13) &&
+      !pts.some(([px, py], j) => j !== i && px > x0 - 5 && px < x0 + tw + 5 && ty > py - 6);
+    let best = null;
+    for (const dy of [0, -13, -26, 13, 26, 39, 52, 65, 78]) {
+      if (best) break;
+      const ty = y + 4 + dy; if (ty - 10 < T) continue;
+      for (const side of [1, -1]) { const x0 = side > 0 ? x + 7 : x - 7 - tw; if (free(x0, ty)) { best = [x0, ty]; break; } }
+    }
+    if (!best) best = [x + 7, y + 4];
+    const [x0, ty] = best;
+    placed.push([x0, x0 + tw, ty]);
+    g.fillStyle = rec ? ROSE : LAMP; g.textAlign = "left";
+    g.beginPath(); g.arc(x, y, 2.6, 0, 7); g.fill();
+    if (ty !== y + 4) { g.strokeStyle = rec ? ROSE : LAMP; g.globalAlpha = 0.5; g.beginPath(); g.moveTo(x, y); g.lineTo(x0 > x ? x0 - 2 : x0 + tw + 2, ty - 4); g.stroke(); g.globalAlpha = 1; }
+    g.fillText(txt, x0, ty);
+  });
+  return { L, R, cols, m0 };
+}, (s, x, y) => {
+  if (x < s.L || x > s.R) return null;
+  const k = Math.min(D.sky.length - 1, Math.floor((x - s.L) / (s.R - s.L) * D.nEnd / D.seg)), r = D.sky[k], a = k * D.seg + 1;
+  return `n ${fmt(a)} – ${fmt(Math.min(a + D.seg - 1, D.nEnd))}<br>tallest: <b>${r.slice(0, 5).map(fmt).join(", ")}</b><br>${fmt(r[5])} buildings of 1,000+`;
+});
+
+// ---- 2. density map
+const heatImg = new Image(); heatImg.src = D.heatPng;
+heatImg.onload = () => plot("c-heat", (g, w, h) => {
+  const L = 44, R = w - 6, T = 8, B = h - 26, hm = D.heat;
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high";
+  g.drawImage(heatImg, L, T, R - L, B - T);
+  const lo = hm.lo, hi = hm.hi;
+  g.font = MONO; g.textAlign = "right"; g.textBaseline = "middle";
+  for (const v of [1, 3, 10, 30, 100, 300, 1000, 3000, 10000, 30000, 100000, 300000]) {
+    const y = logy(v, lo, hi, T, B); g.fillStyle = "rgba(236,231,245,0.10)"; g.fillRect(L, Math.round(y), R - L, 1);
+    g.fillStyle = MUTE; g.fillText(v >= 1000 ? (v / 1000) + "k" : String(v), L - 6, y);
+  }
+  g.save(); g.translate(10, (T + B) / 2); g.rotate(-Math.PI / 2); g.textAlign = "center"; g.fillText("height", 0, 0); g.restore();
+  xAxisT(g, L, R, B, hm.nEnd, w < 520 ? 5e13 : 1e13);
+  g.fillStyle = LAMP; g.globalAlpha = 0.8;
+  for (let k = 0; k < D.sky.length; k++) {
+    const x = L + (k + 0.5) * D.seg / hm.nEnd * (R - L);
+    for (let j = 0; j < 5; j++) { const v = D.sky[k][j]; if (v < 2000) break; g.fillRect(x - 1, logy(v, lo, hi, T, B) - 1, 2.2, 2.2); }
+  }
+  g.globalAlpha = 1;
+  return { L, R, T, B };
+}, (s, x, y) => {
+  if (x < s.L || x > s.R || y < s.T || y > s.B) return null;
+  const hm = D.heat, c = Math.floor((x - s.L) / (s.R - s.L) * hm.cols), a = c * hm.group * hm.seg + 1;
+  const hv = Math.exp(Math.log(hm.lo) + (s.B - y) / (s.B - s.T) * (Math.log(hm.hi) - Math.log(hm.lo)));
+  return `n ${tera(a)} – ${tera(Math.min(a + hm.group * hm.seg - 1, hm.nEnd))}<br>height ≈ ${hv < 10 ? hv.toFixed(1) : fmt(hv)}`;
+});
+set("heat-max", sci(10 ** D.heat.vmax));
+
+// ---- 3. first appearances
+plot("c-first", (g, w, h) => {
+  const L = 44, R = w - 8, T = 12, B = h - 30, xlo = 1, xhi = 2e14, ylo = 1, yhi = 500000;
+  const X = n => L + Math.log10(n) / Math.log10(xhi) * (R - L);
+  yAxis(g, L, R, T, B, ylo, yhi, [1, 10, 100, 1000, 10000, 100000], "height");
+  g.font = MONO; g.fillStyle = MUTE; g.textAlign = "center"; g.textBaseline = "top";
+  for (let e = 0; e <= 14; e += (w < 520 ? 3 : 1)) { const x = X(10 ** e); g.fillRect(x, B, 1, 4); g.fillText(e === 0 ? "1" : "10" + sup(e), x, B + 7); }
+  g.strokeStyle = ROSE; g.globalAlpha = 0.5; g.setLineDash([3, 4]);
+  for (const r of D.records.filter(r => r[0] >= 100000)) { const x = Math.round(X(r[1])) + 0.5; g.beginPath(); g.moveTo(x, T); g.lineTo(x, B); g.stroke(); }
+  g.setLineDash([]); g.globalAlpha = 1;
+  const pts = [];
+  for (const [hv, nn] of D.first) {
+    if (hv < 1) continue;
+    const x = X(nn), y = logy(hv, ylo, yhi, T, B); pts.push([x, y, hv, nn]);
+    g.fillStyle = hv < mex ? LAMP : "#8f86b8"; g.globalAlpha = hv < mex ? 0.85 : 0.75;
+    g.beginPath(); g.arc(x, y, 1.9, 0, 7); g.fill();
+  }
+  g.globalAlpha = 1;
+  for (const [hv, nn] of D.records) { if (hv < 2) continue; const x = X(nn), y = logy(hv, ylo, yhi, T, B); g.strokeStyle = ROSE; g.lineWidth = 1.4; g.beginPath(); g.arc(x, y, 3.6, 0, 7); g.stroke(); }
+  return { pts };
+}, (s, x, y) => {
+  let best = null, bd = 144;
+  for (const p of s.pts) { const d = (p[0] - x) ** 2 + (p[1] - y) ** 2; if (d < bd) { bd = d; best = p; } }
+  if (!best) return null;
+  const rec = D.records.some(r => r[0] === best[2] && r[1] === best[3]);
+  return `height <b>${fmt(best[2])}</b>${rec ? " (record)" : ""}<br>first at n = ${fmt(best[3])}`;
+});
+
+// ---- 4. echo
+plot("c-echo", (g, w, h) => {
+  const L = 8, R = w - 8, mid = Math.round(h / 2), N = D.echo.start.length, top = 10, half = mid - top - 4;
+  const vmax = 150, cols = Math.round(R - L), up = new Float64Array(cols), dn = new Float64Array(cols);
+  for (let i = 0; i < N; i++) { const c = Math.min(cols - 1, Math.floor(i / N * cols)); up[c] = Math.max(up[c], D.echo.start[i] + 1); dn[c] = Math.max(dn[c], D.echo.after[i]); }
+  const pw = (R - L) / cols, sc = v => Math.sqrt(v / vmax) * half;
+  for (let c = 0; c < cols; c++) {
+    const x = L + c * pw;
+    g.fillStyle = magma(0.35 + 0.6 * Math.sqrt(up[c] / vmax)); g.fillRect(x, mid - sc(up[c]), Math.max(pw, 1), sc(up[c]));
+    g.globalAlpha = 0.55; g.fillStyle = magma(0.35 + 0.6 * Math.sqrt(dn[c] / vmax)); g.fillRect(x, mid + 2, Math.max(pw, 1), sc(dn[c])); g.globalAlpha = 1;
+  }
+  g.fillStyle = INK; g.fillRect(L, mid, R - L, 1);
+  const xb = L + (2722 - 1) / N * (R - L);
+  g.fillStyle = ROSE; g.fillRect(Math.round(xb) - 1, top, 2, h - 2 * top);
+  g.font = MONO; g.textBaseline = "top"; g.textAlign = xb > w * 0.6 ? "right" : "left";
+  g.fillText("i = 2,722", xb + (xb > w * 0.6 ? -6 : 6), top);
+  g.fillStyle = MUTE; g.textAlign = "left"; g.fillText("a(i) + 1", L + 2, top); g.textBaseline = "bottom"; g.fillText("a(147,875,405,265 + i)", L + 2, h - 6);
+  return { L, R, N };
+}, (s, x) => {
+  if (x < s.L || x > s.R) return null;
+  const i = Math.max(1, Math.min(s.N, Math.round((x - s.L) / (s.R - s.L) * s.N) + 1));
+  const a = D.echo.start[i - 1] + 1, b = D.echo.after[i - 1];
+  return `i = ${fmt(i)}<br>a(i)+1 = ${a} &nbsp; a(g+i) = ${b}${a === b ? "" : " ← differs"}`;
+});
+(() => {
+  const t = document.getElementById("t-echo"), i0 = 2713, i1 = 2731;
+  let r1 = "<tr><th>i</th>", r2 = "<tr><th>a(i) + 1</th>", r3 = "<tr><th>a(g + i)</th>";
+  for (let i = i0; i <= i1; i++) {
+    const a = D.echo.start[i - 1] + 1, b = D.echo.after[i - 1], cls = a !== b ? "hit" : (a > 100 ? "tall" : "");
+    r1 += `<td>${fmt(i)}</td>`; r2 += `<td class="${a > 100 ? "tall" : ""}">${a}</td>`; r3 += `<td class="${cls}">${b}</td>`;
+  }
+  t.innerHTML = r1 + "</tr>" + r2 + "</tr>" + r3 + "</tr>";
+})();
+
+// ---- 5. towers and run-ups
+(() => {
+  const t = document.getElementById("t-towers"), G = D.giants || [];
+  if (!G.length) { t.parentElement.hidden = true; return; }
+  let s = '<tr><th>height</th><th>position n</th><th class="l"></th><th>identical run-up with the first giant</th><th>echo a(n+i) = a(i)+1 holds for</th></tr>';
+  for (const r of G) {
+    const rec = D.records.some(x => x[0] === r.h);
+    const fm = r.first_mismatch.length ? "i ≤ " + fmt(r.first_mismatch[0] - 1) : "&gt; 3·10⁸";
+    const same = r.ref ? "(the first giant)" : (r.same_lb ? "&ge; " : "") + fmt(r.same) + " terms";
+    s += `<tr><td class="${rec ? "" : "tall"}">${fmt(r.h)}</td><td>${fmt(r.n)}</td><td class="l mute">${rec ? "record" : ""}</td><td>${same}</td><td>${fm}</td></tr>`;
+  }
+  t.innerHTML = s;
+  if (D.runupText) document.getElementById("runup-text").textContent = D.runupText;
+  if (D.echoMore) document.getElementById("echo-more").textContent = D.echoMore;
+})();
+
+// ---- 6. distribution
+plot("c-dist", (g, w, h) => {
+  const L = 52, R = w - 10, T = 12, B = h - 30, xhi = 500000, yhi = 1e14;
+  const X = v => L + Math.log10(v) / Math.log10(xhi) * (R - L);
+  yAxis(g, L, R, T, B, 1, yhi, [1, 1e3, 1e6, 1e9, 1e12], "buildings");
+  g.font = MONO; g.fillStyle = MUTE; g.textAlign = "center"; g.textBaseline = "top";
+  for (const v of [1, 10, 100, 1000, 10000, 100000]) { const x = X(v); g.fillRect(x, B, 1, 4); g.fillText(v >= 1000 ? (v / 1000) + "k" : String(v), x, B + 7); }
+  g.fillText("height", (L + R) / 2, B + 19);
+  const pts = [];
+  for (const [hv, c] of D.dist) {
+    if (hv < 1) continue;
+    const x = X(hv), y = logy(c, 1, yhi, T, B); pts.push([x, y, hv, c]);
+    g.fillStyle = hv > 2000 ? LAMP : magma(0.45 + 0.5 * Math.log10(c) / 14); g.globalAlpha = 0.9;
+    g.beginPath(); g.arc(x, y, hv > 2000 ? 2.2 : 1.6, 0, 7); g.fill();
+  }
+  g.globalAlpha = 1;
+  return { pts };
+}, (s, x, y) => {
+  let best = null, bd = 144;
+  for (const p of s.pts) { const d = (p[0] - x) ** 2 + (p[1] - y) ** 2; if (d < bd) { bd = d; best = p; } }
+  return best ? `height <b>${fmt(best[2])}</b><br>${fmt(best[3])} building${best[3] === 1 ? "" : "s"}` : null;
+});
+
+// ---- 7. running mean S(n)/n
+const MS = D.mean.map(([n, s]) => [n, s / n]);
+const meanTip = (arr, X, x) => {
+  let lo = 0, hi = arr.length - 1;
+  while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (X(arr[mid][0]) < x) lo = mid; else hi = mid; }
+  const p = Math.abs(X(arr[lo][0]) - x) < Math.abs(X(arr[hi][0]) - x) ? arr[lo] : arr[hi];
+  return `n = ${fmt(p[0])}<br>S(n)/n = <b>${p[1].toFixed(p[0] >= 1e6 ? 7 : 4)}</b>`;
+};
+set("f-mean-n", fmt(MS[MS.length - 1][0])); set("t-mean-now", MS[MS.length - 1][1].toFixed(7));
+plot("c-mean", (g, w, h) => {
+  const L = 40, R = w - 10, T = 14, B = h - 30, xhi = 2e14, yhi = 3.25;
+  const X = n => L + Math.log10(n) / Math.log10(xhi) * (R - L), Y = v => B - v / yhi * (B - T);
+  g.font = MONO; g.textAlign = "right"; g.textBaseline = "middle";
+  for (const v of [0, 0.5, 1, 1.5, 2, 2.5, 3]) { const y = Math.round(Y(v)) + 0.5; g.strokeStyle = FAINT; g.lineWidth = 1; g.beginPath(); g.moveTo(L, y); g.lineTo(R, y); g.stroke(); g.fillStyle = MUTE; g.fillText(v.toFixed(1), L - 6, y); }
+  g.textAlign = "center"; g.textBaseline = "top";
+  for (let e = 0; e <= 14; e += (w < 520 ? 3 : 1)) { const x = X(10 ** e); g.fillStyle = MUTE; g.fillRect(x, B, 1, 4); g.fillText(e === 0 ? "1" : "10" + sup(e), x, B + 7); }
+  g.strokeStyle = ROSE; g.lineWidth = 1.2; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(L, Y(3)); g.lineTo(R, Y(3)); g.stroke(); g.setLineDash([]);
+  g.fillStyle = ROSE; g.textAlign = "left"; g.textBaseline = "bottom"; g.fillText("conjectured bound: 3", L + 6, Y(3) - 4);
+  g.strokeStyle = LAMP; g.lineWidth = 1.8; g.beginPath();
+  MS.forEach(([n, m], k) => { const x = X(n), y = Y(m); if (k) g.lineTo(x, y); else g.moveTo(x, y); });
+  g.stroke(); g.lineWidth = 1;
+  return { X };
+}, (s, x) => meanTip(MS, s.X, x));
+plot("c-meanzoom", (g, w, h) => {
+  const Z = MS.filter(p => p[0] >= 1e8), L = 64, R = w - 10, T = 22, B = h - 30, xlo = 1e8, xhi = 2e14;
+  let ylo = Math.min(...Z.map(p => p[1])), yhi = Math.max(...Z.map(p => p[1])); const pad = (yhi - ylo) * 0.12; ylo -= pad; yhi += pad;
+  const X = n => L + (Math.log10(n) - 8) / (Math.log10(xhi) - 8) * (R - L), Y = v => B - (v - ylo) / (yhi - ylo) * (B - T);
+  g.font = MONO; g.textAlign = "right"; g.textBaseline = "middle";
+  const step = 2e-5;
+  for (let v = Math.ceil(ylo / step) * step; v <= yhi; v += step) { const y = Math.round(Y(v)) + 0.5; g.strokeStyle = FAINT; g.lineWidth = 1; g.beginPath(); g.moveTo(L, y); g.lineTo(R, y); g.stroke(); g.fillStyle = MUTE; g.fillText(v.toFixed(5), L - 6, y); }
+  g.textAlign = "center"; g.textBaseline = "top";
+  for (let e = 8; e <= 14; e++) { const x = X(10 ** e); g.fillStyle = MUTE; g.fillRect(x, B, 1, 4); g.fillText("10" + sup(e), x, B + 7); }
+  g.setLineDash([3, 4]); g.strokeStyle = ROSE; g.globalAlpha = 0.6; g.textBaseline = "top";
+  for (const r of D.records.filter(r => r[0] >= 100000)) {
+    const x = Math.round(X(r[1])) + 0.5; g.beginPath(); g.moveTo(x, T); g.lineTo(x, B); g.stroke();
+    g.globalAlpha = 1; g.fillStyle = ROSE; g.textAlign = x > (L + R) / 2 ? "right" : "left"; g.fillText(fmt(r[0]), x + (x > (L + R) / 2 ? -5 : 5), 4); g.globalAlpha = 0.6;
+  }
+  g.setLineDash([]); g.globalAlpha = 1;
+  g.strokeStyle = LAMP; g.lineWidth = 1.8; g.beginPath();
+  Z.forEach(([n, m], k) => { const x = X(n), y = Y(m); if (k) g.lineTo(x, y); else g.moveTo(x, y); });
+  g.stroke(); g.lineWidth = 1;
+  const [mn, mv] = D.meanMax, mx = X(mn), my = Y(mv);
+  g.fillStyle = ROSE; g.beginPath(); g.arc(mx, my, 3.5, 0, 7); g.fill();
+  g.textAlign = "left"; g.textBaseline = "bottom"; g.fillText(`${mv.toFixed(6)} at n = ${fmt(mn)}`, mx + 7, my - 3);
+  return { X, Z };
+}, (s, x) => meanTip(s.Z, s.X, x));
+})();
+</script>

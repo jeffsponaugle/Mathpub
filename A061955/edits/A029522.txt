@@ -1,0 +1,25 @@
+# Hand-written additions/replacements, folded into submissions.md by oeis_status.py.
+# One OEIS line per entry; {NAME} and {DATE} are filled in; "##replaces: TEXT" marks a line
+# that replaces the published one beginning with TEXT.  Delete a line to drop it.
+# The %e lines are one example and the %o lines one program (from make_edits.py): each is
+# shown in the proposed edit, and again as plain text for its box (EXAMPLE, PROG) of the
+# OEIS edit form.
+%e A029522 a(2) = 8: 1..8 in base 5 are 1, 2, 3, 4, 10, 11, 12, 13. Written with the most ##replaces: See A029519 for example.
+%e A029522 significant digit on the right, least significant zeros dropped, they are 1, 2,
+%e A029522 3, 4, 1, 11, 21, 31; concatenated from 8 down to 1 they give 31211114321 in base
+%e A029522 5, which is 32129336 = 8*4016167.
+%o A029522 (Python)
+%o A029522 from itertools import count, islice
+%o A029522 def A029522_gen(): # generator of terms
+%o A029522     c, p = 0, 1 # p = 5**(digits so far)
+%o A029522     for n in count(1):
+%o A029522         v, k, l = 0, n, 0
+%o A029522         while k % 5 == 0:
+%o A029522             k //= 5 # drop the least significant zeros
+%o A029522         while k:
+%o A029522             k, r = divmod(k, 5)
+%o A029522             v, l = 5*v+r, l+1 # n in base 5 backwards: value v, l digits
+%o A029522         c, p = c+v*p, p*5**l # put it on the left
+%o A029522         if c % n == 0:
+%o A029522             yield n
+%o A029522 A029522_list = list(islice(A029522_gen(), 7)) # {NAME}, {DATE}

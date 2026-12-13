@@ -1,6 +1,6 @@
-# A029533: all terms below 10^11.
-# Every n < 10^11 was tested; terms beyond the previously published ones were
-# each confirmed by direct evaluation of the concatenation mod n. Oct 04 2026.
+# A029533: all terms below 10^12.
+# Every n < 10^12 was tested; terms beyond the previously published ones were
+# each confirmed by direct evaluation of the concatenation mod n. Nov 11 2026.
 1 1
 2 3
 3 5
@@ -41,3 +41,12 @@
 38 53148516615
 39 86387594965
 40 94458216035
+41 150982163235
+42 241711853123
+43 246608277279
+44 302313156775
+45 449200497455
+46 487069694985
+47 697807818879
+48 704213554655
+49 724581959769

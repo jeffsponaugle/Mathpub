@@ -1,0 +1,36 @@
+  top half row  0 ->  1:       155547 patterns  (168035.0 leaves/pattern, 0.0s)
+  top half row  1 ->  2:     17357274 patterns  (640.2 leaves/pattern, 0.7s)
+  top half row  2 ->  3:     89823554 patterns  (277.0 leaves/pattern, 16.3s)
+  top half row  3 ->  4:    182669134 patterns  (337.3 leaves/pattern, 110.1s)
+  top half row  4 ->  5:    209582630 patterns  (339.3 leaves/pattern, 307.5s)
+  projections built  (308.3s)
+  target 77: deep row  6:       7019 candidates  (6.0s)
+  target 77: deep row  7:       4412 candidates  (6.0s)
+  target 77: deep row  8:       6298 candidates  (6.0s)
+  target 77: deep row  9:       9468 candidates  (6.0s)
+  target 77: deep row 10:        609 candidates  (6.0s)
+  target 77: middle row  5:       3424 candidates
+  target 77: bound row  0:        1 useful patterns, Hmax=80
+  target 77: bound row  1:       83 useful patterns, Hmax=72
+  target 77: bound row  2:      146 useful patterns, Hmax=64
+  target 77: bound row  3:      160 useful patterns, Hmax=56
+  target 77: bound row  4:      150 useful patterns, Hmax=47
+  target 77: bound row  5:      130 useful patterns, Hmax=39
+  target 77: bound row  6:      174 useful patterns, Hmax=31
+  target 77: bound row  7:      154 useful patterns, Hmax=22
+  target 77: bound row  8:      166 useful patterns, Hmax=14
+  target 77: bound row  9:      136 useful patterns, Hmax=5
+  target 77: bound row 10:       42 useful patterns, Hmax=0
+  row  0:            1 states ->           83  (leaves 151693, kept 83)  best so far 4  (0.0s)
+  row  1:           83 states ->          140  (leaves 139902, kept 140)  best so far 12  (0.0s)
+  row  2:          140 states ->          160  (leaves 62262, kept 188)  best so far 19  (0.0s)
+  row  3:          160 states ->           90  (leaves 33864, kept 112)  best so far 19  (0.0s)
+  row  4:           90 states ->           94  (leaves 14476, kept 114)  best so far 19  (0.0s)
+  row  5:           94 states ->          116  (leaves 19590, kept 130)  best so far 19  (0.0s)
+  row  6:          116 states ->          106  (leaves 20754, kept 124)  best so far 19  (0.0s)
+  row  7:          106 states ->          106  (leaves 7028, kept 124)  best so far 19  (0.0s)
+  row  8:          106 states ->           28  (leaves 6738, kept 40)  best so far 19  (0.0s)
+  row  9:           28 states ->            0  (leaves 0, kept 0)  best so far 19  (0.0s)
+  row 10:            0 states ->            0  (leaves 0, kept 0)  best so far 19  (0.0s)
+11 x 11 open: NO solution with >= 77 moves   [relaxed bound >= target, peak 160 states, 314.5s]
+./uk 11 11 open -T 77 -nosym  4185.47s user 8.26s system 1333% cpu 5:14.54 total

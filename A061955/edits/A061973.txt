@@ -1,0 +1,23 @@
+# Hand-written additions/replacements, folded into submissions.md by oeis_status.py.
+# One OEIS line per entry; {NAME} and {DATE} are filled in; "##replaces: TEXT" marks a line
+# that replaces the published one beginning with TEXT.  Delete a line to drop it.
+# The %e lines are one example and the %o lines one program (from make_edits.py): each is
+# shown in the proposed edit, and again as plain text for its box (EXAMPLE, PROG) of the
+# OEIS edit form.
+%e A061973 a(3) = 57: written in base 20 (digits A = 10, B = 11, ...) with the most ##replaces: See A061955 for example.
+%e A061973 significant digit on the right, zeros kept, 1..57 are 1, 2, ..., J, 01, 11, ...,
+%e A061973 H2; concatenated from 57 down to 1 they give H2G2F2E2D2C2B2A29282...CBA987654321
+%e A061973 in base 20, which has 95 digits and is divisible by 57.
+%o A061973 (Python)
+%o A061973 from itertools import count, islice
+%o A061973 def A061973_gen(): # generator of terms
+%o A061973     c, p = 0, 1 # p = 20**(digits so far)
+%o A061973     for n in count(1):
+%o A061973         v, k, l = 0, n, 0
+%o A061973         while k:
+%o A061973             k, r = divmod(k, 20)
+%o A061973             v, l = 20*v+r, l+1 # n in base 20 backwards: value v, l digits
+%o A061973         c, p = c+v*p, p*20**l # put it on the left
+%o A061973         if c % n == 0:
+%o A061973             yield n
+%o A061973 A061973_list = list(islice(A061973_gen(), 5)) # {NAME}, {DATE}

@@ -1,0 +1,55 @@
+
+Dual Node Supermicro 2U Server:  
+           Each node has 
+	Dual Xeon E5-2697Av4 @ 2.6Ghz, 32 cores/64 HT total.
+	6x direct connected 3.5” Drive Slots via Avago SAS3 Adapter(IT Mode)
+	2x 40GB Ethernet QSFP Ports (Mellanox) w/Optics
+	2x 10GB Ethernet TP interfaces
+	2x 1GB Ethernet TP Interfaces
+	Integrated BMC
+	512GB DDR Memory, ECC, Tested.
+
+	Total Memory in Server: 1TB, Total cores 64, Total HTs: 128
+
+
+Supermicro Server,2U:
+	12x direct connected 3.5” Drive Slots via Avago SAS3 Adapter(IT Mode)
+	2x Xeon E5-2637v3 @3.5GHz, 8 cores/16HTs
+	32GB DDR4 Memory
+	4x 1GB Ethernet TP Interfaces
+	Integrated BMC
+	64GB 2.5” SSD
+
+Supermicro Server, 4U:
+	24x 3.5” Drive Slots with sled, IT mode
+	2x Xeon E5-2620v2, 2.10Ghz 12 cores/24HTs
+	384GB DDR3 Memory, ECC, Tested
+	2x Intel 1GB Ethernet TP interfaces.
+	2x Intel 10GB Ethernet TP interfaces.
+
+Supermicro 4 Node Proxmox Cluster, 2U
+	Each node has:
+	2x Xeon E5-2620v2, 2.10Ghz 12 cores/24HTs
+	128GB DDR3 Memory, ECC, Tested
+	2x 900GB 2.5" Drives. Mirror array via LSI MegaRaid
+	2x 1G Ethernet TP interfaces
+	2x 40G Ethernet QSFP interfaces, Mellanox
+
+	Total Memory in Server: 512GBs, Total cores 48, Total HTs: 96
+
+
+	
+
+
+Mellanox SX6036 36 Port 40G/10G Switch, QSFP, Ethernet Mode enabled.
+Nexus 92348GC-X 48-Port 1G 4x 10/25G 2x 100G Switch
+2x Pulse Secure 1U firewalls with dual 10G interfaces, now with Linux installed (OPNSense, PFSense, etc)
+
+
+12x 3TB HDs ( WD Red )
+11x 4TB HDs (HGST)
+Extra Power Supplies
+
+
+
+	

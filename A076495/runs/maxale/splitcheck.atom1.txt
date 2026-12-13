@@ -1,0 +1,93 @@
+WARNING: setting SAGE_NUM_THREADS = 1.
+sigma_linear_eq.sage ver. 20260707
+	Sage ver. 10.10
+WARNING: using GAP engine for modular roots
+CHECK c=2 k=1 U=1000000: brute 0, unsplit 0, S=2 0, S=6 0 OK
+CHECK c=2 k=2 U=1000000: brute 7, unsplit 7, S=2 7, S=6 7 OK
+CHECK c=2 k=3 U=1000000: brute 0, unsplit 0, S=2 0, S=6 0 OK
+CHECK c=2 k=4 U=1000000: brute 0, unsplit 0, S=2 0, S=6 0 OK
+CHECK c=2 k=5 U=1000000: brute 0, unsplit 0, S=2 0, S=6 0 OK
+CHECK c=2 k=6 U=1000000: brute 0, unsplit 0, S=2 0, S=6 0 OK
+CHECK c=2 k=7 U=1000000: brute 0, unsplit 0, S=2 0, S=6 0 OK
+CHECK c=3 k=1 U=1000000: brute 1, unsplit 1, S=2 1, S=6 1 OK
+CHECK c=3 k=2 U=1000000: brute 1, unsplit 1, S=2 1, S=6 1 OK
+CHECK c=3 k=3 U=1000000: brute 0, unsplit 0, S=2 0, S=6 0 OK
+CHECK c=3 k=4 U=1000000: brute 0, unsplit 0, S=2 0, S=6 0 OK
+CHECK c=3 k=5 U=1000000: brute 0, unsplit 0, S=2 0, S=6 0 OK
+CHECK c=3 k=6 U=1000000: brute 0, unsplit 0, S=2 0, S=6 0 OK
+CHECK c=3 k=7 U=1000000: brute 0, unsplit 0, S=2 0, S=6 0 OK
+CHECK c=24 k=1 U=1000000: brute 1, unsplit 1, S=2 1, S=6 1 OK
+CHECK c=24 k=2 U=1000000: brute 3, unsplit 3, S=2 3, S=6 3 OK
+CHECK c=24 k=3 U=1000000: brute 3, unsplit 3, S=2 3, S=6 3 OK
+CHECK c=24 k=4 U=1000000: brute 0, unsplit 0, S=2 0, S=6 0 OK
+CHECK c=24 k=5 U=1000000: brute 0, unsplit 0, S=2 0, S=6 0 OK
+CHECK c=24 k=6 U=1000000: brute 0, unsplit 0, S=2 0, S=6 0 OK
+CHECK c=24 k=7 U=1000000: brute 0, unsplit 0, S=2 0, S=6 0 OK
+CHECK c=120 k=1 U=1000000: brute 0, unsplit 0, S=2 0, S=6 0 OK
+CHECK c=120 k=2 U=1000000: brute 3, unsplit 3, S=2 3, S=6 3 OK
+CHECK c=120 k=3 U=1000000: brute 0, unsplit 0, S=2 0, S=6 0 OK
+CHECK c=120 k=4 U=1000000: brute 0, unsplit 0, S=2 0, S=6 0 OK
+CHECK c=120 k=5 U=1000000: brute 0, unsplit 0, S=2 0, S=6 0 OK
+CHECK c=120 k=6 U=1000000: brute 0, unsplit 0, S=2 0, S=6 0 OK
+CHECK c=120 k=7 U=1000000: brute 0, unsplit 0, S=2 0, S=6 0 OK
+CHECK c=2518 k=1 U=1000000: brute 0, unsplit 0, S=2 0, S=6 0 OK
+CHECK c=2518 k=2 U=1000000: brute 0, unsplit 0, S=2 0, S=6 0 OK
+CHECK c=2518 k=3 U=1000000: brute 0, unsplit 0, S=2 0, S=6 0 OK
+CHECK c=2518 k=4 U=1000000: brute 0, unsplit 0, S=2 0, S=6 0 OK
+CHECK c=2518 k=5 U=1000000: brute 0, unsplit 0, S=2 0, S=6 0 OK
+CHECK c=2518 k=6 U=1000000: brute 0, unsplit 0, S=2 0, S=6 0 OK
+CHECK c=2518 k=7 U=1000000: brute 0, unsplit 0, S=2 0, S=6 0 OK
+CHECK c=2 k=1 U=1000000000000: unsplit 0, S=2 0 OK
+CHECK c=2 k=2 U=1000000000000: unsplit 10, S=2 10 OK
+CHECK c=2 k=3 U=1000000000000: unsplit 0, S=2 0 OK
+CHECK c=2 k=4 U=1000000000000: unsplit 0, S=2 0 OK
+CHECK c=2 k=5 U=1000000000000: unsplit 0, S=2 0 OK
+CHECK c=2 k=6 U=1000000000000: unsplit 0, S=2 0 OK
+CHECK c=2 k=7 U=1000000000000: unsplit 0, S=2 0 OK
+CHECK c=3 k=1 U=1000000000000: unsplit 1, S=2 1 OK
+CHECK c=3 k=2 U=1000000000000: unsplit 1, S=2 1 OK
+CHECK c=3 k=3 U=1000000000000: unsplit 0, S=2 0 OK
+CHECK c=3 k=4 U=1000000000000: unsplit 0, S=2 0 OK
+CHECK c=3 k=5 U=1000000000000: unsplit 0, S=2 0 OK
+CHECK c=3 k=6 U=1000000000000: unsplit 0, S=2 0 OK
+CHECK c=3 k=7 U=1000000000000: unsplit 0, S=2 0 OK
+CHECK c=24 k=1 U=1000000000000: unsplit 1, S=2 1 OK
+CHECK c=24 k=2 U=1000000000000: unsplit 5, S=2 5 OK
+CHECK c=24 k=3 U=1000000000000: unsplit 3, S=2 3 OK
+CHECK c=24 k=4 U=1000000000000: unsplit 0, S=2 0 OK
+CHECK c=24 k=5 U=1000000000000: unsplit 0, S=2 0 OK
+CHECK c=24 k=6 U=1000000000000: unsplit 0, S=2 0 OK
+CHECK c=24 k=7 U=1000000000000: unsplit 0, S=2 0 OK
+CHECK c=120 k=1 U=1000000000000: unsplit 0, S=2 0 OK
+CHECK c=120 k=2 U=1000000000000: unsplit 4, S=2 4 OK
+CHECK c=120 k=3 U=1000000000000: unsplit 0, S=2 0 OK
+CHECK c=120 k=4 U=1000000000000: unsplit 1, S=2 1 OK
+CHECK c=120 k=5 U=1000000000000: unsplit 0, S=2 0 OK
+CHECK c=120 k=6 U=1000000000000: unsplit 0, S=2 0 OK
+CHECK c=120 k=7 U=1000000000000: unsplit 0, S=2 0 OK
+CHECK c=2518 k=1 U=1000000000000: unsplit 0, S=2 0 OK
+CHECK c=2518 k=2 U=1000000000000: unsplit 0, S=2 0 OK
+CHECK c=2518 k=3 U=1000000000000: unsplit 0, S=2 0 OK
+CHECK c=2518 k=4 U=1000000000000: unsplit 0, S=2 0 OK
+CHECK c=2518 k=5 U=1000000000000: unsplit 0, S=2 0 OK
+CHECK c=2518 k=6 U=1000000000000: unsplit 0, S=2 0 OK
+CHECK c=2518 k=7 U=1000000000000: unsplit 0, S=2 0 OK
+CHECK c=898 k=1 U=1000000000000000: unsplit 0, S=2 0 OK
+CHECK c=898 k=2 U=1000000000000000: unsplit 1, S=2 1 OK
+CHECK c=898 k=3 U=1000000000000000: unsplit 0, S=2 0 OK
+CHECK c=898 k=4 U=1000000000000000: unsplit 0, S=2 0 OK
+CHECK c=898 k=5 U=1000000000000000: unsplit 0, S=2 0 OK
+CHECK c=898 k=6 U=1000000000000000: unsplit 0, S=2 0 OK
+CHECK c=24 k=1 U=10000000000: unsplit 1, S=6 1 OK
+CHECK c=24 k=2 U=10000000000: unsplit 4, S=6 4 OK
+CHECK c=24 k=3 U=10000000000: unsplit 3, S=6 3 OK
+CHECK c=24 k=4 U=10000000000: unsplit 0, S=6 0 OK
+CHECK c=120 k=1 U=10000000000: unsplit 0, S=6 0 OK
+CHECK c=120 k=2 U=10000000000: unsplit 4, S=6 4 OK
+CHECK c=120 k=3 U=10000000000: unsplit 0, S=6 0 OK
+CHECK c=120 k=4 U=10000000000: unsplit 1, S=6 1 OK
+CHECK c=2518 k=1 U=10000000000: unsplit 0, S=6 0 OK
+CHECK c=2518 k=2 U=10000000000: unsplit 0, S=6 0 OK
+CHECK c=2518 k=3 U=10000000000: unsplit 0, S=6 0 OK
+CHECK c=2518 k=4 U=10000000000: unsplit 0, S=6 0 OK
+CHECK finished: 0 mismatches (298 s)

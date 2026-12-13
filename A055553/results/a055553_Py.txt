@@ -1,0 +1,53 @@
+"""Number of Carmichael numbers below 10^n (OEIS A055553), for small n.
+
+Korselt's criterion: a composite number n is a Carmichael number if and only if n is
+squarefree and p - 1 divides n - 1 for every prime p dividing n.
+
+For a prime p, "p divides n and p - 1 divides n - 1" is the same as n == p (mod p*(p-1)).
+The sieve below visits every such pair (p, n) with n > p once and multiplies acc[n] by p.
+Afterwards acc[n] == n exactly when n is a product of distinct primes that all satisfy the
+criterion, i.e. when n is a Carmichael number.
+
+Only primes up to sqrt(limit) are needed: if p is the largest prime factor of a Carmichael
+number n = p*m, then p - 1 divides n - 1 = (p-1)*m + (m-1), so p - 1 divides m - 1, hence
+p <= m, and p != m because n is squarefree; so p*p < n.
+
+Pure Python, no libraries.  Time and work grow in proportion to the limit (the numbers are
+handled in segments, so memory stays small): this is for checking the small terms only.
+"""
+from math import isqrt
+
+
+def carmichael_below(limit, seg=1 << 22):
+    """Sorted list of the Carmichael numbers below limit."""
+    r = isqrt(limit)
+    is_prime = bytearray([1]) * (r + 1)
+    primes = []                                   # the odd primes up to sqrt(limit)
+    for p in range(3, r + 1, 2):
+        if is_prime[p]:
+            primes.append(p)
+            is_prime[p * p::2 * p] = bytes(len(range(p * p, r + 1, 2 * p)))
+    found = []
+    for lo in range(0, limit, seg):               # the numbers lo <= n < hi
+        hi = min(lo + seg, limit)
+        acc = [1] * (hi - lo)
+        for p in primes:
+            m = p * (p - 1)
+            first = p + m                         # n == p (mod m), without n = p itself
+            if first < lo:
+                first += -(-(lo - first) // m) * m
+            for n in range(first, hi, m):
+                acc[n - lo] *= p
+        found += [n for n, a in enumerate(acc, lo) if a == n and n > 1]
+    return found
+
+
+def A055553_list(nmax):
+    """[a(1), ..., a(nmax)]: the number of Carmichael numbers below 10^n."""
+    c = carmichael_below(10 ** nmax)
+    return [sum(1 for x in c if x < 10 ** n) for n in range(1, nmax + 1)]
+
+
+if __name__ == "__main__":
+    import sys
+    print(A055553_list(int(sys.argv[1]) if len(sys.argv) > 1 else 8))

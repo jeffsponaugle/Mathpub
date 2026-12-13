@@ -1,0 +1,13 @@
+Wed Nov 18 03:57:11 AM UTC 2026
+run: 10^25, X0 = 542103.140, 405821 units (1426 root ranges, 404395 tiny-node units) in 3974 blocks; unit list structure: consistent
+reference table: 308279939 lines read
+reference: 308279939 numbers below 10^24 (published count 308279939: agrees)
+run: 3974 of 3974 blocks finished, 774716397 numbers, 308279939 of them below 10^24, duplicates among those: 0
+reference numbers by unit type: roots 1263992, tiny self 0, tiny children 105892978, tiny self+children 201122969
+expected in finished blocks: 308279939   found there: 308279939   missing: 0   in another block: 0
+belonging to unfinished blocks: 0   (already present elsewhere: 0)
+numbers below 10^24 in finished blocks: 308279939   not on the reference list: 0   duplicates: 0
+reference entries without a unit: 0   not Carmichael: 0   unit list problems: 0   reference count: ok
+COMPLETE RUN: OK
+exit=0
+Wed Nov 18 03:59:57 AM UTC 2026

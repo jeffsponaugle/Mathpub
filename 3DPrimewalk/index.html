@@ -1,0 +1,1304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive 3D prime walks: for n = 1, 2, 3, ... move n units, turning at primes. Pick or edit the turn rule and explore the walk in 3D.">
+<title>3D Prime Walks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif&display=swap">
+<style>
+[hidden] { display: none !important; }
+/* Layout: a scrolling control rail beside a full-height 3D stage, both inset by one gutter; phones stack the stage above the rail. */
+:root {
+  --bg: #EDEFF3;
+  --panel: #FAFBFC;
+  --ink: #161922;
+  --muted: #586072;
+  --hair: #D5D9E1;
+  --chip: #E5E8EE;
+  --stage: #F7F8FA;
+  --accent: #3342C2;
+  --accent-ink: #FFFFFF;
+  --danger: #B3261E;
+  --mark: #D81B60;
+  --dir-px: #CF3F55; --dir-nx: #E07A22;
+  --dir-py: #12866A; --dir-ny: #6A9A22;
+  --dir-pz: #2B59CF; --dir-nz: #8A44CC;
+  --grad-a: #2E39B3; --grad-b: #0A8890; --grad-c: #D07514;
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-ui: "IBM Plex Sans", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --gutter: 16px;
+  --rail-w: 344px;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B0E13; --panel: #11151C; --ink: #E5E8EE; --muted: #949CAB; --hair: #252B36; --chip: #1B2029;
+    --stage: #07090D; --accent: #8F9CFF; --accent-ink: #0B0E13; --danger: #FF8A80; --mark: #FF5FA2;
+    --dir-px: #FF6B80; --dir-nx: #FFAA55; --dir-py: #36D7A8; --dir-ny: #B2DC5A; --dir-pz: #6E9CFF; --dir-nz: #C98EFF;
+    --grad-a: #6B78FF; --grad-b: #2AD0C0; --grad-c: #FFC654;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B0E13; --panel: #11151C; --ink: #E5E8EE; --muted: #949CAB; --hair: #252B36; --chip: #1B2029;
+  --stage: #07090D; --accent: #8F9CFF; --accent-ink: #0B0E13; --danger: #FF8A80; --mark: #FF5FA2;
+  --dir-px: #FF6B80; --dir-nx: #FFAA55; --dir-py: #36D7A8; --dir-ny: #B2DC5A; --dir-pz: #6E9CFF; --dir-nz: #C98EFF;
+  --grad-a: #6B78FF; --grad-b: #2AD0C0; --grad-c: #FFC654;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--font-ui); }
+*, *::before, *::after { box-sizing: border-box; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.app { height: 100%; display: grid; grid-template-columns: var(--rail-w) minmax(0, 1fr); gap: var(--gutter); padding: var(--gutter); }
+.rail { min-height: 0; overflow-y: auto; background: var(--panel); border: 1px solid var(--hair); border-radius: var(--radius); padding: 20px 18px 26px; display: flex; flex-direction: column; gap: 24px; }
+.stage { position: relative; min-width: 0; min-height: 0; border: 1px solid var(--hair); border-radius: var(--radius); overflow: hidden; background: var(--stage); }
+.stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; }
+
+h1 { font: 400 36px/1 var(--font-display); letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+.lede { margin: 8px 0 0; color: var(--muted); max-width: 60ch; }
+h2 { font: 600 11px/1 var(--font-ui); letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+section { min-width: 0; }
+
+.presets { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.group-label { grid-column: 1 / -1; font: 500 11.5px/1 var(--font-ui); color: var(--muted); margin: 6px 0 2px; }
+.group-label:first-child { margin-top: 0; }
+.preset { text-align: left; border: 1px solid var(--hair); background: transparent; border-radius: 8px; padding: 7px 9px 8px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.preset b { font: 500 13px/1.2 var(--font-ui); }
+.preset small { font: 400 11px/1.25 var(--font-mono); color: var(--muted); }
+.preset:hover { border-color: var(--muted); }
+.preset[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.preset[aria-pressed="true"] small { color: inherit; opacity: 0.85; }
+.desc { margin: 12px 0 0; font-size: 13.5px; line-height: 1.5; max-width: 62ch; }
+.desc code, .legend code { font: 500 12.5px var(--font-mono); }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field > label, .row > label { font-size: 12.5px; color: var(--muted); }
+select, .num { border: 1px solid var(--hair); background: var(--stage); border-radius: 6px; padding: 6px 8px; }
+select { width: 100%; }
+.slots { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.slot { display: grid; grid-template-columns: minmax(0, 1fr) 96px; align-items: center; gap: 8px; }
+.slot label { font: 400 12.5px/1.3 var(--font-mono); color: var(--ink); }
+.turn { width: 100%; font: 500 14px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 7px 8px; border: 1px solid var(--hair); border-radius: 6px; background: var(--stage); }
+.slot-tools { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.mini { border: 1px solid var(--hair); background: transparent; border-radius: 6px; padding: 4px 9px; font-size: 12.5px; cursor: pointer; }
+.mini:hover { border-color: var(--muted); }
+.mini[aria-pressed="true"] { background: var(--chip); border-color: var(--muted); }
+.num { width: 64px; font-family: var(--font-mono); }
+textarea { width: 100%; min-height: 84px; resize: vertical; font: 12.5px/1.45 var(--font-mono); border: 1px solid var(--hair); border-radius: 6px; padding: 8px; background: var(--stage); }
+.legend { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.err { margin: 8px 0 0; color: var(--danger); font: 12.5px/1.4 var(--font-mono); }
+
+.tweaks { display: flex; flex-direction: column; gap: 14px; }
+.row { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+.row output { font: 500 12.5px var(--font-mono); font-variant-numeric: tabular-nums; min-width: 72px; text-align: right; }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+.seg { display: inline-flex; border: 1px solid var(--hair); border-radius: 7px; overflow: hidden; justify-self: start; }
+.seg button { border: 0; background: transparent; padding: 5px 11px; font-size: 12.5px; color: var(--muted); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--hair); }
+.seg button[aria-pressed="true"] { background: var(--chip); color: var(--ink); }
+.quick { display: flex; gap: 4px; flex-wrap: wrap; grid-column: 2 / -1; }
+
+.tape { display: flex; flex-wrap: wrap; gap: 4px; font: 12px/1.2 var(--font-mono); }
+.tape span { padding: 3px 6px; border-radius: 5px; background: var(--chip); font-variant-numeric: tabular-nums; }
+.tape b { font-weight: 500; color: var(--accent); margin-left: 4px; }
+
+.cross-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.cross-row output { font-size: 12.5px; color: var(--muted); }
+.go:disabled { opacity: 0.45; cursor: not-allowed; }
+.cross-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; font-size: 12.5px; }
+.cross-head .k { color: var(--muted); flex: 1 1 100%; }
+.cross-head label { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); }
+.cross-head input { accent-color: var(--mark); }
+.terms { margin: 8px 0 0; max-height: 190px; overflow: auto; padding: 8px 9px; border: 1px solid var(--hair); border-radius: 6px; background: var(--stage); font: 12px/1.55 var(--font-mono); font-variant-numeric: tabular-nums; white-space: pre-wrap; overflow-wrap: anywhere; }
+details.where { margin-top: 8px; font-size: 12.5px; }
+details.where summary { cursor: pointer; color: var(--muted); }
+details.where .terms { white-space: pre; overflow-wrap: normal; }
+
+.hud { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; pointer-events: none; }
+.hud > * { pointer-events: auto; }
+.card { background: color-mix(in srgb, var(--panel) 88%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border: 1px solid var(--hair); border-radius: 8px; }
+.stats { padding: 9px 11px 10px; font: 12px/1.55 var(--font-mono); font-variant-numeric: tabular-nums; max-width: min(100%, 420px); }
+.stats .k { color: var(--muted); }
+.stats .tag { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 4px; background: var(--chip); color: var(--ink); }
+.dirs { display: flex; gap: 5px; align-items: flex-end; height: 40px; margin-top: 6px; }
+.ramp { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+.ramp i { flex: 1; min-width: 60px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--grad-a), var(--grad-b), var(--grad-c)); }
+.dirs div { width: 24px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px; }
+.dirs i { display: block; width: 100%; border-radius: 2px; min-height: 1px; }
+.dirs span { font-size: 10px; line-height: 1; color: var(--muted); }
+.views { display: flex; gap: 2px; padding: 3px; flex-wrap: wrap; }
+.views span { font-size: 11.5px; color: var(--muted); padding: 5px 4px 5px 6px; }
+.views button { border: 0; background: transparent; border-radius: 6px; padding: 5px 8px; font-size: 12.5px; cursor: pointer; }
+.views button:hover { background: var(--chip); }
+.views .sep { width: 1px; align-self: stretch; margin: 5px 3px; background: var(--hair); }
+.views button[aria-pressed="true"] { background: var(--chip); box-shadow: inset 0 0 0 1px var(--hair); }
+.bottom { position: absolute; left: 12px; bottom: 12px; display: flex; align-items: center; gap: 10px; padding: 4px; }
+.go { border: 0; background: var(--accent); color: var(--accent-ink); border-radius: 6px; padding: 6px 14px; font-weight: 500; cursor: pointer; }
+.bottom output { font: 12px var(--font-mono); font-variant-numeric: tabular-nums; padding-right: 8px; color: var(--muted); }
+.busy { position: absolute; right: 12px; bottom: 104px; padding: 5px 10px; font: 12px var(--font-mono); }
+.fail { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--muted); }
+
+@media (max-width: 780px) {
+  .app { height: auto; min-height: 100%; grid-template-columns: minmax(0, 1fr); }
+  .stage { order: -1; height: 62vh; height: 62svh; }
+  .rail { overflow: visible; }
+  .stats { font-size: 11px; }
+  .dirs { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <header>
+      <h1>3D Prime Walks</h1>
+      <p class="lede">For n = 1, 2, 3, … move n units; at a prime, turn first. In 3D the turtle can turn right, left, up or down, so a rule has to say which turn each prime gets.</p>
+    </header>
+
+    <section aria-labelledby="h-presets">
+      <h2 id="h-presets">Presets</h2>
+      <div class="presets" id="presets"></div>
+      <p class="desc" id="desc"></p>
+    </section>
+
+    <section aria-labelledby="h-rule">
+      <h2 id="h-rule">Rule</h2>
+      <div class="field">
+        <label for="sel">At each prime p, pick the turn by</label>
+        <select id="sel">
+          <option value="every">the same turn every time</option>
+          <option value="cycle">cycling through a list</option>
+          <option value="mod">p mod m</option>
+          <option value="twin">whether p + 2 is prime</option>
+          <option value="gap">gap to the next prime, mod m</option>
+          <option value="expr">a JavaScript expression</option>
+        </select>
+      </div>
+      <div class="slots" id="slots"></div>
+      <p class="err" id="err" hidden></p>
+      <p class="legend"><code>R L</code> turn right / left, <code>U D</code> pitch up / down, <code>&gt; &lt;</code> roll right / left. Several letters run in order, in the turtle's own frame. Blank means go straight.</p>
+    </section>
+
+    <section aria-labelledby="h-tweaks">
+      <h2 id="h-tweaks">Tweaks</h2>
+      <div class="tweaks">
+        <div class="row">
+          <label for="angle">Turn angle</label>
+          <input type="range" id="angle" min="1" max="179" step="1" value="90">
+          <output id="angleOut" for="angle">90°</output>
+          <div class="quick" id="angleQuick"></div>
+        </div>
+        <div class="row">
+          <label for="nlog">Steps</label>
+          <input type="range" id="nlog" min="2" max="7" step="0.05" value="5">
+          <output id="nOut" for="nlog">100,000</output>
+        </div>
+        <div class="row">
+          <label id="stepLbl">Step length</label>
+          <div class="seg" role="group" aria-labelledby="stepLbl" id="stepSeg">
+            <button type="button" id="step-n" data-v="n">n</button>
+            <button type="button" id="step-1" data-v="1">1</button>
+          </div>
+          <span></span>
+        </div>
+        <div class="row">
+          <label id="colorLbl">Color by</label>
+          <div class="seg" role="group" aria-labelledby="colorLbl" id="colorSeg">
+            <button type="button" id="color-time" data-v="time">time</button>
+            <button type="button" id="color-dir" data-v="dir">direction</button>
+            <button type="button" id="color-dist" data-v="dist" title="Distance from (0, 0, 0)">distance</button>
+          </div>
+          <span></span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-tape">
+      <h2 id="h-tape">First turns</h2>
+      <div class="tape" id="tape"></div>
+    </section>
+
+    <section aria-labelledby="h-cross">
+      <h2 id="h-cross">Crossings</h2>
+      <p class="legend">a(k) is the k-th step n that passes over a lattice point some earlier step already passed. A step covers its points from its start (excluded) to its end (included), as in rule d.</p>
+      <div class="cross-row">
+        <button type="button" class="go" id="cross-go">Find crossings</button>
+        <output id="cross-status" aria-live="polite"></output>
+      </div>
+      <div id="cross-out" hidden>
+        <div class="cross-head">
+          <span class="k" id="cross-count"></span>
+          <button type="button" class="mini" id="cross-copy">Copy terms</button>
+          <button type="button" class="mini" id="cross-bfile">Copy as b-file</button>
+          <label><input type="checkbox" id="cross-mark" checked> mark in view</label>
+        </div>
+        <pre class="terms" id="cross-terms"></pre>
+        <details class="where">
+          <summary>Where each crossing happens</summary>
+          <pre class="terms" id="cross-detail"></pre>
+        </details>
+      </div>
+    </section>
+  </aside>
+
+  <main class="stage" id="stage">
+    <div class="hud">
+      <div class="card stats" id="stats" aria-live="polite"></div>
+      <div class="card views" role="group" aria-label="Camera">
+        <span>View</span>
+        <button type="button" id="v-3d" title="Back to the default angled view">3D</button>
+        <button type="button" id="v-x" title="Look along the x axis">x</button>
+        <button type="button" id="v-y" title="Look along the y axis">y</button>
+        <button type="button" id="v-z" title="Look down the z axis (the 2D picture)">z</button>
+        <button type="button" id="v-axis" title="Look along the average turning axis">turn axis</button>
+        <button type="button" id="v-fit" title="Frame the whole walk">fit</button>
+        <i class="sep" aria-hidden="true"></i>
+        <button type="button" id="v-axes" aria-pressed="false" title="Show the x, y, z axes through (0, 0, 0)">axes</button>
+      </div>
+    </div>
+    <div class="card bottom">
+      <button type="button" class="go" id="grow">Grow</button>
+      <output id="growOut">drag to orbit · scroll to zoom</output>
+    </div>
+    <div class="card busy" id="busy" hidden>computing…</div>
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = (id) => document.getElementById(id);
+const fmt = (v) => Math.round(v).toLocaleString('en-US');
+const root = document.documentElement;
+
+// ---------------- presets ----------------
+const PRESETS = [
+  { id: 'flat', group: 'Same turn at every prime', name: 'Flat', tag: 'R every prime',
+    rule: { sel: 'every', every: 'R' },
+    desc: 'Rule d from the 2D project: turn right at every prime. Every turn is about the same axis, so the walk never leaves the xy-plane. View along z for the usual picture.' },
+  { id: 'corkscrew', group: 'Same turn at every prime', name: 'Corkscrew', tag: 'RU every prime',
+    rule: { sel: 'every', every: 'RU' },
+    desc: 'Right, then up, at every prime. Repeating one double turn cycles the heading through just three directions (+y, +z, −x), so the walk runs off along a diagonal. After step n it lies on the plane −x + y + z = n(n+1)/2. View along the turn axis and the shadow is rule d with 120° turns instead of 90°, shrunk by √(2/3).' },
+  { id: 'petrie', group: 'Same turn at every prime', name: 'Petrie hexagon', tag: 'R, U alternating',
+    rule: { sel: 'cycle', cycle: ['R', 'U'] },
+    desc: 'Alternate right and up. The heading cycles +y, +x, +z, −y, −x, −z, the 3D version of the 2D cycle up, right, down, left. All six directions get equal use, so there is no drift. View along the turn axis and the shadow is rule d with 60° turns, while −x + y + z is the alternating sum Σ (−1)^π(k)·k.' },
+  { id: 'mod4', group: 'The prime picks the turn', name: 'Split / inert', tag: 'p mod 4',
+    rule: { sel: 'mod', mod: { m: 4, map: { 1: 'R', 3: 'U' }, other: 'R' } },
+    desc: 'Primes ≡ 1 (mod 4) turn right, primes ≡ 3 (mod 4) pitch up. Turns in 3D don’t commute, so the heading now wanders over all six directions. Runs of same-class primes leave short flat stretches.' },
+  { id: 'mod3', group: 'The prime picks the turn', name: 'Mod 3', tag: 'p mod 3',
+    rule: { sel: 'mod', mod: { m: 3, map: { 1: 'R', 2: 'U' }, other: 'R' } },
+    desc: 'Primes ≡ 1 (mod 3) turn right, primes ≡ 2 (mod 3) pitch up. Same idea as mod 4 with a different split of the primes.' },
+  { id: 'digit', group: 'The prime picks the turn', name: 'Last digit', tag: '1R 9L 3U 7D',
+    rule: { sel: 'mod', mod: { m: 10, map: { 1: 'R', 9: 'L', 3: 'U', 7: 'D' }, other: 'R' } },
+    desc: 'The last digit picks one of the four turns: 1 right, 9 left, 3 up, 7 down (2 and 5 turn right). Below 10^7, consecutive primes share a last digit only 16% of the time instead of 25%, so the turtle repeats a turn less often than random choices would.' },
+  { id: 'twin', group: 'The prime picks the turn', name: 'Twin fold', tag: 'R, plus roll at twins',
+    rule: { sel: 'twin', twin: { yes: 'R>', no: 'R' } },
+    desc: 'Turn right at every prime, as in the flat walk, but when p + 2 is also prime, roll 90° too. Each roll tilts the turning plane, so stretches of the 2D walk get folded into 3D. Color by direction to see the flat pieces.' },
+  { id: 'gap', group: 'The prime picks the turn', name: 'Gap mod 6', tag: 'g 2R 4U 0L',
+    rule: { sel: 'gap', gap: { m: 6, map: { 0: 'L', 2: 'R', 4: 'U' }, other: 'R' } },
+    desc: 'The gap g to the next prime picks the turn: g ≡ 2 (mod 6) right, g ≡ 4 up, g ≡ 0 left. For p > 3 this records which classes mod 6 the prime and the next prime fall in.' },
+];
+
+const DEFAULTS = {
+  preset: 'petrie', sel: 'cycle',
+  every: 'R', cycle: ['R', 'U'],
+  mod: { m: 10, map: { 1: 'R', 3: 'U', 7: 'D', 9: 'L' }, other: 'R' },
+  twin: { yes: 'R>', no: 'R' },
+  gap: { m: 6, map: { 0: 'L', 2: 'R', 4: 'U' }, other: 'R' },
+  expr: "prime ? (j % 2 ? 'R' : 'U') : ''",
+  angle: 90, logN: 5, step: 'n', color: 'time', axes: false,
+};
+const KEY = 'primewalk3d-v1';
+const clone = (o) => JSON.parse(JSON.stringify(o));
+let state = clone(DEFAULTS);
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+  if (saved && typeof saved === 'object') state = Object.assign(clone(DEFAULTS), saved);
+} catch (e) { /* storage unavailable */ }
+const hashPreset = PRESETS.find((p) => '#' + p.id === location.hash);
+if (hashPreset) applyPresetState(hashPreset);
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ } }
+
+function applyPresetState(p) {
+  state.preset = p.id;
+  state.sel = p.rule.sel;
+  for (const k of ['every', 'cycle', 'mod', 'twin', 'gap']) if (p.rule[k] !== undefined) state[k] = clone(p.rule[k]);
+}
+
+// ---------------- primes ----------------
+let sieveN = 0, isP = new Uint8Array(0);
+function ensureSieve(n) {
+  if (n <= sieveN) return;
+  n = Math.max(n, Math.min(2 * sieveN, 10200000));
+  const s = new Uint8Array(n + 1);
+  s.fill(1); s[0] = 0; s[1] = 0;
+  for (let i = 2; i * i <= n; i++) if (s[i]) for (let k = i * i; k <= n; k += i) s[k] = 0;
+  isP = s; sieveN = n;
+}
+const isPrime = (k) => k >= 2 && k <= sieveN && isP[k] === 1;
+function nextPrime(k) { let q = k + 1; while (q <= sieveN && !isP[q]) q++; return q; }
+
+// ---------------- rules ----------------
+const cleanTurn = (s) => String(s == null ? '' : s).toUpperCase().replace(/[^RLUD<>]/g, '').slice(0, 8);
+const gcd = (a, b) => { while (b) { const t = a % b; a = b; b = t; } return a; };
+
+function compileRule() {
+  const s = state;
+  if (s.sel === 'every') { const t = cleanTurn(s.every); return { primeOnly: true, f: () => t }; }
+  if (s.sel === 'cycle') {
+    const c = s.cycle.map(cleanTurn), k = c.length;
+    return { primeOnly: true, f: (n, j) => c[(j - 1) % k] };
+  }
+  if (s.sel === 'mod') {
+    const m = s.mod.m, tbl = [];
+    for (let r = 0; r < m; r++) tbl[r] = gcd(r, m) === 1 ? cleanTurn(s.mod.map[r] ?? 'R') : cleanTurn(s.mod.other);
+    return { primeOnly: true, f: (n) => tbl[n % m] };
+  }
+  if (s.sel === 'twin') {
+    const y = cleanTurn(s.twin.yes), no = cleanTurn(s.twin.no);
+    return { primeOnly: true, f: (n) => (isP[n + 2] === 1 ? y : no) };
+  }
+  if (s.sel === 'gap') {
+    const m = s.gap.m, tbl = [];
+    for (let r = 0; r < m; r += 2) tbl[r] = cleanTurn(s.gap.map[r] ?? 'R');
+    const odd = cleanTurn(s.gap.other);
+    return { primeOnly: true, f: (n) => { const g = nextPrime(n) - n; return (g & 1) ? odd : tbl[g % m]; } };
+  }
+  const fn = new Function('n', 'prime', 'j', 'isPrime', 'nextPrime', '"use strict"; return (' + s.expr + '\n);');
+  const cache = new Map();
+  return { primeOnly: false, f: (n, j, pr) => {
+    const t = fn(n, pr, j, isPrime, nextPrime);
+    if (!t) return '';
+    let c = cache.get(t);
+    if (c === undefined) { c = cleanTurn(t); cache.set(t, c); }
+    return c;
+  } };
+}
+
+// Rotate the frame F = [H | L | U] (heading, left, up) by the turn letters, in body coordinates.
+function applyTurn(F, t, c, s) {
+  for (let i = 0; i < t.length; i++) {
+    let a, b, sg;
+    switch (t.charCodeAt(i)) {
+      case 82: a = 0; b = 3; sg = -1; break;   // R: yaw right (about U)
+      case 76: a = 0; b = 3; sg = 1; break;    // L: yaw left
+      case 85: a = 0; b = 6; sg = 1; break;    // U: pitch up (about L)
+      case 68: a = 0; b = 6; sg = -1; break;   // D: pitch down
+      case 62: a = 3; b = 6; sg = 1; break;    // >: roll right (about H)
+      case 60: a = 3; b = 6; sg = -1; break;   // <: roll left
+      default: continue;
+    }
+    for (let k = 0; k < 3; k++) {
+      const A = F[a + k], B = F[b + k];
+      F[a + k] = c * A + sg * s * B;
+      F[b + k] = c * B - sg * s * A;
+    }
+  }
+}
+function orthonormalize(F) {
+  let n = Math.hypot(F[0], F[1], F[2]); F[0] /= n; F[1] /= n; F[2] /= n;
+  const d = F[3] * F[0] + F[4] * F[1] + F[5] * F[2];
+  F[3] -= d * F[0]; F[4] -= d * F[1]; F[5] -= d * F[2];
+  n = Math.hypot(F[3], F[4], F[5]); F[3] /= n; F[4] /= n; F[5] /= n;
+  F[6] = F[1] * F[5] - F[2] * F[4]; F[7] = F[2] * F[3] - F[0] * F[5]; F[8] = F[0] * F[4] - F[1] * F[3];
+}
+
+// ---------------- the walk ----------------
+function computeWalk(rule) {
+  const N = Math.round(Math.pow(10, state.logN));
+  ensureSieve(N + 2000);
+  const th = state.angle * Math.PI / 180;
+  const lattice = state.angle % 90 === 0;
+  let c = Math.cos(th), s = Math.sin(th);
+  if (lattice) { c = Math.round(c); s = Math.round(s); }
+  const unit = state.step === '1';
+  const F = new Float64Array([0, 1, 0, -1, 0, 0, 0, 0, 1]);   // heading +y, left −x, up +z
+  let cap = 1 << 12;
+  let V = new Float64Array(cap * 3), SN = new Int32Array(cap), SH = new Float64Array(cap * 3);
+  let seg = 0, x = 0, y = 0, z = 0, j = 0, turns = 0;
+  let hx = F[0], hy = F[1], hz = F[2];
+  SN[0] = 1; SH[0] = hx; SH[1] = hy; SH[2] = hz;
+  const f = rule.f, primeOnly = rule.primeOnly;
+  for (let n = 1; n <= N; n++) {
+    const pr = isP[n] === 1;
+    if (pr) j++;
+    const t = primeOnly ? (pr ? f(n, j) : '') : f(n, j, pr);
+    if (t) {
+      applyTurn(F, t, c, s);
+      if (!lattice && (++turns & 255) === 0) orthonormalize(F);
+      if (Math.abs(F[0] - hx) + Math.abs(F[1] - hy) + Math.abs(F[2] - hz) > 1e-12) {
+        seg++;
+        if (seg + 2 > cap) {
+          cap *= 2;
+          const V2 = new Float64Array(cap * 3); V2.set(V); V = V2;
+          const S2 = new Int32Array(cap); S2.set(SN); SN = S2;
+          const H2 = new Float64Array(cap * 3); H2.set(SH); SH = H2;
+        }
+        V[3 * seg] = x; V[3 * seg + 1] = y; V[3 * seg + 2] = z;
+        hx = F[0]; hy = F[1]; hz = F[2];
+        SN[seg] = n; SH[3 * seg] = hx; SH[3 * seg + 1] = hy; SH[3 * seg + 2] = hz;
+      }
+    }
+    const st = unit ? 1 : n;
+    x += F[0] * st; y += F[1] * st; z += F[2] * st;
+  }
+  const S = seg + 1;
+  V[3 * S] = x; V[3 * S + 1] = y; V[3 * S + 2] = z;
+  return { N, S, V, SN, SH, lattice, end: [x, y, z] };
+}
+
+// ---------------- shape statistics ----------------
+function eigSym3(A) {
+  const a = A.map((r) => r.slice()), v = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+  for (let sweep = 0; sweep < 60; sweep++) {
+    const off = a[0][1] ** 2 + a[0][2] ** 2 + a[1][2] ** 2;
+    const dia = a[0][0] ** 2 + a[1][1] ** 2 + a[2][2] ** 2;
+    if (off <= 1e-28 * dia || off === 0) break;
+    for (const [p, q] of [[0, 1], [0, 2], [1, 2]]) {
+      if (a[p][q] === 0) continue;
+      const th = (a[q][q] - a[p][p]) / (2 * a[p][q]);
+      const t = (th >= 0 ? 1 : -1) / (Math.abs(th) + Math.sqrt(th * th + 1));
+      const cs = 1 / Math.sqrt(t * t + 1), sn = t * cs;
+      for (let k = 0; k < 3; k++) { const x = a[k][p], y = a[k][q]; a[k][p] = cs * x - sn * y; a[k][q] = sn * x + cs * y; }
+      for (let k = 0; k < 3; k++) { const x = a[p][k], y = a[q][k]; a[p][k] = cs * x - sn * y; a[q][k] = sn * x + cs * y; }
+      for (let k = 0; k < 3; k++) { const x = v[k][p], y = v[k][q]; v[k][p] = cs * x - sn * y; v[k][q] = sn * x + cs * y; }
+    }
+  }
+  const idx = [0, 1, 2].sort((i, k) => a[k][k] - a[i][i]);
+  return { vals: idx.map((i) => a[i][i]), vecs: idx.map((i) => [v[0][i], v[1][i], v[2][i]]) };
+}
+
+function shapeStats(W) {
+  const { S, V, SH, lattice } = W;
+  let T = 0;
+  const m = [0, 0, 0], M = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], share = new Float64Array(6);
+  let ax = 0, ay = 0, az = 0;
+  const p = [0, 0, 0], d = [0, 0, 0];
+  for (let i = 0; i < S; i++) {
+    for (let k = 0; k < 3; k++) { p[k] = V[3 * i + k]; d[k] = V[3 * i + 3 + k] - p[k]; }
+    const ln = Math.hypot(d[0], d[1], d[2]);
+    if (ln > 0) {
+      T += ln;
+      for (let a = 0; a < 3; a++) {
+        m[a] += ln * (p[a] + d[a] / 2);
+        for (let b = 0; b < 3; b++) M[a][b] += ln * (p[a] * p[b] + (p[a] * d[b] + d[a] * p[b]) / 2 + d[a] * d[b] / 3);
+      }
+      if (lattice) {
+        const hx = SH[3 * i], hy = SH[3 * i + 1], hz = SH[3 * i + 2];
+        const k = Math.abs(hx) > 0.5 ? 0 : Math.abs(hy) > 0.5 ? 1 : 2;
+        share[2 * k + (SH[3 * i + k] > 0 ? 0 : 1)] += ln;
+      }
+    }
+    if (i + 1 < S) {
+      const a0 = SH[3 * i], a1 = SH[3 * i + 1], a2 = SH[3 * i + 2];
+      const b0 = SH[3 * i + 3], b1 = SH[3 * i + 4], b2 = SH[3 * i + 5];
+      ax += a1 * b2 - a2 * b1; ay += a2 * b0 - a0 * b2; az += a0 * b1 - a1 * b0;
+    }
+  }
+  const mu = m.map((v) => v / T);
+  const C = [0, 1, 2].map((a) => [0, 1, 2].map((b) => M[a][b] / T - mu[a] * mu[b]));
+  const e = eigSym3(C);
+  const spread = e.vals.map((v) => Math.sqrt(Math.max(v, 0)));
+  let axis = [ax, ay, az];
+  const an = Math.hypot(ax, ay, az);
+  axis = an > 1e-9 ? axis.map((v) => v / an) : e.vecs[2];
+  return { spread, axis, share: Array.from(share).map((v) => v / T), long: e.vecs[0] };
+}
+
+// ---------------- three.js scene ----------------
+const stage = $('stage');
+if (typeof THREE === 'undefined' || !THREE.OrbitControls) {
+  stage.insertAdjacentHTML('beforeend', '<div class="fail">The 3D library didn’t load, so there is nothing to draw. Check the connection and reload the page.</div>');
+  return;
+}
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.autoClear = false;
+stage.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+// Orthographic, so "view along an axis" shows the true shadow of the walk.
+// Positions are scaled into [-2, 2], so a fixed depth range covers everything.
+const CAM_DIST = 10;
+const HOME = [1.7, -2.4, 1.5];
+const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, -100, 100);
+camera.up.set(0, 0, 1);
+camera.position.fromArray(HOME).normalize().multiplyScalar(CAM_DIST);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.09;
+controls.screenSpacePanning = true;
+controls.minZoom = 0.02;
+controls.maxZoom = 1e10;
+controls.zoomSpeed = 1.1;
+
+const lineMat = new THREE.LineBasicMaterial({ vertexColors: true });
+// Distance coloring is done per pixel, so a long run that passes close to the origin
+// shows the dip in the middle instead of blending its two far endpoints.
+const distMat = new THREE.ShaderMaterial({
+  uniforms: { c0: { value: new THREE.Color() }, c1: { value: new THREE.Color() }, c2: { value: new THREE.Color() }, maxD: { value: 1 } },
+  vertexShader: 'varying vec3 vPos;\nvoid main() {\n  vPos = position;\n  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);\n}',
+  fragmentShader: 'uniform vec3 c0;\nuniform vec3 c1;\nuniform vec3 c2;\nuniform float maxD;\nvarying vec3 vPos;\nvoid main() {\n' +
+    '  float t = clamp(length(vPos) / maxD, 0.0, 1.0);\n' +
+    '  vec3 col = t < 0.5 ? mix(c0, c1, t * 2.0) : mix(c1, c2, t * 2.0 - 1.0);\n' +
+    '  gl_FragColor = vec4(col, 1.0);\n}',
+});
+const lines = new THREE.LineSegments(new THREE.BufferGeometry(), lineMat);
+lines.frustumCulled = false;
+scene.add(lines);
+
+function dotTexture() {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 64;
+  const g = cv.getContext('2d');
+  g.beginPath(); g.arc(32, 32, 28, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill();
+  return new THREE.CanvasTexture(cv);
+}
+const markGeom = new THREE.BufferGeometry();
+markGeom.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3));
+markGeom.setAttribute('color', new THREE.BufferAttribute(new Float32Array(6), 3));
+const marks = new THREE.Points(markGeom, new THREE.PointsMaterial({ size: 9, sizeAttenuation: false, vertexColors: true, map: dotTexture(), alphaTest: 0.5 }));
+marks.frustumCulled = false;
+scene.add(marks);
+
+// axis gizmo, drawn in the bottom-right corner
+const gScene = new THREE.Scene();
+const gCam = new THREE.OrthographicCamera(-1.75, 1.75, 1.75, -1.75, 0.1, 20);
+gCam.up.set(0, 0, 1);
+const gGeom = new THREE.BufferGeometry();
+gGeom.setAttribute('position', new THREE.BufferAttribute(new Float32Array([0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1]), 3));
+gGeom.setAttribute('color', new THREE.BufferAttribute(new Float32Array(18), 3));
+gScene.add(new THREE.LineSegments(gGeom, new THREE.LineBasicMaterial({ vertexColors: true })));
+function makeLabel(name) {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 64;
+  const tex = new THREE.CanvasTexture(cv);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true }));
+  sp.renderOrder = 2;
+  return { name, cv, tex, sp };
+}
+function drawLabel(L, color) {
+  const g = L.cv.getContext('2d');
+  g.clearRect(0, 0, 64, 64);
+  g.font = '500 40px "IBM Plex Mono", ui-monospace, monospace';
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#' + color.getHexString();
+  g.fillText(L.name, 32, 34);
+  L.tex.needsUpdate = true;
+}
+const gLabels = ['x', 'y', 'z'].map((name, i) => {
+  const L = makeLabel(name);
+  L.sp.position.set(i === 0 ? 1.4 : 0, i === 1 ? 1.4 : 0, i === 2 ? 1.4 : 0);
+  L.sp.scale.set(0.62, 0.62, 1);
+  gScene.add(L.sp);
+  return L;
+});
+
+// x, y, z axes through (0, 0, 0): solid on the positive side, dashed on the negative side
+const axesGroup = new THREE.Group();
+axesGroup.visible = false;
+scene.add(axesGroup);
+function axisHalf(material) {
+  const geom = new THREE.BufferGeometry();
+  geom.setAttribute('position', new THREE.BufferAttribute(new Float32Array(18), 3));
+  geom.setAttribute('color', new THREE.BufferAttribute(new Float32Array(18), 3));
+  const seg = new THREE.LineSegments(geom, material);
+  seg.frustumCulled = false;
+  axesGroup.add(seg);
+  return seg;
+}
+const axPos = axisHalf(new THREE.LineBasicMaterial({ vertexColors: true }));
+const axNegMat = new THREE.LineDashedMaterial({ vertexColors: true, dashSize: 0.02, gapSize: 0.015 });
+const axNeg = axisHalf(axNegMat);
+const axEnd = [1, 1, 1], axLo = [-1, -1, -1];
+const axLabels = ['x', 'y', 'z'].map((name) => {
+  const L = makeLabel(name);
+  L.sp.frustumCulled = false;
+  axesGroup.add(L.sp);
+  return L;
+});
+function updateAxes() {
+  if (!W) return;
+  const bb = W.bb;
+  const span = Math.max(bb[3] - bb[0], bb[4] - bb[1], bb[5] - bb[2]) || 1;
+  const pad = 0.05 * span, minHalf = 0.2 * span;
+  const pp = axPos.geometry.attributes.position.array, np = axNeg.geometry.attributes.position.array;
+  pp.fill(0); np.fill(0);
+  for (let a = 0; a < 3; a++) {
+    axEnd[a] = Math.max(bb[3 + a] + pad, minHalf);
+    axLo[a] = Math.min(bb[a] - pad, -minHalf);
+    pp[6 * a + 3 + a] = axEnd[a];
+    np[6 * a + 3 + a] = axLo[a];
+  }
+  axPos.geometry.attributes.position.needsUpdate = true;
+  axNeg.geometry.attributes.position.needsUpdate = true;
+  axNeg.computeLineDistances();
+}
+// keep the dashes and labels the same size on screen at any zoom
+function scaleAxes() {
+  const px = 2 / camera.zoom / Math.max(1, stage.clientHeight);   // world units per CSS pixel
+  axNegMat.dashSize = 7 * px; axNegMat.gapSize = 5 * px;
+  axLabels.forEach((L, a) => {
+    L.sp.scale.set(24 * px, 24 * px, 1);
+    L.sp.position.set(0, 0, 0);
+    L.sp.position.setComponent(a, axEnd[a] + 14 * px);
+  });
+}
+
+// theme colors come from the CSS tokens so both themes stay in sync
+let COL = {};
+function readTokens() {
+  const cs = getComputedStyle(root);
+  const c = (name) => new THREE.Color(cs.getPropertyValue(name).trim() || '#888888');
+  COL = {
+    stage: c('--stage'), ink: c('--ink'), accent: c('--accent'), muted: c('--muted'),
+    grad: [c('--grad-a'), c('--grad-b'), c('--grad-c')],
+    dir: [c('--dir-px'), c('--dir-nx'), c('--dir-py'), c('--dir-ny'), c('--dir-pz'), c('--dir-nz')],
+  };
+  renderer.setClearColor(COL.stage, 1);
+  const ga = gGeom.attributes.color.array;
+  for (let i = 0; i < 3; i++) { const col = COL.dir[2 * i]; for (let e = 0; e < 2; e++) { ga[6 * i + 3 * e] = col.r; ga[6 * i + 3 * e + 1] = col.g; ga[6 * i + 3 * e + 2] = col.b; } }
+  gGeom.attributes.color.needsUpdate = true;
+  for (const seg of [axPos, axNeg]) seg.geometry.attributes.color.array.set(ga);
+  axPos.geometry.attributes.color.needsUpdate = true;
+  axNeg.geometry.attributes.color.needsUpdate = true;
+  gLabels.forEach((L, i) => drawLabel(L, COL.dir[2 * i]));
+  axLabels.forEach((L, i) => drawLabel(L, COL.dir[2 * i]));
+}
+
+// ---------------- building the drawing ----------------
+let W = null, ST = null, grow = null;
+
+function gradAt(t, out) {
+  const g = COL.grad;
+  const u = Math.min(1, Math.max(0, t)) * 2;
+  const i = u < 1 ? 0 : 1, f = u - i;
+  out[0] = g[i].r + (g[i + 1].r - g[i].r) * f;
+  out[1] = g[i].g + (g[i + 1].g - g[i].g) * f;
+  out[2] = g[i].b + (g[i + 1].b - g[i].b) * f;
+}
+function colorize() {
+  if (!W) return;
+  const mc = markGeom.attributes.color.array;
+  mc[0] = COL.ink.r; mc[1] = COL.ink.g; mc[2] = COL.ink.b;
+  mc[3] = COL.accent.r; mc[4] = COL.accent.g; mc[5] = COL.accent.b;
+  markGeom.attributes.color.needsUpdate = true;
+  if (state.color === 'dist') {
+    const u = distMat.uniforms;
+    u.c0.value.copy(COL.grad[0]); u.c1.value.copy(COL.grad[1]); u.c2.value.copy(COL.grad[2]);
+    u.maxD.value = W.maxD || 1;
+    lines.material = distMat;
+    return;
+  }
+  lines.material = lineMat;
+  const { S, SH, pos } = W;
+  const col = lines.geometry.attributes.color.array;
+  const tmp = [0, 0, 0];
+  if (state.color === 'time') {
+    let total = 0;
+    const len = new Float64Array(S);
+    for (let i = 0; i < S; i++) {
+      len[i] = Math.hypot(pos[6 * i + 3] - pos[6 * i], pos[6 * i + 4] - pos[6 * i + 1], pos[6 * i + 5] - pos[6 * i + 2]);
+      total += len[i];
+    }
+    let acc = 0;
+    for (let i = 0; i < S; i++) {
+      gradAt(acc / total, tmp); col[6 * i] = tmp[0]; col[6 * i + 1] = tmp[1]; col[6 * i + 2] = tmp[2];
+      acc += len[i];
+      gradAt(acc / total, tmp); col[6 * i + 3] = tmp[0]; col[6 * i + 4] = tmp[1]; col[6 * i + 5] = tmp[2];
+    }
+  } else {
+    for (let i = 0; i < S; i++) {
+      let r = 0, g = 0, b = 0;
+      for (let k = 0; k < 3; k++) {
+        const h = SH[3 * i + k], w = h * h;
+        if (w < 1e-9) continue;
+        const cc = COL.dir[2 * k + (h > 0 ? 0 : 1)];
+        r += w * cc.r; g += w * cc.g; b += w * cc.b;
+      }
+      col[6 * i] = col[6 * i + 3] = r; col[6 * i + 1] = col[6 * i + 4] = g; col[6 * i + 2] = col[6 * i + 5] = b;
+    }
+  }
+  lines.geometry.attributes.color.needsUpdate = true;
+}
+
+function setTip(k) {
+  const mp = markGeom.attributes.position.array, pos = W.pos;
+  mp[3] = pos[6 * (k - 1) + 3]; mp[4] = pos[6 * (k - 1) + 4]; mp[5] = pos[6 * (k - 1) + 5];
+  markGeom.attributes.position.needsUpdate = true;
+}
+
+function build(walk) {
+  W = walk;
+  const { S, V } = W;
+  const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
+  for (let i = 0; i <= S; i++) for (let a = 0; a < 3; a++) {
+    const v = V[3 * i + a]; if (v < mn[a]) mn[a] = v; if (v > mx[a]) mx[a] = v;
+  }
+  const scale = Math.max(mx[0] - mn[0], mx[1] - mn[1], mx[2] - mn[2]) / 2 || 1;
+  const pos = new Float32Array(S * 6);
+  for (let i = 0; i < S; i++) for (let a = 0; a < 3; a++) {
+    pos[6 * i + a] = V[3 * i + a] / scale; pos[6 * i + 3 + a] = V[3 * i + 3 + a] / scale;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(S * 6), 3));
+  const old = lines.geometry; lines.geometry = g; old.dispose();
+  W.pos = pos; W.scale = scale;
+  let maxD = 0;   // farthest point from the origin is always a run endpoint
+  for (let i = 0; i <= S; i++) { const d = Math.hypot(V[3 * i], V[3 * i + 1], V[3 * i + 2]); if (d > maxD) maxD = d; }
+  W.maxDist = maxD; W.maxD = maxD / scale;
+  W.bb = [mn[0] / scale, mn[1] / scale, mn[2] / scale, mx[0] / scale, mx[1] / scale, mx[2] / scale];
+  const mp = markGeom.attributes.position.array;
+  mp[0] = mp[1] = mp[2] = 0;
+  markGeom.attributes.position.needsUpdate = true;
+  setTip(S);
+  colorize();
+  updateAxes();
+}
+
+// ---------------- camera ----------------
+// Frame the first k segments as seen from the current direction: project their end
+// points onto the camera's right/up axes and zoom to that box.
+function frame(k, lerp = 1) {
+  if (!W) return;
+  camera.updateMatrixWorld();
+  const e = camera.matrixWorld.elements;
+  const r0 = e[0], r1 = e[1], r2 = e[2], u0 = e[4], u1 = e[5], u2 = e[6], f0 = e[8], f1 = e[9], f2 = e[10];
+  let x0 = 0, x1 = 0, y0 = 0, y1 = 0, z0 = 0, z1 = 0;   // the origin is always included
+  const pos = W.pos, stride = k > 300000 ? Math.ceil(k / 300000) : 1;
+  for (let i = 0; i < k; i += stride) {
+    const j = 6 * i + 3, x = pos[j], y = pos[j + 1], z = pos[j + 2];
+    const px = x * r0 + y * r1 + z * r2, py = x * u0 + y * u1 + z * u2, pz = x * f0 + y * f1 + z * f2;
+    if (px < x0) x0 = px; if (px > x1) x1 = px;
+    if (py < y0) y0 = py; if (py > y1) y1 = py;
+    if (pz < z0) z0 = pz; if (pz > z1) z1 = pz;
+  }
+  if (axesGroup.visible && k === W.S) {      // keep the axes and their labels in the frame
+    for (let a = 0; a < 3; a++) for (const v of [axLo[a], axEnd[a] * 1.06]) {
+      const px = v * e[a], py = v * e[4 + a];
+      if (px < x0) x0 = px; if (px > x1) x1 = px;
+      if (py < y0) y0 = py; if (py > y1) y1 = py;
+    }
+  }
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, cz = (z0 + z1) / 2;
+  const hw = Math.max((x1 - x0) / 2, 1e-12), hh = Math.max((y1 - y0) / 2, 1e-12);
+  const zoom = Math.min(0.92 * camera.right / hw, 0.74 * camera.top / hh);
+  const tx = cx * r0 + cy * u0 + cz * f0, ty = cx * r1 + cy * u1 + cz * f1, tz = cx * r2 + cy * u2 + cz * f2;
+  const t = controls.target;
+  t.set(t.x + (tx - t.x) * lerp, t.y + (ty - t.y) * lerp, t.z + (tz - t.z) * lerp);
+  camera.zoom = Math.exp(Math.log(camera.zoom) + (Math.log(zoom) - Math.log(camera.zoom)) * lerp);
+  camera.position.set(t.x + f0 * CAM_DIST, t.y + f1 * CAM_DIST, t.z + f2 * CAM_DIST);
+  camera.updateProjectionMatrix();
+}
+function viewAlong(v) {
+  if (!W) return;
+  const n0 = Math.hypot(v[0], v[1], v[2]);
+  let d = [v[0] / n0, v[1] / n0, v[2] / n0];
+  if (Math.abs(d[2]) > 0.9995) d = [0, -0.002, Math.sign(d[2])];
+  const n = Math.hypot(d[0], d[1], d[2]);
+  camera.position.set(controls.target.x + d[0] / n * CAM_DIST, controls.target.y + d[1] / n * CAM_DIST, controls.target.z + d[2] / n * CAM_DIST);
+  camera.lookAt(controls.target);
+  frame(W.S);
+}
+
+// ---------------- grow animation ----------------
+function startGrow() {
+  if (!W) return;
+  grow = { t0: performance.now(), dur: 10000 };
+  $('grow').textContent = 'Stop';
+}
+function endGrow() {
+  grow = null;
+  if (W) { lines.geometry.setDrawRange(0, Infinity); setTip(W.S); }
+  $('grow').textContent = 'Grow';
+  $('growOut').textContent = 'drag to orbit · scroll to zoom';
+}
+function stepGrow(now) {
+  const p = Math.min(1, (now - grow.t0) / grow.dur);
+  const f = (Math.exp(4 * p) - 1) / (Math.exp(4) - 1);
+  const k = Math.max(1, Math.min(W.S, Math.round(f * W.S)));
+  lines.geometry.setDrawRange(0, 2 * k);
+  setTip(k);
+  frame(k, 0.12);
+  $('growOut').textContent = 'n = ' + fmt(k < W.S ? W.SN[k] - 1 : W.N);
+  if (p >= 1) { endGrow(); frame(W.S); }
+}
+
+// ---------------- render loop ----------------
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false);
+  camera.left = -w / h; camera.right = w / h; camera.top = 1; camera.bottom = -1;
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage);
+function tick(now) {
+  requestAnimationFrame(tick);
+  if (grow && W) stepGrow(now);
+  controls.update();
+  if (axesGroup.visible) scaleAxes();
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setScissorTest(false);
+  renderer.setViewport(0, 0, w, h);
+  renderer.clear();
+  renderer.render(scene, camera);
+  const gs = 86, gx = w - gs - 10, gy = 10;
+  renderer.setScissorTest(true);
+  renderer.setViewport(gx, gy, gs, gs);
+  renderer.setScissor(gx, gy, gs, gs);
+  renderer.clearDepth();
+  gCam.position.copy(camera.position).sub(controls.target).normalize().multiplyScalar(6);
+  gCam.lookAt(0, 0, 0);
+  renderer.render(gScene, gCam);
+  renderer.setScissorTest(false);
+}
+
+// ---------------- HUD ----------------
+const ratio = (r) => (r === 0 ? '0' : r >= 0.1 ? r.toFixed(2) : r.toPrecision(2));
+function showStats() {
+  const { N, S, end, lattice } = W;
+  const [a, b, c] = ST.spread;
+  const r2 = a ? b / a : 0, r3 = a ? c / a : 0;
+  const label = r3 < 1e-6 ? 'flat' : r2 < 0.05 ? 'nearly a line' : r3 < 0.08 ? 'nearly flat' : 'fully 3D';
+  const e = end.map((v) => (lattice ? fmt(v) : fmt(v)));
+  let html = `<div><span class="k">n ≤</span> ${fmt(N)} <span class="k">·</span> ${fmt(S)} <span class="k">runs</span></div>` +
+    `<div><span class="k">end</span> ${lattice ? '' : '≈ '}(${e.join(', ')})</div>` +
+    `<div><span class="k">shape</span> 1 : ${ratio(r2)} : ${ratio(r3)}<span class="tag">${label}</span></div>`;
+  if (state.color === 'dist') {
+    html += `<div class="ramp" title="Color = distance from (0, 0, 0)"><span class="k">distance</span><span>0</span><i></i><span>${fmt(W.maxDist)}</span></div>`;
+  } else if (state.color === 'time') {
+    html += `<div class="ramp" title="Color = position along the walk"><span class="k">time</span><span>start</span><i></i><span>end</span></div>`;
+  }
+  if (lattice) {
+    const names = ['+x', '−x', '+y', '−y', '+z', '−z'], vars = ['--dir-px', '--dir-nx', '--dir-py', '--dir-ny', '--dir-pz', '--dir-nz'];
+    const mx = Math.max(...ST.share) || 1;
+    html += '<div class="dirs" title="Share of the distance travelled in each direction">' + ST.share.map((v, i) =>
+      `<div><i style="height:${Math.max(1, Math.round(28 * v / mx))}px;background:var(${vars[i]})"></i><span>${names[i]}</span></div>`).join('') + '</div>';
+  } else {
+    html += `<div class="k">off the lattice at ${state.angle}°</div>`;
+  }
+  $('stats').innerHTML = html;
+}
+
+function renderTape(rule) {
+  const out = [];
+  let j = 0;
+  for (let n = 1; n < 5000 && out.length < 20; n++) {
+    const pr = isP[n] === 1;
+    if (pr) j++;
+    let t;
+    try { t = rule.primeOnly ? (pr ? rule.f(n, j) : null) : rule.f(n, j, pr); } catch (e) { break; }
+    if (rule.primeOnly ? pr : t) out.push(`<span>${n}<b>${t || '·'}</b></span>`);
+  }
+  $('tape').innerHTML = out.join('') || '<span>no turns below 5,000</span>';
+}
+
+// ---------------- controls ----------------
+function renderPresets() {
+  const box = $('presets');
+  let html = '', group = '';
+  for (const p of PRESETS) {
+    if (p.group !== group) { group = p.group; html += `<div class="group-label">${group}</div>`; }
+    html += `<button type="button" class="preset" id="preset-${p.id}" data-id="${p.id}" aria-pressed="${state.preset === p.id}"><b>${p.name}</b><small>${p.tag}</small></button>`;
+  }
+  box.innerHTML = html;
+  box.querySelectorAll('.preset').forEach((btn) => btn.addEventListener('click', () => {
+    applyPresetState(PRESETS.find((p) => p.id === btn.dataset.id));
+    syncControls();
+    schedule(0);
+  }));
+}
+function markCustom() {
+  state.preset = null;
+  document.querySelectorAll('.preset').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+  $('desc').textContent = 'Edited rule. Pick a preset to go back to a known one.';
+}
+
+function turnInput(box, id, label, value, onChange) {
+  const row = document.createElement('div'); row.className = 'slot';
+  const lab = document.createElement('label'); lab.htmlFor = id; lab.textContent = label;
+  const inp = document.createElement('input');
+  Object.assign(inp, { id, className: 'turn', value: value || '', maxLength: 8, spellcheck: false, autocomplete: 'off' });
+  inp.setAttribute('autocapitalize', 'characters');
+  inp.setAttribute('aria-label', 'Turn for ' + label);
+  inp.addEventListener('input', () => {
+    const v = cleanTurn(inp.value);
+    if (v !== inp.value) inp.value = v;
+    onChange(v); markCustom(); schedule();
+  });
+  row.append(lab, inp); box.append(row);
+}
+function numberInput(box, id, label, value, min, max, step, onChange) {
+  const row = document.createElement('div'); row.className = 'slot-tools';
+  const lab = document.createElement('label'); lab.htmlFor = id; lab.textContent = label;
+  lab.style.cssText = 'font-size:12.5px;color:var(--muted)';
+  const inp = document.createElement('input');
+  Object.assign(inp, { id, type: 'number', className: 'num', value, min, max, step });
+  inp.addEventListener('change', () => {
+    let v = Math.round(Number(inp.value) / step) * step;
+    v = Math.min(max, Math.max(min, v || min));
+    inp.value = v; onChange(v); markCustom(); renderSlots(); schedule();
+  });
+  row.append(lab, inp); box.append(row);
+}
+
+function renderSlots() {
+  const box = $('slots'); box.innerHTML = '';
+  const s = state;
+  if (s.sel === 'every') {
+    turnInput(box, 'slot-every', 'every prime', s.every, (v) => { s.every = v; });
+  } else if (s.sel === 'cycle') {
+    const k = s.cycle.length;
+    s.cycle.forEach((t, i) => turnInput(box, 'slot-cyc-' + i,
+      k === 1 ? 'every prime' : `prime #${i + 1}, #${i + 1 + k}, …`, t, (v) => { s.cycle[i] = v; }));
+    const tools = document.createElement('div'); tools.className = 'slot-tools';
+    const add = document.createElement('button'); add.type = 'button'; add.className = 'mini'; add.id = 'cyc-add'; add.textContent = 'Add a step';
+    const rem = document.createElement('button'); rem.type = 'button'; rem.className = 'mini'; rem.id = 'cyc-rem'; rem.textContent = 'Remove last';
+    add.disabled = k >= 12; rem.disabled = k <= 1;
+    add.onclick = () => { s.cycle.push('R'); markCustom(); renderSlots(); schedule(); };
+    rem.onclick = () => { s.cycle.pop(); markCustom(); renderSlots(); schedule(); };
+    tools.append(add, rem); box.append(tools);
+  } else if (s.sel === 'mod') {
+    numberInput(box, 'mod-m', 'modulus m', s.mod.m, 2, 30, 1, (v) => { s.mod.m = v; });
+    for (let r = 1; r < s.mod.m; r++) if (gcd(r, s.mod.m) === 1)
+      turnInput(box, 'slot-mod-' + r, `p ≡ ${r} (mod ${s.mod.m})`, s.mod.map[r] ?? 'R', (v) => { s.mod.map[r] = v; });
+    turnInput(box, 'slot-mod-other', `p divides ${s.mod.m}`, s.mod.other, (v) => { s.mod.other = v; });
+  } else if (s.sel === 'twin') {
+    turnInput(box, 'slot-twin-yes', 'p + 2 also prime', s.twin.yes, (v) => { s.twin.yes = v; });
+    turnInput(box, 'slot-twin-no', 'otherwise', s.twin.no, (v) => { s.twin.no = v; });
+  } else if (s.sel === 'gap') {
+    numberInput(box, 'gap-m', 'modulus m (even)', s.gap.m, 2, 30, 2, (v) => { s.gap.m = v; });
+    for (let r = 0; r < s.gap.m; r += 2)
+      turnInput(box, 'slot-gap-' + r, `gap ≡ ${r} (mod ${s.gap.m})`, s.gap.map[r] ?? 'R', (v) => { s.gap.map[r] = v; });
+    turnInput(box, 'slot-gap-odd', 'odd gap (p = 2)', s.gap.other, (v) => { s.gap.other = v; });
+  } else {
+    const lab = document.createElement('label'); lab.htmlFor = 'expr';
+    lab.style.cssText = 'font-size:12.5px;color:var(--muted)';
+    lab.innerHTML = 'Runs for every n. Return a turn string. You have <code>n</code>, <code>prime</code>, <code>j</code> = π(n), <code>isPrime(k)</code>, <code>nextPrime(k)</code>.';
+    const ta = document.createElement('textarea'); ta.id = 'expr'; ta.spellcheck = false; ta.value = s.expr;
+    ta.addEventListener('input', () => { s.expr = ta.value; markCustom(); schedule(350); });
+    box.append(lab, ta);
+  }
+}
+
+function syncControls() {
+  renderPresets();
+  const p = PRESETS.find((q) => q.id === state.preset);
+  $('desc').textContent = p ? p.desc : 'Edited rule. Pick a preset to go back to a known one.';
+  $('sel').value = state.sel;
+  renderSlots();
+  $('angle').value = state.angle; $('angleOut').textContent = state.angle + '°';
+  document.querySelectorAll('#angleQuick button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.v) === state.angle)));
+  $('nlog').value = state.logN; $('nOut').textContent = fmt(Math.pow(10, state.logN));
+  document.querySelectorAll('#stepSeg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === state.step)));
+  document.querySelectorAll('#colorSeg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === state.color)));
+  axesGroup.visible = !!state.axes;
+  $('v-axes').setAttribute('aria-pressed', String(!!state.axes));
+}
+
+$('sel').addEventListener('change', (e) => { state.sel = e.target.value; markCustom(); renderSlots(); schedule(0); });
+$('angleQuick').innerHTML = [60, 72, 90, 120, 135].map((a) => `<button type="button" class="mini" id="angle-${a}" data-v="${a}">${a}°</button>`).join('');
+$('angleQuick').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  state.angle = Number(b.dataset.v); syncControls(); schedule(0);
+});
+$('angle').addEventListener('input', (e) => {
+  state.angle = Number(e.target.value); $('angleOut').textContent = state.angle + '°';
+  document.querySelectorAll('#angleQuick button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.v) === state.angle)));
+  schedule(120);
+});
+$('nlog').addEventListener('input', (e) => {
+  state.logN = Number(e.target.value); $('nOut').textContent = fmt(Math.pow(10, state.logN));
+  schedule(state.logN > 6.3 ? 260 : 90);
+});
+$('stepSeg').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  state.step = b.dataset.v; syncControls(); schedule(0);
+});
+$('colorSeg').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  state.color = b.dataset.v; syncControls(); colorize(); if (W && ST) showStats(); save();
+});
+$('v-3d').onclick = () => viewAlong(HOME);
+$('v-x').onclick = () => viewAlong([1, 0, 0]);
+$('v-y').onclick = () => viewAlong([0, -1, 0]);
+$('v-z').onclick = () => viewAlong([0, 0, 1]);
+$('v-axis').onclick = () => ST && viewAlong(ST.axis);
+$('v-fit').onclick = () => W && frame(W.S);
+$('v-axes').onclick = () => {
+  state.axes = !state.axes;
+  axesGroup.visible = state.axes;
+  $('v-axes').setAttribute('aria-pressed', String(state.axes));
+  if (state.axes && W && !grow) frame(W.S);
+  save();
+};
+$('grow').onclick = () => (grow ? (endGrow(), W && frame(W.S)) : startGrow());
+
+// ---------------- compute ----------------
+let timer = 0;
+function schedule(delay = 90) {
+  clearTimeout(timer);
+  $('busy').hidden = false;
+  timer = setTimeout(run, delay);
+}
+function run() {
+  let rule;
+  const err = $('err');
+  try {
+    ensureSieve(Math.round(Math.pow(10, state.logN)) + 2000);
+    rule = compileRule();
+    let j = 0;
+    for (let n = 1; n <= 200; n++) { const pr = isP[n] === 1; if (pr) j++; if (!rule.primeOnly || pr) rule.f(n, j, pr); }
+    err.hidden = true;
+  } catch (e) {
+    err.textContent = 'This expression doesn’t run: ' + e.message;
+    err.hidden = false; $('busy').hidden = true;
+    return;
+  }
+  if (grow) endGrow();
+  let walk;
+  try { walk = computeWalk(rule); } catch (e) {
+    err.textContent = 'The rule failed partway: ' + e.message;
+    err.hidden = false; $('busy').hidden = true;
+    return;
+  }
+  build(walk);
+  resetCrossings();
+  ST = shapeStats(W);
+  frame(W.S);
+  showStats();
+  renderTape(rule);
+  save();
+  $('busy').hidden = true;
+}
+
+// ---------------- crossings: a(k) = k-th step n that passes over an already-passed point ----------------
+// Self-contained so it can also run inside a Web Worker.  Exact: two straight lattice runs share
+// a point only if they are perpendicular and coplanar (a crossing) or lie on one line (a retrace),
+// so runs are bucketed on the shared coordinate and swept, and grouped by line.  No assumption is
+// made about how far apart in time the two runs are (same method as crossings.py).
+function computeCrossings(d) {
+  const { S, V, SN, SH, N, unit, cap } = d;
+  const t0 = Date.now();
+  const ax = new Int8Array(S), lo = new Float64Array(S), hi = new Float64Array(S);
+  for (let i = 0; i < S; i++) {
+    const a = Math.abs(SH[3 * i]) > 0.5 ? 0 : Math.abs(SH[3 * i + 1]) > 0.5 ? 1 : 2;
+    ax[i] = a;
+    const s = V[3 * i + a], e = V[3 * i + 3 + a];
+    if (SH[3 * i + a] > 0) { lo[i] = s + 1; hi[i] = e; } else { lo[i] = e; hi[i] = s - 1; }
+  }
+  // the step of run i that covers the point t units past the run's start
+  const stepAt = (i, t) => {
+    const n0 = SN[i];
+    if (unit) return n0 + t - 1;
+    const T = t + (n0 - 1) * n0 / 2;
+    let n = Math.floor((Math.sqrt(8 * T + 1) - 1) / 2);
+    while (n * (n + 1) / 2 < T) n++;
+    while (n > n0 && (n - 1) * n / 2 >= T) n--;
+    return n;
+  };
+  const lineKey = (a, x, y, z) => (a === 0 ? '0|' + y + '|' + z : a === 1 ? '1|' + x + '|' + z : '2|' + x + '|' + y);
+  const lines = new Map();
+  for (let i = 0; i < S; i++) {
+    const k = lineKey(ax[i], V[3 * i], V[3 * i + 1], V[3 * i + 2]);
+    const g = lines.get(k);
+    if (g) g.push(i); else lines.set(k, [i]);
+  }
+  const lower = (arr, v, i) => {
+    let l = 0, h = arr.length;
+    while (l < h) { const m = (l + h) >> 1; if (arr[m][0] < v || (arr[m][0] === v && arr[m][1] < i)) l = m + 1; else h = m; }
+    return l;
+  };
+  const cross = new Map();
+  let over = false;
+  for (let a = 0; a < 3 && !over; a++) for (let b = a + 1; b < 3 && !over; b++) {
+    const c = 3 - a - b, buck = new Map();
+    for (let i = 0; i < S; i++) {
+      if (ax[i] !== a && ax[i] !== b) continue;
+      const key = V[3 * i + c];
+      let g = buck.get(key);
+      if (!g) { g = [[], []]; buck.set(key, g); }
+      g[ax[i] === a ? 0 : 1].push(i);
+    }
+    for (const [cv, [A, B]] of buck) {
+      if (!A.length || !B.length) continue;
+      // A runs move along a at a fixed b; B runs move along b at a fixed a.  Sweep along a:
+      // inserts (0) before queries (1) before removals (2) keeps both ends inclusive.
+      const ev = [];
+      for (const i of A) ev.push([lo[i], 0, i], [hi[i], 2, i]);
+      for (const i of B) ev.push([V[3 * i + a], 1, i]);
+      ev.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+      const act = [];
+      for (const [x, typ, i] of ev) {
+        if (typ === 0) { const v = V[3 * i + b]; act.splice(lower(act, v, i), 0, [v, i]); }
+        else if (typ === 2) act.splice(lower(act, V[3 * i + b], i), 1);
+        else {
+          for (let k = lower(act, lo[i], -1); k < act.length && act[k][0] <= hi[i]; k++) {
+            const P = [0, 0, 0]; P[a] = x; P[b] = act[k][0]; P[c] = cv;
+            const key = P[0] + '|' + P[1] + '|' + P[2];
+            let rec = cross.get(key);
+            if (!rec) { rec = { P, runs: new Set() }; cross.set(key, rec); }
+            rec.runs.add(act[k][1]); rec.runs.add(i);
+          }
+          if (cross.size > cap) { over = true; break; }
+        }
+      }
+      if (over) break;
+    }
+  }
+  if (over) return { over: true, cap, ms: Date.now() - t0 };
+  const events = [], pts = [], segs = [];
+  let triple = 0, retraces = 0;
+  for (const { P, runs } of cross.values()) {
+    const cover = new Set(runs);
+    for (let a = 0; a < 3; a++) {           // a run on the same line as one of these also passes P
+      const g = lines.get(lineKey(a, P[0], P[1], P[2]));
+      if (g) for (const i of g) if (lo[i] <= P[a] && P[a] <= hi[i]) cover.add(i);
+    }
+    const st = [...cover].map((i) => stepAt(i, Math.abs(P[ax[i]] - V[3 * i + ax[i]]))).sort((p, q) => p - q);
+    if (st.length > 2) triple++;
+    for (let k = 1; k < st.length; k++) events.push([st[k], st[0], P[0], P[1], P[2], 0]);
+    pts.push(P[0], P[1], P[2]);
+  }
+  outer: for (const g of lines.values()) {
+    if (g.length < 2) continue;
+    for (let u = 0; u < g.length; u++) for (let v = u + 1; v < g.length; v++) {
+      const i = g[u], k = g[v];             // runs are numbered in walk order, so k is the later one
+      const l = Math.max(lo[i], lo[k]), h = Math.min(hi[i], hi[k]);
+      if (l > h) continue;
+      retraces++;
+      const a = ax[k], s = V[3 * k + a];
+      const P0 = [V[3 * k], V[3 * k + 1], V[3 * k + 2]], P1 = P0.slice();
+      P0[a] = l; P1[a] = h;
+      segs.push(...P0, ...P1);
+      const na = stepAt(k, Math.abs(l - s)), nb = stepAt(k, Math.abs(h - s)), m = stepAt(i, Math.abs(l - V[3 * i + a]));
+      for (let n = Math.min(na, nb); n <= Math.max(na, nb); n++) {
+        events.push([n, m, P0[0], P0[1], P0[2], 1]);
+        if (events.length > cap) { over = true; break outer; }
+      }
+    }
+  }
+  if (over) return { over: true, cap, ms: Date.now() - t0 };
+  events.sort((p, q) => p[0] - q[0]);
+  const terms = [];
+  for (const e of events) if (!terms.length || terms[terms.length - 1] !== e[0]) terms.push(e[0]);
+  return { over: false, terms, events: events.slice(0, 3000), npoints: cross.size, retraces, triple, pts, segs, ms: Date.now() - t0 };
+}
+
+const crossMat = new THREE.PointsMaterial({ size: 8, sizeAttenuation: false, map: dotTexture(), alphaTest: 0.5, depthTest: false });
+const crossPts = new THREE.Points(new THREE.BufferGeometry(), crossMat);
+const crossSegs = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ depthTest: false }));
+for (const o of [crossPts, crossSegs]) { o.frustumCulled = false; o.renderOrder = 3; o.visible = false; scene.add(o); }
+function paintCross() {
+  const col = new THREE.Color(getComputedStyle(root).getPropertyValue('--mark').trim() || '#d81b60');
+  crossMat.color.copy(col); crossSegs.material.color.copy(col);
+}
+let crossJob = null, crossURL = null, crossTerms = [];
+function setGeom(obj, arr, scale) {
+  const p = new Float32Array(arr.length);
+  for (let i = 0; i < arr.length; i++) p[i] = arr[i] / scale;
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+  const old = obj.geometry; obj.geometry = g; old.dispose();
+}
+function resetCrossings() {
+  if (crossJob) { crossJob.terminate(); crossJob = null; }
+  crossTerms = [];
+  crossPts.visible = crossSegs.visible = false;
+  $('cross-out').hidden = true;
+  $('cross-go').textContent = 'Find crossings';
+  const ok = W && W.lattice;
+  $('cross-go').disabled = !ok;
+  $('cross-status').textContent = !W ? '' : ok
+    ? `for the current rule, n ≤ ${fmt(W.N)}`
+    : 'Crossings need a turn angle that is a multiple of 90°, so the walk stays on the lattice.';
+}
+function showCrossings(r) {
+  crossJob = null;
+  $('cross-go').textContent = 'Find crossings';
+  if (r.over) {
+    $('cross-status').textContent = `More than ${fmt(r.cap)} crossings for n ≤ ${fmt(W.N)}. Lower the step count to list them.`;
+    return;
+  }
+  crossTerms = r.terms;
+  $('cross-status').textContent = `${fmt(r.terms.length)} terms for n ≤ ${fmt(W.N)} (${(r.ms / 1000).toFixed(1)} s)`;
+  const parts = [`${fmt(r.npoints)} crossing point${r.npoints === 1 ? '' : 's'}`];
+  if (r.retraces) parts.push(`${r.retraces} retraced line${r.retraces === 1 ? '' : 's'}`);
+  if (r.triple) parts.push(`${r.triple} point${r.triple === 1 ? '' : 's'} passed 3 or more times`);
+  $('cross-count').textContent = parts.join(' · ');
+  const shown = r.terms.slice(0, 5000);
+  $('cross-terms').textContent = r.terms.length
+    ? shown.join(', ') + (r.terms.length > shown.length ? `, … (${fmt(r.terms.length - shown.length)} more; use Copy)` : '')
+    : 'No step crosses the earlier path.';
+  $('cross-detail').textContent = r.events.length ? r.events.map((e) => e[5]
+    ? `${e[0]}  retraces the line of step ${e[1]}`
+    : `${e[0]}  crosses step ${e[1]} at (${e[2]}, ${e[3]}, ${e[4]})`).join('\n') + (r.events.length >= 3000 ? '\n…' : '') : '—';
+  $('cross-out').hidden = false;
+  setGeom(crossPts, r.pts, W.scale);
+  setGeom(crossSegs, r.segs, W.scale);
+  crossPts.visible = crossSegs.visible = $('cross-mark').checked;
+}
+function findCrossings() {
+  if (!W || !W.lattice) return;
+  if (crossJob) { resetCrossings(); $('cross-status').textContent = 'Stopped.'; return; }
+  const data = {
+    S: W.S, V: W.V.slice(0, 3 * (W.S + 1)), SN: W.SN.slice(0, W.S), SH: W.SH.slice(0, 3 * W.S),
+    N: W.N, unit: state.step === '1', cap: 200000,
+  };
+  $('cross-out').hidden = true;
+  crossPts.visible = crossSegs.visible = false;
+  $('cross-status').textContent = `Searching n ≤ ${fmt(W.N)}…`;
+  $('cross-go').textContent = 'Stop';
+  try {
+    if (!crossURL) crossURL = URL.createObjectURL(new Blob([computeCrossings.toString() +
+      '\nonmessage = (e) => postMessage(computeCrossings(e.data));'], { type: 'text/javascript' }));
+    const job = new Worker(crossURL);
+    crossJob = job;
+    job.onmessage = (e) => { job.terminate(); if (crossJob === job) showCrossings(e.data); };
+    job.onerror = (e) => { job.terminate(); if (crossJob === job) { crossJob = null; $('cross-go').textContent = 'Find crossings'; $('cross-status').textContent = 'The search failed: ' + (e.message || 'unknown error'); } };
+    job.postMessage(data, [data.V.buffer, data.SN.buffer, data.SH.buffer]);
+  } catch (err) {                            // no workers here: run on the page instead
+    crossJob = { terminate() {} };
+    setTimeout(() => showCrossings(computeCrossings(data)), 30);
+  }
+}
+async function copyText(text, btn) {
+  const label = btn.textContent;
+  try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
+  catch (e) { window.getSelection().selectAllChildren($('cross-terms')); btn.textContent = 'Selected, press ⌘C'; }
+  setTimeout(() => { btn.textContent = label; }, 1600);
+}
+$('cross-go').onclick = findCrossings;
+$('cross-copy').onclick = (e) => copyText(crossTerms.join(', '), e.currentTarget);
+$('cross-bfile').onclick = (e) => copyText(crossTerms.map((n, i) => `${i + 1} ${n}`).join('\n') + '\n', e.currentTarget);
+$('cross-mark').onchange = (e) => { crossPts.visible = crossSegs.visible = e.target.checked && crossTerms.length > 0; };
+
+// ---------------- start ----------------
+try { new Function('return 1')(); } catch (e) {
+  const opt = $('sel').querySelector('option[value="expr"]');
+  opt.disabled = true; opt.textContent = 'a JavaScript expression (not available here)';
+  if (state.sel === 'expr') { state.sel = 'cycle'; state.preset = null; }
+}
+readTokens();
+const mq = window.matchMedia('(prefers-color-scheme: dark)');
+const onTheme = () => { readTokens(); colorize(); paintCross(); };
+paintCross();
+if (mq.addEventListener) mq.addEventListener('change', onTheme);
+new MutationObserver(onTheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => readTokens());
+syncControls();
+resize();
+run();
+requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

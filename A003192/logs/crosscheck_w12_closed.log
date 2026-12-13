@@ -1,0 +1,9 @@
+width 12, closed  (99s)
+  ok   12 x  5: 28   known value 28   path verified
+  ok   12 x  6: 36   known value 36   path verified
+  ok   12 x  7: 44   known value 44   path verified
+  ok   12 x  8: 52   known value 52   path verified
+  ok   12 x  9: 60   known value 60   path verified
+  ok   12 x 10: 70   known value 70   path verified
+ALL WIDE RUNS CONSISTENT  (99s)
+python3 crosscheck_wide.py 12 closed  1301.88s user 2.45s system 1314% cpu 1:39.21 total

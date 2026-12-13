@@ -179,7 +179,7 @@ struct V2Args {
   uint nReg;       // region build: regions of Q^v2j buckets
   uint regional;   // 1: this batch was region-built (bucket ranges from regBase + off16)
   uint ovfCap;     // slot table: size of the overflow area
-  uint pad3;
+  uint bmajor;     // pass 1: lanes of one b1 adjacent (gid = b1 * subB + lane)
 };
 
 kernel void v2_zero(device uint* A [[buffer(0)]], constant V2Args& va [[buffer(1)]],
@@ -211,7 +211,8 @@ kernel void v2_bgen(constant Params& p [[buffer(0)]], constant V2Args& va [[buff
   if (gid.x >= va.nB1 || gid.y >= va.subB) return;
   ulong Qr = p.Qr;
   ulong V1 = b1V[gid.x];
-  ulong lo = (va.c0 + Qr - QDIV(V1, PRM_R0) % Qr) % Qr;
+  ulong lo = va.c0 + Qr - QMOD(QDIV(V1, PRM_R0), PRM_R);  // (c0 - class of V1) mod Q^r; no 64-bit %
+  if (lo >= Qr) lo -= Qr;
   uint rg[4];
   csr_range(b2Offs, Qr, lo, va.ww, rg);
   ulong idxBase = (ulong)gid.x * p.nB2;
@@ -308,20 +309,22 @@ kernel void v2_bpart(constant Params& p [[buffer(0)]], constant V2Args& va [[buf
                      device atomic_uint* regCount [[buffer(6)]], device ulong* regBuf [[buffer(7)]],
                      device atomic_uint* counters [[buffer(8)]], device ushort* regBkt [[buffer(9)]],
                      uint2 gid [[thread_position_in_grid]]) {
-  if (gid.x >= va.nB1 || gid.y >= va.subB) return;
+  const uint bx = va.bmajor ? gid.y : gid.x, by = va.bmajor ? gid.x : gid.y;  // b1, lane (see bmajor)
+  if (bx >= va.nB1 || by >= va.subB) return;
   ulong Qr = p.Qr;
-  ulong V1 = b1V[gid.x];
-  ulong lo = (va.c0 + Qr - QDIV(V1, PRM_R0) % Qr) % Qr;
+  ulong V1 = b1V[bx];
+  ulong lo = va.c0 + Qr - QMOD(QDIV(V1, PRM_R0), PRM_R);  // (c0 - class of V1) mod Q^r; no 64-bit %
+  if (lo >= Qr) lo -= Qr;
   uint rg[4];
   csr_range(b2Offs, Qr, lo, va.ww, rg);
-  ulong idxBase = (ulong)gid.x * p.nB2;
+  ulong idxBase = (ulong)bx * p.nB2;
   const uint cap = p.v2rcap;
   uint over = 0;
   // Each append waits for its atomic's result, so a thread issues V2_BPU appends' atomics back to
   // back before writing any of them: their latencies overlap.
   const uint step = va.subB;
   for (int part = 0; part < 2; part++) {
-    uint i = rg[2 * part] + gid.y;
+    uint i = rg[2 * part] + by;
     const uint end = rg[2 * part + 1];
     for (; i + (V2_BPU - 1) * step < end; i += V2_BPU * step) {
       ulong Vu[V2_BPU], ku[V2_BPU], ru[V2_BPU];
@@ -329,15 +332,14 @@ kernel void v2_bpart(constant Params& p [[buffer(0)]], constant V2Args& va [[buf
       for (uint u = 0; u < V2_BPU; u++) {
         ulong V = V1 + b2V[i + u * step];
         if (V >= PRM_RHO) V -= PRM_RHO;
-        Vu[u] = V;
-        ku[u] = v2_key(V, va.c0, p);
-        ru[u] = QDIV(ku[u], p.v2j);
+        Vu[u] = v2_key_entry(V, va.c0, 0, p, ku[u]);  // check digits; the index is added below
+        ru[u] = QDIVKS(ku[u], p.v2j, QP_V2J);
       }
       for (uint u = 0; u < V2_BPU; u++) pu[u] = atomic_fetch_add_explicit(&regCount[ru[u]], 1u, memory_order_relaxed);
       for (uint u = 0; u < V2_BPU; u++) {
         if (pu[u] < cap) {
           ulong o = ru[u] * cap + pu[u];
-          regBuf[o] = v2_entry(Vu[u], idxBase + b2Idx[i + u * step], p);
+          regBuf[o] = ((idxBase + b2Idx[i + u * step]) << PRM_V2CB) | Vu[u];
           regBkt[o] = (ushort)(ku[u] - QMUL(ru[u], p.v2j));
         } else {
           over++;
@@ -347,12 +349,13 @@ kernel void v2_bpart(constant Params& p [[buffer(0)]], constant V2Args& va [[buf
     for (; i < end; i += step) {
       ulong V = V1 + b2V[i];
       if (V >= PRM_RHO) V -= PRM_RHO;
-      ulong key = v2_key(V, va.c0, p);
-      ulong reg = QDIV(key, p.v2j);
+      ulong key;
+      ulong chk = v2_key_entry(V, va.c0, 0, p, key);
+      ulong reg = QDIVKS(key, p.v2j, QP_V2J);
       uint pos = atomic_fetch_add_explicit(&regCount[reg], 1u, memory_order_relaxed);
       if (pos < cap) {
         ulong o = reg * cap + pos;
-        regBuf[o] = v2_entry(V, idxBase + b2Idx[i], p);
+        regBuf[o] = ((idxBase + b2Idx[i]) << PRM_V2CB) | chk;
         regBkt[o] = (ushort)(key - QMUL(reg, p.v2j));
       } else {
         over++;
@@ -604,8 +607,10 @@ kernel void v2_agen(constant Params& p [[buffer(0)]], constant V2Args& va [[buff
   uint cnt = 0, a0 = 0, n0 = 0, a2 = 0;
   if (gid.x < va.nPieces) {
     ulong Qr = p.Qr;
-    ulong base = (ahiRb[gid.x] + Qr - va.c0) % Qr;
-    ulong lo = (base + Qr - (va.ww - 1)) % Qr;
+    ulong base = ahiRb[gid.x] + Qr - va.c0;  // operands < Qr: conditional subtractions, not 64-bit %
+    if (base >= Qr) base -= Qr;
+    ulong lo = base + Qr - (va.ww - 1);
+    if (lo >= Qr) lo -= Qr;
     uint rg[4];
     csr_range(aloOffs, Qr, lo, va.ww, rg);
     a0 = rg[0];
@@ -707,8 +712,10 @@ kernel void v2_agenw(constant Params& p [[buffer(0)]], constant V2Args& va [[buf
   uint cnt = 0, a0 = 0, n0 = 0, a2 = 0;
   if (gid.x < va.nPieces) {
     ulong Qr = p.Qr;
-    ulong base = (ahiRb[gid.x] + Qr - va.c0) % Qr;
-    ulong lo = (base + Qr - (va.ww - 1)) % Qr;
+    ulong base = ahiRb[gid.x] + Qr - va.c0;  // operands < Qr: conditional subtractions, not 64-bit %
+    if (base >= Qr) base -= Qr;
+    ulong lo = base + Qr - (va.ww - 1);
+    if (lo >= Qr) lo -= Qr;
     uint rg[4];
     csr_range(aloOffs, Qr, lo, va.ww, rg);
     a0 = rg[0];

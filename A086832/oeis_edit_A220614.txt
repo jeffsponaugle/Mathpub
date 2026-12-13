@@ -1,0 +1,19 @@
+Suggested edits for A220614 (and its columns A220611-A220613).
+
+=== A220614 ===
+
+LINKS (replace Hardin's b-file, which is kept as the first 544 terms):
+Jeff Sponaugle, <a href="/A220614/b220614.txt">Table of n, a(n) for n = 1..2775</a> (antidiagonals 1..74; terms 1..544 from R. H. Hardin)
+
+COMMENTS (NEW):
+Equivalently, T(n,k) is the number of n X k binary matrices in which every maximal run of 1's in every row and every column has even length (the 1's are the linked elements; each is linked to one horizontal and one vertical neighbor, and the horizontal [vertical] links pair up the 1's of each row [column]).
+Across any horizontal line between two rows, the vertical links crossing it lie in equally many even-numbered as odd-numbered columns, because each horizontal link joins an even and an odd column. So the row transfer matrix of width k acts on the binomial(k, floor(k/2)) such "balanced" sets of columns, and, being symmetric under left-right reflection, on their reflection classes; column k therefore satisfies a linear recurrence of order at most the number of classes: 2, 2, 5, 6, 14, 19, 43, 66, 142, ... for k = 2, 3, 4, ... (the bound is attained for k = 2, 3, 6).
+
+CROSSREFS (NEW):
+Columns 5-7 are A220611, A220612, A220613.
+
+=== A220611, A220612, A220613 (columns 5, 6, 7) ===
+
+COMMENTS (NEW), e.g. for A220612 (numbers for A220611 / A220613 in brackets):
+The empirical recurrence is true. Build the array row by row; the state between two rows is the set of columns with a vertical link crossing between them, and a(n) is the (empty, empty) entry of the n-th power of the state transition matrix. In each row the linked elements pair up horizontally, one even and one odd column per pair, so every occurring state has as many even as odd columns; and the matrix commutes with left-right reflection. Hence only the 14 [6, 19] reflection classes of such states matter, and a(n) satisfies some linear recurrence of order at most 14 [6, 19]. The given recurrence of order 14 [5, 14] holds for all terms of the b-file (n <= 210), more than 14+14 [6+5, 19+14] consecutive terms, so it holds for all n.
+(If accepted, "Empirical:" in the FORMULA lines can be dropped.)

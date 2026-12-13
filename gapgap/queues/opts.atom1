@@ -1,0 +1,4 @@
+# options of atom1 for gilbreath run (read by runq.sh before every block)
+# since 2026-12-06: bucket build; gilbreath-live.scan is the build before it, --gpu-scan the old kernel in this one
+# --gpu-async (page-locked host arrays, copy overlapping the next sieve): GPU 0.75 instead of 0.70 units/s on atom2, 03:07
+--threads 20 --gpu-async --gpu-host 3

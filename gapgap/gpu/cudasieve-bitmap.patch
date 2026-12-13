@@ -1,0 +1,586 @@
+Bitmap entry points for CUDASieve (https://github.com/curtisseizert/CUDASieve, GPL-3.0),
+made for the GPU path of gapgap.  Against upstream commit 53433f4 (master).
+
+  git clone https://github.com/curtisseizert/CUDASieve
+  git -C CUDASieve apply /path/to/gapgap/gpu/cudasieve-bitmap.patch
+
+What it adds (and nothing existing is changed in behaviour):
+
+  * CudaSieve::sieveToDeviceBitmap(bottom, top, d_out) and, for many ranges with one set-up,
+    bitmapInit / bitmapSieve / bitmapRelease: both big-sieve kernels (bigSieveSm for the
+    first 65536 sieving primes, bigSieveLg for the rest) cross off the composites of
+    [bottom, top) in a zeroed device bitmap that the caller owns.  (The existing
+    genDeviceBitSieve launches only bigSieveSm, never bigSieveLg.)
+  * BigSieve::launchLoopBitmap: bigSieveLg once per iteration in order (it carries the bucket
+    state), one bigSieveSm launch for up to 256 iterations (1.8 times faster at 1e15 on a
+    GB10 than one launch per iteration).
+  * bitmapRelease destroys the two streams of BigSieve::allocate(), which nothing else
+    frees (3000 one-shot calls: constant memory).
+  * bitmapSetBuckets(true) before bitmapInit: the sieving primes with 6p > bitmapSpan() are
+    kept in time-ordered buckets (new kernels bigSieveBucket and bucketFill in global.cu)
+    instead of being looked at by bigSieveLg in every iteration, and bitmapSetSmallPrimes(n)
+    gives bigSieveSm only the first n sieving primes; the ones between get one thread each per
+    iteration (bigSieveLgFrom).  Same bitmap bit for bit.  For 1e11 numbers at 4096 kb with
+    n = 8192: on a GB10 0.91 s instead of 1.6 s at 3e16 and 0.96 s instead of 2.3 s at 1e17;
+    on an RTX A5500 1.3 s instead of 2.5 s and 1.36 s instead of 2.7 s.  Off by default.
+  * launchLoopBitmap waits for the two streams of the sieve, not for the whole device, and
+    with the buckets nothing else in bitmapSieve does: a copy that the caller has under way on
+    a non-blocking stream of its own overlaps the sieve.
+  * include/CUDASieve/launch.cuh: the x86 lzcnt instruction replaced by a builtin, so that
+    the library builds on aarch64.
+
+Being a modification of CUDASieve, this patch is under the GPL-3.0 as well.
+
+diff --git a/include/CUDASieve/cudasieve.hpp b/include/CUDASieve/cudasieve.hpp
+index 6d34224..25d690f 100644
+--- a/include/CUDASieve/cudasieve.hpp
++++ b/include/CUDASieve/cudasieve.hpp
+@@ -99,6 +99,15 @@ private:
+ 
+   uint32_t * sieveOut = NULL, * d_sieveOut = NULL;
+ 
++  // state of the bitmap entry points below (gapgap addition)
++  std::vector<uint32_t> h_bitmapList;       // host copy of the list of sieving primes
++  uint32_t bitmapListLength = 0;            // its full length
++  uint64_t bitmapMaxTop = 0;
++  uint32_t bitmapChunk = 1;                 // iterations per bigSieveSm launch (1..256)
++  bool bitmapBuckets = false;               // large primes in time-ordered buckets (bitmapSetBuckets)
++  uint32_t bitmapSmall = 65536;             // primes for bigSieveSm when the buckets are on
++  bool bitmapReady = false;
++
+   BigSieve bigsieve;
+   SmallSieve smallsieve;
+   KernelData kerneldata;
+@@ -171,6 +180,51 @@ public:
+ 
+   void printPrimes(uint64_t * h_primeOut);
+ 
++  /* ---- gapgap additions: sieve [bottom, top) into a caller-provided device bitmap ----------
++
++     Layout (that of the big sieve): odd numbers only; bit b of 32-bit word w stands for
++     n = bottom + 64*w + 2*b + 1, and a set bit means composite.  d_out must hold
++     (top-bottom)/64 words and must be zeroed by the caller, because both kernels
++     (bigSieveSm and bigSieveLg) atomicOr into it.
++
++     Requirements: bottom >= 2^40, bottom a multiple of 64, top - bottom a positive multiple
++     of bitmapSpan() = 2^24 (one big-sieve iteration), top <= 2^63.  Return value 0 means
++     success.  A larger big sieve (setBigSieveKB(k) before bitmapInit, k = 1024 * 2^j) makes
++     the iterations longer, bitmapSpan() = k * 2^14, and the large primes cheaper.
++
++     sieveToDeviceBitmap() does everything in one call.  For many ranges use one object:
++     bitmapInit(maxTop) once (list of sieving primes up to sqrt(maxTop), bucket arrays,
++     streams), then bitmapSieve() per range, which allocates nothing, and bitmapRelease(). */
++  static int sieveToDeviceBitmap(uint64_t bottom, uint64_t top, uint32_t * d_out, uint16_t gpuNum = 0);
++
++  int bitmapInit(uint64_t maxTop, uint16_t gpuNum = 0);
++  int bitmapSieve(uint64_t bottom, uint64_t top, uint32_t * d_out);
++  void bitmapRelease();
++  // numbers per big-sieve iteration (2^24 unless setBigSieveKB was used)
++  uint64_t bitmapSpan() const {return (uint64_t) bigsieve.bigSieveKB << 14;}
++  // iterations covered by one bigSieveSm launch (1 = one launch per iteration, at most 256)
++  void bitmapSetChunk(uint32_t chunk){bitmapChunk = chunk < 1 ? 1 : (chunk > 256 ? 256 : chunk);}
++  // Before bitmapInit: keep the primes with 6p > bitmapSpan() in time-ordered buckets instead
++  // of looking at every one of them in every iteration (same bits, several times less work for
++  // these primes; see bigSieveBucket in global.cu).  Where that is not possible for maxTop
++  // (largest sieving prime above about 10 * bitmapSpan()) or there is no such prime, bigSieveLg
++  // does all the work as before: bitmapBucketsOn() tells.  bitmapSieve returns 7 if a bucket
++  // overflowed (the bitmap is then not valid).
++  void bitmapSetBuckets(bool on){if(!bitmapReady) bitmapBuckets = on;}
++  // With the buckets: how many of the sieving primes bigSieveSm takes (1024..65536, default
++  // 65536 as without buckets); the rest up to the first bucket prime get one thread each per
++  // iteration (bigSieveLgFrom).  Same bits for every value; what is fastest depends on the GPU
++  // (about 16384 on a GB10, 8192 or less on an RTX A5500).
++  void bitmapSetSmallPrimes(uint32_t n){if(!bitmapReady) bitmapSmall = n;}
++  uint32_t bitmapSmallPrimes() const {return bigsieve.bk_on ? bigsieve.bk_small : 65536;}
++  // after bitmapInit: are buckets in use, how many, entries each, first index in the list
++  bool bitmapBucketsOn() const {return bigsieve.bk_on;}
++  uint32_t bitmapBucketCount() const {return bigsieve.bk_R;}
++  uint32_t bitmapBucketCap() const {return bigsieve.bk_cap;}
++  uint32_t bitmapBucketFirst() const {return bigsieve.bk_mid;}
++  // host copy of the sieving primes (37 < p <= sqrt(maxTop-1)), ascending, for checking
++  const std::vector<uint32_t> & bitmapSievingPrimes() const {return h_bitmapList;}
++
+   template <typename T>
+   inline void allocateSieveOut(T bytes = 0)
+   {
+diff --git a/include/CUDASieve/global.cuh b/include/CUDASieve/global.cuh
+index da54648..a75fe51 100644
+--- a/include/CUDASieve/global.cuh
++++ b/include/CUDASieve/global.cuh
+@@ -24,6 +24,11 @@ namespace device
+   __global__ void bigSieveSm(uint32_t * d_primeList, uint32_t * bigSieve, uint64_t bottom, uint32_t sieveKB, uint32_t primeListLength);
+   __global__ void bigSieveSm(uint32_t * d_primeList, uint32_t * bigSieve, uint64_t bottom, uint32_t sieveKB);
+   __global__ void bigSieveLg(uint32_t * d_primeList, uint32_t * d_next, uint16_t * d_away, uint32_t * bigSieve, uint32_t bigSieveBits, uint32_t primeListLength, uint8_t log2bigSieveSpan);
++  // gapgap additions: time-ordered buckets for the primes with 6p > the span of one iteration
++  __global__ void bucketFill(const uint32_t * d_primeList, const uint32_t * d_next, const uint16_t * d_away, uint32_t first, uint32_t primeListLength, uint64_t * d_ent, uint32_t * d_cnt, uint32_t cap, uint32_t R, uint32_t * d_ovf);
++  __global__ void getNextMult30From(uint32_t * d_primeList, uint32_t * d_next, uint16_t * d_away, uint32_t first, uint32_t last, uint64_t bottom, uint32_t bigSieveBits, uint8_t log2bigSieveSpan);
++  __global__ void bigSieveLgFrom(uint32_t * d_primeList, uint32_t * d_next, uint16_t * d_away, uint32_t * bigSieve, uint32_t bigSieveBits, uint32_t first, uint32_t primeListLength, uint8_t log2bigSieveSpan);
++  __global__ void bigSieveBucket(uint64_t * d_ent, uint32_t * d_cnt, uint32_t cap, uint32_t R, uint32_t cur, uint32_t * bigSieve, uint32_t bigSieveBits, uint8_t log2bigSieveSpan, uint32_t * d_ovf);
+   __global__ void bigSieveCount(uint32_t * bigSieve, uint32_t sieveKB, volatile uint64_t * d_count);
+   __global__ void bigSieveCountPartial(uint32_t * bigSieve, uint32_t sieveKB, uint64_t bottom, uint64_t top, volatile uint64_t * d_count);
+   __global__ void makeHistogram_PLout(uint32_t * d_bigSieve, uint32_t * d_histogram);
+diff --git a/include/CUDASieve/launch.cuh b/include/CUDASieve/launch.cuh
+index 285b655..6a0b1bb 100644
+--- a/include/CUDASieve/launch.cuh
++++ b/include/CUDASieve/launch.cuh
+@@ -35,7 +35,7 @@ __host__ __device__ static inline int64_t clzll(uint64_t x)
+ #ifdef __CUDA_ARCH__
+   res = __clzll(x);
+ #else
+-  asm("lzcnt %1, %0" : "=l" (res) : "l" (x));
++  res = x ? (uint64_t)__builtin_clzll(x) : 64; /* was x86 lzcnt asm; patched for aarch64 */
+ #endif
+   return res;
+ }
+@@ -122,6 +122,17 @@ private:
+   uint32_t * d_next = NULL;
+   uint16_t * d_away = NULL;
+ 
++  // gapgap: time-ordered buckets for the primes with 6p > span (bitmap path only, see global.cu)
++  bool bk_on = false;
++  uint32_t bk_mid = 0, bk_R = 0, bk_cap = 0, bk_iter = 0;
++  uint32_t bk_small = 65536;                // primes for bigSieveSm when the buckets are on
++  uint64_t * d_bkEnt = NULL;
++  uint32_t * d_bkCnt = NULL, * d_bkOvf = NULL;
++  int bucketInit(const uint32_t * h_list, uint32_t length, uint32_t small);
++  void bucketFill();
++  bool bucketOverflow();
++  void bucketRelease();
++
+   BigSieve(CudaSieve & sieve);
+   BigSieve() {}
+   ~BigSieve();
+@@ -137,6 +148,7 @@ private:
+   void launchLoopPrimes(CudaSieve & sieve);
+   void launchLoopPrimesSmall(CudaSieve & sieve);
+   void launchLoopPrimesSmall32(CudaSieve & sieve);
++  void launchLoopBitmap(uint32_t * d_out, uint32_t chunk); // gapgap: both kernels into a caller's bitmap
+ 
+   void countPartialTop(CudaSieve & sieve);
+ 
+diff --git a/src/CUDASieve/cudasieve.cpp b/src/CUDASieve/cudasieve.cpp
+index 66bfd08..48dafe7 100644
+--- a/src/CUDASieve/cudasieve.cpp
++++ b/src/CUDASieve/cudasieve.cpp
+@@ -16,6 +16,7 @@ Curtis Seizert  <cseizert@gmail.com>
+ #include <stdio.h>
+ #include <math.h>
+ #include <cinttypes>
++#include <algorithm>
+ 
+ CudaSieve::CudaSieve()
+ {
+@@ -522,6 +523,98 @@ uint32_t * CudaSieve::d_getSieveOut()
+   return d_sieveOut;
+ }
+ 
++/*
++  gapgap additions: sieving into a caller-provided device bitmap (see cudasieve.hpp)
++*/
++
++static uint64_t isqrt64(uint64_t x) // floor(sqrt(x)), exact
++{
++  uint64_t r = (uint64_t) sqrt((double) x);
++  while(r > 0 && (r > 4294967295ull || r*r > x)) r--;
++  while(r < 4294967295ull && (r+1)*(r+1) <= x) r++;
++  return r;
++}
++
++int CudaSieve::bitmapInit(uint64_t maxTop, uint16_t gpuNum)
++{
++  if(bitmapReady) return 1;
++  uint32_t kb = bigsieve.bigSieveKB;      // 1024 unless setBigSieveKB() was called
++  if(kb < 1024 || kb > 32768 || (kb & (kb - 1)) != 0) return 5;
++  if(maxTop < (1ull << 40) + bitmapSpan() || maxTop > (1ull << 63)) return 2;
++
++  setGpu(gpuNum);
++  flags[30] = 1;                          // silent
++  flags[18] = 1;                          // keep the big sieve size: bitmapSpan() numbers per iteration
++  bottom = 1ull << 40;
++  top = maxTop;
++  maxPrime_ = (uint32_t) isqrt64(maxTop - 1);   // every prime factor needed below maxTop
++  setKernelParam();                       // big sieve size, flags 1 and 2
++
++  d_primeList = PrimeList::getSievingPrimes(maxPrime_, primeListLength, 1);
++  bitmapListLength = primeListLength;
++  if(bitmapListLength < 65536) return 3;  // bigSieveSm takes the first 65536 of them
++  h_bitmapList.resize(bitmapListLength);
++  if(cudaMemcpy(h_bitmapList.data(), d_primeList, (size_t)bitmapListLength*sizeof(uint32_t),
++                cudaMemcpyDeviceToHost) != cudaSuccess) return 4;
++
++  bigsieve.setParameters(*this);
++  bigsieve.allocate();                    // streams, bucket arrays for the whole list
++  if(bitmapBuckets) bigsieve.bucketInit(h_bitmapList.data(), bitmapListLength, bitmapSmall);  // see bitmapBucketsOn()
++
++  bitmapMaxTop = maxTop;
++  bitmapReady = true;
++  return 0;
++}
++
++int CudaSieve::bitmapSieve(uint64_t bottom, uint64_t top, uint32_t * d_out)
++{
++  if(!bitmapReady || d_out == NULL) return 1;
++  if(bottom < (1ull << 40) || (bottom & 63) != 0 || top <= bottom ||
++     ((top - bottom) & (bitmapSpan() - 1)) != 0 || top > bitmapMaxTop) return 2;
++
++  cudaSetDevice(gpuNum);
++  this->bottom = bottom;
++  this->top = top;
++
++  // sieve with exactly the primes p <= sqrt(top-1); more would only cost time
++  uint32_t r = (uint32_t) isqrt64(top - 1);
++  primeListLength = (uint32_t) (std::upper_bound(h_bitmapList.begin(), h_bitmapList.end(), r) - h_bitmapList.begin());
++  if(primeListLength < 65536) {primeListLength = bitmapListLength; return 3;}
++
++  bigsieve.setParameters(*this);          // blocksLg, bottom, top for this range
++  if(bigsieve.bk_on) bigsieve.bucketFill();   // state of the primes at bottom, the larger ones into their buckets
++  else bigsieve.fillNextMult();               // state of the large primes at bottom (CUDASieve's "buckets")
++  bigsieve.launchLoopBitmap(d_out, bitmapChunk);
++
++  primeListLength = bitmapListLength;
++  if(cudaGetLastError() != cudaSuccess) return 4;
++  return bigsieve.bucketOverflow() ? 7 : 0;
++}
++
++void CudaSieve::bitmapRelease()
++{
++  if(!bitmapReady) return;
++  cudaDeviceSynchronize();
++  cudaStreamDestroy(bigsieve.stream[0]);  // BigSieve::allocate() created them and nothing else frees them
++  cudaStreamDestroy(bigsieve.stream[1]);
++  bigsieve.bucketRelease();
++  bitmapReady = false;
++}
++
++int CudaSieve::sieveToDeviceBitmap(uint64_t bottom, uint64_t top, uint32_t * d_out, uint16_t gpuNum)
++{
++  CudaSieve * sieve = new CudaSieve(gpuNum);
++
++  int rc = sieve->bitmapInit(top, gpuNum);
++  if(rc == 0) rc = sieve->bitmapSieve(bottom, top, d_out);
++  else rc += 10;
++  sieve->bitmapRelease();
++
++  delete sieve;
++
++  return rc;
++}
++
+ uint32_t * CudaSieve::genBitSieve(uint64_t bottom, uint64_t top, uint16_t gpuNum)
+ {
+   CudaSieve * sieve = new CudaSieve(gpuNum);
+diff --git a/src/CUDASieve/global.cu b/src/CUDASieve/global.cu
+index d37313a..a9cc330 100644
+--- a/src/CUDASieve/global.cu
++++ b/src/CUDASieve/global.cu
+@@ -294,6 +294,153 @@ __global__ void device::bigSieveLg(uint32_t * d_primeList, uint32_t * d_next, ui
+   }
+ }
+ 
++/*
++gapgap additions: getNextMult30 and bigSieveLg for the primes with index first <= i < last
++(the originals start at the fixed index cutoff_g = 65536).  With the buckets, bigSieveSm can be
++given fewer than 65536 primes and bigSieveLgFrom the ones from there up to the first bucket
++prime: every such prime has a multiple in every iteration, so no thread is started in vain,
++and bigSieveSm pays a 64-bit modulo per prime and 32 kb block (on an RTX A5500 the two
++together take 1.05 s per 1e11 numbers with 8192 primes for bigSieveSm, 2.05 s with 65536).
++*/
++
++__global__ void device::getNextMult30From(uint32_t * d_primeList, uint32_t * d_next, uint16_t * d_away,
++   uint32_t first, uint32_t last, uint64_t bottom, uint32_t bigSieveBits, uint8_t log2bigSieveSpan)
++{
++  uint64_t i = (uint64_t)first + threadIdx.x + (uint64_t)blockIdx.x*blockDim.x;
++  if(i < last){
++   uint64_t n = 0;
++   uint32_t p = d_primeList[i];
++   uint64_t q = bottom/p;
++   n |= (q / 30) << 3;
++   n |= lookup30_g[(q % 30)];
++   while(p * ((30 * (n >> 3)) + wheel30_g[(n & 7)]) < bottom) n++;
++   q = p * ((30 * (n >> 3)) + wheel30_g[(n & 7)]) - bottom;
++   d_away[i] = q >> log2bigSieveSpan;
++   d_next[i] = ((q & (2*bigSieveBits-1)) << 3) + (n & 7);
++  }
++}
++
++__global__ void device::bigSieveLgFrom(uint32_t * d_primeList, uint32_t * d_next, uint16_t * d_away,
++   uint32_t * bigSieve, uint32_t bigSieveBits, uint32_t first, uint32_t primeListLength, uint8_t log2bigSieveSpan)
++{
++  uint64_t i = (uint64_t)first + threadIdx.x + (uint64_t)blockIdx.x*blockDim.x;
++
++  if(i < primeListLength){
++    if(d_away[i] != 0) d_away[i]--;
++    else{
++      uint64_t p = d_primeList[i];
++      uint64_t n = d_next[i];
++      uint64_t off = n >> 3;
++      n &= 7;
++
++      for(; off < (bigSieveBits << 1); n = (n + 1) & 7){
++        uint32_t idx = off >> 6;
++        uint16_t sidx = (off & 63) >> 1;
++        atomicOr(&bigSieve[idx], (1ul << sidx));
++        off += p*wheel30Inc_g[n];
++      }
++      n |= (off & (2*bigSieveBits-1)) << 3;
++      d_next[i] = n;
++      d_away[i] = (off >> log2bigSieveSpan) - 1;
++    }
++  }
++}
++
++/*
++gapgap additions: time-ordered buckets for the large primes of the bitmap path.
++
++bigSieveLg starts one thread per sieving prime in every iteration, and most of them find that
++their prime has no multiple in it.  For the primes with 6p > span (at most a few multiples per
++iteration, usually none) the state is kept the other way round here: bucket b holds the primes
++whose next multiple falls into the iteration with number b (mod R), each as one 64-bit entry,
++the prime in the lower half and CUDASieve's packed d_next (offset << 3 | wheel index) in the
++upper half.  An iteration reads its own bucket front to back, crosses off, and appends every
++prime to the bucket of the iteration of its next multiple, d = off >> log2span iterations
++ahead (1 <= d <= R-2 by the choice of R).  Memory traffic and threads are then proportional
++to the multiples, not to the primes.  The result is the same set of bits as bigSieveLg's.
++
++A slot in the target bucket is reserved with one atomicAdd per block and target bucket (the
++entries of a block per target are counted in shared memory first); one atomicAdd per entry
++on the R counters is several times slower than bigSieveLg.
++
++d_cnt[b] is the number of entries in bucket b.  The grid covers cap entries; blocks beyond
++d_cnt[cur] return at once.  The first thread clears the counter of the previous iteration:
++nobody appends there in this iteration because d <= R-2.  If a bucket would overflow, *d_ovf
++is set and the bitmap is not valid.
++*/
++
++__global__ void device::bigSieveBucket(uint64_t * d_ent, uint32_t * d_cnt, uint32_t cap, uint32_t R,
++   uint32_t cur, uint32_t * bigSieve, uint32_t bigSieveBits, uint8_t log2bigSieveSpan, uint32_t * d_ovf)
++{
++  __shared__ uint32_t s_n[64];
++  __shared__ uint32_t s_base[64];
++  const uint32_t j = threadIdx.x + blockIdx.x*blockDim.x;
++  if(j == 0) d_cnt[(cur + R - 1) & (R - 1)] = 0;
++  const uint32_t count = d_cnt[cur];
++  if(blockIdx.x*blockDim.x >= count) return;          // the whole block
++  if(threadIdx.x < 64) s_n[threadIdx.x] = 0;
++  __syncthreads();
++
++  const bool valid = j < count;
++  uint64_t out = 0;
++  uint32_t tb = 0, rank = 0;
++  if(valid){
++    const uint64_t e = d_ent[(uint64_t)cur*cap + j];
++    const uint64_t p = e & 0xffffffffull;
++    uint64_t n = e >> 32;
++    uint64_t off = n >> 3;
++    n &= 7;
++    const uint64_t span = (uint64_t)bigSieveBits << 1;
++    for(; off < span; n = (n + 1) & 7){
++      atomicOr(&bigSieve[off >> 6], 1u << ((off & 63) >> 1));
++      off += p*wheel30Inc_g[n];
++    }
++    tb = (cur + (uint32_t)(off >> log2bigSieveSpan)) & (R - 1);
++    out = p | ((n | ((off & (span - 1)) << 3)) << 32);
++    rank = atomicAdd(&s_n[tb], 1u);
++  }
++  __syncthreads();
++  if(threadIdx.x < R && s_n[threadIdx.x] != 0) s_base[threadIdx.x] = atomicAdd(&d_cnt[threadIdx.x], s_n[threadIdx.x]);
++  __syncthreads();
++  if(valid){
++    const uint32_t slot = s_base[tb] + rank;
++    if(slot < cap) d_ent[(uint64_t)tb*cap + slot] = out;
++    else *d_ovf = 1;
++  }
++}
++
++/*
++Puts the primes from index `first` on into the buckets, from the state that getNextMult30
++has just computed for the bottom of the range: d_away[i] is the number of the iteration of
++the prime's first multiple.  The counters must be zero.
++*/
++
++__global__ void device::bucketFill(const uint32_t * d_primeList, const uint32_t * d_next, const uint16_t * d_away,
++   uint32_t first, uint32_t primeListLength, uint64_t * d_ent, uint32_t * d_cnt, uint32_t cap, uint32_t R, uint32_t * d_ovf)
++{
++  __shared__ uint32_t s_n[64];
++  __shared__ uint32_t s_base[64];
++  if(threadIdx.x < 64) s_n[threadIdx.x] = 0;
++  __syncthreads();
++
++  const uint64_t i = (uint64_t)first + threadIdx.x + (uint64_t)blockIdx.x*blockDim.x;
++  bool valid = i < primeListLength;
++  uint32_t tb = 0, rank = 0;
++  if(valid){
++    tb = d_away[i];
++    if(tb > R - 2){*d_ovf = 1; valid = false;}
++    else rank = atomicAdd(&s_n[tb], 1u);
++  }
++  __syncthreads();
++  if(threadIdx.x < R && s_n[threadIdx.x] != 0) s_base[threadIdx.x] = atomicAdd(&d_cnt[threadIdx.x], s_n[threadIdx.x]);
++  __syncthreads();
++  if(valid){
++    const uint32_t slot = s_base[tb] + rank;
++    if(slot < cap) d_ent[(uint64_t)tb*cap + slot] = (uint64_t)d_primeList[i] | ((uint64_t)d_next[i] << 32);
++    else *d_ovf = 1;
++  }
++}
++
+ /*
+ This is a pretty simple kernel where data from the big sieve are counted and the
+ words are counted for number of bits remaining as 0s.  This also zeros the bigSieve
+diff --git a/src/CUDASieve/launch.cu b/src/CUDASieve/launch.cu
+index 1394f5a..6e93408 100644
+--- a/src/CUDASieve/launch.cu
++++ b/src/CUDASieve/launch.cu
+@@ -230,6 +230,152 @@ void BigSieve::launchLoopBitsieve(CudaSieve & sieve)
+   d_bigSieve = NULL;
+ }
+ 
++/*
++gapgap addition.  Like launchLoopPrimes, but the composites are crossed off directly in the
++caller's (zeroed) device bitmap d_out, 2^24 numbers = bigSieveBits/32 words per iteration,
++and nothing is done with the result here.  bigSieveLg keeps the bucket state of the large
++primes, so it must run once per iteration and in order (one stream).  bigSieveSm has no
++state: one launch may cover up to 256 consecutive iterations (the kernel computes its block
++offset 2*blockIdx.x*sieveBits in 32 bits, which limits a launch to 8192 blocks).
++*/
++
++void BigSieve::launchLoopBitmap(uint32_t * d_out, uint32_t chunk)
++{
++  const uint64_t span = 2ull*bigSieveBits;          // numbers per iteration
++  const size_t wordsPerIter = bigSieveBits/32;
++  if(chunk < 1) chunk = 1;
++  if(chunk > 8192/blocksSm) chunk = 8192/blocksSm;
++
++  timer.start();
++  while(bottom < top){
++    uint64_t left = (top - bottom)/span;
++    uint32_t k = (uint32_t) (left < chunk ? left : chunk);
++
++    device::bigSieveSm<<<k*blocksSm, THREADS_PER_BLOCK, (sieveKB << 10), stream[0]>>>
++      (d_primeList, d_out, bottom, sieveKB, bk_on ? bk_small : 65536);
++    if(!bk_on){
++      for(uint32_t i = 0; i < k; i++)
++        device::bigSieveLg<<<blocksLg, THREADS_PER_BLOCK_LG, 0, stream[1]>>>
++          (d_primeList, d_next, d_away, d_out + i*wordsPerIter, bigSieveBits, primeListLength, log2bigSieveSpan);
++    }else{
++      // the primes from index bk_small (those below it are bigSieveSm's) to bk_mid one thread
++      // each as before (each has a multiple in every iteration), the others from their buckets
++      const uint32_t nDense = primeListLength < bk_mid ? primeListLength : bk_mid;
++      const uint32_t blocksDense = (nDense - bk_small + THREADS_PER_BLOCK_LG - 1)/THREADS_PER_BLOCK_LG;
++      for(uint32_t i = 0; i < k; i++){
++        if(blocksDense > 0)
++          device::bigSieveLgFrom<<<blocksDense, THREADS_PER_BLOCK_LG, 0, stream[1]>>>
++            (d_primeList, d_next, d_away, d_out + i*wordsPerIter, bigSieveBits, bk_small, nDense, log2bigSieveSpan);
++        if(primeListLength > bk_mid)
++          device::bigSieveBucket<<<bk_cap/256, 256, 0, stream[1]>>>
++            (d_bkEnt, d_bkCnt, bk_cap, bk_R, bk_iter & (bk_R - 1), d_out + i*wordsPerIter, bigSieveBits, log2bigSieveSpan, d_bkOvf);
++        bk_iter++;
++      }
++    }
++
++    // only the two streams of the sieve: a copy that the caller has under way on a stream of
++    // its own (cudaStreamNonBlocking) goes on meanwhile
++    cudaStreamSynchronize(stream[0]);
++    cudaStreamSynchronize(stream[1]);
++    bottom += k*span;
++    d_out += k*wordsPerIter;
++  }
++  timer.stop();
++}
++
++/*
++gapgap additions: the buckets of the bitmap path (kernels and description in global.cu).
++
++bucketInit: sizes from the full list of sieving primes and the span of one iteration.
++  bk_mid  index of the first prime with 6p > span: the primes below it have a multiple in
++          every iteration and stay with bigSieveLg;
++  bk_R    number of buckets, a power of two >= dmax + 2, where dmax = (span + 6*pmax)/span
++          bounds the number of iterations a prime moves ahead (after its last multiple in an
++          iteration its offset is below span + 6p);
++  bk_cap  entries per bucket.  A bucket holds the primes with a multiple in one iteration,
++          about E = sum of min(1, (8/30)*span/p); 25% and 65536 entries on top of that are
++          hundreds of standard deviations, and an overflow is detected, not ignored.
++  bk_small  number of primes left to bigSieveSm (at most its usual 65536); the primes from
++          there to bk_mid are bigSieveLgFrom's.
++Returns 0, or 1 if the buckets are not possible here (bk_R would exceed the 64 counters that
++the kernels keep per block: pmax > about 10*span).
++*/
++
++int BigSieve::bucketInit(const uint32_t * h_list, uint32_t length, uint32_t small)
++{
++  const uint64_t span = 2ull*bigSieveBits;
++  bk_on = false;
++  bk_small = 65536;
++  if(length <= 65536) return 0;
++  if(small < 1024 || small > 65536) return 1;
++  uint32_t mid = 65536;
++  while(mid < length && 6ull*h_list[mid] <= span) mid++;
++  if(mid >= length) return 0;                       // no prime for the buckets below maxTop
++
++  const uint64_t dmax = (span + 6ull*h_list[length-1])/span;
++  uint32_t R = 4;
++  while(R < dmax + 2) R *= 2;
++  if(R > 64) return 1;
++
++  double E = 0;
++  const double c = (double) span*8.0/30.0;
++  for(uint32_t i = mid; i < length; i++) E += (c < h_list[i]) ? c/h_list[i] : 1.0;
++  uint64_t cap = (uint64_t) (1.25*E) + 65536;
++  cap = (cap + 255) & ~255ull;
++  if(cap > 0x7fffff00ull) return 1;
++
++  bk_mid = mid;
++  bk_R = R;
++  bk_cap = (uint32_t) cap;
++  bk_small = small;
++  d_bkEnt = safeCudaMalloc(d_bkEnt, (size_t)R*cap*sizeof(uint64_t));
++  d_bkCnt = safeCudaMalloc(d_bkCnt, 64*sizeof(uint32_t));
++  d_bkOvf = safeCudaMalloc(d_bkOvf, sizeof(uint32_t));
++  cudaMemset(d_bkCnt, 0, 64*sizeof(uint32_t));
++  cudaMemset(d_bkOvf, 0, sizeof(uint32_t));
++  bk_on = true;
++  return 0;
++}
++
++// Instead of fillNextMult() when the buckets are on: the state of the primes from index
++// bk_small on at the bottom of the range, then the ones from bk_mid on into the bucket of their
++// first iteration.  No cudaDeviceSynchronize() (fillNextMult() has one): the kernels of the sieve
++// run on blocking streams and wait for these anyway, and a copy that the caller has under way on
++// a non-blocking stream of its own need not be waited for.
++void BigSieve::bucketFill()
++{
++  if(!bk_on) return;
++  bk_iter = 0;
++  if(primeListLength > bk_small)
++    device::getNextMult30From<<<(primeListLength - bk_small + 255)/256, 256>>>
++      (d_primeList, d_next, d_away, bk_small, primeListLength, bottom, bigSieveBits, log2bigSieveSpan);
++  cudaMemset(d_bkCnt, 0, 64*sizeof(uint32_t));
++  cudaMemset(d_bkOvf, 0, sizeof(uint32_t));
++  if(primeListLength > bk_mid){
++    const uint32_t blocks = (primeListLength - bk_mid + 255)/256;
++    device::bucketFill<<<blocks, 256>>>
++      (d_primeList, d_next, d_away, bk_mid, primeListLength, d_bkEnt, d_bkCnt, bk_cap, bk_R, d_bkOvf);
++  }
++  cudaStreamSynchronize(0);
++}
++
++bool BigSieve::bucketOverflow()
++{
++  if(!bk_on) return false;
++  uint32_t ovf = 1;
++  if(cudaMemcpy(&ovf, d_bkOvf, sizeof(uint32_t), cudaMemcpyDeviceToHost) != cudaSuccess) return true;
++  return ovf != 0;
++}
++
++void BigSieve::bucketRelease()
++{
++  if(d_bkEnt) cudaFree(d_bkEnt);
++  if(d_bkCnt) cudaFree(d_bkCnt);
++  if(d_bkOvf) cudaFree(d_bkOvf);
++  d_bkEnt = NULL; d_bkCnt = NULL; d_bkOvf = NULL;
++  bk_on = false;
++}
++
+ void BigSieve::launchLoopPrimes(CudaSieve & sieve) // makes the list of primes on the device and then copies them back to the host
+ {
+   if(!newlist.isInit) newlist.init(sieve);

@@ -1,0 +1,4 @@
+lpf: N=1000000000000000 nmax=2000 threads=2 top=100000 blk=1024 units=1782094 part=0/1
+  units 567503/1782094  elapsed 30s
+  units 1033828/1782094  elapsed 60s
+lpf: done in 89.4 s, 34290327010 nodes (3.836e+08/s)

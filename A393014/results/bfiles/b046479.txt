@@ -1,5 +1,5 @@
 # A046479: Primes that are palindromic in bases 10 and 11.
-# complete for all terms < 11^50 (dbpal exhaustive search)
+# complete for all terms < 11^55 (dbpal exhaustive search; base-11 length(s) 54 hold no primes (even length))
 1 2
 2 3
 3 5

@@ -1,0 +1,7 @@
+start Sat Nov 14 04:08:01 PM UTC 2026
+Sat Nov 14 04:08:01 PM UTC 2026  9x9_closed_full (must give 42)
+  exit code 0: 9 x 9 closed: max = 42   [exhaustive, peak 2560025 states, 0.8s]
+Sat Nov 14 04:08:02 PM UTC 2026  13x13_closed_full (must give 106)
+  exit code 0: 13 x 13 closed: max = 106   [exhaustive, peak 28348721796 states, 58754.3s]
+largest memory sample of the solver: 08:10:46 642.4 GiB
+end Sun Nov 15 08:27:16 AM UTC 2026

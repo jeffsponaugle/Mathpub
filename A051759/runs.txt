@@ -1,0 +1,24 @@
+# Runs for dispatch2.py in priority order; re-read every 20 s, so edit freely.
+# n  k  N   parts  [nosym]
+11  3  24  1120   nosym    # a(11) re-check (started by the first dispatcher)
+13  3  30  840    nosym    # a(13) re-check
+18  2  35  140             # 2n-1 queens: expect no solutions
+18  2  34  1120            # next term of A051758 / A051568
+# A051755 check: no placement of 2n-1 queens (k = 2) for 3 <= n <= 18, redone without symmetry reduction
+ 2  2   3  1      nosym    # control: 3 queens on 2 X 2 do exist (expect orbits=1, labeled 4)
+ 3  2   5  1      nosym
+ 4  2   7  1      nosym
+ 5  2   9  1      nosym
+ 6  2  11  1      nosym
+ 7  2  13  1      nosym
+ 8  2  15  1      nosym
+ 9  2  17  1      nosym
+10  2  19  1      nosym
+11  2  21  1      nosym
+12  2  23  1      nosym
+13  2  25  8      nosym
+14  2  27  8      nosym
+15  2  29  8      nosym
+16  2  31  28     nosym
+17  2  33  56     nosym
+18  2  35  112    nosym

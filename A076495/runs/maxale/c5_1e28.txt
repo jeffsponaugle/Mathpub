@@ -1,0 +1,20 @@
+WARNING: setting SAGE_NUM_THREADS = 20.
+sigma_linear_eq.sage ver. 20260707
+	Sage ver. 10.10
+WARNING: using GAP engine for modular roots
+BENCH c=5 k=1 U=10^28 ncpu=20: [] (0.1 s)
+BENCH c=5 k=2 U=10^28 ncpu=20: [] (0.7 s)
+BENCH c=5 k=3 U=10^28 ncpu=20: [] (2.2 s)
+BENCH c=5 k=4 U=10^28 ncpu=20: [] (0.5 s)
+BENCH c=5 k=5 U=10^28 ncpu=20: [] (0.3 s)
+BENCH c=5 k=6 U=10^28 ncpu=20: [] (0.6 s)
+BENCH c=5 k=7 U=10^28 ncpu=20: [] (0.4 s)
+BENCH c=5 k=8 U=10^28 ncpu=20: [] (0.0 s)
+BENCH c=5 k=9 U=10^28 ncpu=20: [] (0.0 s)
+BENCH c=5 k=10 U=10^28 ncpu=20: [] (0.0 s)
+BENCH c=5 k=11 U=10^28 ncpu=20: [] (0.0 s)
+BENCH c=5 k=12 U=10^28 ncpu=20: [] (0.0 s)
+BENCH c=5 k=13 U=10^28 ncpu=20: [] (0.0 s)
+BENCH c=5 k=14 U=10^28 ncpu=20: [] (0.0 s)
+BENCH c=5 k=15 U=10^28 ncpu=20: [] (0.0 s)
+BENCH c=5 k=16 U=10^28 ncpu=20: [] (0.0 s)

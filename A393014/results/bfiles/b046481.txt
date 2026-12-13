@@ -1,5 +1,5 @@
 # A046481: Primes that are palindromic in bases 10 and 13.
-# complete for all terms < 13^43 (dbpal exhaustive search)
+# complete for all terms < 13^49 (dbpal exhaustive search; base-13 length(s) 48 hold no primes (even length))
 1 2
 2 3
 3 5

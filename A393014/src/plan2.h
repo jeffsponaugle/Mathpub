@@ -40,3 +40,6 @@ Plan2 plan2_choose(const SearchOpts& o, const V2Opts& vo, u32 L);
 // Build the A_hi / A_lo / B1 / B2 structures for a chosen plan.
 void plan2_build(Plan2& p2, int threads);
 void print_plan2(const Plan2& p2, FILE* f);
+// Entries in the largest batch table of this run's batches (--part i/n: batches i, i + n, ...),
+// exactly: the GPU engines size their entry buffers with it.
+u64 v2_max_batch(const Plan2& p2, int threads);

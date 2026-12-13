@@ -1,0 +1,24 @@
+n=35 R=0: 42+2 moduli < 2^15, 22 to run
+[A086832_G0=16 OMP_NUM_THREADS=32 OMP_PROC_BIND=close OMP_PLACES=threads numactl --cpunodebind=0 --membind=0 ./a086832_16] p=32749 r=21299 232.5s
+[A086832_G0=16 OMP_NUM_THREADS=32 OMP_PROC_BIND=close OMP_PLACES=threads numactl --cpunodebind=1 --membind=1 ./a086832_16] p=32717 r=18036 234.4s
+[A086832_G0=16 OMP_NUM_THREADS=32 OMP_PROC_BIND=close OMP_PLACES=threads numactl --cpunodebind=0 --membind=0 ./a086832_16] p=32707 r=9668 233.0s
+[A086832_G0=16 OMP_NUM_THREADS=32 OMP_PROC_BIND=close OMP_PLACES=threads numactl --cpunodebind=1 --membind=1 ./a086832_16] p=32687 r=11625 234.4s
+[A086832_G0=16 OMP_NUM_THREADS=32 OMP_PROC_BIND=close OMP_PLACES=threads numactl --cpunodebind=0 --membind=0 ./a086832_16] p=32647 r=16278 233.1s
+[A086832_G0=16 OMP_NUM_THREADS=32 OMP_PROC_BIND=close OMP_PLACES=threads numactl --cpunodebind=1 --membind=1 ./a086832_16] p=32621 r=9213 234.0s
+[A086832_G0=16 OMP_NUM_THREADS=32 OMP_PROC_BIND=close OMP_PLACES=threads numactl --cpunodebind=0 --membind=0 ./a086832_16] p=32609 r=17026 233.2s
+[A086832_G0=16 OMP_NUM_THREADS=32 OMP_PROC_BIND=close OMP_PLACES=threads numactl --cpunodebind=1 --membind=1 ./a086832_16] p=32587 r=15868 233.9s
+[A086832_G0=16 OMP_NUM_THREADS=32 OMP_PROC_BIND=close OMP_PLACES=threads numactl --cpunodebind=0 --membind=0 ./a086832_16] p=32573 r=14629 233.4s
+[A086832_G0=16 OMP_NUM_THREADS=32 OMP_PROC_BIND=close OMP_PLACES=threads numactl --cpunodebind=1 --membind=1 ./a086832_16] p=32563 r=18642 234.0s
+[A086832_G0=16 OMP_NUM_THREADS=32 OMP_PROC_BIND=close OMP_PLACES=threads numactl --cpunodebind=0 --membind=0 ./a086832_16] p=32537 r=3866 233.2s
+[A086832_G0=16 OMP_NUM_THREADS=32 OMP_PROC_BIND=close OMP_PLACES=threads numactl --cpunodebind=1 --membind=1 ./a086832_16] p=32531 r=1901 234.2s
+[A086832_G0=16 OMP_NUM_THREADS=32 OMP_PROC_BIND=close OMP_PLACES=threads numactl --cpunodebind=0 --membind=0 ./a086832_16] p=32503 r=1671 233.0s
+[A086832_G0=16 OMP_NUM_THREADS=32 OMP_PROC_BIND=close OMP_PLACES=threads numactl --cpunodebind=1 --membind=1 ./a086832_16] p=32491 r=3445 233.9s
+[A086832_G0=16 OMP_NUM_THREADS=32 OMP_PROC_BIND=close OMP_PLACES=threads numactl --cpunodebind=0 --membind=0 ./a086832_16] p=32467 r=21717 232.5s
+[A086832_G0=16 OMP_NUM_THREADS=32 OMP_PROC_BIND=close OMP_PLACES=threads numactl --cpunodebind=1 --membind=1 ./a086832_16] p=32441 r=26409 234.5s
+[A086832_G0=16 OMP_NUM_THREADS=32 OMP_PROC_BIND=close OMP_PLACES=threads numactl --cpunodebind=0 --membind=0 ./a086832_16] p=32423 r=6335 232.8s
+[A086832_G0=16 OMP_NUM_THREADS=32 OMP_PROC_BIND=close OMP_PLACES=threads numactl --cpunodebind=1 --membind=1 ./a086832_16] p=32411 r=18901 234.4s
+[A086832_G0=16 OMP_NUM_THREADS=32 OMP_PROC_BIND=close OMP_PLACES=threads numactl --cpunodebind=0 --membind=0 ./a086832_16] p=32381 r=29888 232.9s
+[A086832_G0=16 OMP_NUM_THREADS=32 OMP_PROC_BIND=close OMP_PLACES=threads numactl --cpunodebind=1 --membind=1 ./a086832_16] p=32371 r=24642 234.6s
+[A086832_G0=16 OMP_NUM_THREADS=32 OMP_PROC_BIND=close OMP_PLACES=threads numactl --cpunodebind=0 --membind=0 ./a086832_16] p=32363 r=23616 233.6s
+[A086832_G0=16 OMP_NUM_THREADS=32 OMP_PROC_BIND=close OMP_PLACES=threads numactl --cpunodebind=1 --membind=1 ./a086832_16] p=32353 r=22766 234.4s
+22 residues missing (other parts?)

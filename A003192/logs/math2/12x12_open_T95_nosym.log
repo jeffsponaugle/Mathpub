@@ -1,0 +1,38 @@
+  top half row  0 ->  1:       455313 patterns  (per pattern: 14443.0 left steps, 480408.0 inserts; 0.1s)
+    (table too small, retrying with 98458578 slots)
+  top half row  1 ->  2:     83553798 patterns  (per pattern: 173.2 left steps, 685.5 inserts; 6.4s)
+  top half row  2 ->  3:    535510403 patterns  (per pattern: 75.9 left steps, 84.9 inserts; 43.9s)
+  top half row  3 ->  4:   1174319013 patterns  (per pattern: 83.2 left steps, 49.3 inserts; 217.1s)
+      ... row 4:  72.9% expanded, 1362804115 patterns so far, 300s (about 112s to go)
+  top half row  4 ->  5:   1362876139 patterns  (per pattern: 87.1 left steps, 34.1 inserts; 549.2s)
+  projections built  (556.4s)
+  target 95: deep row  6:       2616 candidates  (23.7s)
+  target 95: deep row  7:       3074 candidates  (23.8s)
+  target 95: deep row  8:       2018 candidates  (23.8s)
+  target 95: deep row  9:       6824 candidates  (23.8s)
+  target 95: deep row 10:      11328 candidates  (23.8s)
+  target 95: deep row 11:        370 candidates  (23.8s)
+  target 95: bound row  0:        1 useful patterns, Hmax=96
+  target 95: bound row  1:       46 useful patterns, Hmax=88
+  target 95: bound row  2:       66 useful patterns, Hmax=80
+  target 95: bound row  3:       68 useful patterns, Hmax=71
+  target 95: bound row  4:       76 useful patterns, Hmax=62
+  target 95: bound row  5:       58 useful patterns, Hmax=53
+  target 95: bound row  6:       60 useful patterns, Hmax=43
+  target 95: bound row  7:       74 useful patterns, Hmax=34
+  target 95: bound row  8:       78 useful patterns, Hmax=24
+  target 95: bound row  9:       70 useful patterns, Hmax=14
+  target 95: bound row 10:       60 useful patterns, Hmax=5
+  target 95: bound row 11:       39 useful patterns, Hmax=0
+  row  0:            1 states ->           46  (leaves 321931, kept 46)  best so far 4  (0.1s)
+  row  1:           46 states ->           66  (leaves 127150, kept 70)  best so far 4  (0.1s)
+  row  2:           66 states ->           40  (leaves 27528, kept 44)  best so far 4  (0.1s)
+  row  3:           40 states ->           40  (leaves 16334, kept 46)  best so far 4  (0.1s)
+  row  4:           40 states ->           26  (leaves 14786, kept 34)  best so far 4  (0.1s)
+  row  5:           26 states ->           18  (leaves 4888, kept 18)  best so far 4  (0.2s)
+  row  6:           18 states ->           30  (leaves 5368, kept 34)  best so far 4  (0.2s)
+  row  7:           30 states ->           34  (leaves 6144, kept 38)  best so far 4  (0.2s)
+  row  8:           34 states ->           34  (leaves 3434, kept 36)  best so far 4  (0.2s)
+  row  9:           34 states ->            8  (leaves 4568, kept 12)  best so far 4  (0.2s)
+  row 10:            8 states ->            0  (leaves 0, kept 0)  best so far 4  (0.2s)
+  row 11:            0 states ->            0  (leaves 0, kept 0)  best so far 4  (0.2s)

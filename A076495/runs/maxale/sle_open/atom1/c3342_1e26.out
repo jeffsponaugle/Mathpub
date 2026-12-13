@@ -1,0 +1,1218 @@
+JOB 2 3342 100000000000000000000000000 1 2 1884.1
+STAT nodes 27552506631 tried 74644047068 I_fast 18600180983 I_fact 0 II_fast 27284199015 II_fact 104389 cand_I 15035985876 cand_II 3631626656 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.13 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 2 2 0.0
+STAT nodes 4 tried 115 I_fast 1 I_fact 3 II_fast 3 II_fact 1 cand_I 1 cand_II 78 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 4 2 0.0
+STAT nodes 284756 tried 1577910 I_fast 130383 I_fact 4 II_fast 160051 II_fact 155 cand_I 106012 cand_II 1790714 sols 0 odd 115573 sq 115393 sq_roots 191 leg 196 leg_fact 145 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 8 2 0.0
+STAT nodes 3 tried 52 I_fast 1 I_fact 2 II_fast 2 II_fact 1 cand_I 13 cand_II 1 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 16 2 0.0
+STAT nodes 439616 tried 2220157 I_fast 202134 I_fact 3 II_fast 236871 II_fact 158 cand_I 160335 cand_II 47434 sols 0 odd 196367 sq 196166 sq_roots 95 leg 392 leg_fact 242 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 32 2 0.0
+STAT nodes 1 tried 51 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 61 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 64 2 0.0
+STAT nodes 368851 tried 2070766 I_fast 163780 I_fact 2 II_fast 203296 II_fact 34 cand_I 132456 cand_II 488974 sols 0 odd 164003 sq 163973 sq_roots 2028 leg 55 leg_fact 40 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 128 2 0.0
+STAT nodes 1 tried 50 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 253 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 256 2 0.1
+STAT nodes 811417 tried 4139269 I_fast 459701 I_fact 0 II_fast 466827 II_fact 108 cand_I 281567 cand_II 6 sols 0 odd 342124 sq 342044 sq_roots 0 leg 1554 leg_fact 1022 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 512 2 0.0
+STAT nodes 1 tried 48 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 1021 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 1024 2 0.1
+STAT nodes 190817 tried 1017747 I_fast 90084 I_fact 0 II_fast 97800 II_fact 268 cand_I 88370 cand_II 4225823 sols 0 odd 92748 sq 92516 sq_roots 0 leg 1678 leg_fact 1273 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 2048 2 0.0
+STAT nodes 1 tried 47 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 3343 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 4096 2 0.1
+STAT nodes 967417 tried 4620412 I_fast 514816 I_fact 0 II_fast 515016 II_fact 420 cand_I 398238 cand_II 90171 sols 0 odd 452137 sq 451529 sq_roots 0 leg 79058 leg_fact 59025 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 8192 2 0.0
+STAT nodes 1 tried 46 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 3343 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 16384 2 0.0
+STAT nodes 5126 tried 31885 I_fast 1517 I_fact 0 II_fast 2962 II_fact 1 cand_I 4860 cand_II 56 sols 0 odd 2163 sq 2163 sq_roots 2163 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 32768 2 0.0
+STAT nodes 1 tried 45 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 3343 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 65536 2 0.0
+STAT nodes 10648 tried 77048 I_fast 5389 I_fact 0 II_fast 5388 II_fact 1 cand_I 8731 cand_II 0 sols 0 odd 5259 sq 5259 sq_roots 5259 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.02 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 131072 2 0.0
+STAT nodes 1 tried 43 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 3343 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 262144 2 0.1
+STAT nodes 38219 tried 216635 I_fast 19328 I_fact 0 II_fast 19327 II_fact 1 cand_I 22663 cand_II 0 sols 0 odd 18891 sq 18891 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.07 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 524288 2 0.0
+STAT nodes 1 tried 42 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 3343 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 1048576 2 0.2
+STAT nodes 111295 tried 627747 I_fast 70202 I_fact 0 II_fast 70201 II_fact 1 cand_I 63171 cand_II 0 sols 0 odd 41093 sq 41093 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.15 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 2097152 2 0.0
+STAT nodes 1 tried 41 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 3343 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 4194304 2 0.1
+STAT nodes 1 tried 425756 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 3343 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.08 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 8388608 2 0.0
+STAT nodes 1 tried 39 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 3343 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 16777216 2 0.0
+STAT nodes 1 tried 278280 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 3343 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.04 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 33554432 2 0.0
+STAT nodes 1 tried 38 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 3343 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 67108864 2 0.0
+STAT nodes 1 tried 182247 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 3343 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.02 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 134217728 2 0.0
+STAT nodes 1 tried 37 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 3343 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 268435456 2 0.0
+STAT nodes 1 tried 119529 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 3343 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.02 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 536870912 2 0.0
+STAT nodes 1 tried 36 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 3343 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 1073741824 2 0.0
+STAT nodes 1 tried 78593 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 3343 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.02 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 2147483648 2 0.0
+STAT nodes 1 tried 34 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 3343 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 4294967296 2 0.0
+STAT nodes 1 tried 51785 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 3343 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 8589934592 2 0.0
+STAT nodes 1 tried 33 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 3343 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 17179869184 2 0.0
+STAT nodes 1 tried 34186 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 3343 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 34359738368 2 0.0
+STAT nodes 1 tried 32 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 3343 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 68719476736 2 0.0
+STAT nodes 1 tried 22642 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 3343 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 137438953472 2 0.0
+STAT nodes 1 tried 31 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 3343 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 274877906944 2 0.0
+STAT nodes 1 tried 15033 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 3343 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 549755813888 2 0.0
+STAT nodes 1 tried 29 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 3343 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 1099511627776 2 0.0
+STAT nodes 1 tried 10035 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 3343 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 2199023255552 2 0.0
+STAT nodes 1 tried 28 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 3343 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 4398046511104 2 0.0
+STAT nodes 1 tried 6703 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 3343 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 8796093022208 2 0.0
+STAT nodes 1 tried 27 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 17592186044416 2 0.0
+STAT nodes 1 tried 4505 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 35184372088832 2 0.0
+STAT nodes 1 tried 26 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 70368744177664 2 0.0
+STAT nodes 1 tried 3041 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 140737488355328 2 0.0
+STAT nodes 1 tried 24 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 281474976710656 2 0.0
+STAT nodes 1 tried 2071 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 562949953421312 2 0.0
+STAT nodes 1 tried 23 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 1125899906842624 2 0.0
+STAT nodes 1 tried 1406 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 2251799813685248 2 0.0
+STAT nodes 1 tried 22 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 4503599627370496 2 0.0
+STAT nodes 1 tried 975 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 9007199254740992 2 0.0
+STAT nodes 1 tried 21 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 18014398509481984 2 0.0
+STAT nodes 1 tried 670 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 36028797018963968 2 0.0
+STAT nodes 1 tried 19 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 72057594037927936 2 0.0
+STAT nodes 1 tried 467 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 144115188075855872 2 0.0
+STAT nodes 1 tried 18 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 288230376151711744 2 0.0
+STAT nodes 1 tried 324 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 576460752303423488 2 0.0
+STAT nodes 1 tried 17 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 1152921504606846976 2 0.0
+STAT nodes 1 tried 229 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 2305843009213693952 2 0.0
+STAT nodes 1 tried 16 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 4611686018427387904 2 0.0
+STAT nodes 1 tried 161 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 9223372036854775808 2 0.0
+STAT nodes 1 tried 14 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 18446744073709551616 2 0.0
+STAT nodes 1 tried 113 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 36893488147419103232 2 0.0
+STAT nodes 1 tried 13 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 73786976294838206464 2 0.0
+STAT nodes 1 tried 83 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 147573952589676412928 2 0.0
+STAT nodes 1 tried 12 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 295147905179352825856 2 0.0
+STAT nodes 1 tried 56 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 590295810358705651712 2 0.0
+STAT nodes 1 tried 10 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 1180591620717411303424 2 0.0
+STAT nodes 1 tried 37 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 2361183241434822606848 2 0.0
+STAT nodes 1 tried 9 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 4722366482869645213696 2 0.0
+STAT nodes 1 tried 25 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 9444732965739290427392 2 0.0
+STAT nodes 1 tried 8 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 18889465931478580854784 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 37778931862957161709568 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 75557863725914323419136 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 151115727451828646838272 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 302231454903657293676544 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 604462909807314587353088 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 1208925819614629174706176 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 2417851639229258349412352 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 4835703278458516698824704 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 9671406556917033397649408 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 19342813113834066795298816 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 38685626227668133590597632 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 2 3342 100000000000000000000000000 77371252455336267181195264 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 1 2 0.0
+STAT nodes 38 tried 55 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 38 sq 18 sq_roots 8 leg 91 leg_fact 76 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 2 2 16.1
+STAT nodes 176382189 tried 806208634 I_fast 118350318 I_fact 0 II_fast 173493100 II_fact 2733 cand_I 96570455 cand_II 149882195 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.02 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 4 2 0.1
+STAT nodes 910796 tried 3946445 I_fast 428784 I_fact 2 II_fast 520404 II_fact 229 cand_I 337666 cand_II 2592201 sols 0 odd 353788 sq 353516 sq_roots 468 leg 540 leg_fact 347 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 8 2 0.1
+STAT nodes 583883 tried 3076422 I_fast 278325 I_fact 0 II_fast 320389 II_fact 230 cand_I 225830 cand_II 2214296 sols 0 odd 250166 sq 249938 sq_roots 423 leg 767 leg_fact 466 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 16 2 0.2
+STAT nodes 2357027 tried 9490085 I_fast 1149128 I_fact 1 II_fast 1298140 II_fact 400 cand_I 913664 cand_II 5406733 sols 0 odd 1012981 sq 1012561 sq_roots 1260 leg 1933 leg_fact 1186 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 32 2 0.0
+STAT nodes 217988 tried 746217 I_fast 103499 I_fact 0 II_fast 127407 II_fact 45 cand_I 79829 cand_II 821650 sols 0 odd 79092 sq 79029 sq_roots 151 leg 22 leg_fact 13 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 64 2 0.2
+STAT nodes 1986178 tried 7769654 I_fast 976161 I_fact 0 II_fast 1101387 II_fact 465 cand_I 757821 cand_II 3024945 sols 0 odd 855460 sq 854984 sq_roots 681 leg 5132 leg_fact 3437 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 128 2 0.0
+STAT nodes 368534 tried 1946556 I_fast 183340 I_fact 0 II_fast 205650 II_fact 174 cand_I 134249 cand_II 2174413 sols 0 odd 158852 sq 158682 sq_roots 133 leg 782 leg_fact 510 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 256 2 0.1
+STAT nodes 1197791 tried 4644134 I_fast 574992 I_fact 0 II_fast 650166 II_fact 232 cand_I 476984 cand_II 4087748 sols 0 odd 532251 sq 532003 sq_roots 599 leg 2216 leg_fact 1618 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 512 2 0.1
+STAT nodes 498680 tried 2336508 I_fast 237246 I_fact 0 II_fast 265668 II_fact 154 cand_I 186027 cand_II 1229234 sols 0 odd 223718 sq 223585 sq_roots 403 leg 265 leg_fact 195 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 1024 2 0.1
+STAT nodes 1139507 tried 4434655 I_fast 589144 I_fact 0 II_fast 630897 II_fact 145 cand_I 443659 cand_II 1861195 sols 0 odd 496160 sq 496023 sq_roots 788 leg 566 leg_fact 367 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 2048 2 0.0
+STAT nodes 28 tried 196 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 9 sq 7 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 4096 2 0.1
+STAT nodes 664671 tried 2637125 I_fast 334782 I_fact 0 II_fast 367758 II_fact 102 cand_I 252787 cand_II 1770130 sols 0 odd 287464 sq 287349 sq_roots 617 leg 3470 leg_fact 2435 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 8192 2 0.0
+STAT nodes 233884 tried 1112354 I_fast 113648 I_fact 0 II_fast 128533 II_fact 69 cand_I 89235 cand_II 748752 sols 0 odd 100249 sq 100188 sq_roots 272 leg 327 leg_fact 215 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 16384 2 0.1
+STAT nodes 363221 tried 1438070 I_fast 204844 I_fact 0 II_fast 222329 II_fact 49 cand_I 124413 cand_II 301605 sols 0 odd 135629 sq 135590 sq_roots 165 leg 90 leg_fact 41 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 32768 2 0.0
+STAT nodes 70481 tried 475875 I_fast 37066 I_fact 0 II_fast 40386 II_fact 17 cand_I 20070 cand_II 33683 sols 0 odd 29129 sq 29119 sq_roots 45 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 65536 2 0.0
+STAT nodes 206181 tried 982183 I_fast 99985 I_fact 0 II_fast 115933 II_fact 36 cand_I 75044 cand_II 307038 sols 0 odd 85272 sq 85244 sq_roots 121 leg 403 leg_fact 242 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 131072 2 0.0
+STAT nodes 20109 tried 69647 I_fast 9237 I_fact 0 II_fast 11686 II_fact 10 cand_I 7321 cand_II 78020 sols 0 odd 7124 sq 7115 sq_roots 21 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 262144 2 0.0
+STAT nodes 133007 tried 602894 I_fast 63833 I_fact 0 II_fast 76673 II_fact 35 cand_I 46724 cand_II 97538 sols 0 odd 53067 sq 53042 sq_roots 87 leg 126 leg_fact 63 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 524288 2 0.0
+STAT nodes 22331 tried 185297 I_fast 9905 I_fact 0 II_fast 12097 II_fact 14 cand_I 8505 cand_II 1423 sols 0 odd 9815 sq 9807 sq_roots 31 leg 11 leg_fact 9 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 1048576 2 0.0
+STAT nodes 74104 tried 324270 I_fast 33750 I_fact 0 II_fast 42487 II_fact 20 cand_I 28201 cand_II 283025 sols 0 odd 29922 sq 29915 sq_roots 28 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 2097152 2 0.0
+STAT nodes 35771 tried 204929 I_fast 16081 I_fact 0 II_fast 19803 II_fact 15 cand_I 13418 cand_II 235702 sols 0 odd 14726 sq 14722 sq_roots 15 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 4194304 2 0.0
+STAT nodes 58478 tried 248793 I_fast 28418 I_fact 0 II_fast 33754 II_fact 10 cand_I 23761 cand_II 246878 sols 0 odd 23342 sq 23340 sq_roots 22 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 8388608 2 0.0
+STAT nodes 5 tried 113 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 16777216 2 0.0
+STAT nodes 40105 tried 174568 I_fast 18961 I_fact 0 II_fast 22896 II_fact 8 cand_I 14558 cand_II 33025 sols 0 odd 16207 sq 16205 sq_roots 19 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 33554432 2 0.0
+STAT nodes 20352 tried 111829 I_fast 9066 I_fact 0 II_fast 11244 II_fact 7 cand_I 7828 cand_II 77439 sols 0 odd 8315 sq 8313 sq_roots 8 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 67108864 2 0.0
+STAT nodes 26667 tried 115263 I_fast 12738 I_fact 0 II_fast 15051 II_fact 5 cand_I 11482 cand_II 32482 sols 0 odd 11043 sq 11042 sq_roots 6 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 134217728 2 0.0
+STAT nodes 7215 tried 50924 I_fast 3543 I_fact 0 II_fast 3927 II_fact 3 cand_I 3135 cand_II 10635 sols 0 odd 3116 sq 3116 sq_roots 2 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 268435456 2 0.0
+STAT nodes 24151 tried 99375 I_fast 12177 I_fact 0 II_fast 13715 II_fact 3 cand_I 9735 cand_II 73792 sols 0 odd 9848 sq 9848 sq_roots 2 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 536870912 2 0.0
+STAT nodes 1486 tried 4487 I_fast 480 I_fact 0 II_fast 805 II_fact 2 cand_I 403 cand_II 772 sols 0 odd 517 sq 517 sq_roots 2 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 1073741824 2 0.0
+STAT nodes 17430 tried 73813 I_fast 8569 I_fact 0 II_fast 9584 II_fact 2 cand_I 6900 cand_II 42739 sols 0 odd 7384 sq 7384 sq_roots 2 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 2147483648 2 0.0
+STAT nodes 3832 tried 30159 I_fast 1883 I_fact 0 II_fast 2045 II_fact 2 cand_I 1607 cand_II 3359 sols 0 odd 1681 sq 1681 sq_roots 1 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 4294967296 2 0.0
+STAT nodes 9727 tried 43855 I_fast 5325 I_fact 0 II_fast 5774 II_fact 1 cand_I 3969 cand_II 25833 sols 0 odd 3736 sq 3736 sq_roots 1 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 8589934592 2 0.0
+STAT nodes 4903 tried 29711 I_fast 2413 I_fact 0 II_fast 2882 II_fact 1 cand_I 1581 cand_II 19375 sols 0 odd 1792 sq 1792 sq_roots 1 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 17179869184 2 0.0
+STAT nodes 5848 tried 30768 I_fast 3013 I_fact 0 II_fast 3481 II_fact 1 cand_I 1897 cand_II 1616 sols 0 odd 2142 sq 2142 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 34359738368 2 0.0
+STAT nodes 4 tried 73 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 84703 sols 0 odd 1 sq 1 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 68719476736 2 0.0
+STAT nodes 3611 tried 19724 I_fast 1788 I_fact 0 II_fast 2200 II_fact 0 cand_I 1331 cand_II 7158 sols 0 odd 1271 sq 1271 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 137438953472 2 0.0
+STAT nodes 2064 tried 13093 I_fast 933 I_fact 0 II_fast 1202 II_fact 0 cand_I 759 cand_II 5369 sols 0 odd 748 sq 748 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 274877906944 2 0.0
+STAT nodes 1896 tried 10073 I_fast 856 I_fact 0 II_fast 1127 II_fact 0 cand_I 723 cand_II 447 sols 0 odd 714 sq 714 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 549755813888 2 0.0
+STAT nodes 585 tried 5870 I_fast 292 I_fact 0 II_fast 346 II_fact 0 cand_I 256 cand_II 334 sols 0 odd 222 sq 222 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 1099511627776 2 0.0
+STAT nodes 1860 tried 8527 I_fast 883 I_fact 0 II_fast 1149 II_fact 0 cand_I 707 cand_II 27 sols 0 odd 637 sq 637 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 2199023255552 2 0.0
+STAT nodes 325 tried 978 I_fast 101 I_fact 0 II_fast 184 II_fact 0 cand_I 79 cand_II 20 sols 0 odd 112 sq 112 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 4398046511104 2 0.0
+STAT nodes 1248 tried 6179 I_fast 551 I_fact 0 II_fast 778 II_fact 0 cand_I 378 cand_II 1 sols 0 odd 414 sq 414 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 8796093022208 2 0.0
+STAT nodes 273 tried 3352 I_fast 119 I_fact 0 II_fast 162 II_fact 0 cand_I 88 cand_II 1 sols 0 odd 89 sq 89 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 17592186044416 2 0.0
+STAT nodes 558 tried 3554 I_fast 247 I_fact 0 II_fast 334 II_fact 0 cand_I 227 cand_II 0 sols 0 odd 201 sq 201 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 35184372088832 2 0.0
+STAT nodes 473 tried 3418 I_fast 217 I_fact 0 II_fast 283 II_fact 0 cand_I 164 cand_II 0 sols 0 odd 161 sq 161 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 70368744177664 2 0.0
+STAT nodes 607 tried 3367 I_fast 294 I_fact 0 II_fast 354 II_fact 0 cand_I 229 cand_II 0 sols 0 odd 225 sq 225 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 140737488355328 2 0.0
+STAT nodes 2 tried 48 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 281474976710656 2 0.0
+STAT nodes 472 tried 2510 I_fast 224 I_fact 0 II_fast 264 II_fact 0 cand_I 183 cand_II 0 sols 0 odd 183 sq 183 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 562949953421312 2 0.0
+STAT nodes 241 tried 1806 I_fast 112 I_fact 0 II_fast 139 II_fact 0 cand_I 93 cand_II 0 sols 0 odd 85 sq 85 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 1125899906842624 2 0.0
+STAT nodes 307 tried 1635 I_fast 147 I_fact 0 II_fast 177 II_fact 0 cand_I 130 cand_II 0 sols 0 odd 122 sq 122 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 2251799813685248 2 0.0
+STAT nodes 97 tried 1020 I_fast 57 I_fact 0 II_fast 60 II_fact 0 cand_I 43 cand_II 0 sols 0 odd 31 sq 31 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 4503599627370496 2 0.0
+STAT nodes 260 tried 1295 I_fast 142 I_fact 0 II_fast 170 II_fact 0 cand_I 87 cand_II 0 sols 0 odd 82 sq 82 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 9007199254740992 2 0.0
+STAT nodes 48 tried 152 I_fast 11 I_fact 0 II_fast 27 II_fact 0 cand_I 8 cand_II 0 sols 0 odd 19 sq 19 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 18014398509481984 2 0.0
+STAT nodes 146 tried 831 I_fast 76 I_fact 0 II_fast 95 II_fact 0 cand_I 34 cand_II 0 sols 0 odd 44 sq 44 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 36028797018963968 2 0.0
+STAT nodes 36 tried 486 I_fast 24 I_fact 0 II_fast 27 II_fact 0 cand_I 10 cand_II 0 sols 0 odd 6 sq 6 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 72057594037927936 2 0.0
+STAT nodes 62 tried 484 I_fast 24 I_fact 0 II_fast 42 II_fact 0 cand_I 14 cand_II 0 sols 0 odd 19 sq 19 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 144115188075855872 2 0.0
+STAT nodes 63 tried 461 I_fast 31 I_fact 0 II_fast 42 II_fact 0 cand_I 21 cand_II 0 sols 0 odd 18 sq 18 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 288230376151711744 2 0.0
+STAT nodes 66 tried 388 I_fast 31 I_fact 0 II_fast 45 II_fact 0 cand_I 23 cand_II 0 sols 0 odd 18 sq 18 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 576460752303423488 2 0.0
+STAT nodes 1 tried 28 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 1152921504606846976 2 0.0
+STAT nodes 47 tried 265 I_fast 24 I_fact 0 II_fast 31 II_fact 0 cand_I 18 cand_II 0 sols 0 odd 15 sq 15 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 2305843009213693952 2 0.0
+STAT nodes 40 tried 227 I_fast 21 I_fact 0 II_fast 28 II_fact 0 cand_I 13 cand_II 0 sols 0 odd 11 sq 11 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 4611686018427387904 2 0.0
+STAT nodes 31 tried 178 I_fast 15 I_fact 0 II_fast 20 II_fact 0 cand_I 9 cand_II 0 sols 0 odd 11 sq 11 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 9223372036854775808 2 0.0
+STAT nodes 14 tried 131 I_fast 10 I_fact 0 II_fast 10 II_fact 0 cand_I 6 cand_II 0 sols 0 odd 3 sq 3 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 18446744073709551616 2 0.0
+STAT nodes 31 tried 131 I_fast 15 I_fact 0 II_fast 20 II_fact 0 cand_I 11 cand_II 0 sols 0 odd 10 sq 10 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 36893488147419103232 2 0.0
+STAT nodes 10 tried 33 I_fast 1 I_fact 0 II_fast 6 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 4 sq 4 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 73786976294838206464 2 0.0
+STAT nodes 24 tried 88 I_fast 15 I_fact 0 II_fast 19 II_fact 0 cand_I 8 cand_II 0 sols 0 odd 5 sq 5 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 147573952589676412928 2 0.0
+STAT nodes 9 tried 65 I_fast 8 I_fact 0 II_fast 8 II_fact 0 cand_I 2 cand_II 0 sols 0 odd 1 sq 1 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 295147905179352825856 2 0.0
+STAT nodes 13 tried 60 I_fast 8 I_fact 0 II_fast 10 II_fact 0 cand_I 2 cand_II 0 sols 0 odd 3 sq 3 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 590295810358705651712 2 0.0
+STAT nodes 9 tried 45 I_fast 6 I_fact 0 II_fast 8 II_fact 0 cand_I 3 cand_II 0 sols 0 odd 1 sq 1 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 1180591620717411303424 2 0.0
+STAT nodes 9 tried 35 I_fast 6 I_fact 0 II_fast 8 II_fact 0 cand_I 3 cand_II 0 sols 0 odd 1 sq 1 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 2361183241434822606848 2 0.0
+STAT nodes 1 tried 11 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 4722366482869645213696 2 0.0
+STAT nodes 7 tried 21 I_fast 5 I_fact 0 II_fast 6 II_fact 0 cand_I 2 cand_II 0 sols 0 odd 1 sq 1 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 9444732965739290427392 2 0.0
+STAT nodes 6 tried 14 I_fast 4 I_fact 0 II_fast 5 II_fact 0 cand_I 1 cand_II 0 sols 0 odd 1 sq 1 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 18889465931478580854784 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 37778931862957161709568 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 75557863725914323419136 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 151115727451828646838272 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 302231454903657293676544 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 604462909807314587353088 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 1208925819614629174706176 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 2417851639229258349412352 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 4835703278458516698824704 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 9671406556917033397649408 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 19342813113834066795298816 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 38685626227668133590597632 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 3 3342 100000000000000000000000000 77371252455336267181195264 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 1 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 2 2 0.0
+STAT nodes 3277 tried 18405 I_fast 337 I_fact 0 II_fast 869 II_fact 11 cand_I 260 cand_II 14688 sols 0 odd 463 sq 454 sq_roots 11 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 4 2 0.0
+STAT nodes 78018 tried 341657 I_fast 31010 I_fact 0 II_fast 43825 II_fact 53 cand_I 24734 cand_II 312857 sols 0 odd 23950 sq 23907 sq_roots 77 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 8 2 0.0
+STAT nodes 3585 tried 19900 I_fast 877 I_fact 0 II_fast 1546 II_fact 12 cand_I 747 cand_II 6198 sols 0 odd 832 sq 826 sq_roots 7 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 16 2 0.1
+STAT nodes 519988 tried 2449648 I_fast 269264 I_fact 0 II_fast 323823 II_fact 145 cand_I 204291 cand_II 1871291 sols 0 odd 173335 sq 173250 sq_roots 223 leg 46 leg_fact 31 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 32 2 0.0
+STAT nodes 1 tried 51 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 64 2 0.1
+STAT nodes 483284 tried 2218477 I_fast 244791 I_fact 0 II_fast 298065 II_fact 128 cand_I 191201 cand_II 1401260 sols 0 odd 166275 sq 166206 sq_roots 193 leg 9 leg_fact 6 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 128 2 0.0
+STAT nodes 3054 tried 19276 I_fast 994 I_fact 0 II_fast 1492 II_fact 17 cand_I 855 cand_II 94587 sols 0 odd 859 sq 854 sq_roots 7 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 256 2 0.0
+STAT nodes 314477 tried 1391727 I_fast 163589 I_fact 0 II_fast 195351 II_fact 68 cand_I 130413 cand_II 928589 sols 0 odd 107344 sq 107314 sq_roots 101 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 512 2 0.0
+STAT nodes 78638 tried 449522 I_fast 38775 I_fact 0 II_fast 48011 II_fact 51 cand_I 30903 cand_II 540188 sols 0 odd 26703 sq 26688 sq_roots 44 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 1024 2 0.0
+STAT nodes 185217 tried 850690 I_fast 94069 I_fact 0 II_fast 113147 II_fact 54 cand_I 75835 cand_II 812242 sols 0 odd 64128 sq 64104 sq_roots 81 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 2048 2 0.0
+STAT nodes 1 tried 47 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 4096 2 0.0
+STAT nodes 176888 tried 785017 I_fast 91604 I_fact 0 II_fast 109155 II_fact 46 cand_I 71837 cand_II 369777 sols 0 odd 60095 sq 60080 sq_roots 61 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 8192 2 0.0
+STAT nodes 47893 tried 277254 I_fast 24043 I_fact 0 II_fast 29275 II_fact 30 cand_I 19055 cand_II 321304 sols 0 odd 16168 sq 16162 sq_roots 21 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 16384 2 0.0
+STAT nodes 107778 tried 465233 I_fast 56571 I_fact 0 II_fast 67336 II_fact 25 cand_I 42900 cand_II 357001 sols 0 odd 36142 sq 36132 sq_roots 19 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 32768 2 0.0
+STAT nodes 1194 tried 7813 I_fast 402 I_fact 0 II_fast 630 II_fact 9 cand_I 338 cand_II 57378 sols 0 odd 309 sq 307 sq_roots 3 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 65536 2 0.0
+STAT nodes 77850 tried 347467 I_fast 39546 I_fact 0 II_fast 48887 II_fact 26 cand_I 28984 cand_II 135013 sols 0 odd 25079 sq 25074 sq_roots 18 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 131072 2 0.0
+STAT nodes 1 tried 43 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 262144 2 0.0
+STAT nodes 51618 tried 230828 I_fast 25544 I_fact 0 II_fast 32284 II_fact 18 cand_I 20288 cand_II 245460 sols 0 odd 16614 sq 16611 sq_roots 13 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 524288 2 0.0
+STAT nodes 685 tried 4360 I_fast 174 I_fact 0 II_fast 374 II_fact 7 cand_I 157 cand_II 6609 sols 0 odd 165 sq 164 sq_roots 1 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 1048576 2 0.0
+STAT nodes 31652 tried 138009 I_fast 15945 I_fact 0 II_fast 20093 II_fact 10 cand_I 12241 cand_II 136893 sols 0 odd 10021 sq 10019 sq_roots 8 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 2097152 2 0.0
+STAT nodes 8366 tried 50490 I_fast 3844 I_fact 0 II_fast 5095 II_fact 8 cand_I 3099 cand_II 119801 sols 0 odd 2686 sq 2686 sq_roots 4 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 4194304 2 0.0
+STAT nodes 22235 tried 100186 I_fast 10665 I_fact 0 II_fast 13739 II_fact 9 cand_I 8567 cand_II 88920 sols 0 odd 7220 sq 7219 sq_roots 4 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 8388608 2 0.0
+STAT nodes 1 tried 39 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 16777216 2 0.0
+STAT nodes 16795 tried 72520 I_fast 8202 I_fact 0 II_fast 10579 II_fact 6 cand_I 6816 cand_II 40672 sols 0 odd 5200 sq 5200 sq_roots 3 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 33554432 2 0.0
+STAT nodes 6006 tried 34185 I_fast 2965 I_fact 0 II_fast 3807 II_fact 5 cand_I 2427 cand_II 22409 sols 0 odd 1781 sq 1781 sq_roots 1 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 67108864 2 0.0
+STAT nodes 10196 tried 45481 I_fast 5429 I_fact 0 II_fast 6690 II_fact 4 cand_I 4268 cand_II 10135 sols 0 odd 2933 sq 2933 sq_roots 2 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 134217728 2 0.0
+STAT nodes 424 tried 2603 I_fast 135 I_fact 0 II_fast 236 II_fact 3 cand_I 129 cand_II 10566 sols 0 odd 70 sq 70 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 268435456 2 0.0
+STAT nodes 8673 tried 37118 I_fast 4326 I_fact 0 II_fast 5462 II_fact 2 cand_I 3600 cand_II 53164 sols 0 odd 2682 sq 2682 sq_roots 1 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 536870912 2 0.0
+STAT nodes 1 tried 36 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 1073741824 2 0.0
+STAT nodes 6320 tried 26378 I_fast 3212 I_fact 0 II_fast 4047 II_fact 2 cand_I 2473 cand_II 3324 sols 0 odd 1883 sq 1883 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 2147483648 2 0.0
+STAT nodes 178 tried 1319 I_fast 66 I_fact 0 II_fast 109 II_fact 2 cand_I 59 cand_II 3307 sols 0 odd 26 sq 26 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 4294967296 2 0.0
+STAT nodes 3043 tried 13562 I_fast 1521 I_fact 0 II_fast 1917 II_fact 1 cand_I 1231 cand_II 12242 sols 0 odd 929 sq 929 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 8589934592 2 0.0
+STAT nodes 1747 tried 9942 I_fast 944 I_fact 0 II_fast 1180 II_fact 1 cand_I 780 cand_II 15289 sols 0 odd 438 sq 438 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 17179869184 2 0.0
+STAT nodes 2871 tried 12381 I_fast 1477 I_fact 0 II_fast 1885 II_fact 0 cand_I 1071 cand_II 57232 sols 0 odd 794 sq 794 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 34359738368 2 0.0
+STAT nodes 1 tried 32 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 14117 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 68719476736 2 0.0
+STAT nodes 1987 tried 8655 I_fast 997 I_fact 0 II_fast 1330 II_fact 0 cand_I 779 cand_II 3576 sols 0 odd 520 sq 520 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 137438953472 2 0.0
+STAT nodes 876 tried 5043 I_fast 474 I_fact 0 II_fast 609 II_fact 0 cand_I 400 cand_II 942 sols 0 odd 202 sq 202 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 274877906944 2 0.0
+STAT nodes 1229 tried 5108 I_fast 634 I_fact 0 II_fast 810 II_fact 0 cand_I 548 cand_II 223 sols 0 odd 336 sq 336 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 549755813888 2 0.0
+STAT nodes 49 tried 487 I_fast 22 I_fact 0 II_fast 43 II_fact 0 cand_I 21 cand_II 58 sols 0 odd 4 sq 4 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 1099511627776 2 0.0
+STAT nodes 1063 tried 4292 I_fast 540 I_fact 0 II_fast 723 II_fact 0 cand_I 417 cand_II 13 sols 0 odd 262 sq 262 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 2199023255552 2 0.0
+STAT nodes 1 tried 28 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 3 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 4398046511104 2 0.0
+STAT nodes 719 tried 2991 I_fast 369 I_fact 0 II_fast 503 II_fact 0 cand_I 307 cand_II 0 sols 0 odd 165 sq 165 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 8796093022208 2 0.0
+STAT nodes 68 tried 417 I_fast 23 I_fact 0 II_fast 45 II_fact 0 cand_I 22 cand_II 0 sols 0 odd 7 sq 7 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 17592186044416 2 0.0
+STAT nodes 425 tried 1781 I_fast 235 I_fact 0 II_fast 287 II_fact 0 cand_I 193 cand_II 0 sols 0 odd 108 sq 108 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 35184372088832 2 0.0
+STAT nodes 262 tried 1431 I_fast 163 I_fact 0 II_fast 201 II_fact 0 cand_I 142 cand_II 0 sols 0 odd 47 sq 47 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 70368744177664 2 0.0
+STAT nodes 392 tried 1509 I_fast 206 I_fact 0 II_fast 282 II_fact 0 cand_I 175 cand_II 0 sols 0 odd 85 sq 85 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 140737488355328 2 0.0
+STAT nodes 1 tried 24 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 281474976710656 2 0.0
+STAT nodes 287 tried 1096 I_fast 153 I_fact 0 II_fast 208 II_fact 0 cand_I 132 cand_II 0 sols 0 odd 60 sq 60 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 562949953421312 2 0.0
+STAT nodes 130 tried 688 I_fast 91 I_fact 0 II_fast 111 II_fact 0 cand_I 76 cand_II 0 sols 0 odd 17 sq 17 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 1125899906842624 2 0.0
+STAT nodes 170 tried 665 I_fast 99 I_fact 0 II_fast 122 II_fact 0 cand_I 78 cand_II 0 sols 0 odd 39 sq 39 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 2251799813685248 2 0.0
+STAT nodes 28 tried 178 I_fast 12 I_fact 0 II_fast 21 II_fact 0 cand_I 11 cand_II 0 sols 0 odd 2 sq 2 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 4503599627370496 2 0.0
+STAT nodes 148 tried 561 I_fast 82 I_fact 0 II_fast 115 II_fact 0 cand_I 64 cand_II 0 sols 0 odd 25 sq 25 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 9007199254740992 2 0.0
+STAT nodes 1 tried 21 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 18014398509481984 2 0.0
+STAT nodes 97 tried 401 I_fast 50 I_fact 0 II_fast 76 II_fact 0 cand_I 43 cand_II 0 sols 0 odd 15 sq 15 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 36028797018963968 2 0.0
+STAT nodes 18 tried 114 I_fast 10 I_fact 0 II_fast 16 II_fact 0 cand_I 9 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 72057594037927936 2 0.0
+STAT nodes 63 tried 246 I_fast 39 I_fact 0 II_fast 49 II_fact 0 cand_I 30 cand_II 0 sols 0 odd 11 sq 11 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 144115188075855872 2 0.0
+STAT nodes 44 tried 209 I_fast 36 I_fact 0 II_fast 41 II_fact 0 cand_I 32 cand_II 0 sols 0 odd 1 sq 1 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 288230376151711744 2 0.0
+STAT nodes 56 tried 196 I_fast 29 I_fact 0 II_fast 46 II_fact 0 cand_I 23 cand_II 0 sols 0 odd 8 sq 8 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 576460752303423488 2 0.0
+STAT nodes 1 tried 17 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 1152921504606846976 2 0.0
+STAT nodes 40 tried 136 I_fast 21 I_fact 0 II_fast 34 II_fact 0 cand_I 19 cand_II 0 sols 0 odd 6 sq 6 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 2305843009213693952 2 0.0
+STAT nodes 28 tried 104 I_fast 25 I_fact 0 II_fast 27 II_fact 0 cand_I 23 cand_II 0 sols 0 odd 1 sq 1 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 4611686018427387904 2 0.0
+STAT nodes 27 tried 82 I_fast 15 I_fact 0 II_fast 21 II_fact 0 cand_I 12 cand_II 0 sols 0 odd 6 sq 6 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 9223372036854775808 2 0.0
+STAT nodes 8 tried 47 I_fast 7 I_fact 0 II_fast 8 II_fact 0 cand_I 6 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 18446744073709551616 2 0.0
+STAT nodes 24 tried 58 I_fast 11 I_fact 0 II_fast 20 II_fact 0 cand_I 9 cand_II 0 sols 0 odd 4 sq 4 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 36893488147419103232 2 0.0
+STAT nodes 1 tried 13 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 73786976294838206464 2 0.0
+STAT nodes 20 tried 43 I_fast 10 I_fact 0 II_fast 16 II_fact 0 cand_I 6 cand_II 0 sols 0 odd 4 sq 4 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 147573952589676412928 2 0.0
+STAT nodes 6 tried 29 I_fast 6 I_fact 0 II_fast 6 II_fact 0 cand_I 5 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 295147905179352825856 2 0.0
+STAT nodes 12 tried 23 I_fast 5 I_fact 0 II_fast 9 II_fact 0 cand_I 4 cand_II 0 sols 0 odd 3 sq 3 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 590295810358705651712 2 0.0
+STAT nodes 9 tried 24 I_fast 9 I_fact 0 II_fast 9 II_fact 0 cand_I 7 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 1180591620717411303424 2 0.0
+STAT nodes 10 tried 17 I_fast 4 I_fact 0 II_fast 8 II_fact 0 cand_I 3 cand_II 0 sols 0 odd 2 sq 2 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 2361183241434822606848 2 0.0
+STAT nodes 1 tried 9 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 4722366482869645213696 2 0.0
+STAT nodes 7 tried 11 I_fast 3 I_fact 0 II_fast 5 II_fact 0 cand_I 1 cand_II 0 sols 0 odd 2 sq 2 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 9444732965739290427392 2 0.0
+STAT nodes 5 tried 12 I_fast 5 I_fact 0 II_fast 5 II_fact 0 cand_I 4 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 18889465931478580854784 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 37778931862957161709568 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 75557863725914323419136 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 151115727451828646838272 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 302231454903657293676544 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 604462909807314587353088 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 1208925819614629174706176 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 2417851639229258349412352 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 4835703278458516698824704 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 9671406556917033397649408 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 19342813113834066795298816 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 38685626227668133590597632 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 4 3342 100000000000000000000000000 77371252455336267181195264 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 1 2 0.0
+STAT nodes 4 tried 30 I_fast 0 I_fact 4 II_fast 3 II_fact 0 cand_I 0 cand_II 61 sols 0 odd 2 sq 0 sq_roots 0 leg 140 leg_fact 79 pari 2 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 2 2 0.0
+STAT nodes 11 tried 149 I_fast 0 I_fact 11 II_fast 11 II_fact 0 cand_I 0 cand_II 1395 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 4 2 0.0
+STAT nodes 4 tried 114 I_fast 0 I_fact 4 II_fast 4 II_fact 0 cand_I 0 cand_II 157 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 8 2 0.0
+STAT nodes 2 tried 52 I_fast 0 I_fact 2 II_fast 2 II_fact 0 cand_I 0 cand_II 31 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 16 2 0.0
+STAT nodes 3 tried 84 I_fast 0 I_fact 3 II_fast 3 II_fact 0 cand_I 0 cand_II 7 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 32 2 0.0
+STAT nodes 1 tried 51 I_fast 0 I_fact 1 II_fast 1 II_fact 0 cand_I 0 cand_II 1 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 64 2 0.0
+STAT nodes 1 tried 49 I_fast 0 I_fact 1 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 128 2 0.0
+STAT nodes 1 tried 0 I_fast 0 I_fact 1 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 256 2 0.0
+STAT nodes 1 tried 0 I_fast 0 I_fact 1 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 512 2 0.0
+STAT nodes 1 tried 0 I_fast 0 I_fact 1 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 1024 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 2048 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 4096 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 8192 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 16384 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 32768 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 65536 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 131072 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 262144 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 524288 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 1048576 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 2097152 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 4194304 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 8388608 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 16777216 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 33554432 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 67108864 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 134217728 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 268435456 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 536870912 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 1073741824 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 2147483648 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 4294967296 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 8589934592 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 17179869184 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 34359738368 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 68719476736 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 137438953472 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 274877906944 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 549755813888 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 1099511627776 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 2199023255552 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 4398046511104 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 8796093022208 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 17592186044416 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 35184372088832 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 70368744177664 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 140737488355328 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 281474976710656 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 562949953421312 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 1125899906842624 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 2251799813685248 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 4503599627370496 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 9007199254740992 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 18014398509481984 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 36028797018963968 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 72057594037927936 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 144115188075855872 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 288230376151711744 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 576460752303423488 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 1152921504606846976 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 2305843009213693952 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 4611686018427387904 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 9223372036854775808 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 18446744073709551616 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 36893488147419103232 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 73786976294838206464 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 147573952589676412928 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 295147905179352825856 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 590295810358705651712 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 1180591620717411303424 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 2361183241434822606848 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 4722366482869645213696 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 9444732965739290427392 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 18889465931478580854784 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 37778931862957161709568 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 75557863725914323419136 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 151115727451828646838272 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 302231454903657293676544 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 604462909807314587353088 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 1208925819614629174706176 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 2417851639229258349412352 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 4835703278458516698824704 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 9671406556917033397649408 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 19342813113834066795298816 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 38685626227668133590597632 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 1 3342 100000000000000000000000000 77371252455336267181195264 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 1 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 1 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 2 2 0.0
+STAT nodes 318 tried 1304 I_fast 40 I_fact 0 II_fast 23 II_fact 17 cand_I 0 cand_II 9373 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 4 2 0.0
+STAT nodes 382 tried 2100 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 93 sq 77 sq_roots 6 leg 19 leg_fact 15 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 8 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 16 2 0.0
+STAT nodes 13104 tried 71131 I_fast 3926 I_fact 0 II_fast 6673 II_fact 14 cand_I 3325 cand_II 189690 sols 0 odd 2739 sq 2723 sq_roots 19 leg 3 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 32 2 0.0
+STAT nodes 1 tried 51 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 64 2 0.0
+STAT nodes 16284 tried 93737 I_fast 4816 I_fact 0 II_fast 8708 II_fact 14 cand_I 3833 cand_II 182513 sols 0 odd 3934 sq 3921 sq_roots 20 leg 53 leg_fact 39 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 128 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 256 2 0.0
+STAT nodes 2281 tried 10454 I_fast 202 I_fact 0 II_fast 481 II_fact 1 cand_I 166 cand_II 0 sols 0 odd 470 sq 461 sq_roots 7 leg 39 leg_fact 27 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 512 2 0.0
+STAT nodes 3216 tried 19335 I_fast 750 I_fact 0 II_fast 1717 II_fact 11 cand_I 611 cand_II 99093 sols 0 odd 664 sq 661 sq_roots 4 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 1024 2 0.0
+STAT nodes 8899 tried 53432 I_fast 2557 I_fact 0 II_fast 4803 II_fact 8 cand_I 2097 cand_II 213289 sols 0 odd 2096 sq 2088 sq_roots 12 leg 37 leg_fact 28 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 2048 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 4096 2 0.0
+STAT nodes 7956 tried 43674 I_fast 2312 I_fact 0 II_fast 4302 II_fact 5 cand_I 1935 cand_II 127310 sols 0 odd 1765 sq 1760 sq_roots 7 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 8192 2 0.0
+STAT nodes 2504 tried 13997 I_fast 528 I_fact 0 II_fast 1242 II_fact 7 cand_I 425 cand_II 61521 sols 0 odd 452 sq 451 sq_roots 3 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 16384 2 0.0
+STAT nodes 1186 tried 5361 I_fast 99 I_fact 0 II_fast 230 II_fact 1 cand_I 86 cand_II 0 sols 0 odd 246 sq 242 sq_roots 5 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 32768 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 65536 2 0.0
+STAT nodes 4586 tried 24390 I_fast 1259 I_fact 0 II_fast 2515 II_fact 3 cand_I 1026 cand_II 13869 sols 0 odd 930 sq 927 sq_roots 4 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 131072 2 0.0
+STAT nodes 1 tried 43 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 262144 2 0.0
+STAT nodes 3447 tried 18151 I_fast 916 I_fact 0 II_fast 1920 II_fact 1 cand_I 743 cand_II 65771 sols 0 odd 643 sq 641 sq_roots 3 leg 9 leg_fact 7 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 524288 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 1048576 2 0.0
+STAT nodes 597 tried 2762 I_fast 37 I_fact 0 II_fast 87 II_fact 1 cand_I 32 cand_II 0 sols 0 odd 129 sq 127 sq_roots 2 leg 8 leg_fact 6 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 2097152 2 0.0
+STAT nodes 878 tried 5084 I_fast 137 I_fact 0 II_fast 441 II_fact 5 cand_I 100 cand_II 3302 sols 0 odd 112 sq 112 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 4194304 2 0.0
+STAT nodes 1945 tried 10189 I_fast 456 I_fact 0 II_fast 1089 II_fact 1 cand_I 385 cand_II 256 sols 0 odd 320 sq 319 sq_roots 2 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 8388608 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 16777216 2 0.0
+STAT nodes 1535 tried 7705 I_fast 348 I_fact 0 II_fast 866 II_fact 1 cand_I 282 cand_II 17 sols 0 odd 236 sq 236 sq_roots 2 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 33554432 2 0.0
+STAT nodes 583 tried 3163 I_fast 83 I_fact 0 II_fast 290 II_fact 3 cand_I 55 cand_II 84551 sols 0 odd 69 sq 69 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 67108864 2 0.0
+STAT nodes 316 tried 1479 I_fast 14 I_fact 0 II_fast 35 II_fact 1 cand_I 10 cand_II 0 sols 0 odd 73 sq 73 sq_roots 2 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 134217728 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 268435456 2 0.0
+STAT nodes 901 tried 4372 I_fast 174 I_fact 0 II_fast 507 II_fact 1 cand_I 142 cand_II 0 sols 0 odd 120 sq 120 sq_roots 1 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 536870912 2 0.0
+STAT nodes 1 tried 36 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 1073741824 2 0.0
+STAT nodes 704 tried 3306 I_fast 122 I_fact 0 II_fast 395 II_fact 1 cand_I 97 cand_II 0 sols 0 odd 91 sq 91 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 2147483648 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 4294967296 2 0.0
+STAT nodes 171 tried 809 I_fast 2 I_fact 0 II_fast 9 II_fact 1 cand_I 1 cand_II 0 sols 0 odd 45 sq 45 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 8589934592 2 0.0
+STAT nodes 235 tried 1225 I_fast 29 I_fact 0 II_fast 117 II_fact 1 cand_I 10 cand_II 8030 sols 0 odd 19 sq 19 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 17179869184 2 0.0
+STAT nodes 423 tried 1901 I_fast 59 I_fact 0 II_fast 232 II_fact 0 cand_I 47 cand_II 37646 sols 0 odd 50 sq 50 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 34359738368 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 68719476736 2 0.0
+STAT nodes 329 tried 1440 I_fast 37 I_fact 0 II_fast 174 II_fact 0 cand_I 28 cand_II 2353 sols 0 odd 39 sq 39 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 137438953472 2 0.0
+STAT nodes 152 tried 755 I_fast 18 I_fact 0 II_fast 71 II_fact 0 cand_I 2 cand_II 620 sols 0 odd 10 sq 10 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 274877906944 2 0.0
+STAT nodes 102 tried 446 I_fast 1 I_fact 0 II_fast 3 II_fact 0 cand_I 0 cand_II 147 sols 0 odd 28 sq 28 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 549755813888 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 1099511627776 2 0.0
+STAT nodes 205 tried 827 I_fast 14 I_fact 0 II_fast 103 II_fact 0 cand_I 11 cand_II 9 sols 0 odd 23 sq 23 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 2199023255552 2 0.0
+STAT nodes 1 tried 28 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 2 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 4398046511104 2 0.0
+STAT nodes 159 tried 624 I_fast 10 I_fact 0 II_fast 76 II_fact 0 cand_I 6 cand_II 1 sols 0 odd 20 sq 20 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 8796093022208 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 17592186044416 2 0.0
+STAT nodes 59 tried 239 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 16 sq 16 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 35184372088832 2 0.0
+STAT nodes 67 tried 280 I_fast 13 I_fact 0 II_fast 31 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 3 sq 3 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 70368744177664 2 0.0
+STAT nodes 96 tried 341 I_fast 2 I_fact 0 II_fast 42 II_fact 0 cand_I 1 cand_II 0 sols 0 odd 12 sq 12 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 140737488355328 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 281474976710656 2 0.0
+STAT nodes 79 tried 256 I_fast 2 I_fact 0 II_fast 31 II_fact 0 cand_I 1 cand_II 0 sols 0 odd 12 sq 12 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 562949953421312 2 0.0
+STAT nodes 43 tried 159 I_fast 12 I_fact 0 II_fast 21 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 1 sq 1 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 1125899906842624 2 0.0
+STAT nodes 34 tried 120 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 8 sq 8 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 2251799813685248 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 4503599627370496 2 0.0
+STAT nodes 45 tried 133 I_fast 1 I_fact 0 II_fast 15 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 7 sq 7 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 9007199254740992 2 0.0
+STAT nodes 1 tried 21 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 18014398509481984 2 0.0
+STAT nodes 37 tried 94 I_fast 1 I_fact 0 II_fast 10 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 6 sq 6 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 36028797018963968 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 72057594037927936 2 0.0
+STAT nodes 20 tried 55 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 5 sq 5 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 144115188075855872 2 0.0
+STAT nodes 17 tried 53 I_fast 9 I_fact 0 II_fast 9 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 288230376151711744 2 0.0
+STAT nodes 22 tried 47 I_fast 1 I_fact 0 II_fast 4 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 5 sq 5 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 576460752303423488 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 1152921504606846976 2 0.0
+STAT nodes 17 tried 30 I_fast 1 I_fact 0 II_fast 3 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 4 sq 4 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 2305843009213693952 2 0.0
+STAT nodes 12 tried 34 I_fast 8 I_fact 0 II_fast 8 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 4611686018427387904 2 0.0
+STAT nodes 11 tried 21 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 3 sq 3 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 9223372036854775808 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 18446744073709551616 2 0.0
+STAT nodes 8 tried 14 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 2 sq 2 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 36893488147419103232 2 0.0
+STAT nodes 1 tried 13 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 73786976294838206464 2 0.0
+STAT nodes 4 tried 9 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 1 sq 1 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 147573952589676412928 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 295147905179352825856 2 0.0
+STAT nodes 2 tried 5 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 590295810358705651712 2 0.0
+STAT nodes 5 tried 11 I_fast 5 I_fact 0 II_fast 5 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 1180591620717411303424 2 0.0
+STAT nodes 2 tried 3 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 2361183241434822606848 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 4722366482869645213696 2 0.0
+STAT nodes 1 tried 1 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 9444732965739290427392 2 0.0
+STAT nodes 4 tried 8 I_fast 4 I_fact 0 II_fast 4 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 18889465931478580854784 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 37778931862957161709568 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 75557863725914323419136 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 151115727451828646838272 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 302231454903657293676544 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 604462909807314587353088 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 1208925819614629174706176 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 2417851639229258349412352 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 4835703278458516698824704 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 9671406556917033397649408 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 19342813113834066795298816 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 38685626227668133590597632 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 5 3342 100000000000000000000000000 77371252455336267181195264 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 1 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 2 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 4 2 0.0
+STAT nodes 72 tried 306 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 16 sq 7 sq_roots 2 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 8 2 0.0
+STAT nodes 16 tried 185 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 16 2 0.0
+STAT nodes 513 tried 2320 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 34 sq 25 sq_roots 5 leg 6 leg_fact 6 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 32 2 0.0
+STAT nodes 1 tried 35 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 64 2 0.0
+STAT nodes 657 tried 3010 I_fast 1 I_fact 0 II_fast 7 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 44 sq 35 sq_roots 6 leg 16 leg_fact 14 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 128 2 0.0
+STAT nodes 18 tried 229 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 256 2 0.0
+STAT nodes 154 tried 881 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 36 sq 31 sq_roots 4 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 512 2 0.0
+STAT nodes 261 tried 1526 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 1024 2 0.0
+STAT nodes 494 tried 2249 I_fast 1 I_fact 0 II_fast 3 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 34 sq 29 sq_roots 3 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 2048 2 0.0
+STAT nodes 1 tried 31 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 4096 2 0.0
+STAT nodes 417 tried 1870 I_fast 1 I_fact 0 II_fast 2 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 32 sq 28 sq_roots 4 leg 6 leg_fact 6 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 8192 2 0.0
+STAT nodes 220 tried 1144 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 2 sq 2 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 16384 2 0.0
+STAT nodes 116 tried 607 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 29 sq 25 sq_roots 1 leg 5 leg_fact 5 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 32768 2 0.0
+STAT nodes 15 tried 169 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 65536 2 0.0
+STAT nodes 301 tried 1285 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 27 sq 24 sq_roots 2 leg 3 leg_fact 3 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 131072 2 0.0
+STAT nodes 1 tried 27 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 262144 2 0.0
+STAT nodes 256 tried 1064 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 23 sq 21 sq_roots 2 leg 1 leg_fact 1 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 524288 2 0.0
+STAT nodes 14 tried 142 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 1048576 2 0.0
+STAT nodes 88 tried 409 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 22 sq 20 sq_roots 2 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 2097152 2 0.0
+STAT nodes 120 tried 565 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 4194304 2 0.0
+STAT nodes 183 tried 720 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 19 sq 18 sq_roots 2 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 8388608 2 0.0
+STAT nodes 1 tried 24 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 16777216 2 0.0
+STAT nodes 158 tried 593 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 17 sq 17 sq_roots 2 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 33554432 2 0.0
+STAT nodes 90 tried 387 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 67108864 2 0.0
+STAT nodes 64 tried 263 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 15 sq 15 sq_roots 2 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 134217728 2 0.0
+STAT nodes 11 tried 97 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 268435456 2 0.0
+STAT nodes 112 tried 390 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 12 sq 12 sq_roots 1 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 536870912 2 0.0
+STAT nodes 1 tried 20 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 1073741824 2 0.0
+STAT nodes 95 tried 314 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 11 sq 11 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 2147483648 2 0.0
+STAT nodes 10 tried 77 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 4294967296 2 0.0
+STAT nodes 46 tried 163 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 10 sq 10 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 8589934592 2 0.0
+STAT nodes 47 tried 173 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 17179869184 2 0.0
+STAT nodes 67 tried 199 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 28234 sols 0 odd 9 sq 9 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 34359738368 2 0.0
+STAT nodes 1 tried 16 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 21175 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 68719476736 2 0.0
+STAT nodes 55 tried 154 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 1764 sols 0 odd 7 sq 7 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 137438953472 2 0.0
+STAT nodes 30 tried 108 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 1323 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 274877906944 2 0.0
+STAT nodes 28 tried 88 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 110 sols 0 odd 5 sq 5 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 549755813888 2 0.0
+STAT nodes 8 tried 45 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 82 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 1099511627776 2 0.0
+STAT nodes 36 tried 90 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 6 sols 0 odd 5 sq 5 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 2199023255552 2 0.0
+STAT nodes 1 tried 12 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 5 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 4398046511104 2 0.0
+STAT nodes 28 tried 67 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 4 sq 4 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 8796093022208 2 0.0
+STAT nodes 6 tried 31 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 17592186044416 2 0.0
+STAT nodes 16 tried 40 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 3 sq 3 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 35184372088832 2 0.0
+STAT nodes 12 tried 37 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 70368744177664 2 0.0
+STAT nodes 17 tried 36 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 3 sq 3 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 140737488355328 2 0.0
+STAT nodes 1 tried 8 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 281474976710656 2 0.0
+STAT nodes 12 tried 24 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 2 sq 2 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 562949953421312 2 0.0
+STAT nodes 7 tried 18 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 1125899906842624 2 0.0
+STAT nodes 7 tried 15 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 1 sq 1 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 2251799813685248 2 0.0
+STAT nodes 4 tried 10 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 4503599627370496 2 0.0
+STAT nodes 4 tried 9 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 9007199254740992 2 0.0
+STAT nodes 1 tried 5 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 18014398509481984 2 0.0
+STAT nodes 2 tried 5 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 36028797018963968 2 0.0
+STAT nodes 1 tried 3 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 72057594037927936 2 0.0
+STAT nodes 1 tried 3 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 144115188075855872 2 0.0
+STAT nodes 1 tried 2 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 288230376151711744 2 0.0
+STAT nodes 1 tried 2 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 576460752303423488 2 0.0
+STAT nodes 1 tried 1 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 1152921504606846976 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 2305843009213693952 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 4611686018427387904 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 9223372036854775808 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 18446744073709551616 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 36893488147419103232 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 73786976294838206464 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 147573952589676412928 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 295147905179352825856 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 590295810358705651712 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 1180591620717411303424 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 2361183241434822606848 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 4722366482869645213696 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 9444732965739290427392 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 18889465931478580854784 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 37778931862957161709568 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 75557863725914323419136 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 151115727451828646838272 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 302231454903657293676544 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 604462909807314587353088 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 1208925819614629174706176 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 2417851639229258349412352 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 4835703278458516698824704 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 9671406556917033397649408 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 19342813113834066795298816 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 38685626227668133590597632 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 6 3342 100000000000000000000000000 77371252455336267181195264 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 1 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 1 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 2 2 0.0
+STAT nodes 45 tried 53 I_fast 45 I_fact 0 II_fast 27 II_fact 18 cand_I 0 cand_II 101627 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 4 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 8 2 0.0
+STAT nodes 26 tried 59 I_fast 26 I_fact 0 II_fast 16 II_fact 10 cand_I 0 cand_II 31075 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 16 2 0.0
+STAT nodes 24 tried 64 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 1 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 32 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 64 2 0.0
+STAT nodes 45 tried 139 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 2 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 128 2 0.0
+STAT nodes 25 tried 97 I_fast 25 I_fact 0 II_fast 16 II_fact 9 cand_I 0 cand_II 10263 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 256 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 512 2 0.0
+STAT nodes 47 tried 142 I_fast 24 I_fact 0 II_fast 16 II_fact 8 cand_I 0 cand_II 52071 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 1024 2 0.0
+STAT nodes 41 tried 113 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 4 sq 1 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 2048 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 4096 2 0.0
+STAT nodes 31 tried 84 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 2 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 8192 2 0.0
+STAT nodes 34 tried 96 I_fast 23 I_fact 0 II_fast 16 II_fact 7 cand_I 0 cand_II 16486 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 16384 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 32768 2 0.0
+STAT nodes 23 tried 67 I_fast 23 I_fact 0 II_fast 17 II_fact 6 cand_I 0 cand_II 83467 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.01 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 65536 2 0.0
+STAT nodes 17 tried 45 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 1 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 131072 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 262144 2 0.0
+STAT nodes 13 tried 34 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 524288 2 0.0
+STAT nodes 21 tried 54 I_fast 21 I_fact 0 II_fast 16 II_fact 5 cand_I 0 cand_II 26410 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 1048576 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 2097152 2 0.0
+STAT nodes 23 tried 51 I_fast 21 I_fact 0 II_fast 16 II_fact 5 cand_I 0 cand_II 1650 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 4194304 2 0.0
+STAT nodes 5 tried 16 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 8388608 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 16777216 2 0.0
+STAT nodes 3 tried 11 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 33554432 2 0.0
+STAT nodes 19 tried 41 I_fast 19 I_fact 0 II_fast 16 II_fact 3 cand_I 0 cand_II 42290 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 67108864 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 134217728 2 0.0
+STAT nodes 19 tried 38 I_fast 19 I_fact 0 II_fast 16 II_fact 3 cand_I 0 cand_II 2643 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 268435456 2 0.0
+STAT nodes 2 tried 5 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 536870912 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 1073741824 2 0.0
+STAT nodes 1 tried 3 I_fast 1 I_fact 0 II_fast 0 II_fact 1 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 2147483648 2 0.0
+STAT nodes 17 tried 34 I_fast 17 I_fact 0 II_fast 16 II_fact 1 cand_I 0 cand_II 65950 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 4294967296 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 8589934592 2 0.0
+STAT nodes 17 tried 33 I_fast 17 I_fact 0 II_fast 17 II_fact 0 cand_I 0 cand_II 94473 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 17179869184 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 22588 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 34359738368 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 68719476736 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 1411 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 137438953472 2 0.0
+STAT nodes 16 tried 31 I_fast 16 I_fact 0 II_fast 16 II_fact 0 cand_I 0 cand_II 368 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 274877906944 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 549755813888 2 0.0
+STAT nodes 15 tried 29 I_fast 15 I_fact 0 II_fast 15 II_fact 0 cand_I 0 cand_II 23 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 1099511627776 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 6 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 2199023255552 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 4398046511104 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 8796093022208 2 0.0
+STAT nodes 14 tried 27 I_fast 14 I_fact 0 II_fast 14 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 17592186044416 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 35184372088832 2 0.0
+STAT nodes 13 tried 26 I_fast 13 I_fact 0 II_fast 13 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 70368744177664 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 140737488355328 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 281474976710656 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 562949953421312 2 0.0
+STAT nodes 12 tried 23 I_fast 12 I_fact 0 II_fast 12 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 1125899906842624 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 2251799813685248 2 0.0
+STAT nodes 11 tried 22 I_fast 11 I_fact 0 II_fast 11 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 4503599627370496 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 9007199254740992 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 18014398509481984 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 36028797018963968 2 0.0
+STAT nodes 10 tried 19 I_fast 10 I_fact 0 II_fast 10 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 72057594037927936 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 144115188075855872 2 0.0
+STAT nodes 9 tried 18 I_fast 9 I_fact 0 II_fast 9 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 288230376151711744 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 576460752303423488 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 1152921504606846976 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 2305843009213693952 2 0.0
+STAT nodes 8 tried 16 I_fast 8 I_fact 0 II_fast 8 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 4611686018427387904 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 9223372036854775808 2 0.0
+STAT nodes 7 tried 14 I_fast 7 I_fact 0 II_fast 7 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 18446744073709551616 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 36893488147419103232 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 73786976294838206464 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 147573952589676412928 2 0.0
+STAT nodes 6 tried 12 I_fast 6 I_fact 0 II_fast 6 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 295147905179352825856 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 590295810358705651712 2 0.0
+STAT nodes 5 tried 10 I_fast 5 I_fact 0 II_fast 5 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 1180591620717411303424 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 2361183241434822606848 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 4722366482869645213696 2 0.0
+STAT nodes 1 tried 0 I_fast 1 I_fact 0 II_fast 1 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 9444732965739290427392 2 0.0
+STAT nodes 4 tried 8 I_fast 4 I_fact 0 II_fast 4 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 18889465931478580854784 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 37778931862957161709568 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 75557863725914323419136 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 151115727451828646838272 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 302231454903657293676544 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 604462909807314587353088 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 1208925819614629174706176 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 2417851639229258349412352 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 4835703278458516698824704 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 9671406556917033397649408 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 19342813113834066795298816 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 38685626227668133590597632 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0
+JOB 7 3342 100000000000000000000000000 77371252455336267181195264 2 0.0
+STAT nodes 0 tried 0 I_fast 0 I_fact 0 II_fast 0 II_fact 0 cand_I 0 cand_II 0 sols 0 odd 0 sq 0 sq_roots 0 leg 0 leg_fact 0 pari 0 t_pari 0.0 t_node_max 0.00 jumps 0 undecided 0 forced 0

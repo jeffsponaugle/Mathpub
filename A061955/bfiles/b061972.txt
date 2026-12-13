@@ -1,6 +1,6 @@
-# A061972: all terms below 10^11.
-# Every n < 10^11 was tested; terms beyond the previously published ones were
-# each confirmed by direct evaluation of the concatenation mod n. Oct 04 2026.
+# A061972: all terms below 10^12.
+# Every n < 10^12 was tested; terms beyond the previously published ones were
+# each confirmed by direct evaluation of the concatenation mod n. Nov 11 2026.
 1 1
 2 3
 3 9
@@ -54,3 +54,12 @@
 51 7787427504
 52 14543203227
 53 80780745609
+54 148014809232
+55 179629910401
+56 371130156580
+57 377076542203
+58 381458701572
+59 386384299145
+60 478392587217
+61 655293628627
+62 807889945329

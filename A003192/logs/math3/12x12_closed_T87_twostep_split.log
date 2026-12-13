@@ -1,0 +1,41 @@
+  top half row  0 ->  1:         7286 patterns  (per pattern: 1020.0 left steps, 14514.0 inserts; 0.0s)
+      layer 1 saved to /home/jbs/a003192_twostep/12x12_closed_T87_split/top_w12_closed_sym_F1.bin  (0.0 GB, 0s)
+  top half row  1 ->  2:      1938385 patterns  (per pattern: 73.9 left steps, 295.6 inserts; 0.3s)
+      layer 2 saved to /home/jbs/a003192_twostep/12x12_closed_T87_split/top_w12_closed_sym_F2.bin  (0.0 GB, 0s)
+  top half row  2 ->  3:     32019256 patterns  (per pattern: 31.2 left steps, 48.3 inserts; 1.3s)
+      layer 3 saved to /home/jbs/a003192_twostep/12x12_closed_T87_split/top_w12_closed_sym_F3.bin  (0.3 GB, 2s)
+  top half row  3 ->  4:    109908349 patterns  (per pattern: 22.3 left steps, 17.9 inserts; 7.3s)
+      layer 4 saved to /home/jbs/a003192_twostep/12x12_closed_T87_split/top_w12_closed_sym_F4.bin  (0.9 GB, 4s)
+  top half row  4 ->  5:    147276098 patterns  (per pattern: 15.8 left steps, 8.9 inserts; 20.1s)
+      layer 5 saved to /home/jbs/a003192_twostep/12x12_closed_T87_split/top_w12_closed_sym_F5.bin  (1.2 GB, 7s)
+  projections built  (28.3s)
+  target 87: deep row  6:     314216 candidates  (13.3s)
+  target 87: deep row  7:     377983 candidates  (13.4s)
+  target 87: deep row  8:     339360 candidates  (13.6s)
+  target 87: deep row  9:     739624 candidates  (13.9s)
+  target 87: deep row 10:     661751 candidates  (14.1s)
+  target 87: deep row 11:       7195 candidates  (14.2s)
+  target 87: bound row  0:        1 useful patterns, Hmax=92
+  target 87: bound row  1:      512 useful patterns, Hmax=84
+  target 87: bound row  2:     1508 useful patterns, Hmax=77
+  target 87: bound row  3:     1786 useful patterns, Hmax=69
+  target 87: bound row  4:     1809 useful patterns, Hmax=60
+  target 87: bound row  5:     1584 useful patterns, Hmax=51
+  target 87: bound row  6:     1551 useful patterns, Hmax=42
+  target 87: bound row  7:     1673 useful patterns, Hmax=33
+  target 87: bound row  8:     1741 useful patterns, Hmax=24
+  target 87: bound row  9:     1876 useful patterns, Hmax=14
+  target 87: bound row 10:     1099 useful patterns, Hmax=5
+  target 87: bound row 11:      148 useful patterns, Hmax=0
+  row  0:            1 states ->          512  (leaves 14457, kept 1020)  best so far 0  (0.0s)
+  row  1:          512 states ->         1469  (leaves 155154, kept 1494)  best so far 10  (0.0s)
+  row  2:         1469 states ->         1335  (leaves 155204, kept 1810)  best so far 18  (0.0s)
+  row  3:         1335 states ->         1107  (leaves 127239, kept 1372)  best so far 28  (0.0s)
+  row  4:         1107 states ->          788  (leaves 61421, kept 1022)  best so far 28  (0.1s)
+  row  5:          788 states ->          470  (leaves 37911, kept 604)  best so far 28  (0.1s)
+  row  6:          470 states ->          433  (leaves 23204, kept 511)  best so far 28  (0.1s)
+  row  7:          433 states ->          344  (leaves 29006, kept 417)  best so far 28  (0.1s)
+  row  8:          344 states ->          279  (leaves 22630, kept 340)  best so far 28  (0.1s)
+  row  9:          279 states ->          202  (leaves 24575, kept 257)  best so far 28  (0.1s)
+  row 10:          202 states ->            0  (leaves 0, kept 0)  best so far 28  (0.1s)
+  row 11:            0 states ->            0  (leaves 0, kept 0)  best so far 28  (0.1s)

@@ -1,0 +1,5 @@
+# options of mathx-b for gilbreath run (read by runq.sh before every block)
+# since 2026-12-06: bucket build (large sieving primes in time-ordered buckets, 8192 primes for CUDASieve's
+# block sieve, copy to the host really overlapping the next sieve); gilbreath-live.async-scan is the build
+# before it, --gpu-scan the old kernel in this one
+--threads 28 --gpu-async --gpu-host 4

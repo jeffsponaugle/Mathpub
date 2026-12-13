@@ -1,0 +1,9 @@
+n=8 labels 1..6: label multisets=1287  labeled graphs=345476431872  sum-free=93570570408  saturated(def)=587316
+   Lemma 1: graphs where [def-saturated] != [S1&S2&S3]: 0 ;  graphs where [sum-free] != [S1 everywhere]: 0
+   min edges of a saturated graph: 11   claimed a(8) = 11   AGREE
+[exh n=8 L<=6] saturated graphs checked: 587316   violations: total=0  (b=d+e:0 S1:0 S2:0 S3:0 L2:0 L2-inner:0 L3:0 L3-inner:0 L4:0 Q_i:0 b_(r)>=s(r):0 |E|>=a(n):0)
+[exh n=8 L<=6]   Lemma 2: t: max #labels / bound (times bound attained):  t=0: 1/1 (587316)  t=1: 3/3 (87141)  t=2: 6/6 (1716)  t=3: 6/11 (0)  t=4: 6/20 (0)
+[exh n=8 L<=6]   Lemma 3: t: max #good labels / bound (times attained):  t=0: 1/1 (522490)  t=1: 2/2 (277682)  t=2: 4/4 (920)  t=3: 4/8 (0)  t=4: 4/16 (0)
+[exh n=8 L<=6]   Lemma 4: c: max #{b<=c} / bound (times attained):  c=0: 1/1 (587316)  c=1: 4/4 (34470)  c=2: 8/9 (0)  c=3: 8/18 (0)  c=4: 8/35 (0)
+[exh n=8 L<=6]   min(|E|-a(n)) = 0 ; graphs with |E| = a(n): 27
+./exh 8 6 7  3456.61s user 12.72s system 531% cpu 10:53.26 total

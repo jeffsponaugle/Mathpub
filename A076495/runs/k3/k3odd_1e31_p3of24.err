@@ -1,0 +1,23 @@
+a5 kdfs: odd x <= N have at most 21 distinct prime factors and sigma(x)/x < 4.017630
+a5 kdfs: N=10000000000000000000000000000000 K=3 odd c in [5,5] threads=24 units=910400
+  units 67542/910400  elapsed 60s
+  units 113367/910400  elapsed 120s
+  units 154538/910400  elapsed 180s
+  units 197948/910400  elapsed 240s
+  units 256515/910400  elapsed 300s
+  units 305458/910400  elapsed 360s
+  units 348939/910400  elapsed 420s
+  units 389180/910400  elapsed 480s
+  units 431195/910400  elapsed 540s
+  units 471745/910400  elapsed 600s
+  units 517277/910400  elapsed 660s
+  units 558907/910400  elapsed 720s
+  units 603097/910400  elapsed 781s
+  units 642695/910400  elapsed 841s
+  units 682591/910400  elapsed 901s
+  units 724884/910400  elapsed 961s
+  units 766444/910400  elapsed 1021s
+  units 811647/910400  elapsed 1081s
+  units 854491/910400  elapsed 1141s
+  units 897223/910400  elapsed 1201s
+a5 kdfs: done in 1215.1 s

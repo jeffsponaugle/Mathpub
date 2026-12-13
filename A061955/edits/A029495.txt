@@ -1,0 +1,22 @@
+# Hand-written additions/replacements, folded into submissions.md by oeis_status.py.
+# One OEIS line per entry; {NAME} and {DATE} are filled in; "##replaces: TEXT" marks a line
+# that replaces the published one beginning with TEXT.  Delete a line to drop it.
+# (Oct 21 size comments are published; this updates them for the [1e11, 1e12) results.)
+%C A029495 The concatenation for a(9) has 7044962845569 binary digits, i.e., 2120745134855 decimal digits (about 820 GiB written out in binary). No other terms < 10^12. - {NAME}, {DATE} ##replaces: The concatenation for a(7) has
+%e A029495 a(3) = 337: written in base 2 with the most significant digit on the right,
+%e A029495 zeros kept, 1..337 are 1, 01, 11, ..., 100010101; their concatenation
+%e A029495 10111001101011111000...101100010101 in base 2 has 2531 digits and is divisible
+%e A029495 by 337.
+%o A029495 (Python)
+%o A029495 from itertools import count, islice
+%o A029495 def A029495_gen(): # generator of terms
+%o A029495     c = 0
+%o A029495     for n in count(1):
+%o A029495         v, k, l = 0, n, 0
+%o A029495         while k:
+%o A029495             k, r = divmod(k, 2)
+%o A029495             v, l = 2*v+r, l+1 # n in base 2 backwards: value v, l digits
+%o A029495         c = c*2**l+v # append it on the right
+%o A029495         if c % n == 0:
+%o A029495             yield n
+%o A029495 A029495_list = list(islice(A029495_gen(), 3)) # {NAME}, {DATE}

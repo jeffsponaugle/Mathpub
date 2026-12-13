@@ -1,0 +1,81 @@
+  top half row  0 ->  1:        77954 patterns  (168035.0 leaves/pattern, 0.0s)
+  top half row  1 ->  2:      8681315 patterns  (645.2 leaves/pattern, 0.3s)
+  top half row  2 ->  3:     44919165 patterns  (277.3 leaves/pattern, 7.6s)
+  top half row  3 ->  4:     91346163 patterns  (337.4 leaves/pattern, 51.3s)
+  top half row  4 ->  5:    104804147 patterns  (339.3 leaves/pattern, 141.4s)
+  top half row  5 ->  6:    107966946 patterns  (349.5 leaves/pattern, 251.5s)
+  projections built  (252.4s)
+  target 97: deep row  7:          2 candidates  (0.6s)
+  target 96: deep row  7:         24 candidates  (0.9s)
+  target 96: deep row  8:         13 candidates  (0.9s)
+  target 96: deep row  9:          5 candidates  (0.9s)
+  target 96: deep row 10:          9 candidates  (0.9s)
+  target 96: deep row 11:         21 candidates  (0.9s)
+  target 95: deep row  7:        224 candidates  (1.3s)
+  target 95: deep row  8:         99 candidates  (1.3s)
+  target 95: deep row  9:        121 candidates  (1.3s)
+  target 95: deep row 10:        460 candidates  (1.3s)
+  target 95: deep row 11:        798 candidates  (1.3s)
+  target 95: deep row 12:         37 candidates  (1.3s)
+  target 95: middle row  6:        249 candidates
+  target 95: bound row  0:        1 useful patterns, Hmax=95
+  target 95: bound row  1:        8 useful patterns, Hmax=87
+  target 95: bound row  2:        8 useful patterns, Hmax=81
+  target 95: bound row  3:        6 useful patterns, Hmax=71
+  target 95: bound row  4:        6 useful patterns, Hmax=63
+  target 95: bound row  5:        4 useful patterns, Hmax=54
+  target 95: bound row  6:        4 useful patterns, Hmax=46
+  target 95: bound row  7:        4 useful patterns, Hmax=38
+  target 95: bound row  8:        5 useful patterns, Hmax=30
+  target 95: bound row  9:        6 useful patterns, Hmax=21
+  target 95: bound row 10:        8 useful patterns, Hmax=13
+  target 95: bound row 11:        8 useful patterns, Hmax=5
+  target 95: bound row 12:        6 useful patterns, Hmax=0
+  row  0:            1 states ->            8  (leaves 58984, kept 16)  best so far 4  (0.0s)
+  row  1:            8 states ->            8  (leaves 11664, kept 8)  best so far 4  (0.0s)
+  row  2:            8 states ->            4  (leaves 343, kept 5)  best so far 4  (0.0s)
+  row  3:            4 states ->            1  (leaves 452, kept 1)  best so far 4  (0.0s)
+  row  4:            1 states ->            1  (leaves 123, kept 1)  best so far 4  (0.0s)
+  row  5:            1 states ->            1  (leaves 299, kept 1)  best so far 4  (0.0s)
+  row  6:            1 states ->            1  (leaves 178, kept 1)  best so far 4  (0.0s)
+  row  7:            1 states ->            1  (leaves 56, kept 1)  best so far 4  (0.0s)
+  row  8:            1 states ->            1  (leaves 52, kept 1)  best so far 4  (0.0s)
+  row  9:            1 states ->            2  (leaves 39, kept 2)  best so far 4  (0.0s)
+  row 10:            2 states ->            2  (leaves 164, kept 2)  best so far 4  (0.0s)
+  row 11:            2 states ->            0  (leaves 0, kept 0)  best so far 4  (0.0s)
+  row 12:            0 states ->            0  (leaves 0, kept 0)  best so far 4  (0.0s)
+  target 95: none (peak 8 states)
+  target 94: deep row  7:       1456 candidates  (2.1s)
+  target 94: deep row  8:        808 candidates  (2.1s)
+  target 94: deep row  9:        961 candidates  (2.1s)
+  target 94: deep row 10:       2679 candidates  (2.1s)
+  target 94: deep row 11:       4118 candidates  (2.1s)
+  target 94: deep row 12:        207 candidates  (2.1s)
+  target 94: middle row  6:       1463 candidates
+  target 94: bound row  0:        1 useful patterns, Hmax=95
+  target 94: bound row  1:       22 useful patterns, Hmax=87
+  target 94: bound row  2:       33 useful patterns, Hmax=81
+  target 94: bound row  3:       30 useful patterns, Hmax=72
+  target 94: bound row  4:       31 useful patterns, Hmax=64
+  target 94: bound row  5:       21 useful patterns, Hmax=56
+  target 94: bound row  6:       24 useful patterns, Hmax=48
+  target 94: bound row  7:       23 useful patterns, Hmax=39
+  target 94: bound row  8:       27 useful patterns, Hmax=31
+  target 94: bound row  9:       31 useful patterns, Hmax=22
+  target 94: bound row 10:       36 useful patterns, Hmax=13
+  target 94: bound row 11:       33 useful patterns, Hmax=5
+  target 94: bound row 12:       16 useful patterns, Hmax=0
+  row  0:            1 states ->           22  (leaves 80420, kept 44)  best so far 4  (0.0s)
+  row  1:           22 states ->           33  (leaves 35664, kept 34)  best so far 12  (0.0s)
+  row  2:           33 states ->           18  (leaves 9625, kept 27)  best so far 19  (0.0s)
+  row  3:           18 states ->           12  (leaves 5807, kept 12)  best so far 19  (0.0s)
+  row  4:           12 states ->           12  (leaves 1989, kept 12)  best so far 19  (0.0s)
+  row  5:           12 states ->            8  (leaves 2336, kept 8)  best so far 19  (0.0s)
+  row  6:            8 states ->            7  (leaves 1137, kept 7)  best so far 19  (0.0s)
+  row  7:            7 states ->           13  (leaves 974, kept 13)  best so far 19  (0.0s)
+  row  8:           13 states ->            6  (leaves 1989, kept 7)  best so far 19  (0.0s)
+  row  9:            6 states ->            6  (leaves 193, kept 6)  best so far 19  (0.0s)
+  row 10:            6 states ->            7  (leaves 621, kept 7)  best so far 19  (0.0s)
+  row 11:            7 states ->            0  (leaves 0, kept 0)  best so far 94  (0.0s)
+  row 12:            0 states ->            0  (leaves 0, kept 0)  best so far 94  (0.0s)
+  target 94: FOUND (peak 33 states)

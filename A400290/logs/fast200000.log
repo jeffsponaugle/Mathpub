@@ -1,0 +1,48 @@
+sieved to 1.08e+12 (36.00 GB bitset) in 16.1s
+table of 1711955433 primes < 40000000000 built, 16.8s
+  5000/199998 bases done (b >= 195003), 62.8s
+  10000/199998 bases done (b >= 189998), 106.7s
+  15000/199998 bases done (b >= 184998), 148.7s
+  20000/199998 bases done (b >= 180005), 189.0s
+  25000/199998 bases done (b >= 174996), 227.6s
+  30000/199998 bases done (b >= 170005), 264.5s
+  35000/199998 bases done (b >= 165003), 299.8s
+  40000/199998 bases done (b >= 159996), 333.4s
+  45000/199998 bases done (b >= 155001), 365.5s
+  50000/199998 bases done (b >= 150005), 395.9s
+  55000/199998 bases done (b >= 144996), 424.7s
+  60000/199998 bases done (b >= 140005), 451.8s
+  65000/199998 bases done (b >= 135003), 477.5s
+  70000/199998 bases done (b >= 130007), 501.7s
+  75000/199998 bases done (b >= 125009), 524.6s
+  80000/199998 bases done (b >= 120004), 546.0s
+  85000/199998 bases done (b >= 115009), 566.2s
+  90000/199998 bases done (b >= 110002), 585.2s
+  95000/199998 bases done (b >= 104995), 602.8s
+  100000/199998 bases done (b >= 99998), 619.2s
+  105000/199998 bases done (b >= 95005), 634.5s
+  110000/199998 bases done (b >= 90007), 648.6s
+  115000/199998 bases done (b >= 84996), 661.4s
+  120000/199998 bases done (b >= 79998), 673.0s
+  125000/199998 bases done (b >= 74998), 683.6s
+  130000/199998 bases done (b >= 69998), 693.3s
+  135000/199998 bases done (b >= 64992), 702.0s
+  140000/199998 bases done (b >= 59999), 709.8s
+  145000/199998 bases done (b >= 54999), 716.8s
+  150000/199998 bases done (b >= 50000), 722.8s
+  155000/199998 bases done (b >= 44992), 728.1s
+  160000/199998 bases done (b >= 39998), 732.6s
+  165000/199998 bases done (b >= 35000), 736.5s
+  170000/199998 bases done (b >= 29996), 739.5s
+  175000/199998 bases done (b >= 25003), 741.9s
+  180000/199998 bases done (b >= 20005), 743.8s
+  185000/199998 bases done (b >= 15003), 745.1s
+  190000/199998 bases done (b >= 9994), 746.2s
+  195000/199998 bases done (b >= 5003), 746.5s
+  199998/199998 bases done (b >= 55), 746.6s
+519 bases with a solution in [3, 200000]; 3-digit: 22037316915 both-prime pairs, 123701574 exact checks
+thread time: 2-digit 10683s, 3-digit 6833s; wall 746.6s
+
+real	12m26.870s
+user	293m34.890s
+sys	0m32.338s

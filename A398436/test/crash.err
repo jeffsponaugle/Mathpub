@@ -1,0 +1,5 @@
+primes up to 100000000: 5761455 (0.2s), threads=4
+worker: 4 threads
+remote perl -e 'alarm 4; exec @ARGV' ./a398436 -worker -t 4: P sync ok
+*** remote worker connection closed; continuing locally
+PRP tests: local 14430, remote 5157

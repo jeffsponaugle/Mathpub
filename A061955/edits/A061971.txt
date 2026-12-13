@@ -1,0 +1,23 @@
+# Hand-written additions/replacements, folded into submissions.md by oeis_status.py.
+# One OEIS line per entry; {NAME} and {DATE} are filled in; "##replaces: TEXT" marks a line
+# that replaces the published one beginning with TEXT.  Delete a line to drop it.
+# The %e lines are one example and the %o lines one program (from make_edits.py): each is
+# shown in the proposed edit, and again as plain text for its box (EXAMPLE, PROG) of the
+# OEIS edit form.
+%e A061971 a(3) = 89: written in base 18 (digits A = 10, B = 11, ...) with the most ##replaces: See A061955 for example.
+%e A061971 significant digit on the right, zeros kept, 1..89 are 1, 2, ..., H, 01, 11, ...,
+%e A061971 H4; concatenated from 89 down to 1 they give H4G4F4E4D4C4B4A49484...CBA987654321
+%e A061971 in base 18, which has 161 digits and is divisible by 89.
+%o A061971 (Python)
+%o A061971 from itertools import count, islice
+%o A061971 def A061971_gen(): # generator of terms
+%o A061971     c, p = 0, 1 # p = 18**(digits so far)
+%o A061971     for n in count(1):
+%o A061971         v, k, l = 0, n, 0
+%o A061971         while k:
+%o A061971             k, r = divmod(k, 18)
+%o A061971             v, l = 18*v+r, l+1 # n in base 18 backwards: value v, l digits
+%o A061971         c, p = c+v*p, p*18**l # put it on the left
+%o A061971         if c % n == 0:
+%o A061971             yield n
+%o A061971 A061971_list = list(islice(A061971_gen(), 6)) # {NAME}, {DATE}

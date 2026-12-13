@@ -1,0 +1,17 @@
+[12-02 14:49:27] a(2165) = 1797379601 = 37573*47837  gap=2935344 cand=3217 (O>=3: 0) tested=1625 q0=16381 log_q0(a)=2.196 bits=59461 508.25s [sieve 0.03s prp 508.21s, tests local 929 remote 728]
+2165 terms checked; non-semiprime terms: none
+certificate a(n) < q0^3 holds for all n: True
+closest approaches (largest log_q0 a(n), 3 would be needed for a non-semiprime):
+   n=    7 a(n)=         871 =          13*67  q0=    13  q0^3=            2197  log_q0 a(n)=2.639
+   n=    6 a(n)=         713 =          23*31  q0=    13  q0^3=            2197  log_q0 a(n)=2.561
+   n=   13 a(n)=        4699 =         37*127  q0=    37  q0^3=           50653  log_q0 a(n)=2.342
+   n=   12 a(n)=        4331 =          61*71  q0=    37  q0^3=           50653  log_q0 a(n)=2.319
+   n=    9 a(n)=        2291 =          29*79  q0=    29  q0^3=           24389  log_q0 a(n)=2.298
+   n=   11 a(n)=        3977 =          41*97  q0=    37  q0^3=           50653  log_q0 a(n)=2.295
+   n in [1,50): max log_q0 a(n) = 2.639, mean = 2.177
+   n in [50,200): max log_q0 a(n) = 2.228, mean = 2.156
+   n in [200,400): max log_q0 a(n) = 2.235, mean = 2.198
+   n in [400,600): max log_q0 a(n) = 2.270, mean = 2.225
+   n in [600,2166): max log_q0 a(n) = 2.236, mean = 2.183
+longest-lived q0 (by growth of a(n) while it waited): q0=163 from n=24, 12 steps, a(n) grew x3.10 (would need x145 to reach q0^3)
+candidates (coprime composites) skipped between consecutive terms: 2313401; of those with Omega>=3: 0; PRP-tested with Omega>=3: 0

@@ -1,0 +1,74 @@
+Draft of a NEW sequence (not in the OEIS as of Nov 03 2026; searched for the first 8 and for terms 2..8).
+
+NAME
+Number of ways to tile an n X n board having a black border with the 1 X 1 tiles bbbb, bbww, wbbw, bwwb, wwbb (colors read clockwise around each tile), up to rotations and reflections of the board.
+
+DATA (17 terms, ~255 characters; the rest are in the b-file)
+1, 2, 2, 12, 54, 1027, 29560, 2014823, 235589661, 53333331941, 21654833294932, 16458038332117501, 22838111213339505597, 58706564779396873219538, 277253303760334876242238366, 2417153004535038267841233213529, 38797383339515086800707589069373888
+
+OFFSET
+1,2
+
+COMMENTS
+Number of orbits of the tilings counted by A086832 under the dihedral group of order 8 acting on the board.
+Equivalently, the number of n X n binary matrices in which every maximal run of 1's in every row and every column has even length, up to rotations and reflections.
+
+LINKS
+Jeff Sponaugle, <a href="/A??????/b??????.txt">Table of n, a(n) for n = 1..36</a>
+
+FORMULA
+a(n) = (A086832(n) + 2*R90(n) + R180(n) + 2*V(n) + 2*D(n))/8 (Burnside), where R90, R180, V and D count the tilings invariant under a quarter turn, a half turn, a reflection in a vertical line and a reflection in a diagonal, respectively.
+For odd n, V(n) = A220614(n, (n-1)/2): the middle column of a mirror-symmetric tiling has no two-colored tiles.
+a(n) ~ A086832(n)/8: the symmetric counts are of smaller order (R180(n) <= sqrt(2^n*A086832(2*floor(n/2))), V(n) and D(n) <= phi^(n^2/2+O(n)), while A086832(n) >= 7041^(n^2/36+O(n)) by gluing 6 X 6 blocks, and 7041^(1/36) > phi^(1/2)).
+
+EXAMPLE
+a(3) = 2: the empty tiling (all bbbb) and the tiling with one 2 X 2 block of two-colored tiles in a corner (the four corners are equivalent).
+a(4) = 12: writing 1 for a two-colored tile, the 36 tilings of the 4 X 4 board fall into 12 classes, with representatives
+  0000  0000  0000  0000  0000  0000
+  0000  0000  0000  0110  0000  0011
+  0000  0011  0110  0110  1111  1111
+  0000  0011  0110  0000  1111  1100
+
+  0000  0011  0011  0011  0110  1111
+  1111  0011  0011  1111  1111  1111
+  1111  1100  1111  1111  1111  1111
+  0000  1100  1111  0011  0110  1111
+and class sizes 1, 4, 4, 1, 4, 8, 2, 2, 4, 4, 1, 1.
+
+PROG
+(Python)
+def a(n):  # tilings of A086832 up to rotations and reflections, by listing them all
+    rows = [x | x << 1 for x in range(1 << n - 1) if not x & x << 1]  # rows = disjoint horizontal dominoes
+    mats = []
+    def rec(m, s):  # s = set of columns whose current vertical run of 1's has odd length
+        if len(m) == n:
+            if s == 0: mats.append(tuple(tuple(r >> j & 1 for j in range(n)) for r in m))
+            return
+        for r in rows:
+            if r & s == s: rec(m + [r], r ^ s)
+    rec([], 0)
+    seen, c = set(), 0
+    for g in mats:
+        if g in seen: continue
+        c += 1
+        for _ in range(4):
+            g = tuple(zip(*g[::-1]))  # quarter turn
+            seen.update((g, tuple(row[::-1] for row in g)))
+    return c
+print([a(n) for n in range(1, 8)])  # _Jeff Sponaugle_, Nov 03 2026
+
+CROSSREFS
+Cf. A086832 (all tilings), A220614.
+
+KEYWORD
+nonn
+
+AUTHOR
+Jeff Sponaugle, Nov 03 2026
+
+Method for the b-file: R180 from the half-board transfer-matrix state vector (sum over palindromic states,
+or for odd n over states s with s & rev(s) = 0 and s | rev(s) a valid middle row); D by a transfer matrix
+that fills a symmetric matrix row by row; R90 by a corner-region transfer matrix whose right-edge and
+bottom-edge crossings must agree; V by a half-width transfer matrix.  Each count computed modulo primes with
+a rigorous upper bound plus a check prime; checked against a direct enumeration of all tilings for n <= 7;
+the Burnside sum is divisible by 8 for every n.

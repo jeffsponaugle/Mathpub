@@ -1,0 +1,4 @@
+gsieve: x in [114864973498369, 115364973498368] nmax=1000, small primes 308, large primes 710236 (<= 10740808), pieces 1299511, jobs 1085, smem 67356 B
+  at 115162131548160 (59.432%) elapsed 87s rate 3.419e+09/s
+  at 115364973498368 (100.000%) elapsed 146s rate 3.417e+09/s
+gsieve: done, 146.3 s

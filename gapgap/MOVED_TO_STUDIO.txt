@@ -1,0 +1,12 @@
+This copy of the repo is no longer the working one.
+
+Since 11 Dec 2026 the Mac Studio coordinates the run (the user's choice, so that milestones and web
+pages keep up while this MacBook is closed). The current repo, logs, queues, notes and web pages are
+in ~/gapgap/coord on the Studio, where each milestone runs by itself (~/gapgap/coord-tools/autopilot.py
+there; its log is ~/gapgap/autopilot/autopilot.log). This copy stopped at the 2.4×10^17 step.
+
+While this file exists, milestone.sh and `plan_queues.py --deploy` refuse to run here: a milestone
+here would build stale pages, and a deploy from here would replace the queues the Studio planned.
+
+The OEIS files here (oeis_out/, oeis_refresh/, submissions.md, oeis*) were not moved and are still
+the working ones.

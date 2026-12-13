@@ -1,0 +1,9 @@
+start Fri Nov 13 02:07:18 AM UTC 2026
+Fri Nov 13 02:07:18 AM UTC 2026  14x14_closed_T127_nosym
+  exit code 0: 14 x 14 closed: NO solution with >= 127 moves   [relaxed bound >= target, peak 7214 states, 4287.5s]
+Fri Nov 13 03:18:47 AM UTC 2026  13x13_closed_T107_nosym
+  exit code 0: 13 x 13 closed: NO solution with >= 107 moves   [relaxed bound >= target, peak 1202 states, 531.1s]
+Fri Nov 13 03:27:38 AM UTC 2026  12x12_closed_T87_nosym
+  exit code 0: 12 x 12 closed: NO solution with >= 87 moves   [relaxed bound >= target, peak 2937 states, 57.9s]
+largest memory sample of the solver: 02:54:22 363.4 GiB
+end Fri Nov 13 03:28:36 AM UTC 2026

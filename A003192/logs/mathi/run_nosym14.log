@@ -1,0 +1,12 @@
+13 x 13 run over Sun Nov 15 08:27:42 AM UTC 2026: 13 x 13 closed: max = 106   [exhaustive, peak 28348721796 states, 58754.3s]
+available: 3971 GiB of memory, 8436 GiB on /fast
+start Sun Nov 15 08:27:42 AM UTC 2026
+exit code 0: 14 x 14 open: NO solution with >= 136 moves   [relaxed bound >= target, peak 78 states, 150430.0s]
+w14 open nosym F1  n=3781572  check=236f04ee9c83bf4c
+w14 open nosym F2  n=1906230009  check=d20485305cb6e2c2
+w14 open nosym F3  n=18967644566  check=e3be9e04d46b1ac8
+w14 open nosym F4  n=48541413056  check=afbc00bfda28592e
+w14 open nosym F5  n=58055306661  check=f3d1896d214a6079
+w14 open nosym F6  n=60285140039  check=f45b6d990b1ab79a
+largest memory sample of the solver: 18:46:21 1058.9 GiB
+end Tue Nov 17 02:14:56 AM UTC 2026

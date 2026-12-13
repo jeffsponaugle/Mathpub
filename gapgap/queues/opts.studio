@@ -1,0 +1,3 @@
+# options of studio for gilbreath run (read by runq.sh before every block)
+# Metal build, split sieve: CPU threads for the small primes, the GPU for the large ones
+--threads 10 --gpu-async --gpu-host 2 --sieve-kb 1024

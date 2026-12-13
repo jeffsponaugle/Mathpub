@@ -14,7 +14,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import oeis  # noqa: E402
-from report import bound_for  # noqa: E402
+from report import bound_for, prime_bound_for  # noqa: E402
 
 
 def offset(anum):
@@ -29,12 +29,13 @@ def main():
         return 1
     path = sys.argv[1]
     b1, b2 = map(int, os.path.basename(path)[1:-4].split("_"))
-    P, L, lim, _ = bound_for(b1, b2)
-    terms = {}
+    bd = bound_for(b1, b2)
+    bdp = prime_bound_for(b1, b2)  # the prime sequence's bound may go further (even lengths hold no primes)
+    allterms = {}
     for line in open(path):
         p = line.rstrip("\n").split("\t")
-        if len(p) >= 2 and p[0].isdigit() and int(p[0]) < lim:
-            terms[int(p[0])] = p[1] == "1"
+        if len(p) >= 2 and p[0].isdigit():
+            allterms[int(p[0])] = p[1] == "1"
     fam = oeis.family()
     outdir = os.path.join(os.path.dirname(os.path.abspath(path)), "bfiles")
     os.makedirs(outdir, exist_ok=True)
@@ -42,6 +43,8 @@ def main():
         e = fam.get(((min(b1, b2), max(b1, b2)), primes))
         if not e:
             continue
+        P, L, lim = (bdp if primes and bdp else bd)[:3]
+        terms = {n: isp for n, isp in allterms.items() if n < lim}
         seq = sorted(n for n, isp in terms.items() if isp or not primes)
         known = [n for n in oeis.all_terms(e) if n < lim]
         if seq[: len(known)] != known:
@@ -51,7 +54,9 @@ def main():
         fn = os.path.join(outdir, "b" + e["anum"][1:] + ".txt")
         with open(fn, "w") as f:
             f.write(f"# {e['anum']}: {e['name']}\n")
-            f.write(f"# complete for all terms < {P}^{L} (dbpal exhaustive search)\n")
+            sk = bdp[4] if primes and bdp else []
+            note = (f"; base-{P} length(s) {', '.join(map(str, sk))} hold no primes (even length)") if sk else ""
+            f.write(f"# complete for all terms < {P}^{L} (dbpal exhaustive search{note})\n")
             for i, n in enumerate(seq):
                 f.write(f"{i + off} {n}\n")
         print(f"{fn}: {len(seq)} terms (OEIS has {len(known)}), complete below {P}^{L}")

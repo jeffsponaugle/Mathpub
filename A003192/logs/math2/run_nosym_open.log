@@ -1,0 +1,7 @@
+start Fri Nov 13 02:06:56 AM UTC 2026
+Fri Nov 13 02:06:56 AM UTC 2026  13x13_open_T114_nosym
+  exit code 0: 13 x 13 open: NO solution with >= 114 moves   [relaxed bound >= target, peak 160 states, 7469.7s]
+Fri Nov 13 04:11:27 AM UTC 2026  12x12_open_T95_nosym
+  exit code 0: 12 x 12 open: NO solution with >= 95 moves   [relaxed bound >= target, peak 66 states, 581.0s]
+largest memory sample of the solver: 04:07:06 288.3 GiB
+end Fri Nov 13 04:21:08 AM UTC 2026

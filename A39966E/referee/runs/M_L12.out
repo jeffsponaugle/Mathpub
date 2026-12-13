@@ -1,0 +1,7 @@
+[rnd seed=1 n=9..12 lab=12 edge=7] graphs generated: 2578186  saturated by definition: 2578186  not saturated: 0  distinct among the first 2000000 (hash of labels+adjacency): 2000000
+[rnd seed=1 n=9..12 lab=12 edge=7]   by n: 9:167960 10:352716 11:705432 12:1352078
+[rnd seed=1 n=9..12 lab=12 edge=7] saturated graphs checked: 2578186   violations: total=0  (b=d+e:0 S1:0 S2:0 S3:0 L2:0 L2-inner:0 L3:0 L3-inner:0 L4:0 Q_i:0 b_(r)>=s(r):0 |E|>=a(n):0)
+[rnd seed=1 n=9..12 lab=12 edge=7]   Lemma 2: t: max #labels / bound (times bound attained):  t=0: 1/1 (2578186)  t=1: 3/3 (535951)  t=2: 6/6 (31542)  t=3: 11/11 (9)  t=4: 12/20 (0)
+[rnd seed=1 n=9..12 lab=12 edge=7]   Lemma 3: t: max #good labels / bound (times attained):  t=0: 1/1 (1301690)  t=1: 2/2 (392906)  t=2: 4/4 (11232)  t=3: 6/8 (0)  t=4: 6/16 (0)
+[rnd seed=1 n=9..12 lab=12 edge=7]   Lemma 4: c: max #{b<=c} / bound (times attained):  c=0: 1/1 (2578186)  c=1: 4/4 (87783)  c=2: 9/9 (220)  c=3: 12/18 (0)  c=4: 12/35 (0)
+[rnd seed=1 n=9..12 lab=12 edge=7]   min(|E|-a(n)) = 0 ; graphs with |E| = a(n): 82

@@ -1,0 +1,359 @@
+OEIS SUBMISSION DRAFT: records of A402487 and where they occur
+Drafted Nov 27 2026.
+
+Placeholders to replace before submitting:
+  A[records]    A-number for "Records in A402487"   (b[records] = same number with "b", e.g. b403001)
+  A[positions]  A-number for "Positions of records in A402487"   (likewise b[positions])
+  Your Name     your name as on your OEIS account
+
+
+
+========================================================================
+ENTRY 1
+========================================================================
+
+NAME
+Records in A402487.
+
+DATA
+1, 2, 4, 5, 8, 10, 16, 20, 32, 40, 64, 80, 128, 160, 193, 256, 320, 386, 449, 512, 640, 772, 835, 898, 961, 1024,  1121, 1280, 1544, 1607, 1670, 1796, 1922, 1985, 2048, 2083, 2242, 2401, 2560, 2703, 3088, 3151, 3214, 3340, 3592, 3844, 3907, 3970, 4096, 4166
+
+OFFSET
+1
+[The server adds the second part itself, giving 1,2.]
+
+COMMENTS
+[Yours to write. Cover facts R1-R5; see FACTS FOR THE COMMENTS FIELDS.]
+
+REFERENCES
+[none]
+
+LINKS
+Your Name, <a href="/A[records]/b[records].txt">Table of n, a(n) for n = 1..10000</a>
+[Upload b-records.txt as b[records].txt.]
+
+FORMULA
+a(n) = A402487(A[positions](n)).
+a(n) <= A[positions](n)/2, with equality if and only if A[positions](n) is a power of 2.
+
+EXAMPLE
+a(4) = 5 = A402487(15): 15 splits into 7 and 8, and 8 splits into 4 and 4 and then into four 2's, so the tree of 15 has the 5 prime leaves {7, 2, 2, 2, 2}, while A402487(m) <= 4 for 2 <= m < 15.
+a(15) = 193 = A402487(511): 511 splits into 255 and 256, and 255 into 127 and 128, so the leaves are the prime 127 and 64 + 128 = 192 copies of 2. The previous record is a(14) = 160 = A402487(480).
+
+MAPLE
+[none]
+
+MATHEMATICA
+[none]
+
+PROG
+(PARI) lista(nn) = my(v=vector(nn), r=0); for(n=2, nn, v[n] = if(isprime(n), 1, v[n\2] + v[n\/2]); if(v[n] > r, print1(r=v[n], ", ")));
+(Python)
+from sympy import isprime
+def records_list(nn): # record values of A402487(n) for 2 <= n <= nn
+    v, r, out = [0]*(nn+1), 0, []
+    for n in range(2, nn+1):
+        v[n] = 1 if isprime(n) else v[n>>1] + v[n+1>>1]
+        if v[n] > r:
+            r = v[n]
+            out.append(r)
+    return out
+
+CROSSREFS
+Cf. A000079, A402487, A[positions].
+
+KEYWORD
+nonn
+
+AUTHOR
+Your Name, Nov 27 2026
+[Filled in by the system.]
+
+EXTENSIONS
+[none]
+
+========================================================================
+ENTRY 2
+========================================================================
+
+NAME
+Positions of records in A402487.
+
+DATA
+2, 4, 8, 15, 16, 30, 32, 60, 64, 120, 128, 240, 256, 480, 511, 512, 960, 1022, 1023, 1024, 1920, 2044, 2045, 2046, 2047, 2048, 3839, 3840, 4088, 4089, 4090, 4092, 4094, 4095, 4096, 7677, 7678, 7679, 7680, 8175, 8176, 8177, 8178, 8180, 8184, 8188, 8189, 8190
+
+OFFSET
+1
+[The server adds the second part itself, giving 1,1.]
+
+COMMENTS
+[Yours to write. Cover facts P1-P9; see FACTS FOR THE COMMENTS FIELDS.
+P2 is Jason's observation, and their note gives the same proof. Credit Jason
+for it. With Jason's permission, their own wording can be the comment, signed
+by Jason. Ask how they want to be credited: a signed line ends with
+" - _Name_, date", and the underscored name must be a registered OEIS user.]
+
+REFERENCES
+[none]
+
+LINKS
+Your Name, <a href="/A[positions]/b[positions].txt">Table of n, a(n) for n = 1..10000</a>
+[Upload b-record-positions.txt as b[positions].txt.]
+
+FORMULA
+A402487(a(n)) = A[records](n).
+a(n+1) <= 2*a(n).
+
+EXAMPLE
+a(4) = 15 because A402487(15) = 5 is larger than A402487(m) for all 2 <= m < 15, whose maximum is A402487(8) = A402487(12) = 4.
+The terms grouped by size, one row for each k with 2^k <= a(n) < 2^(k+1):
+   k | terms
+  ---+---------------------------------------
+   1 | 2
+   2 | 4
+   3 | 8, 15
+   4 | 16, 30
+   5 | 32, 60
+   6 | 64, 120
+   7 | 128, 240
+   8 | 256, 480, 511
+   9 | 512, 960, 1022, 1023
+  10 | 1024, 1920, 2044, 2045, 2046, 2047
+Each row contains twice every term of the row above. The other terms, 15, 511, 1023, 2045 and 2047, are odd, and for each odd term m, (m+1)/2 is also a term.
+
+MAPLE
+[none]
+
+MATHEMATICA
+[none]
+
+PROG
+(PARI) lista(nn) = my(v=vector(nn), r=0); for(n=2, nn, v[n] = if(isprime(n), 1, v[n\2] + v[n\/2]); if(v[n] > r, r = v[n]; print1(n, ", ")));
+(PARI) \\ Faster: list_below(K) returns all terms < 2^K; f(n) = A402487(n).
+f(n) = my(q=n, c=1, d=0, s=0); while(c||d, if(c && isprime(q), s+=c; c=0); if(d && isprime(q+1), s+=d; d=0); if(q%2, d+=c+d, c+=c+d); q\=2); s;
+list_below(K) =
+{
+  my(S = [[2, 1]], R = List([2]), C, T, best, t, v, c);
+  for(k = 2, K-1,
+    C = List();
+    for(i = 1, #S,
+      t = S[i][1]; v = S[i][2];
+      listput(C, [2*t, 2*v]);
+      if(i > 1, c = 2*t-1; listput(C, [c, if(isprime(c), 1, f(t-1) + v)])));
+    c = 2^(k+1)-1; listput(C, [c, if(isprime(c), 1, f(2^k-1) + 2^(k-1))]);
+    C = vecsort(Vec(C), 1); T = List(); best = 0;
+    for(i = 1, #C, if(C[i][2] > best, best = C[i][2]; listput(T, C[i]); listput(R, C[i][1])));
+    S = Vec(T));
+  Vec(R);
+}
+(Python)
+from sympy import isprime
+def positions_list(nn): # positions of records of A402487(n) for 2 <= n <= nn
+    v, r, out = [0]*(nn+1), 0, []
+    for n in range(2, nn+1):
+        v[n] = 1 if isprime(n) else v[n>>1] + v[n+1>>1]
+        if v[n] > r:
+            r = v[n]
+            out.append(n)
+    return out
+
+CROSSREFS
+Cf. A000079, A402487, A[records].
+
+KEYWORD
+nonn
+
+AUTHOR
+Your Name, Nov 27 2026
+[Filled in by the system.]
+
+EXTENSIONS
+[none]
+
+========================================================================
+ALSO EDIT A402487
+========================================================================
+FORMULA: the live entry (revision #27, Nov 27 2026) has no FORMULA lines yet.
+Add these six. Sign each line with whoever found it, by ending it with
+" - _Name_, Nov 27 2026". The first line is Jason's observation.
+a(2*n) = 2*a(n) for n >= 2.
+a(2^k) = 2^(k-1) for k >= 1.
+a(n) = 2^A007814(n)*a(A000265(n)) if n is not a power of 2.
+a(n) <= n/2, with equality if and only if n is a power of 2.
+a(2^k-1) = a(2^(k-1)-1) + 2^(k-2) if 2^k-1 is composite.
+a(2^k-1) = 2^(k-1) - 2^(m-1) + 1 for k >= 2, where m is the largest term of A000043 that is <= k.
+Proofs (b = A402487, as in the notes below):
+  Line 1 is (I1). Line 2 follows from (I1) and b(2) = 1. Line 3 applies (I1)
+  A007814(n) times, each time to an argument >= 3. Line 4 is (I3).
+  Line 5: a composite 2^k-1 splits into 2^(k-1)-1 and 2^(k-1), and
+  b(2^(k-1)) = 2^(k-2) by line 2.
+  Line 6, by induction on k, starting from b(3) = 1: if 2^k-1 is prime, then
+  m = k and the formula gives 1. If not, k is not in A000043, so m is the
+  same for k and k-1, and line 5 adds 2^(k-2) to 2^(k-2) - 2^(m-1) + 1.
+OEIS has no sequence for "the largest term of A000043 that is <= k"
+(searched Nov 27 2026), so line 6 cites A000043 directly.
+CROSSREFS: change "Cf. A094521." to "Cf. A000043, A094521, A[records], A[positions]."
+(A000043 because of line 6.)
+DATA: leave as is. It already has the usual ~260 characters (259 counting the
+spaces after the commas; the OEIS count includes them).
+
+========================================================================
+FACTS FOR THE COMMENTS FIELDS (notes, not comment text)
+========================================================================
+Notation: b(n) = A402487(n) for n >= 2. "n is a record" means b(n) > b(m)
+for all 2 <= m < n.
+
+Basic identities, all straight from the definition:
+ (I1) b(2j) = 2*b(j) for j >= 2: 2j is composite and splits into j and j.
+ (I2) b(2j+1) = b(j) + b(j+1) when 2j+1 is composite.
+ (I3) b(m) <= m/2, with equality iff m is a power of 2.
+      Proof: the leaves are primes >= 2 that add up to m. Equality means
+      every leaf is 2. Then every node is a power of 2, by induction upward:
+      a node splits into two powers of 2 that are >= 2 and differ by at most
+      1, so they are equal and the node is a power of 2.
+ (I4) b(n) == n (mod 2) for n >= 3 (already a comment in A402487).
+
+For A[positions]:
+ P1. Every power of 2 is a term.
+     Proof: b(2^k) = 2^(k-1), and b(m) <= m/2 < 2^(k-1) for m < 2^k by (I3).
+ P2. For k >= 2: k is a term iff 2k is a term, and then b(2k) = 2*b(k).
+     Proof (=>): take any 2 <= m < 2k.
+       m = 2: b(2) = 1 < 2*b(k).
+       m = 2j, j >= 2: j < k, so b(m) = 2*b(j) < 2*b(k).
+       m odd prime: b(m) = 1 < 2*b(k).
+       m = 2j+1 composite: j < k and j+1 <= k, so b(m) = b(j) + b(j+1) < 2*b(k).
+     Proof (<=): if b(j) >= b(k) for some 2 <= j < k, then
+       b(2j) = 2*b(j) >= 2*b(k) = b(2k) with 2j < 2k, contradiction.
+     Equivalently: the even terms divided by 2 are 1 followed by all the
+     terms (the extra 1 comes from the term 2). This is Jason's observation,
+     with the same proof. Credit Jason for it (see Entry 2, COMMENTS).
+ P3. If k > 2 is a term, so is ceiling(k/2). In particular every odd term is
+     composite.
+     Proof: even k follows from P2. Odd k = 2m+1: a prime has b = 1 = b(2), so
+     k is composite and b(k) = b(m) + b(m+1). Let M = max{b(i): 2 <= i <= m},
+     reached at i = j. If m+1 were not a term, then b(m+1) <= M, so
+     b(k) <= 2M = b(2j) with 2j < k, contradiction.
+ P4. Consequences of P2 and P3:
+     - every term is a power of 2 or 2^j times an odd term;
+     - the terms form a binary tree with root 2 under k -> ceiling(k/2); each
+       term t has the child 2t (always) and sometimes 2t-1;
+     - the terms in [2^k, 2^(k+1)) are among 2t and 2t-1 for terms t in
+       [2^(k-1), 2^k), plus 2^(k+1)-1 (whose parent is 2^k).
+       The faster PARI program uses this.
+ P5. a(n+1) <= 2*a(n), since 2*a(n) is a term (P2) and is larger than a(n).
+ P6. The number of terms in [2^k, 2^(k+1)) equals 1 + (number of odd terms
+     < 2^(k+1)), since the even terms of each block are exactly twice the
+     terms of the previous block (P2).
+     Counts for k = 1..31: 1, 1, 2, 2, 2, 2, 2, 3, 4, 6, 9, 14, 21, 33, 54, 84,
+     131, 210, 337, 552, 929, 1575, 2698, 4666, 8151, 14325, 25329, 45006,
+     80266, 143847, 258953.
+     (k <= 30 by brute force over every n <= 2^31; k = 31 by the faster
+     program.) The ratio of successive counts rises slowly and is 1.80 at
+     k = 31. There are 587215 terms below 2^32.
+ P7. 143846 of the 328263 terms up to 2^31 are odd (43.8%), so dividing the
+     terms by 2 does not give integers. The even terms divided by 2 give back
+     the earlier terms (P2).
+ P8. The last term below each power of 2. For k >= 1 let
+     M_k = max{b(n): 2^k <= n < 2^(k+1)}, and let L_k be the first n in that
+     range with b(n) = M_k. L_k is the last term below 2^(k+1), because 2^k
+     beats every smaller n (P1). M_1 = 1, L_1 = 2, and for k >= 2:
+       M_k = max(2*M_(k-1), b(2^(k+1)-1)),
+       L_k = 2^(k+1)-1 if b(2^(k+1)-1) > 2*M_(k-1), otherwise L_k = 2*L_(k-1).
+     So L_k = 2^(k+1) - 2^j for some j >= 0.
+     Proof: take any n in the range with n < 2^(k+1)-1.
+       n = 2t: t is in [2^(k-1), 2^k), so b(n) = 2*b(t) <= 2*M_(k-1).
+       n odd prime: b(n) = 1.
+       n = 2t+1 composite: t and t+1 are in [2^(k-1), 2^k), so
+         b(n) = b(t) + b(t+1) <= 2*M_(k-1).
+     2*M_(k-1) = b(2*L_(k-1)) is reached, which gives the formula for M_k.
+     There is no tie, because b(2^(k+1)-1) is odd and 2*M_(k-1) is even
+     (I4). When M_k = 2*M_(k-1), it is first reached at 2*L_(k-1): an even
+     n = 2t before it would need b(t) = M_(k-1) with t < L_(k-1); an odd
+     composite n would need b(t) = b(t+1) = M_(k-1), which (I4) rules out;
+     and an odd prime has b = 1 < M_k.
+     M_k for k = 1..20: 1, 2, 5, 10, 20, 40, 80, 193, 449, 961, 1985, 3970,
+     7940, 15880, 31760, 63520, 127040, 254080, 508160, 1016320.
+     j for k = 1..31: 1, 2, 0, 1, 2, 3, 4, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7,
+     8, 9, 10, 11, 12, 0, 0, 0, 0, 0, 0, 1, 2.
+ P9. Which 2^k-1 are terms. For k >= 3, 2^k-1 is a term iff
+     b(2^k-1) > 2*M_(k-2) (P8 for the range below 2^k), and line 6 of the
+     A402487 FORMULA lines gives b(2^k-1) = 2^(k-1) - 2^(m-1) + 1.
+     The terms of this form below 2^32 are 2^k-1 for k = 4, 9, 10, 11, 12,
+     25, 26, 27, 28, 29, 30, i.e. 15, 511, 1023, 2047, 4095, 2^25-1, ...,
+     2^30-1, with b = 5, 193, 449, 961, 1985, 16515073, 33292289, 66846721,
+     133955585, 268173313, 536608769.
+     Beyond 2^32, P8 and line 6 (not the data) give k = 43..60 and no k with
+     61 <= k <= 139. Each run follows a long gap between Mersenne exponents:
+     3 to 5, 7 to 13, 19 to 31, 31 to 61.
+
+For A[records]:
+ R1. x is a term iff 2x is a term. Proof: P2, plus the fact that by (I4) an
+     even record value occurs only at an even position n >= 4.
+ R2. Every power of 2 is a term: the record at position 2^k is 2^(k-1) (P1).
+ R3. The odd terms > 1 are exactly the record values at odd positions (I4).
+ R4. a(n) <= A[positions](n)/2 with equality iff A[positions](n) is a power
+     of 2 (I3). This is the second FORMULA line of Entry 1.
+ R5. For k >= 1, the term just before 2^k is M_k from P8, the largest value
+     of A402487 on [2^k, 2^(k+1)). For example, 193 = b(511) comes just
+     before 256.
+
+========================================================================
+HOW THE PROGRAMS WORK (and their limits)
+========================================================================
+lista(nn) (PARI, both entries) and records_list / positions_list (Python):
+  Fill v[n] = A402487(n) for n = 2..nn in increasing order: v[n] = 1 if n is
+  prime, else v[floor(n/2)] + v[ceiling(n/2)]. Both halves are smaller than n,
+  so they are already filled. r is the largest value so far; each new maximum
+  is printed (Entry 1: the value; Entry 2: the position n).
+  Cost: one primality test per n, and one vector entry per n. With GP's
+  default 8 MB stack this works for nn up to about 5*10^5 (lista(10^6)
+  overflows); for more, first run default(parisizemax, 10^9).
+
+f(n) (PARI; computes A402487(n)):
+  Walks the tree of n one level at a time. Every node on a level equals q or
+  q+1, where q = floor(n/2^level); c and d count the nodes equal to q and q+1.
+  Prime nodes are added to s and dropped. The rest split: if q is even, then
+  q -> q/2, q/2 and q+1 -> q/2, q/2+1; if q is odd, then q -> (q-1)/2,
+  (q+1)/2 and q+1 -> (q+1)/2, (q+1)/2. That gives the update
+  "if(q%2, d+=c+d, c+=c+d); q\=2". At most two primality tests per level.
+
+list_below(K) (PARI, Entry 2):
+  Builds the terms block by block using P4. S holds the previous block's
+  terms with their values. Its candidates for the next block are:
+    2t, with value 2*b(t);
+    2t-1, for every t in S except the first, with value 1 if prime, else
+      f(t-1) + b(t);
+    2^(k+1)-1, with value 1 if prime, else f(2^k-1) + 2^(k-1) (line 5 of
+      the A402487 FORMULA lines).
+  Sorted by position, a candidate is a term exactly when its value beats every
+  earlier candidate of the same block. That is valid because every term is a
+  candidate (P4), and the block's first number 2^k beats everything before
+  the block (P1). On any initial stretch of a block, the maximum is first
+  reached at a term, and so at a candidate.
+  Limits: K <= 28 works with the default stack (59143 terms). K = 32
+  (587215 terms) takes about 5 s after default(parisizemax, 10^9).
+
+========================================================================
+WHAT HAS BEEN VERIFIED
+========================================================================
+- Terms: brute force over every n <= 2^31 (records_brute.c) and the faster
+  method (records.gp) gave identical lists (328263 records). The DATA lines
+  and both b-files come from that list. The b-files have 10000 terms each,
+  with consecutive indices from 1, single spaces and a trailing newline.
+- Programs above, tested with PARI/GP 2.19.0:
+    lista (both versions) up to nn = 10^6;
+    list_below(25) against all 10000 terms of b-record-positions.txt;
+    f(n) against b402487.txt for n <= 10^5.
+- Python versions: tested up to nn = 10^5, but with a stand-in for
+  sympy.isprime, because sympy is not installed on this machine. Run them
+  once with real sympy before submitting.
+- The six A402487 FORMULA lines: lines 1-4 on every n <= 100000
+  (b402487.txt), lines 5-6 for k = 2..160 (PARI, with proven primality).
+- P2 in Jason's form, on all 587215 terms below 2^32: the even terms halved
+  are 1 followed by the terms below 2^31, and the even record values halved
+  are the record values in order.
+- P8 against the last term of every block for k <= 31, and P9's list for
+  k <= 32. The block from 2^31 to 2^32 comes from the faster program only.
+  P9's k = 43..60 comes from P8 and line 6, not from data.
+- The proofs above are written out for you to check; they were not
+  machine-checked. The data agree with every stated fact up to 2^31.

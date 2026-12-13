@@ -642,7 +642,8 @@ static u64 full_residue(const fam_t *F, u64 n)
 // low part, q = round(h/n), r = fma(-q, n, h) + l.  For |a|, |b| <= 4n the quotient
 // estimate is within 1/2 + 16 n 2^-52 of h/n, so |r| <= n/2 + 24 n^2 2^-52 < 0.52 n and every
 // intermediate is an exact integer below 2^53.  Sums are re-reduced before they can exceed
-// 4n as a multiplicand.  A vector holds VW different moduli: AVX-512 8, NEON 2, otherwise 1.
+// 4n as a multiplicand.  A vector holds VW different moduli: AVX-512 8, AVX2+FMA 4, NEON 2,
+// otherwise 1.
 // round(x) for |x| < 2^51 is (x + 1.5*2^52) - 1.5*2^52 in round-to-nearest mode.
 #if defined(__AVX512F__) && !defined(NO_FPV)
 #include <immintrin.h>
@@ -652,6 +653,19 @@ typedef __m512d vd;
 #define VFNM(a, b, c) _mm512_fnmadd_pd(a, b, c)           // c - a*b
 #define VBC(x) _mm512_set1_pd(x)
 #define VSEL(m, a, b) _mm512_mask_blend_pd((__mmask8)(m), b, a)   // bit l of m ? a : b
+#elif defined(__AVX2__) && defined(__FMA__) && !defined(NO_FPV)
+#include <immintrin.h>
+#define VW 4
+typedef __m256d vd;
+#define VFMS(a, b, c) _mm256_fmsub_pd(a, b, c)            // a*b - c
+#define VFNM(a, b, c) _mm256_fnmadd_pd(a, b, c)           // c - a*b
+#define VBC(x) _mm256_set1_pd(x)
+static inline vd vsel4(unsigned m, vd a, vd b)          // bit l of m ? a : b
+{
+    const __m256i k = _mm256_set_epi64x((m & 8) ? -1 : 0, (m & 4) ? -1 : 0, (m & 2) ? -1 : 0, (m & 1) ? -1 : 0);
+    return _mm256_blendv_pd(b, a, _mm256_castsi256_pd(k));
+}
+#define VSEL(m, a, b) vsel4(m, a, b)
 #elif defined(__aarch64__) && !defined(NO_FPV)
 #include <arm_neon.h>
 #define VW 2

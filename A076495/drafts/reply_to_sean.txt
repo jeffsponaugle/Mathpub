@@ -1,0 +1,63 @@
+Hi Sean,
+
+I re-ran both values with programs written from scratch for this check: C with pthreads, plus CUDA for a GPU sieve, without reference to sigma_linear_eq.sage or your programs. It all ran on different hardware from yours: an M4 Max laptop, an M5 Pro, a Mac Studio (M2 Ultra) and two NVIDIA DGX Sparks (ARM CPUs and Blackwell GPUs), built with clang and gcc. Both claims hold up.
+
+1. a(898) = 140729946996736 = 2^23·16776317
+
+Two independent methods agree:
+
+(a) An exhaustive search by largest prime factor over all x ≤ 140729946996736. For every n ≤ 1000 it records the number of solutions, the least one, and an order-independent hash of all of them. The output is identical on three machines with two compilers.
+
+(b) Brute force: σ(x) for every x ≤ 140729946996736 by a segmented sieve, about 65% on the GPUs of the two Sparks and 35% on their CPUs, 3.75 hours in all.
+
+They agree for every n ≤ 1000: the least x for all n, and the count and hash for every n without an infinite family. For the family residues n = 1, 12, 56, 360 and 992, the brute-force counts equal what the prime-counting function predicts (for n = 1, all 4,461,401,486,338 primes below the bound). For n = 0 the brute force finds exactly the 31 terms of A007691 below the bound. So 140729946996736 is the only x up to that bound with σ(x) mod x = 898, and the other 998 nonzero b-file values for n ≤ 1000 match.
+
+A further exhaustive search to 2·10^20 finds exactly two solutions for n = 898, 140729946996736 and 36028676357226496 = 2^27·268434557, the same as your Sage run in that range.
+
+2. a(5) > 10^54, if it exists
+
+In short: my independent searches find no solution up to 10^32, and a C version of the sigma_linear_eq.sage algorithm finds none up to 10^54.
+
+I used your parity reduction plus one more step. Odd x ≤ 10^32 have at most 21 distinct prime factors, so σ(x)/x < 4.0177. For odd nonsquare x, σ(x) = kx + 5 is even, so k is odd. k = 1 is impossible (5 is untouchable), which leaves σ(x) = 3x + 5.
+
+- x = m² and x = 2m²: no solution up to 10^32. This is a DFS over m by largest prime factor. A second engine that sieves over m agrees with it to 10^20 for all residues c ≤ 1000.
+- Odd x with σ(x) = 3x + 5: no solution up to 10^32. This is a DFS by largest prime factor that solves for the last prime: 4.5·10^12 nodes, about 39 machine-hours on the Mac Studio and the two Sparks. Checked against brute force at 10^12 for σ(x) = 3x + c (all x, c ≤ 1000), it agrees for every c (382,390,154 solutions).
+
+This is consistent with your U = 10^36 run. As with your (c), odd nonsquares above 10^12 are covered by a search rather than brute force, though a separately written one. On primality: the tests are deterministic below 2^64. Above that, a strong probable-prime test can only add false solutions, never hide a real one, and none of the n = 5 searches ever had to test a candidate.
+
+I also repeated your c = 5 search with sigma_linear_eq.sage itself, at commit b728e223 with your C > 0 fix, on one of the Sparks: SageMath 10.10 on ARM Linux, so a different platform and Sage build from yours. With k = 1..16 and U = 10^36 it finds no solution, in about 10 minutes on 20 cores. With U = 10^38 it also finds none, in just under an hour on the other Spark. Split into 1,773 slices and run on the Mac Studio and both Sparks, it also finds none with U = 10^42, in about a day.
+
+Nearly all of that program's time goes into factoring C = a(b+c) − bc in the two-prime step. In one slice at 10^34, 99% of the 31 seconds went into 149 factorizations of 40- to 62-digit numbers, while at each of those nodes the smaller prime could only be one of at most 53 integers. With s = p + q and t = pq, a·σ(pq) = b·pq + c becomes (b − a)t − a·s = a − c, so s is fixed modulo b − a and lies in a range set by the node's bounds on p and pq; each s gives t, then p and q. The prime-power step can be done from bounds the same way. So I wrote a C version of the algorithm (GMP, pthreads) that completes nodes this way and factors, with PARI, only where there are more than 10^5 candidates. It also covers the square-cofactor branch. Unlike my own searches above, it is not independent of sigma_linear_eq.sage: it is a port of its algorithm.
+
+In exact mode it builds the same tree node for node. On 995 slices (k = 1..16, c ≤ 999, U up to 10^30, many through the square branch) it finds the same 1,560 solutions as sigma_linear_eq.sage, with the same node counts, and in a mode that also factors at every node, the two ways of completing a node never disagree. Its default mode also skips wheel primes ruled out by σ(m)/m ≥ (1 + 1/p)(1 + 1/r), where p < r are the two smallest primes of the cofactor; on the same slices it finds the same solutions with fewer nodes.
+
+With it, the c = 5 search with k = 1..16 (σ(x)/x < 9 for x ≤ 10^54) finds no solution up to 10^54. It ran as 3,046 slices, which a separate check confirms cover every x ≤ 10^54 exactly once, and took 7.4 hours on the M5 Pro, the Mac Studio and one of the Sparks. Nearly all of that was the odd slices of σ(x) = 3x + 5 (exact mode, 3.7·10^11 nodes); all the others (default mode) took 6 minutes. So a(5) > 10^54, if it exists. That rests on the sigma_linear_eq.sage algorithm, though not on its code; the independent searches above reach 10^32.
+
+3. Extension
+
+The same searches give the b-file for n = 1..3341 (the current one stops at 1000), apart from a(2518). They come from an exhaustive search to 2·10^20 with abundancy pruning, checked against the unpruned search to 2^60 for all n ≤ 10^4, plus brute force for k = 1 (where x ≤ (n−1)²). Every nonzero value was re-checked with an independent factorization, and a(5) is the only 0. These searches find no solution for n = 2518 up to 2·10^20, and sigma_linear_eq.sage finds none up to 10^24 (all k). The family x = 2^k·p with p = 2^(k+1) − 1 − n prime (σ(x) = 2x + n) gives a(2518) ≤ 2^51·4503599627367977 ≈ 1.0·10^31. The C version from section 2, in exact mode and run over every x up to that bound, finds nothing smaller, so a(2518) = 2^51·4503599627367977 = 10141204801820162928242952503296. That run (9.3·10^10 nodes) took 2.5 hours on one of the Sparks. Like the a(5) bound, it rests on the sigma_linear_eq.sage algorithm, though not on its code. Apart from a(2518), the largest value is a(1510) = 147573939610285244416 = 2^33·17179867673. The first open index is now 3342: no solution up to 10^28 with the C version, and a(3342) ≤ 2^56·144115188075852529 ≈ 1.0·10^34.
+
+Eleven more values beyond 3341 are now settled:
+
+a(4018) = 154742504875321036506136576 = 2^43·17592186040397
+a(4258) = 2361183095096696897536 = 2^35·68719472477
+a(5722) = 2361183044794039926784 = 2^35·68719471013
+a(5826) = 590295710251607916544 = 2^34·34359732541
+a(6546) = 590295697882102104064 = 2^34·34359731821
+a(6982) = 604462905968369738973184 = 2^39·1099511620793
+a(7018) = 2361183000263819001856 = 2^35·68719469717
+a(7626) = 855157542697840136475 = 3·5²·7·31·61·113·411001·18547013
+a(8326) = 39614081255960247731237158912 = 2^47·281474976702329
+a(9822) = 2417851628428755629768704 = 2^40·2199023245729
+a(9922) = 2475880078221626025560768512 = 2^45·70368744167741
+
+All but a(7626) are the 2^k·p bound itself: run over every x up to each bound, sigma_linear_eq.sage (for a(4018), a(8326) and a(9922), the C version) finds nothing smaller. a(7626) is odd, with σ(x) = 2x + 7626, and far below its 2^k·p bound of about 1.1·10^40. The exhaustive search above, extended to 2361183095096696897536 = a(4258) for all n ≤ 10^4, finds the same values of a(4258), a(5722), a(5826), a(6546) and a(7018), and finds a(7626) as the only solution for n = 7626 in that range. sigma_linear_eq.sage, run over every x up to 855157542697840136475, finds a(7626) and nothing smaller. So six of the eleven are confirmed by both the exhaustive search and sigma_linear_eq.sage. a(6982) and a(9822), beyond the range of the exhaustive search, are confirmed by sigma_linear_eq.sage and by the C version, which runs the same algorithm. a(4018), a(8326) and a(9922) rest on the C version alone. Apart from n = 5, the n ≤ 10^4 still open are 3342, 4362, 4498, 4942, 5466, 5470, 5878, 6310, 7750, 9362 and 9982, none with a solution up to 2.36·10^21.
+
+4. The sigma_linear_eq.sage edge case
+
+I looked at it after our runs were done. In the two-prime step, C = a(b+c) − bc is negative only when b > a and c > ab/(b − a) > a. At a node with prefix M that means σ(M) < c. For c = 5 the only such prefixes are M = 1, 2 and 3, and none of them completes to a solution M·p·q. For M = 1, (p+1)(q+1) = kpq + 5 has no solution with k ≥ 2, and M = 2 and 3 fail the same way. So the bug cannot have hidden a solution in your c = 5 runs. For larger c it does matter, since many prefixes have σ(M) < c.
+
+I'm happy to send the extended b-file, which might also help in testing the sigma_linear_eq.sage fix, along with the source and logs.
+
+Best,
+Jeff

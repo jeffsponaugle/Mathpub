@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gilbreath&#x27;s conjecture: a search through the primes below 4×10^17</title>
+<meta name="description" content="What Gilbreath&#x27;s conjecture says, what is known about it, and how far it has been checked by computer: every prime below 4×10^17.">
+<meta name="author" content="Jeff Sponaugle">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23257de0'/%3E%3Ctext x='16' y='23.5' font-family='system-ui,sans-serif' font-size='21' font-weight='700' text-anchor='middle' fill='white'%3E1%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Gilbreath&rsquo;s conjecture</a>
+<nav aria-label="Pages"><a href="index.html" aria-current="page">The conjecture</a><a href="algorithm.html">How the search works</a><a href="verification.html">Verification</a><a href="oeis.html">OEIS sequences</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<h1>Gilbreath&rsquo;s conjecture</h1>
+<p class="lead">Write the primes in a row. Under each pair of neighbours write the difference between them, then do the same with the new row, and keep going. Every row after the first seems to begin with 1. Nobody has proved that this goes on for ever. This site explains the conjecture and reports a computer search that has confirmed it for every prime below 4 × 10<sup>17</sup>.</p>
+
+<section class="status" aria-label="Where the search stands">
+<p class="eyebrow">Where the search stands</p>
+<p class="hero">4 × 10<sup>17</sup></p>
+<p class="hero-label">The conjecture holds for every prime below this bound: the first 10,125,681,208,311,322 primes, and as many rows of the triangle.</p>
+<ul class="tiles"><li><span class="k">Primes checked</span><span class="v">1.013 × 10<sup>16</sup></span><span class="s">10,125,681,208,311,322</span></li><li><span class="k">Deepest row with a term above 2</span><span class="v">1244</span><span class="s">depth <var>G</var> = 1245</span></li><li><span class="k">Reached</span><span class="v">13 Dec 2026</span><span class="s">00:49 UTC</span></li><li><span class="k">Beyond the bound of 1993</span><span class="v">40,000 ×</span><span class="s">Odlyzko: 10<sup>13</sup></span></li></ul>
+<p class="asof">The run to 4 × 10<sup>17</sup> is complete; the search ends there for now. State of 13 Dec 2026, 02:10 UTC.</p>
+</section>
+
+<h2 id="conjecture">The conjecture</h2>
+<p>Start with the primes and take differences of neighbours, always the larger minus the smaller:</p>
+<figure>
+<div class="panel"><div class="tri" role="img" aria-label="The triangle of absolute differences of the first 12 primes. Every row after the first begins with 1.">
+<div style="padding-left:calc(0 * (1.15em + 1px))"><span class="p">2</span><span class="p">3</span><span class="p">5</span><span class="p">7</span><span class="p">11</span><span class="p">13</span><span class="p">17</span><span class="p">19</span><span class="p">23</span><span class="p">29</span><span class="p">31</span><span class="p">37</span></div>
+<div style="padding-left:calc(1 * (1.15em + 1px))"><span class="one">1</span><span>2</span><span>2</span><span class="big">4</span><span>2</span><span class="big">4</span><span>2</span><span class="big">4</span><span class="big">6</span><span>2</span><span class="big">6</span></div>
+<div style="padding-left:calc(2 * (1.15em + 1px))"><span class="one">1</span><span class="z">0</span><span>2</span><span>2</span><span>2</span><span>2</span><span>2</span><span>2</span><span class="big">4</span><span class="big">4</span></div>
+<div style="padding-left:calc(3 * (1.15em + 1px))"><span class="one">1</span><span>2</span><span class="z">0</span><span class="z">0</span><span class="z">0</span><span class="z">0</span><span class="z">0</span><span>2</span><span class="z">0</span></div>
+<div style="padding-left:calc(4 * (1.15em + 1px))"><span class="one">1</span><span>2</span><span class="z">0</span><span class="z">0</span><span class="z">0</span><span class="z">0</span><span>2</span><span>2</span></div>
+<div style="padding-left:calc(5 * (1.15em + 1px))"><span class="one">1</span><span>2</span><span class="z">0</span><span class="z">0</span><span class="z">0</span><span>2</span><span class="z">0</span></div>
+<div style="padding-left:calc(6 * (1.15em + 1px))"><span class="one">1</span><span>2</span><span class="z">0</span><span class="z">0</span><span>2</span><span>2</span></div>
+<div style="padding-left:calc(7 * (1.15em + 1px))"><span class="one">1</span><span>2</span><span class="z">0</span><span>2</span><span class="z">0</span></div>
+<div style="padding-left:calc(8 * (1.15em + 1px))"><span class="one">1</span><span>2</span><span>2</span><span>2</span></div>
+<div style="padding-left:calc(9 * (1.15em + 1px))"><span class="one">1</span><span class="z">0</span><span class="z">0</span></div>
+<div style="padding-left:calc(10 * (1.15em + 1px))"><span class="one">1</span><span class="z">0</span></div>
+<div style="padding-left:calc(11 * (1.15em + 1px))"><span class="one">1</span></div>
+</div></div>
+<figcaption>The first rows of the triangle. Each number is the difference of the two numbers above it. The first number of every row after the top one is 1; terms above 2 are marked.</figcaption>
+</figure>
+<p>In symbols, with <var>p<sub>n</sub></var> the <var>n</var>-th prime, put <var>d</var><sub>0</sub>(<var>n</var>) = <var>p<sub>n</sub></var> and</p>
+<p class="formula"><var>d</var><sub><var>k</var>+1</sub>(<var>n</var>) = | <var>d<sub>k</sub></var>(<var>n</var>) − <var>d<sub>k</sub></var>(<var>n</var>+1) |.</p>
+<p>The conjecture says that <var>d<sub>k</sub></var>(1) = 1 for every <var>k</var> ≥ 1: the left edge of the triangle is 1 all the way down.</p>
+<p>François Proth stated this in 1878 and called it a theorem. Norman L. Gilbreath noticed the pattern again in 1958, as the story goes while doing arithmetic on a napkin, and since then it has carried his name; some authors write Proth–Gilbreath conjecture. Many accounts say that Proth published a faulty proof, but, as Zachary Chase points out, no proof by Proth, faulty or not, seems to exist in print.</p>
+
+<h2 id="why">Why it is expected to be true</h2>
+<p>The first row of differences is 1, 2, 2, 4, 2, 4, …: a 1, because 2 is the only even prime, followed by even numbers. That shape is inherited. Every later row starts with an odd number and continues with even ones, so the question is only whether the odd number at the front is always 1 and never 3, 5 or more.</p>
+<p>Differences cannot be larger than what they are made from, and in practice the rows shrink quickly. A few dozen rows down almost every entry is 0 or 2:</p>
+<figure>
+<div class="panel"><img class="pix" src="img/triangle-top.png" width="720" height="300" alt="Rows 1 to 150 of the triangle for the first 360 primes: a line of ones on the left, a scatter of larger terms in the top rows, and below them only zeros and twos."></div>
+<ul class="legend" aria-label="Legend">
+<li><b class="v"></b>the 1 at the start of each row</li>
+<li><b class="o"></b>a term above 2</li>
+<li><b class="g"></b>2</li>
+<li>blank: 0</li>
+</ul>
+<figcaption>Rows 1 to 150 for the first 360 primes, one small square per term. Terms above 2 are left only near the top; a large gap between primes leaves a streak that leans to the left and dies out.</figcaption>
+</figure>
+<p class="note">Suppose some row is a 1 followed by nothing but 0s and 2s as far as column <var>N</var>. The difference of two numbers from {0, 2} is again 0 or 2, and |1 − 0| = |1 − 2| = 1. So the next row has the same form, one term shorter, and so has the one after it: the next <var>N</var> rows all begin with 1.</p>
+<p>This observation, used by Andrew Odlyzko in 1993, turns the conjecture into a question about how long the rows take to calm down. Call the number of the first row that is a 1 followed only by 0s and 2s the <em>depth</em> of a range of primes, written <var>G</var>. For all primes below 4 × 10<sup>17</sup> the depth is 1245: only the first 1244 rows contain anything above 2. Those primes fill 1.013 × 10<sup>16</sup> columns, so the calm row settles about 8.1 × 10<sup>12</sup> times as many rows as it took to reach it.</p>
+<p>What delays the calm is a large gap between consecutive primes. A gap of 1184 puts the number 1184 into the first row of differences, and it takes more than a thousand rows to wear it down. But large gaps are rare and, as far as anyone knows, grow no faster than the square of the logarithm of the primes, while the number of rows in play grows almost as fast as the primes themselves. The margin widens with every step, which is why the conjecture is believed.</p>
+<p>It is not a proof, because nothing known about prime gaps excludes arrangements that never calm down. They exist on paper: if the gaps ran 2, 2, 8, 2, 2, 8, … without end, every later row would consist of 0s and 6s. The primes cannot do exactly that, but no one can rule out every pattern of this kind over a stretch long enough to reach the left edge.</p>
+
+<h2 id="known">What is known</h2>
+<p>There is no proof for the primes, and none in sight. What exists is theory about sequences that resemble the primes, and computation.</p>
+<ul>
+<li><strong>It is not only about primes.</strong> Odlyzko&rsquo;s heuristic argument applies to any sequence that begins with 1, continues with even numbers, and has gaps that are not too large and sufficiently random.</li>
+<li><strong>But some randomness is needed.</strong> Hallard Croft suggested, as Martin Gardner reported in 1980, that the statement holds for every sequence that starts with 2 and continues with odd numbers whose gaps stay small. In that generality it is false: David Eppstein constructed &ldquo;anti-Gilbreath&rdquo; sequences in 2011.</li>
+<li><strong>Random models.</strong> Zachary Chase proved the statement for random sequences whose gaps are drawn uniformly from slowly growing ranges (<a href="https://arxiv.org/abs/2005.00530">Math. Annalen, 2024</a>).</li>
+<li><strong>A model of the primes.</strong> In July 2026 Chase, Zach Hunter and Terence Tao proved it for a random model of Cramér type, in which the gaps are independent with the logarithmic average size that prime gaps have (<a href="https://arxiv.org/abs/2607.08712">arXiv:2607.08712</a>). They also show that if gaps obey a bound of Cramér type, the conjecture can fail in only two ways: through a long block of zeros, or through a very long, shallow block whose terms all lie in {0, <var>d</var>} for some <var>d</var> ≥ 2. For the actual primes the control of gaps that this would need is far out of reach.</li>
+</ul>
+<p>The rest is computation. Each line of the table says that the conjecture was checked for all primes below a bound, which settles as many rows as there are primes below it.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>year</th><th>by</th><th class="num">all primes below</th><th class="num">rows settled</th><th class="num">depth <var>G</var></th></tr></thead>
+<tbody>
+<tr><td class="n">1959</td><td>R. B. Killgrove and K. E. Ralston</td><td class="num">792,731</td><td class="num">63,419</td><td class="num"></td></tr>
+<tr><td class="n">1993</td><td>A. M. Odlyzko</td><td class="num">10<sup>13</sup></td><td class="num">3.46 × 10<sup>11</sup></td><td class="num">635</td></tr>
+<tr><td class="n">2025</td><td>J.-F. Colonna; S. Plouffe (independently, October)</td><td class="num">10<sup>14</sup></td><td class="num">3.20 × 10<sup>12</sup></td><td class="num">693</td></tr>
+<tr><td class="n">2026</td><td>J.-F. Colonna (March)</td><td class="num">1.5 × 10<sup>15</sup></td><td class="num">4.42 × 10<sup>13</sup></td><td class="num">811</td></tr>
+<tr><td class="n">2026</td><td>L. Delaveau</td><td class="num">10<sup>16</sup></td><td class="num">2.79 × 10<sup>14</sup></td><td class="num">969</td></tr>
+<tr class="ours"><td class="n">2026</td><td>J. Sponaugle (13 December)</td><td class="num">4 × 10<sup>17</sup></td><td class="num">1.01 × 10<sup>16</sup></td><td class="num">1245</td></tr>
+</tbody>
+<caption>Sources are listed <a href="#refs">below</a>. The 1959 computation covered the first 63,419 primes. The line for 10<sup>16</sup> follows OEIS <a href="https://oeis.org/A393110">A393110</a>, which credits that value to Delaveau; this search confirmed it independently on 5 December 2026 before going on.</caption>
+</table>
+</div>
+
+<h2 id="depth">How deep the triangle goes</h2>
+<p>The depth grows slowly and by jumps. Each line below is a place where a row deeper than any before it still has a term above 2.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th class="num">depth <var>G</var></th><th class="num">last term above 2 of row <var>G</var> − 1:<br>in the column of the prime</th><th class="num">gap behind it</th><th class="num">after the prime</th><th></th></tr></thead>
+<tbody>
+<tr><td class="num">635</td><td class="num">7177162593917</td><td class="num">674</td><td class="num">7177162611713</td><td class="remark">maximal gap</td></tr>
+<tr><td class="num">693</td><td class="num">19581334173241</td><td class="num">766</td><td class="num">19581334192423</td><td class="remark">maximal gap</td></tr>
+<tr><td class="num">701</td><td class="num">108630464208983</td><td class="num">694</td><td class="num">108630464230663</td><td class="remark"></td></tr>
+<tr><td class="num">744</td><td class="num">144895907052943</td><td class="num">762</td><td class="num">144895907074481</td><td class="remark"></td></tr>
+<tr><td class="num">773</td><td class="num">218209405434281</td><td class="num">906</td><td class="num">218209405436543</td><td class="remark">maximal gap</td></tr>
+<tr><td class="num">788</td><td class="num">277900416096337</td><td class="num">880</td><td class="num">277900416100927</td><td class="remark"></td></tr>
+<tr><td class="num">800</td><td class="num">613247327880101</td><td class="num">798</td><td class="num">613247327898721</td><td class="remark"></td></tr>
+<tr><td class="num">806</td><td class="num">1002155489808791</td><td class="num">860</td><td class="num">1002155489830637</td><td class="remark"></td></tr>
+<tr><td class="num">809</td><td class="num">1206626758127851</td><td class="num">826</td><td class="num">1206626758132123</td><td class="remark"></td></tr>
+<tr><td class="num">811</td><td class="num">1212880743815953</td><td class="num">816</td><td class="num">1212880743840413</td><td class="remark"></td></tr>
+<tr><td class="num">818</td><td class="num">1620225349928071</td><td class="num">794</td><td class="num">1620225349929287</td><td class="remark"></td></tr>
+<tr><td class="num">969</td><td class="num">1693182318736717</td><td class="num">1132</td><td class="num">1693182318746371</td><td class="remark">maximal gap</td></tr>
+<tr><td class="num">973</td><td class="num">16608210365160179</td><td class="num">1028</td><td class="num">16608210365179331</td><td class="remark"></td></tr>
+<tr><td class="num">1073</td><td class="num">19182559946220079</td><td class="num">1120</td><td class="num">19182559946240569</td><td class="remark"></td></tr>
+<tr><td class="num">1103</td><td class="num">21475286713964569</td><td class="num">1100</td><td class="num">21475286713974413</td><td class="remark"></td></tr>
+<tr><td class="num">1199</td><td class="num">43841547845502503</td><td class="num">1184</td><td class="num">43841547845541059</td><td class="remark">maximal gap</td></tr>
+<tr><td class="num">1245</td><td class="num">352521223451358109</td><td class="num">1328</td><td class="num">352521223451364323</td><td class="remark">maximal gap</td></tr>
+</tbody>
+<caption>From Odlyzko&rsquo;s 635 on. A maximal gap is one that is larger than every gap before it. Each line was recomputed for this page from the primes alone by <a href="verification.html#depth">a small independent program</a>. The values up to 811 agree with Colonna&rsquo;s page, and 969 with Delaveau&rsquo;s run.</caption>
+</table>
+</div>
+<p>A record needs one of the largest gaps of its neighbourhood, but not the largest. The depth at a maximal gap can be computed in isolation, and Colonna lists such local values for the known maximal gaps. What only a complete run can show is that nothing deeper lies in between, and it finds the records at gaps that are not maximal, such as 973, 1073 and 1103. Over the 4,000,000 units of 10<sup>11</sup> numbers below the final bound, the depth of a unit was 0.86 times its largest gap in the median (0.73 to 0.98 for 98% of the units) and never more than 103 rows above it.</p>
+<figure>
+<div class="panel"><img src="img/wedge-352521223451364323.png" width="680" height="652" alt="Terms above 2 below the gap of 1328: a dense band in the top rows and one wedge that leans left and ends in row 1244."></div>
+<figcaption>The deepest place found: the triangle under the gap of 1328 after the prime 352521223451364323. Columns are consecutive primes, rows run downwards from row 1 to row 1304, and every dot is a term above 2. Ordinary gaps are worn down within a few hundred rows. The large gap leaves a wedge that moves left by one column per row and ends in row 1244. Its lower left end is enlarged below.</figcaption>
+</figure>
+<figure>
+<div class="panel"><img class="pix" src="img/tip-352521223451358109.png" width="720" height="500" alt="Rows 1045 to 1294 at the deepest place: the end of the wedge as orange terms above 2 that thin out downwards, a ring around the last of them in row 1244, and below that only grey twos and blank zeros."></div>
+<ul class="legend" aria-label="Legend">
+<li><b class="o"></b>a term above 2</li>
+<li><b class="g"></b>2</li>
+<li>blank: 0</li>
+<li><b class="ring"></b>the deepest terms above 2</li>
+</ul>
+<figcaption>The lower end of that wedge, one small square per term as in the picture of the first primes: rows 1045 to 1294, in 360 columns around the prime 352521223451358109. The ring holds the deepest terms above 2 found: two terms equal to 4 in row 1244, in the column of the prime 352521223451358109 and the next one. From row 1245 on, marked at both edges, there are only 0s and 2s, here and for all primes below 4 × 10<sup>17</sup>, which is why the depth is <var>G</var> = 1245.</figcaption>
+</figure>
+
+
+<h2 id="more">More about the search</h2>
+<ul class="cards">
+<li><a href="algorithm.html"><strong>How the search works</strong><span>Odlyzko&rsquo;s method, what a computer has to do for each prime, and what was done to make it fast.</span></a></li>
+<li><a href="verification.html"><strong>Verification</strong><span>What was checked and how, and the files with which the results can be confirmed.</span></a></li>
+<li><a href="oeis.html"><strong>OEIS sequences</strong><span>The integer sequences that describe the triangle, and where each of them stands.</span></a></li>
+</ul>
+
+<h2 id="refs">Sources</h2>
+<ul class="refs">
+<li>F. Proth, Sur la série des nombres premiers, <em>Nouvelle Correspondance Mathématique</em> 4 (1878), 236–240.</li>
+<li>R. B. Killgrove and K. E. Ralston, On a conjecture concerning the primes, <em>Math. Tables Aids Comput.</em> 13 (1959), 121–122.</li>
+<li>M. Gardner, Patterns in primes are a clue to the strong law of small numbers, <em>Scientific American</em> 243 (December 1980), 18–28.</li>
+<li>A. M. Odlyzko, <a href="https://doi.org/10.1090/S0025-5718-1993-1182247-7">Iterated absolute values of differences of consecutive primes</a>, <em>Math. Comp.</em> 61 (1993), 373–380.</li>
+<li>R. K. Guy, <em>Unsolved Problems in Number Theory</em>, 3rd ed., Springer, 2004, section A10.</li>
+<li>Z. Chase, <a href="https://arxiv.org/abs/2005.00530">A random analogue of Gilbreath&rsquo;s conjecture</a>, <em>Math. Annalen</em> 388 (2024), 2611–2625.</li>
+<li>Z. Chase, Z. Hunter and T. Tao, <a href="https://arxiv.org/abs/2607.08712">Gilbreath&rsquo;s conjecture: a Cramér random model and a deterministic analysis</a>, arXiv:2607.08712, July 2026.</li>
+<li>S. Plouffe, <a href="https://arxiv.org/abs/2510.06688">Verification of Gilbraith&rsquo;s conjecture up to 10<sup>14</sup></a> (title as published), arXiv:2510.06688, October 2025.</li>
+<li>J.-F. Colonna, <a href="https://www.lactamme.polytechnique.fr/descripteurs/GilbreathConjecture.01.Ang.html">Proth–Gilbreath conjecture, verification up to 1.5 × 10<sup>15</sup></a>, 2025–2026.</li>
+<li>L. Delaveau, <a href="https://github.com/lilian-miakito/gilbreath-cpu">Gilbreath verification to 10<sup>16</sup></a>, 2026.</li>
+<li>D. Eppstein, Anti-Gilbreath sequences, 2011 (cited in the <a href="https://en.wikipedia.org/wiki/Gilbreath%27s_conjecture">Wikipedia article</a>, which also discusses Proth&rsquo;s paper).</li>
+<li>E. W. Weisstein, <a href="https://mathworld.wolfram.com/GilbreathsConjecture.html">Gilbreath&rsquo;s conjecture</a>, MathWorld; OEIS <a href="https://oeis.org/A036262">A036262</a>.</li>
+</ul>
+
+</main>
+<footer class="wrap foot">
+<p>By Jeff Sponaugle. Pages built 13 Dec 2026, 02:19 UTC from the records of the run; the data are under <a href="verification.html#files">Verification</a>.</p>
+</footer>
+</body>
+</html>

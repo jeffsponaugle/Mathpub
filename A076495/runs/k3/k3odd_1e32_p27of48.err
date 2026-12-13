@@ -1,0 +1,47 @@
+a5 kdfs: odd x <= N have at most 21 distinct prime factors and sigma(x)/x < 4.017630
+a5 kdfs: N=100000000000000000000000000000000 K=3 odd c in [5,5] threads=24 units=510464
+  units 23725/510464  elapsed 60s
+  units 37355/510464  elapsed 120s
+  units 51884/510464  elapsed 180s
+  units 61162/510464  elapsed 240s
+  units 73039/510464  elapsed 300s
+  units 82932/510464  elapsed 360s
+  units 93498/510464  elapsed 421s
+  units 106780/510464  elapsed 481s
+  units 116580/510464  elapsed 541s
+  units 128268/510464  elapsed 601s
+  units 140721/510464  elapsed 661s
+  units 160877/510464  elapsed 721s
+  units 170684/510464  elapsed 781s
+  units 179703/510464  elapsed 841s
+  units 194281/510464  elapsed 901s
+  units 203624/510464  elapsed 961s
+  units 213243/510464  elapsed 1021s
+  units 225015/510464  elapsed 1081s
+  units 236509/510464  elapsed 1141s
+  units 247365/510464  elapsed 1201s
+  units 256947/510464  elapsed 1261s
+  units 266751/510464  elapsed 1322s
+  units 280483/510464  elapsed 1382s
+  units 290488/510464  elapsed 1442s
+  units 301740/510464  elapsed 1502s
+  units 313873/510464  elapsed 1562s
+  units 326467/510464  elapsed 1622s
+  units 334715/510464  elapsed 1682s
+  units 343924/510464  elapsed 1742s
+  units 352811/510464  elapsed 1802s
+  units 361850/510464  elapsed 1862s
+  units 373518/510464  elapsed 1922s
+  units 386394/510464  elapsed 1982s
+  units 396080/510464  elapsed 2042s
+  units 409645/510464  elapsed 2102s
+  units 420916/510464  elapsed 2162s
+  units 428610/510464  elapsed 2222s
+  units 439308/510464  elapsed 2282s
+  units 450796/510464  elapsed 2342s
+  units 460836/510464  elapsed 2402s
+  units 472203/510464  elapsed 2462s
+  units 484558/510464  elapsed 2522s
+  units 494298/510464  elapsed 2583s
+  units 509818/510464  elapsed 2643s
+a5 kdfs: done in 2649.8 s

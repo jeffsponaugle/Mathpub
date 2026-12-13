@@ -1,0 +1,78 @@
+Suggested edits for A086832 (draft currently "proposed" by Alois P. Heinz with a(12)-a(16)).
+Fields marked NEW are additions; everything else in the draft stays as is.
+
+DATA (a(17) fits within the ~260-character limit; a(18) and later go in the b-file):
+1, 2, 5, 36, 324, 7041, 233265, 16038658, 1884307184, 426645198097, 173238487743952, 131664287724670873, 182704889432151631401, 469652518175119070936920, 2218026430081229346340359741, 19337224036279668188933536123344, 310379066716120668103958300564934388
+
+COMMENTS (NEW):
+Equivalently, a(n) is the number of n X n binary matrices in which every maximal run of 1's in every row and every column has even length: a cell is 1 iff it holds one of the four two-colored tiles, whose two white edges join it to its horizontal and to its vertical partner.
+Equivalently, a(n) is the number of sets of vertex-disjoint cycles in the n X n grid graph P_n X P_n (including the empty set) such that every cycle turns at each of its vertices.
+Equivalently, a(n) is the number of subsets of the cells of the n X n board that can be tiled by horizontal dominoes and also by vertical dominoes.
+The white edges form vertex-disjoint closed loops that turn at every tile, i.e., alternate between horizontal and vertical steps. Hence every loop has length divisible by 4, and no loop has length 8: the smallest loops are the 2 X 2 squares (length 4), the next smallest have length 12.
+
+COMMENTS (NEW, optional -- empirical):
+a(n)^(1/n^2) appears to tend to 1.35759 (ln a(n) = h*n^2 + b*n + c + o(1) with h = 0.305708..., b = -0.4048..., c = 0.256... fits a(10)-a(37); the same h is obtained from the largest eigenvalues lambda_k of the row transfer matrices of A220614, h = lim log(lambda_{k+1}/lambda_k)).
+
+LINKS (NEW):
+Jeff Sponaugle, <a href="/A086832/b086832.txt">Table of n, a(n) for n = 1..38</a>
+Jeff Sponaugle, <a href="/A086832/a086832.png">A random tiling for n = 20</a> (upload a086832_n20_b.png as a086832.png; optionally a086832_n20.png as a086832_1.png, "A typical random tiling for n = 20")
+
+EXAMPLE (NEW):
+a(3) = 5: writing 1 for a two-colored tile and 0 for bbbb, the five tilings are
+  0 0 0   1 1 0   0 1 1   0 0 0   0 0 0
+  0 0 0   1 1 0   0 1 1   1 1 0   0 1 1
+  0 0 0   0 0 0   0 0 0   1 1 0   0 1 1
+In each 2 X 2 block of 1's the white edges form a small square.
+For n = 4, one of the a(4) = 36 tilings is
+  0 1 1 0       . o-o .
+  1 1 1 1         | |
+  1 1 1 1       o-o o-o
+  0 1 1 0       |     |
+                o-o o-o
+                  | |
+                . o-o .
+(right: o = two-colored tile, - and | = white edges); its 12 two-colored tiles form a single loop. Read clockwise from the top, the tiles are
+  bbbb bwwb bbww bbbb
+  bwwb wbbw wwbb bbww
+  wwbb bbww bwwb wbbw
+  bbbb wwbb wbbw bbbb
+
+PROG (NEW):
+(Mathematica)
+a[n_] := Module[{rows, v, w},
+  rows = BitOr[#, 2 #] & /@ Select[Range[0, 2^(n - 1) - 1], BitAnd[#, 2 #] == 0 &];
+  v = <|0 -> 1|>;
+  Do[w = <||>;
+    KeyValueMap[Function[{s, c},
+      Do[If[BitAnd[r, s] == s, w[BitXor[r, s]] = Lookup[w, BitXor[r, s], 0] + c], {r, rows}]], v];
+    v = w, {n}];
+  Lookup[v, 0, 0]];
+Array[a, 12] (* _Jeff Sponaugle_, Nov 03 2026 *)
+(PARI) a(n) = my(D = Set([bitor(x, 2*x) | x <- [0..2^(n-1)-1], !bitand(x, 2*x)]), M = matrix(2^n, 2^n, s, t, !bitand(s-1, t-1) && setsearch(D, bitor(s-1, t-1))), v = vector(2^n, i, i == 1)); for(i = 1, n, v *= M); v[1]; \\ _Jeff Sponaugle_, Nov 03 2026
+(Python)
+def a(n):
+    rows = [x | x << 1 for x in range(1 << n - 1) if not x & x << 1]  # rows = disjoint horizontal dominoes
+    v = {0: 1}  # state = set of columns whose current vertical run of 1's has odd length
+    for _ in range(n):
+        w = {}
+        for s, c in v.items():
+            for r in rows:
+                if r & s == s:  # an odd vertical run must continue
+                    w[r ^ s] = w.get(r ^ s, 0) + c
+        v = w
+    return v.get(0, 0)
+print([a(n) for n in range(1, 15)])  # _Jeff Sponaugle_, Nov 03 2026
+
+EXTENSIONS (append to the existing line):
+a(17)-a(38) from Jeff Sponaugle, Nov 03 2026
+
+Method used for the b-file: transfer matrix over the 2^n column states (the horizontal carry is
+the parity of the state, so it need not be stored), processing only half of the board and
+gluing it to its mirror image (n even) or its 180-degree rotation (n odd); a(36) and a(37) came
+out of the width-36/37 sweeps used to extend A220614 (same method, one sweep gives T(R,k) for all R).
+Computed modulo primes < 2^31 or < 2^15 (and small coprime moduli <= 128 for a(38)), combined by
+the CRT, with enough moduli to exceed a rigorous upper bound for a(n) plus at least 2 extra
+moduli as a consistency check.  Checks: a(1)-a(16) agree with the data above; the A220614 b-file
+of R. H. Hardin (544 terms, up to 15 X 18 and 8 X 25) is reproduced; a full-board run (no symmetry)
+agrees for n = 17..22; a(31)-a(34) were recomputed with disjoint sets of moduli; a(35)-a(37) agree
+between the square-board and the table computations.

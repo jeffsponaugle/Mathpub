@@ -1,0 +1,28 @@
+Long 3- and 4-row boards that Knuth's and Kisman's published lists do not reach,
+checked with the brute-force program (plain DFS, geometric intersection test)
+and with the exhaustive DP (uk -full, no pruning).  2026-11-10
+
+3 x 12 brute: open = 13 closed = 10
+3 x 12 open: max = 13   [exhaustive, peak 31 states, 0.0s]
+3 x 12 closed: max = 10   [exhaustive, peak 10 states, 0.0s]
+3 x 13 brute: open = 14 closed = 10
+3 x 13 open: max = 14   [exhaustive, peak 31 states, 0.0s]
+3 x 13 closed: max = 10   [exhaustive, peak 10 states, 0.0s]
+3 x 14 brute: open = 15 closed = 14
+3 x 14 open: max = 15   [exhaustive, peak 31 states, 0.0s]
+3 x 14 closed: max = 14   [exhaustive, peak 10 states, 0.0s]
+4 x 11 brute: open = 19 closed = 18
+4 x 11 open: max = 19   [exhaustive, peak 332 states, 0.0s]
+4 x 11 closed: max = 18   [exhaustive, peak 41 states, 0.0s]
+4 x 12 brute: open = 21 closed = 20
+4 x 12 open: max = 21   [exhaustive, peak 332 states, 0.0s]
+4 x 12 closed: max = 20   [exhaustive, peak 41 states, 0.0s]
+4 x 13 brute: open = 23 closed = 22
+4 x 13 open: max = 23   [exhaustive, peak 332 states, 0.0s]
+4 x 13 closed: max = 22   [exhaustive, peak 41 states, 0.0s]
+4 x 14 brute: open = 25 closed = 24
+4 x 14 open: max = 25   [exhaustive, peak 332 states, 0.0s]
+4 x 14 closed: max = 24   [exhaustive, peak 41 states, 0.0s]
+
+7 x 14 (paths; Kisman's list for 7 x N ends at N = 13):
+7 x 14 open: max = 59   [exhaustive, peak 439760 states, 0.5s]

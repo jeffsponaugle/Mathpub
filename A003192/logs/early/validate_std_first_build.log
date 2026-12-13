@@ -1,0 +1,13 @@
+[1] brute force (geometric DFS) vs DP, small boards
+    done, 144 checks so far, 2s
+[2] OEIS example tables (Knuth), both orientations, with witnesses
+    done, 337 checks so far, 73s
+[3] exhaustive (-full) vs pruned, symmetry on/off, -T decisions
+    done, 951 checks so far, 101s
+[4] Kisman's M x N values (cols = M)
+    done, 1313 checks so far, 390s
+[5] Kisman's values with the long side as DP width (cols = N <= 9, rows = M)
+    done, 1362 checks so far, 408s
+
+ALL 1362 CHECKS PASSED  (std level, 408s)
+python3 validate.py std  2935.99s user 30.95s system 727% cpu 6:47.77 total

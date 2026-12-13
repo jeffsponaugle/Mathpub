@@ -1,0 +1,48 @@
+  top half row  0 ->  1:      1891192 patterns  (in the cache, 3.3s)
+  top half row  1 ->  2:    953123959 patterns  (in the cache, 5.0s)
+  top half row  2 ->  3:   9483858510 patterns  (in the cache, 6.7s)
+  top half row  3 ->  4:  24270769560 patterns  (in the cache, 8.5s)
+  top half row  4 ->  5:  29027724782 patterns  (in the cache, 10.2s)
+  top half row  5 ->  6:  30142643299 patterns  (in the cache, 12.0s)
+      layer 6 read back  (241.1 GB, 925s)
+  top half ready  (939.0s)
+  target 136: deep row  7:      10062 candidates  (682.6s)
+  target 136: deep row  8:       2926 candidates  (682.7s)
+  target 136: deep row  9:       5564 candidates  (682.8s)
+  target 136: deep row 10:       6938 candidates  (682.9s)
+  target 136: deep row 11:      20652 candidates  (683.0s)
+  target 136: deep row 12:      30068 candidates  (683.1s)
+  target 136: deep row 13:        570 candidates  (683.1s)
+      layer 5 read back  (232.2 GB, 887s)
+      layer 4 read back  (194.2 GB, 737s)
+      layer 3 read back  (75.9 GB, 288s)
+      layer 2 read back  (7.6 GB, 29s)
+      layer 1 read back  (0.0 GB, 0s)
+  target 136: bound row  0:        1 useful patterns, Hmax=138
+  target 136: bound row  1:       31 useful patterns, Hmax=128
+  target 136: bound row  2:       41 useful patterns, Hmax=117
+  target 136: bound row  3:       41 useful patterns, Hmax=108
+  target 136: bound row  4:       37 useful patterns, Hmax=97
+  target 136: bound row  5:       22 useful patterns, Hmax=86
+  target 136: bound row  6:       22 useful patterns, Hmax=75
+  target 136: bound row  7:       16 useful patterns, Hmax=63
+  target 136: bound row  8:       22 useful patterns, Hmax=52
+  target 136: bound row  9:       32 useful patterns, Hmax=40
+  target 136: bound row 10:       41 useful patterns, Hmax=28
+  target 136: bound row 11:       51 useful patterns, Hmax=17
+  target 136: bound row 12:       43 useful patterns, Hmax=6
+  target 136: bound row 13:       22 useful patterns, Hmax=0
+  row  0:            1 states ->           31  (leaves 3391580, kept 62)  best so far 6  (1.5s)
+  row  1:           31 states ->           39  (leaves 219912, kept 42)  best so far 6  (1.7s)
+  row  2:           39 states ->           34  (leaves 84715, kept 49)  best so far 25  (1.8s)
+  row  3:           34 states ->           15  (leaves 43853, kept 16)  best so far 25  (1.8s)
+  row  4:           15 states ->            8  (leaves 12338, kept 10)  best so far 25  (1.8s)
+  row  5:            8 states ->            6  (leaves 9228, kept 7)  best so far 25  (1.8s)
+  row  6:            6 states ->            6  (leaves 2779, kept 6)  best so far 25  (1.8s)
+  row  7:            6 states ->           11  (leaves 1421, kept 11)  best so far 25  (1.8s)
+  row  8:           11 states ->            6  (leaves 3371, kept 6)  best so far 25  (1.8s)
+  row  9:            6 states ->            2  (leaves 2193, kept 2)  best so far 25  (1.9s)
+  row 10:            2 states ->            1  (leaves 212, kept 1)  best so far 25  (1.9s)
+  row 11:            1 states ->            0  (leaves 65, kept 0)  best so far 25  (1.9s)
+  row 12:            0 states ->            0  (leaves 0, kept 0)  best so far 25  (1.9s)
+  row 13:            0 states ->            0  (leaves 0, kept 0)  best so far 25  (1.9s)

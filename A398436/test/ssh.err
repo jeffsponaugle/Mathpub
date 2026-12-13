@@ -1,0 +1,5 @@
+primes up to 100000000: 5761455 (0.2s), threads=14
+resumed 200 terms, last=7690999, bits(P)=3858
+worker: 4 threads
+remote ssh -o ServerAliveInterval=30 jbs@10.1.1.212 ~/a398436/a398436w -worker -t 4: P sync ok
+PRP tests: local 8693, remote 1449

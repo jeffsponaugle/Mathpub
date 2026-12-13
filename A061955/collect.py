@@ -4,9 +4,11 @@ write the b-files (bfiles/).  submissions.md is then written by oeis_status.py.
 
     ./collect.py             fetch, print a report, rewrite bfiles/ (then run oeis_status.py)
     ./collect.py --verify    also confirm unverified new terms with brute2 -v (direct
-                             O(n) evaluation from the definition), spread over VERIFY_HOSTS
+                             O(n) evaluation from the definition), spread over VERIFY_HOSTS;
+                             each host runs it through vrun.sh, which pauses its search meanwhile
     ./collect.py --snapshot results/final_collect.txt
-                             rebuild from a saved complete console report (no ssh)
+                             start from a saved complete console report and add live data
+                             from the machines that answer (offline ones are covered by it)
 
 Each machine's raw report is cached in results/raw/; an unreachable machine's cached report
 is used instead.  If a machine has neither, outputs are not rewritten (unless --partial).
@@ -25,9 +27,30 @@ MACHINES = [                      # name, ssh target (None = this machine), proj
     ("mathb", "jbs@10.1.30.21", "~/src/math/A061955"),
     ("mathd", "jbs@10.1.30.23", "~/src/math/A061955"),
     ("mathg", "jbs@10.1.30.26", "~/src/math/A061955"),
+    ("math1", "jbs@10.1.30.2", "~/src/math/A061955"),
+    ("mathi", "jbs@10.1.30.28", "~/src/math/A061955"),
+    ("math2", "jbs@math2.local", "~/src/math/A061955"),
+    ("math3", "jbs@math3.local", "~/src/math/A061955"),
 ]
-VERIFY_HOSTS = ["jbs@10.1.30.21", "jbs@10.1.30.23", "jbs@10.1.30.26"]   # brute2 -v runs here, in parallel
+VERIFY_HOSTS = ["jbs@10.1.30.21", "jbs@10.1.30.23", "jbs@10.1.30.26",   # brute2 -v runs on the
+                "jbs@10.1.30.2", "jbs@10.1.30.28",                       # reachable ones, in parallel
+                "jbs@math2.local", "jbs@math3.local"]
+if os.environ.get("VERIFY_HOSTS"):                                       # e.g. VERIFY_HOSTS=jbs@10.1.30.28
+    VERIFY_HOSTS = os.environ["VERIFY_HOSTS"].split(",")
 VERIFY_DIR = "~/src/math/A061955"
+LOCAL = {"jbs@math2.local", "jbs@math3.local"}   # .local names: resolved by watch/resolve.sh (mDNS, or the
+                                                  # last address seen), connected by IP with the name's host key
+
+
+def dest(target):
+    """ssh arguments for target; for the .local machines, their current IP plus the name's host key."""
+    if target in LOCAL:
+        alias = target.split("@", 1)[1]
+        ip = subprocess.run(["sh", os.path.join(HERE, "watch", "resolve.sh"), alias],
+                            capture_output=True, text=True).stdout.strip()
+        if ip: return ["-o", f"HostKeyAlias={alias}", f"jbs@{ip}"]
+    return [target]
+
 FAMS = [(29447, "Rn"), (29471, "Ln"), (29495, "Rk"), (29519, "Ld"), (61931, "Rd"), (61955, "Lk")]
 DESCR = {"Lk": "left concatenation, digits reversed, zeros kept",
          "Ld": "left concatenation, digits reversed, least significant zeros dropped",
@@ -61,7 +84,7 @@ def family(anum):
 
 def run_report(target, path):
     script = REPORT.format(path=path)
-    cmd = ["sh", "-s"] if target is None else ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", target, "sh", "-s"]
+    cmd = ["sh", "-s"] if target is None else ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", *dest(target), "sh", "-s"]
     try:
         r = subprocess.run(cmd, input=script, capture_output=True, text=True, timeout=120)
         return r.stdout if r.returncode == 0 else None
@@ -121,13 +144,11 @@ def fmt_bound(x):
 
 
 def nice_floor(x):
-    """Largest bound <= x of the form m*10^k (m = 1..9) or 2^k, for "No other terms < X"."""
+    """Largest bound <= x of the form m*10^k (m = 1..9), for "No other terms < X"."""
     best = 0
     for k in range(0, 19):
         for m in range(1, 10):
             if m * 10 ** k <= x: best = max(best, m * 10 ** k)
-    for k in range(20, 63):
-        if 2 ** k <= x and 2 ** k > best and 2 ** k * 0.999 > best: best = max(best, 2 ** k)
     return best
 
 
@@ -166,9 +187,7 @@ def main():
             hits.setdefault(a, set()).update(data_terms(a))
             hits[a].update(int(x) for x in re.findall(r"(\d+)\(", m.group(3)))
             if unfmt(m.group(2)) > 1: cover.setdefault(a, []).append((1, unfmt(m.group(2))))
-        sources = []
-    else:
-        sources = MACHINES
+    sources = MACHINES                        # live data from every machine that answers
     for name, target, path in sources:
         out = run_report(target, path)
         cache = os.path.join(rawdir, f"{name}.txt")
@@ -180,7 +199,7 @@ def main():
             out = open(cache).read()
         else:
             print(f"warning: {name} unreachable and no cached report", file=sys.stderr)
-            missing.append(name)
+            if "--snapshot" not in sys.argv: missing.append(name)   # else covered by the snapshot
             continue
         cur = None
         for line in out.splitlines():
@@ -240,8 +259,8 @@ def main():
                 with lock:
                     if not todo: return
                     x, key, tag, b = todo.pop(0)
-                cmd = f"cd {VERIFY_DIR} && ./brute2 {tag} {b} -v {x}"
-                out = subprocess.run(["ssh", "-o", "BatchMode=yes", host, cmd], capture_output=True, text=True).stdout.split()
+                cmd = f"cd {VERIFY_DIR} && ./vrun.sh {tag} {b} {x}"      # brute2 -v, search paused
+                out = subprocess.run(["ssh", "-o", "BatchMode=yes", *dest(host), cmd], capture_output=True, text=True).stdout.split()
                 if not (len(out) == 2 and out[0] == str(x)):
                     print(f"verify {key} {x}: no answer from {host}, will retry later")
                     continue
@@ -249,7 +268,10 @@ def main():
                     verified.setdefault(key, {})[str(x)] = int(out[1])
                     print(f"verify {key} {x}: residue {out[1]} ({host.split('@')[1]})", flush=True)
                     json.dump(verified, open(vpath, "w"), indent=1, sort_keys=True)
-        th = [threading.Thread(target=worker, args=(h,)) for h in VERIFY_HOSTS]
+        up = [h for h in VERIFY_HOSTS if subprocess.run(["ssh", "-n", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8",
+                                                          *dest(h), "true"], capture_output=True).returncode == 0]
+        print(f"verifying {len(todo)} terms on {', '.join(h.split('@')[1] for h in up) or 'no reachable host'}")
+        th = [threading.Thread(target=worker, args=(h,)) for h in up]
         for t in th: t.start()
         for t in th: t.join()
 

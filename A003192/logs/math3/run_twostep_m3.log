@@ -1,0 +1,28 @@
+start Sat Nov 14 03:14:16 AM UTC 2026
+Sat Nov 14 03:14:16 AM UTC 2026  11x11_open_T77, split step
+  exit code 0: 11 x 11 open: NO solution with >= 77 moves   [relaxed bound >= target, peak 80 states, 41.4s]
+Sat Nov 14 03:14:57 AM UTC 2026  11x11_open_T77, plain step
+  exit code 0: 11 x 11 open: NO solution with >= 77 moves   [relaxed bound >= target, peak 80 states, 120.0s]
+  comparison exit code 0 (5 files identical, 0 not)
+Sat Nov 14 03:16:58 AM UTC 2026  12x12_open_T95, split step
+  exit code 0: 12 x 12 open: NO solution with >= 95 moves   [relaxed bound >= target, peak 33 states, 353.1s]
+Sat Nov 14 03:22:51 AM UTC 2026  12x12_open_T95, plain step
+  exit code 0: 12 x 12 open: NO solution with >= 95 moves   [relaxed bound >= target, peak 33 states, 1155.8s]
+  comparison exit code 0 (5 files identical, 0 not)
+Sat Nov 14 03:42:07 AM UTC 2026  11x11_closed_T71, split step
+  exit code 0: 11 x 11 closed: NO solution with >= 71 moves   [relaxed bound >= target, peak 268 states, 6.2s]
+Sat Nov 14 03:42:13 AM UTC 2026  11x11_closed_T71, plain step
+  exit code 0: 11 x 11 closed: NO solution with >= 71 moves   [relaxed bound >= target, peak 268 states, 8.5s]
+  comparison exit code 0 (5 files identical, 0 not)
+Sat Nov 14 03:42:22 AM UTC 2026  12x12_closed_T87, split step
+  exit code 0: 12 x 12 closed: NO solution with >= 87 moves   [relaxed bound >= target, peak 1469 states, 44.1s]
+Sat Nov 14 03:43:06 AM UTC 2026  12x12_closed_T87, plain step
+  exit code 0: 12 x 12 closed: NO solution with >= 87 moves   [relaxed bound >= target, peak 1469 states, 50.1s]
+  comparison exit code 0 (5 files identical, 0 not)
+Sat Nov 14 03:43:56 AM UTC 2026  13x13_closed_T107, split step
+  exit code 0: 13 x 13 closed: NO solution with >= 107 moves   [relaxed bound >= target, peak 601 states, 322.3s]
+Sat Nov 14 03:49:18 AM UTC 2026  13x13_closed_T107, plain step
+  exit code 0: 13 x 13 closed: NO solution with >= 107 moves   [relaxed bound >= target, peak 601 states, 581.9s]
+  comparison exit code 0 (6 files identical, 0 not)
+75G	/home/jbs/a003192_twostep
+end Sat Nov 14 03:59:00 AM UTC 2026

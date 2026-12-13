@@ -38,6 +38,30 @@ def bound_for(b1, b2):
     return P, L, P ** L, secs / 3600
 
 
+def prime_bound_for(b1, b2):
+    """(P, L, P^L, hours, skipped) for the prime sequence: the longest prefix of lengths each searched
+    completely (all-palindrome or primes-only searches) or skipped as unable to hold a prime.  An
+    even-length palindrome of 4 or more digits in base P is a multiple of P + 1, so not prime; such a
+    length counts only when the odd length after it was searched (a trailing one is left to the
+    parity step, submissions.parity_bound).  skipped lists the even lengths inside the prefix."""
+    rs = [r for r in log_entries() if sorted(r["bases"]) == sorted([b1, b2])]
+    if not rs:
+        return None
+    P = rs[0]["P"]
+    Ls = complete_lengths(rs)
+    L, skipped = 0, []
+    while True:
+        if L + 1 in Ls:
+            L += 1
+        elif L + 1 >= 4 and (L + 1) % 2 == 0 and L + 2 in Ls:
+            skipped.append(L + 1)
+            L += 2
+        else:
+            break
+    secs = sum(r.get("seconds", 0) + r.get("tableSeconds", 0) for r in rs if r["L"] <= L)
+    return P, L, P ** L, secs / 3600, [l for l in skipped if l not in Ls]
+
+
 def main():
     fam = oeis.family()
     lines = ["# Results", "",

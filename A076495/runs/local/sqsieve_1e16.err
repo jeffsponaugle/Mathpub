@@ -1,0 +1,2 @@
+a5 sqsieve: N=10000000000000000, m <= 100000000 (x=m^2), m <= 70710678 (x=2m^2), c in [1,1000], threads=2
+a5 sqsieve: done in 1.0 s (9.600e+07 m/s)

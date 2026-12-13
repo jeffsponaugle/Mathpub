@@ -168,7 +168,7 @@ struct V2Args {
   u32 nReg;  // region build: regions of Q^v2j buckets
   u32 regional;  // 1: this batch was region-built (bucket ranges from regBase + off16)
   u32 ovfCap;    // slot table: size of the overflow area
-  u32 pad3;
+  u32 bmajor;    // pass 1: lanes of one b1 adjacent (gid = b1 * subB + lane)
 };
 
 extern "C" __global__ void v2_zero(u32* A, V2Args va, u32* counters) {
@@ -201,7 +201,8 @@ extern "C" __global__ void v2_bgen(const u64* b1V, const u64* b2V, const u32* b2
   u32 gx = (u32)(gid - (u64)gy * va.nB1);
   u64 Qr = p.Qr;
   u64 V1 = b1V[gx];
-  u64 lo = (va.c0 + Qr - QDIV(V1, PRM_R0) % Qr) % Qr;
+  u64 lo = va.c0 + Qr - QMOD(QDIV(V1, PRM_R0), PRM_R);  // (c0 - class of V1) mod Q^r; no 64-bit %
+  if (lo >= Qr) lo -= Qr;
   u32 rg[4];
   csr_range(b2Offs, Qr, lo, va.ww, rg);
   u64 idxBase = (u64)gx * p.nB2;
@@ -297,11 +298,18 @@ extern "C" __global__ void v2_bpart(const u64* b1V, const u64* b2V, const u32* b
   const Params& p = c_prm;
   u64 gid = (u64)blockIdx.x * blockDim.x + threadIdx.x;
   if (gid >= (u64)va.nB1 * va.subB) return;
-  u32 gy = (u32)(gid / va.nB1);
-  u32 gx = (u32)(gid - (u64)gy * va.nB1);
+  u32 gx, gy;  // b1, lane
+  if (va.bmajor) {  // the subB lanes of one b1 adjacent: their reads of the b1's run coalesce
+    gx = (u32)(gid / va.subB);
+    gy = (u32)(gid - (u64)gx * va.subB);
+  } else {
+    gy = (u32)(gid / va.nB1);
+    gx = (u32)(gid - (u64)gy * va.nB1);
+  }
   u64 Qr = p.Qr;
   u64 V1 = b1V[gx];
-  u64 lo = (va.c0 + Qr - QDIV(V1, PRM_R0) % Qr) % Qr;
+  u64 lo = va.c0 + Qr - QMOD(QDIV(V1, PRM_R0), PRM_R);  // (c0 - class of V1) mod Q^r; no 64-bit %
+  if (lo >= Qr) lo -= Qr;
   u32 rg[4];
   csr_range(b2Offs, Qr, lo, va.ww, rg);
   u64 idxBase = (u64)gx * p.nB2;
@@ -319,9 +327,8 @@ extern "C" __global__ void v2_bpart(const u64* b1V, const u64* b2V, const u32* b
       for (u32 u = 0; u < V2_BPU; u++) {
         u64 V = V1 + b2V[i + u * step];
         if (V >= PRM_RHO) V -= PRM_RHO;
-        Vu[u] = V;
-        ku[u] = v2_key(V, va.c0, p);
-        ru[u] = QDIV(ku[u], p.v2j);
+        Vu[u] = v2_key_entry(V, va.c0, 0, p, ku[u]);  // check digits; the index is added below
+        ru[u] = QDIVKS(ku[u], p.v2j, QP_V2J);
       }
 #pragma unroll
       for (u32 u = 0; u < V2_BPU; u++) pu[u] = atomicAdd(&regCount[ru[u]], 1u);
@@ -329,7 +336,7 @@ extern "C" __global__ void v2_bpart(const u64* b1V, const u64* b2V, const u32* b
       for (u32 u = 0; u < V2_BPU; u++) {
         if (pu[u] < cap) {
           u64 o = ru[u] * cap + pu[u];
-          regBuf[o] = v2_entry(Vu[u], idxBase + b2Idx[i + u * step], p);
+          regBuf[o] = ((idxBase + b2Idx[i + u * step]) << PRM_V2CB) | Vu[u];
           regBkt[o] = (unsigned short)(ku[u] - QMUL(ru[u], p.v2j));
         } else {
           over++;
@@ -339,12 +346,13 @@ extern "C" __global__ void v2_bpart(const u64* b1V, const u64* b2V, const u32* b
     for (; i < end; i += step) {
       u64 V = V1 + b2V[i];
       if (V >= PRM_RHO) V -= PRM_RHO;
-      u64 key = v2_key(V, va.c0, p);
-      u64 reg = QDIV(key, p.v2j);
+      u64 key;
+      u64 chk = v2_key_entry(V, va.c0, 0, p, key);
+      u64 reg = QDIVKS(key, p.v2j, QP_V2J);
       u32 pos = atomicAdd(&regCount[reg], 1u);
       if (pos < cap) {
         u64 o = reg * cap + pos;
-        regBuf[o] = v2_entry(V, idxBase + b2Idx[i], p);
+        regBuf[o] = ((idxBase + b2Idx[i]) << PRM_V2CB) | chk;
         regBkt[o] = (unsigned short)(key - QMUL(reg, p.v2j));
       } else {
         over++;
@@ -573,8 +581,10 @@ extern "C" __global__ void __launch_bounds__(256, AGEN_MINB) v2_agen(const AhiPi
   u32 cnt = 0, a0 = 0, n0 = 0, a2 = 0;
   if (gx < va.nPieces) {
     u64 Qr = p.Qr;
-    u64 base = (ahiRb[gx] + Qr - va.c0) % Qr;
-    u64 lo = (base + Qr - (va.ww - 1)) % Qr;
+    u64 base = ahiRb[gx] + Qr - va.c0;  // operands < Qr: conditional subtractions, not 64-bit %
+    if (base >= Qr) base -= Qr;
+    u64 lo = base + Qr - (va.ww - 1);
+    if (lo >= Qr) lo -= Qr;
     u32 rg[4];
     csr_range(aloOffs, Qr, lo, va.ww, rg);
     a0 = rg[0];
@@ -670,8 +680,10 @@ extern "C" __global__ void __launch_bounds__(256, AGEN_MINB) v2_agenw(const AhiP
   u32 cnt = 0, a0 = 0, n0 = 0, a2 = 0;
   if (gx < va.nPieces) {
     u64 Qr = p.Qr;
-    u64 base = (ahiRb[gx] + Qr - va.c0) % Qr;
-    u64 lo = (base + Qr - (va.ww - 1)) % Qr;
+    u64 base = ahiRb[gx] + Qr - va.c0;  // operands < Qr: conditional subtractions, not 64-bit %
+    if (base >= Qr) base -= Qr;
+    u64 lo = base + Qr - (va.ww - 1);
+    if (lo >= Qr) lo -= Qr;
     u32 rg[4];
     csr_range(aloOffs, Qr, lo, va.ww, rg);
     a0 = rg[0];

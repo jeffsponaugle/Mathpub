@@ -1,0 +1,81 @@
+[11-30 20:48:08] worker: 14 threads
+[11-30 20:50:05] worker: connection ended after 4528 jobs
+[11-30 20:50:25] worker: 14 threads
+[11-30 20:54:12] worker: connection ended after 6167 jobs
+[11-30 20:54:32] worker: 14 threads
+Read from remote host 10.1.1.212: Can't assign requested address
+client_loop: send disconnect: Broken pipe
+[12-01 15:30:00] worker: connection ended after 307734 jobs
+[12-01 15:30:21] worker: 14 threads
+Read from remote host 10.1.1.212: Can't assign requested address
+client_loop: send disconnect: Broken pipe
+[12-01 16:34:27] worker: connection ended after 8704 jobs
+[12-01 16:34:47] worker: 14 threads
+ssh: connect to host 10.1.1.212 port 22: Network is unreachable
+[12-01 16:34:47] worker: connection ended after 0 jobs
+[12-01 16:35:07] worker: 14 threads
+ssh: connect to host 10.1.1.212 port 22: Network is unreachable
+[12-01 16:35:07] worker: connection ended after 0 jobs
+[12-01 16:35:27] worker: 14 threads
+ssh: connect to host 10.1.1.212 port 22: Network is unreachable
+[12-01 16:35:27] worker: connection ended after 0 jobs
+[12-01 16:35:47] worker: 14 threads
+ssh: connect to host 10.1.1.212 port 22: Network is unreachable
+[12-01 16:35:47] worker: connection ended after 0 jobs
+[12-01 16:36:07] worker: 14 threads
+ssh: connect to host 10.1.1.212 port 22: Network is unreachable
+[12-01 16:36:07] worker: connection ended after 0 jobs
+[12-01 16:36:27] worker: 14 threads
+Read from remote host 10.1.1.212: Can't assign requested address
+client_loop: send disconnect: Broken pipe
+[12-01 17:16:58] worker: connection ended after 5334 jobs
+[12-01 17:17:18] worker: 14 threads
+ssh: connect to host 10.1.1.212 port 22: Network is unreachable
+[12-01 17:17:18] worker: connection ended after 0 jobs
+[12-01 17:17:38] worker: 14 threads
+ssh: connect to host 10.1.1.212 port 22: Network is unreachable
+[12-01 17:17:38] worker: connection ended after 0 jobs
+[12-01 17:17:58] worker: 14 threads
+ssh: connect to host 10.1.1.212 port 22: Network is unreachable
+[12-01 17:17:58] worker: connection ended after 0 jobs
+[12-01 17:18:18] worker: 14 threads
+ssh: connect to host 10.1.1.212 port 22: Network is unreachable
+[12-01 17:18:18] worker: connection ended after 0 jobs
+[12-01 17:18:38] worker: 14 threads
+ssh: connect to host 10.1.1.212 port 22: Network is unreachable
+[12-01 17:18:38] worker: connection ended after 0 jobs
+[12-01 17:18:58] worker: 14 threads
+ssh: connect to host 10.1.1.212 port 22: Network is unreachable
+[12-01 17:18:58] worker: connection ended after 0 jobs
+[12-01 17:19:18] worker: 14 threads
+ssh: connect to host 10.1.1.212 port 22: Network is unreachable
+[12-01 17:19:18] worker: connection ended after 0 jobs
+[12-01 17:19:38] worker: 14 threads
+ssh: connect to host 10.1.1.212 port 22: Network is unreachable
+[12-01 17:19:38] worker: connection ended after 0 jobs
+[12-01 17:19:58] worker: 14 threads
+ssh: connect to host 10.1.1.212 port 22: Network is unreachable
+[12-01 17:19:58] worker: connection ended after 0 jobs
+[12-01 17:20:18] worker: 14 threads
+ssh: connect to host 10.1.1.212 port 22: Network is unreachable
+[12-01 17:20:18] worker: connection ended after 0 jobs
+[12-01 17:20:38] worker: 14 threads
+ssh: connect to host 10.1.1.212 port 22: Network is unreachable
+[12-01 17:20:38] worker: connection ended after 0 jobs
+[12-01 17:20:58] worker: 14 threads
+ssh: connect to host 10.1.1.212 port 22: Network is unreachable
+[12-01 17:20:58] worker: connection ended after 0 jobs
+[12-01 17:21:18] worker: 14 threads
+ssh: connect to host 10.1.1.212 port 22: Network is unreachable
+[12-01 17:21:19] worker: connection ended after 0 jobs
+[12-01 17:21:39] worker: 14 threads
+ssh: connect to host 10.1.1.212 port 22: Network is unreachable
+[12-01 17:21:39] worker: connection ended after 0 jobs
+[12-01 17:21:59] worker: 14 threads
+ssh: connect to host 10.1.1.212 port 22: Network is unreachable
+[12-01 17:21:59] worker: connection ended after 0 jobs
+[12-01 17:22:19] worker: 14 threads
+ssh: connect to host 10.1.1.212 port 22: Network is unreachable
+[12-01 17:22:19] worker: connection ended after 0 jobs
+[12-01 17:22:39] worker: 14 threads
+[12-01 21:07:33] worker: 14 threads

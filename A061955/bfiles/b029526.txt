@@ -1,6 +1,6 @@
-# A029526: all terms below 10^11.
-# Every n < 10^11 was tested; terms beyond the previously published ones were
-# each confirmed by direct evaluation of the concatenation mod n. Oct 04 2026.
+# A029526: all terms below 10^12.
+# Every n < 10^12 was tested; terms beyond the previously published ones were
+# each confirmed by direct evaluation of the concatenation mod n. Nov 11 2026.
 1 1
 2 13
 3 16
@@ -24,3 +24,5 @@
 21 515261216
 22 837006739
 23 1397817920
+24 121138610672
+25 162873341680

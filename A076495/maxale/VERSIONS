@@ -1,0 +1,5 @@
+multiplicative_functions b728e223e19922098ea52636e27c8ed5f4701789
+gpscripts ccfb410c8a41d78605904e2935c931202b6898fd
+local changes:
+  fixed/sigma_linear_eq.sage line 723: "if C > 0 and d*d >= C:" (Sean Sullivan's fix)
+  orig,fixed/par_setup.sage line 23: stack-limit call wrapped in try (macOS refuses it; start sage after `ulimit -s 65520`)

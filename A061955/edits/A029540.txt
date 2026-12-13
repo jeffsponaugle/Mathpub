@@ -1,0 +1,26 @@
+# Hand-written additions/replacements, folded into submissions.md by oeis_status.py.
+# One OEIS line per entry; {NAME} and {DATE} are filled in; "##replaces: TEXT" marks a line
+# that replaces the published one beginning with TEXT.  Delete a line to drop it.
+# The %e lines are one example and the %o lines one program (from make_edits.py): each is
+# shown in the proposed edit, and again as plain text for its box (EXAMPLE, PROG) of the
+# OEIS edit form.
+%e A029540 a(3) = 35: written in base 23 (digits A = 10, B = 11, ...) with the most ##replaces: See A029519 for example.
+%e A029540 significant digit on the right, least significant zeros dropped, 1..35 are 1, 2,
+%e A029540 ..., M, 1, 11, ..., C1; concatenated from 35 down to 1 they give
+%e A029540 C1B1A19181716151413121111MLKJIHGFEDCBA987654321 in base 23, which is divisible
+%e A029540 by 35.
+%o A029540 (Python)
+%o A029540 from itertools import count, islice
+%o A029540 def A029540_gen(): # generator of terms
+%o A029540     c, p = 0, 1 # p = 23**(digits so far)
+%o A029540     for n in count(1):
+%o A029540         v, k, l = 0, n, 0
+%o A029540         while k % 23 == 0:
+%o A029540             k //= 23 # drop the least significant zeros
+%o A029540         while k:
+%o A029540             k, r = divmod(k, 23)
+%o A029540             v, l = 23*v+r, l+1 # n in base 23 backwards: value v, l digits
+%o A029540         c, p = c+v*p, p*23**l # put it on the left
+%o A029540         if c % n == 0:
+%o A029540             yield n
+%o A029540 A029540_list = list(islice(A029540_gen(), 10)) # {NAME}, {DATE}

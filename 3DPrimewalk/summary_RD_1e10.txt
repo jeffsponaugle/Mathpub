@@ -1,0 +1,75 @@
+cycle +y+x-z-y-x+z, N = 1e10: 455052512 runs, 455052513 layer values, 526516 candidate layers, 1053908 run pairs tested
+38829 crossing points (0 passed 3+ times), 65 retraced lines, 39457 terms; runs apart at crossings 8..665
+  n <= 10^4: 2 terms (+2)
+  n <= 10^5: 5 terms (+3)
+  n <= 10^6: 21 terms (+16)
+  n <= 10^7: 170 terms (+149)
+  n <= 10^8: 934 terms (+764)
+  n <= 10^9: 6094 terms (+5160)
+  n <= 10^10: 39457 terms (+33363)
+  retrace: runs 4780298,4780307 on a line along z, steps 82015952..82015960
+  retrace: runs 4880893,4880902 on a line along x, steps 83851442..83851456
+  retrace: runs 9964258,9964267 on a line along x, steps 178747262..178747276
+  retrace: runs 15175961,15175970 on a line along z, steps 279027662..279027688
+  retrace: runs 16293789,16293798 on a line along y, steps 300808742..300808744
+  retrace: runs 16808607,16808616 on a line along y, steps 310863722..310863732
+  retrace: runs 21650262,21650271 on a line along y, steps 406219987..406219998
+  retrace: runs 27993119,27993128 on a line along z, steps 532862237..532862242
+  retrace: runs 29124980,29124989 on a line along z, steps 555623933..555623937
+  retrace: runs 30957920,30957929 on a line along z, steps 592588626..592588626
+  retrace: runs 31036095,31036104 on a line along y, steps 594167239..594167242
+  retrace: runs 32991914,32991929 on a line along z, steps 633747431..633747460
+  retrace: runs 44796560,44796569 on a line along z, steps 874994027..874994032
+  retrace: runs 49100610,49100619 on a line along y, steps 963828923..963828932
+  retrace: runs 54534312,54534321 on a line along y, steps 1076537953..1076537953
+  retrace: runs 57240273,57240282 on a line along y, steps 1132876897..1132876902
+  retrace: runs 60768893,60768902 on a line along z, steps 1206576659..1206576676
+  retrace: runs 65256477,65256486 on a line along y, steps 1300589057..1300589066
+  retrace: runs 66616887,66616896 on a line along y, steps 1329153752..1329153756
+  retrace: runs 74221998,74222007 on a line along y, steps 1489351613..1489351622
+  retrace: runs 101433028,101433037 on a line along x, steps 2068811117..2068811126
+  retrace: runs 103235252,103235261 on a line along z, steps 2107477752..2107477768
+  retrace: runs 109913622,109913643 on a line along y, steps 2251087294..2251087296
+  retrace: runs 120325977,120325986 on a line along y, steps 2475819098..2475819104
+  retrace: runs 120848080,120848089 on a line along x, steps 2487110132..2487110136
+  retrace: runs 123404045,123404054 on a line along z, steps 2542423922..2542423928
+  retrace: runs 136640056,136640071 on a line along x, steps 2829792016..2829792018
+  retrace: runs 144656840,144656849 on a line along z, steps 3004527587..3004527598
+  retrace: runs 147512389,147512398 on a line along x, steps 3066866293..3066866320
+  retrace: runs 163569769,163569778 on a line along x, steps 3418535779..3418535792
+  retrace: runs 164953400,164953409 on a line along z, steps 3448908577..3448908600
+  retrace: runs 175972405,175972414 on a line along x, steps 3691252717..3691252728
+  retrace: runs 184874992,184875001 on a line along x, steps 3887590379..3887590380
+  retrace: runs 189527412,189527421 on a line along y, steps 3990399242..3990399248
+  retrace: runs 207350441,207350450 on a line along z, steps 4385265407..4385265414
+  retrace: runs 209093092,209093101 on a line along x, steps 4423970819..4423970820
+  retrace: runs 219482574,219482583 on a line along y, steps 4655013529..4655013529
+  retrace: runs 223557914,223557926 on a line along z, steps 4745752483..4745752490
+  retrace: runs 230798205,230798214 on a line along y, steps 4907195687..4907195692
+  retrace: runs 235306768,235306777 on a line along x, steps 5007870158..5007870178
+  retrace: runs 249621474,249621483 on a line along y, steps 5328018737..5328018766
+  retrace: runs 251490317,251490326 on a line along z, steps 5369878127..5369878160
+  retrace: runs 269830001,269830010 on a line along z, steps 5781435389..5781435390
+  retrace: runs 280463910,280463919 on a line along y, steps 6020692967..6020692972
+  retrace: runs 288781606,288781615 on a line along x, steps 6208097659..6208097661
+  retrace: runs 290696250,290696262 on a line along y, steps 6251296724..6251296730
+  retrace: runs 294169617,294169626 on a line along y, steps 6329643433..6329643438
+  retrace: runs 297984625,297984634 on a line along x, steps 6415793072..6415793074
+  retrace: runs 301321454,301321463 on a line along z, steps 6491191937..6491191940
+  retrace: runs 310807406,310807415 on a line along z, steps 6705626052..6705626054
+  retrace: runs 329002349,329002358 on a line along z, steps 7117872078..7117872096
+  retrace: runs 330905983,330905992 on a line along x, steps 7161062399..7161062408
+  retrace: runs 344491132,344491141 on a line along x, steps 7469627918..7469627952
+  retrace: runs 346710841,346710850 on a line along x, steps 7520103247..7520103262
+  retrace: runs 347471044,347471053 on a line along x, steps 7537395487..7537395496
+  retrace: runs 354944076,354944085 on a line along y, steps 7707494471..7707494488
+  retrace: runs 360264212,360264221 on a line along z, steps 7828635757..7828635766
+  retrace: runs 364347510,364347519 on a line along y, steps 7921677768..7921677768
+  retrace: runs 365433149,365433158 on a line along z, steps 7946424197..7946424206
+  retrace: runs 385573019,385573028 on a line along z, steps 8406057782..8406057784
+  retrace: runs 386781215,386781224 on a line along z, steps 8433662042..8433662044
+  retrace: runs 401098561,401098570 on a line along x, steps 8761198367..8761198372
+  retrace: runs 415470513,415470522 on a line along y, steps 9090487759..9090487766
+  retrace: runs 415649581,415649590 on a line along x, steps 9094587797..9094587800
+  retrace: runs 415896856,415896865 on a line along x, steps 9100258763..9100258772
+wrote b_crossings_RD_1e10.txt and crossings_RD_1e10.txt [19s]

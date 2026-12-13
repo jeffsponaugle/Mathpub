@@ -1,0 +1,20 @@
+2026-12-01 15:02:00 start (10^E for E in 20 22 24 26 28 30 32 34 36), waiting for the 10^32 parts (work.atom2_32.log)
+2026-12-01 15:20:00 start c=5 U=10^20, k=1..16, 20 cores
+2026-12-01 15:20:02 end   c=5 U=10^20: exit 0, wall 2 s, 16 of 16 k done, 0 with solutions
+2026-12-01 15:20:02 start c=5 U=10^22, k=1..16, 20 cores
+2026-12-01 15:20:05 end   c=5 U=10^22: exit 0, wall 3 s, 16 of 16 k done, 0 with solutions
+2026-12-01 15:20:05 start c=5 U=10^24, k=1..16, 20 cores
+2026-12-01 15:20:08 end   c=5 U=10^24: exit 0, wall 3 s, 16 of 16 k done, 0 with solutions
+2026-12-01 15:20:08 start c=5 U=10^26, k=1..16, 20 cores
+2026-12-01 15:20:12 end   c=5 U=10^26: exit 0, wall 4 s, 16 of 16 k done, 0 with solutions
+2026-12-01 15:20:12 start c=5 U=10^28, k=1..16, 20 cores
+2026-12-01 15:20:17 end   c=5 U=10^28: exit 0, wall 5 s, 16 of 16 k done, 0 with solutions
+2026-12-01 15:20:17 start c=5 U=10^30, k=1..16, 20 cores
+2026-12-01 15:20:27 end   c=5 U=10^30: exit 0, wall 10 s, 16 of 16 k done, 0 with solutions
+2026-12-01 15:20:27 start c=5 U=10^32, k=1..16, 20 cores
+2026-12-01 15:20:53 end   c=5 U=10^32: exit 0, wall 26 s, 16 of 16 k done, 0 with solutions
+2026-12-01 15:20:53 start c=5 U=10^34, k=1..16, 20 cores
+2026-12-01 15:22:53 end   c=5 U=10^34: exit 0, wall 120 s, 16 of 16 k done, 0 with solutions
+2026-12-01 15:22:53 start c=5 U=10^36, k=1..16, 20 cores
+2026-12-01 15:33:01 end   c=5 U=10^36: exit 0, wall 608 s, 16 of 16 k done, 0 with solutions
+2026-12-01 15:33:01 c5time finished

@@ -23,7 +23,8 @@ sys.path.insert(0, HERE)
 import certify  # noqa: E402
 import oeis  # noqa: E402
 from campaign import roles  # noqa: E402
-from report import bound_for  # noqa: E402
+from campaign import complete_lengths, log_entries  # noqa: E402
+from report import bound_for, prime_bound_for  # noqa: E402
 from verify import to_str  # noqa: E402
 
 RES = os.path.join(ROOT, "results")
@@ -53,6 +54,7 @@ def parse(anum, txt):
         "offset": int((get("O") or ["1"])[0].split(",")[0]),
         "bfile": next((h for h in get("H") if "Table of n" in h), None),
         "bound_comments": [c for c in get("C") if re.search(r">|exist", c)],
+        "comments": get("C"),
         "ext": get("E"),
         "rev": int(rev.group(1)) if rev else 0,  # published revision
         "revdate": rev.group(2) if rev else "",
@@ -93,7 +95,9 @@ def revisions(page):
 def oeis_state(info, page, who):
     """The entry's edits beyond the published text (pending review), and the edits by `who`."""
     revs = revisions(page)
-    pending = [r for r in revs if r["rev"] > info["rev"]]
+    # the newest approval in the history: the entry text can lag behind it for hours
+    appr = max([r["rev"] for r in revs if any(n == "approved" for o, n in r["secs"].get("STATUS", []))] + [info["rev"]])
+    pending = [r for r in revs if r["rev"] > appr]
     new = lambda rs, sec: [n for r in rs for o, n in r["secs"].get(sec, []) if n]
     nums = lambda t: set(re.findall(r"\d+", t))
     status = next((n for r in revs for o, n in reversed(r["secs"].get("STATUS", [])) if n), "approved")
@@ -107,7 +111,8 @@ def oeis_state(info, page, who):
         "pending_by_sec": {sec: new(pending, sec) for sec in {x for r in pending for x in r["secs"]}},
         "pending_others": [r for r in pending if r["who"] != who and set(r["secs"]) - {"STATUS"}],
         "pending_notes": [(u, t, r["date"]) for r in pending for u, t in r["notes"]],
-        "mine": [dict(r, published=r["rev"] <= info["rev"]) for r in mine],
+        "mine": [dict(r, published=r["rev"] <= appr) for r in mine],
+        "published_links": [n for r in revs if info["rev"] < r["rev"] <= appr for o, n in r["secs"].get("LINKS", []) if n],
         "notes": [(u, t, r["date"]) for r in revs if r["rev"] > min([x["rev"] for x in mine] or [10**9]) for u, t in r["notes"] if u != who],
     }
 
@@ -139,12 +144,16 @@ PRIME_PAL = {2: "A016041", 3: "A029971", 4: "A029972", 6: "A029974", 7: "A029975
 
 
 DONE, PEND, TODO, OPT = "\U0001F7E2", "\U0001F7E1", "\U0001F534", "\u26AA"  # green, yellow, red, white circles
+# The document colours by need: red = needed (a result of ours not yet in the OEIS), yellow = outstanding
+# but not needed now (optional, or submitted and awaiting review; the latter always say "submitted").
+# OPT stays a separate status while the document is built and is drawn yellow when it is written.
+OPT_SHOWN = PEND
 
 
 def family_edits(fam, states):
     """Lines that most members of the family 'primes palindromic in bases 10 and b' (A046472..A046484)
-    share and some lack: anum -> (b, [(label, line, status)]), status TODO or PEND (the line is in an
-    edit pending review); lines already published are left out.  Checked: the %Y line listing the
+    share and some lack: anum -> (b, [(label, line, status)]), status OPT (optional: consistency, not a
+    result) or PEND (the line is in an edit pending review); lines already published are left out.  Checked: the %Y line listing the
     family, the %Y intersection of A002385 with the primes palindromic in base b, the keyword 'more',
     the full name in De Geest's %H credit (and, for b = 2, a %Y link to A393014)."""
     members = sorted((b[0] if b[1] == 10 else b[1], e["anum"]) for (b, pr), e in fam.items() if pr and 10 in b)
@@ -171,7 +180,7 @@ def family_edits(fam, states):
         cand += [("De Geest credit", f"%H {anum} Patrick De Geest," + l[len(old):], "Patrick De Geest" in pH)
                  for l in lines if l.startswith(old)]
         if cand:
-            out[anum] = (b, [(lab, line, PEND if p else TODO) for lab, line, p in cand])
+            out[anum] = (b, [(lab, line, PEND if p else OPT) for lab, line, p in cand])
     return out
 
 
@@ -212,6 +221,78 @@ def sci(n):
     return f"{m}*10^{int(e)}"
 
 
+def searched_text(it):
+    """How the search covers everything below P^L: every length, or (prime sequences) every length but
+    some even ones, which cannot hold a prime."""
+    P, L, sk = it["P"], it["L"], it.get("skipped") or []
+    if not sk:
+        return f"all numbers below {nice_bound(P, L)[0]} searched"
+    ls = ", ".join(str(l) for l in sk)
+    return (f"every base-{P} length up to {L} searched except {ls} (an even-length base-{P} palindrome is a "
+            f"multiple of {P + 1}, so not prime)")
+
+
+def odd_length_comment(it):
+    """(text, done) for the digit-count parity of the terms, or None.  A palindrome with an even number
+    of digits in base k is a multiple of k + 1: in a prime sequence only k + 1 itself can be such a term,
+    and in any sequence whose other base divides k + 1 none can (it would end in 0 there)."""
+    def ndig(n, b):
+        d = 1
+        while n >= b:
+            n //= b
+            d += 1
+        return d
+    b1, b2, primes = it["b1"], it["b2"], it["primes"]
+    bases = [(b, o) for b, o in ((b1, b2), (b2, b1)) if primes or (b + 1) % o == 0]
+    if not bases:
+        return None
+    exc = {b: [n for n in it["mine"] if ndig(n, b) % 2 == 0] for b, o in bases}
+    if any(len(v) > 1 for v in exc.values()):
+        return None  # (cannot happen; keep silent rather than state something false)
+    names = " and ".join(f"base {b}" for b, o in bases)
+    if len(bases) == 2:
+        names = f"both base {bases[0][0]} and base {bases[1][0]}"
+    if primes:
+        why = "a palindrome with an even number of digits in base k is a multiple of k + 1"
+    else:
+        why = "; ".join(f"a palindrome with an even number of digits in base {b} is a multiple of {b + 1}, "
+                        f"so it would end in 0 in base {o}" for b, o in bases)
+    ex = [f"{v[0]} ({ndig(v[0], b)} digits in base {b})" for b, v in exc.items() if v]
+    head = (f"Except for {' and '.join(ex)}, all terms" if ex else "All terms")
+    text = f"{head} have an odd number of digits in {names}, since {why}."
+    lines = [l for l in it["info"].get("comments", [])]
+    done = any(re.search(r"odd number of (decimal )?digits|even number of (decimal )?digits", l) for l in lines)
+    return text, done
+
+
+def stated_bound(comment, n):
+    """The bound a comment states for a(n) ("a(n) > B^E" or "a(n) > 10^E"), as an integer, else None."""
+    m = re.search(r"a\(" + str(n) + r"\)\s*>\s*(\d+)\s*\^\s*(\d+)", comment)
+    return int(m.group(1)) ** int(m.group(2)) if m else None
+
+
+def beyond_bound(b1, b2, L):
+    """(text, hours): the lengths searched beyond the all-terms bound P^L, i.e. complete lengths above L
+    and partly searched split lengths ('51 (56/64 parts)'; one-part timing slices, split > 64, are left
+    out), and the GPU hours of every logged search of the pair."""
+    rs = [r for r in log_entries() if sorted(r.get("bases") or ()) == sorted([b1, b2]) and r.get("status") in ("part", "done")]
+    hours = sum(r.get("seconds", 0) + r.get("tableSeconds", 0) for r in rs) / 3600
+    full = complete_lengths(rs)
+    groups = {}
+    for r in rs:
+        if r["status"] == "part" and "plan" in r and r["L"] not in full:
+            i, n = map(int, r["part"].split("/"))
+            if n <= 64:
+                groups.setdefault((r["L"], n, r["plan"]), set()).add(i)
+    best = {}
+    for (l, n, plan), got in groups.items():
+        if l not in best or len(got) / n > best[l][0] / best[l][1]:
+            best[l] = (len(got), n)
+    txt = [f"complete: {', '.join(str(l) for l in sorted(x for x in full if x > L))}"] if any(x > L for x in full) else []
+    txt += [f"partly: {l} ({k}/{n} parts)" for l, (k, n) in sorted(best.items()) if l > L]
+    return "; ".join(txt) or "—", hours
+
+
 def nice_bound(P, L):
     """P^L as text, plus a round power of 10 not above it."""
     lim = P ** L
@@ -242,19 +323,59 @@ def _top_level(text):
     return [t for t in (re.sub(r"^[\s.,;]+|[\s.,;]+$", "", p) for p in parts) if t]
 
 
+def bfile_on_disk(anum):
+    """The b-file in results/bfiles/ as written (it may go beyond our own search, e.g. with terms from
+    World!Of Numbers): its last index, its 'complete for all terms < X' bound and its '# credit:' lines."""
+    p = os.path.join(RES, "bfiles", "b" + anum[1:] + ".txt")
+    if not os.path.exists(p):
+        return None
+    last, bound, credits = None, None, []
+    for line in open(p):
+        if line.startswith("#"):
+            m = re.search(r"complete for all terms < ([0-9^]+)", line)
+            if m and not bound:
+                bound = m.group(1)
+            if line.startswith("# credit:"):
+                credits.append(line[len("# credit:"):].strip())
+        elif line.strip():
+            last = int(line.split()[0])
+    return {"last": last, "bound": bound, "credits": credits} if last is not None else None
+
+
+def _split_notes(text):
+    """Split text at the ';' that are not inside parentheses, dropping unmatched ')' (typos such as
+    '(all terms < 14^47); terms 1..63 ...)' in a published line)."""
+    out, cur, depth = [], "", 0
+    for ch in text:
+        if ch == ")" and depth == 0:
+            continue
+        if ch == ";" and depth == 0:
+            out.append(cur)
+            cur = ""
+            continue
+        depth += (ch == "(") - (ch == ")")
+        cur += ch
+    out.append(cur)
+    return [t.strip() for t in out if t.strip()]
+
+
 def credit_suffix(old_bfile_line, n_old, me=None):
     """Previous contributors of a b-file, for the '(terms 1..m from ...)' part of the new %H line.
     The old line's own notes are kept, flattened into a ';'-separated list; a b-file of `me` (an
-    earlier extension of yours) is not credited to you again, only its notes are kept."""
+    earlier extension of yours) is not credited to you again, only its notes are kept, except its
+    'all terms < X' bound, which the new b-file's bound replaces."""
     if not old_bfile_line:
         return ""
     who = old_bfile_line.split(",")[0].strip()
     notes = []
-    for t in _top_level(old_bfile_line.split("</a>", 1)[1] if "</a>" in old_bfile_line else ""):
-        w0 = t.split()[0]
-        if w0 in ("Terms", "Term", "First", "Computed", "Some", "All"):  # sentence starts inside our list
-            t = w0.lower() + t[len(w0):]
-        notes.append(t)
+    for g in _top_level(old_bfile_line.split("</a>", 1)[1] if "</a>" in old_bfile_line else ""):
+        for t in _split_notes(g):
+            if who == me and re.fullmatch(r"all terms < \S+", t):
+                continue
+            w0 = t.split()[0]
+            if w0 in ("Terms", "Term", "First", "Computed", "Some", "All"):  # sentence starts inside our list
+                t = w0.lower() + t[len(w0):]
+            notes.append(t)
     head = [] if who == me else [f"terms 1..{n_old} from {who}"]
     m = re.fullmatch(r"terms < (\S+)", notes[0]) if notes and head else None
     if m:  # e.g. "(terms < 10^18)": fold into the range
@@ -263,12 +384,74 @@ def credit_suffix(old_bfile_line, n_old, me=None):
     return "; ".join(head + notes)
 
 
+MANUAL_HELP = """Hand edits for submissions.md.  tools/submissions.py writes the generated document to
+submissions_auto.md and then merges this file into it, giving submissions.md (hand content is marked).
+A directive line starts with "@@"; the block after it (up to the next directive) is applied to the first
+line of the generated document that matches:
+  @@ replace-line <prefix>    replace the line that starts with <prefix>
+  @@ replace-re <regex>       replace the line that matches <regex> (re.search)
+  @@ insert-after <prefix>    insert the block after the line that starts with <prefix>
+  @@ insert-before <prefix>   insert the block before the line that starts with <prefix>
+A directive whose line is not found is reported and its block is kept at the end, under "Unplaced hand edits".
+Lines before the first directive (like these) are comments."""
+
+
+def merge_manual():
+    """submissions.md = submissions_auto.md + the directives of submissions_manual.md (see MANUAL_HELP)."""
+    auto = open(os.path.join(ROOT, "submissions_auto.md")).read().splitlines()
+    mpath = os.path.join(ROOT, "submissions_manual.md")
+    blocks = []
+    if os.path.exists(mpath):
+        cur = None
+        for line in open(mpath).read().splitlines():
+            m = re.match(r"@@ (replace-line|replace-re|insert-after|insert-before) (.+)$", line)
+            if m:
+                cur = [m.group(1), m.group(2), []]
+                blocks.append(cur)
+            elif cur is not None:
+                cur[2].append(line)
+    for b in blocks:  # trailing blank lines of a block belong to the separation, not the content
+        while b[2] and not b[2][-1].strip():
+            b[2].pop()
+    out, unplaced = list(auto), []
+    for kind, key, body in blocks:
+        if kind == "replace-re":
+            idx = next((i for i, l in enumerate(out) if re.search(key, l)), None)
+        else:
+            idx = next((i for i, l in enumerate(out) if l.startswith(key)), None)
+        if idx is None:
+            print(f"merge: no line for '@@ {kind} {key}' -- block kept under 'Unplaced hand edits'")
+            unplaced.append((kind, key, body))
+            continue
+        if kind in ("replace-line", "replace-re"):
+            out[idx:idx + 1] = body
+        elif kind == "insert-after":
+            out[idx + 1:idx + 1] = body
+        else:
+            out[idx:idx] = body
+    if unplaced:
+        out += ["", "## Unplaced hand edits", ""]
+        for kind, key, body in unplaced:
+            out += [f"(was: {kind} {key})", ""] + body + [""]
+    head = [l for l in out[:1]]
+    note = ["", "*Merged from `submissions_auto.md` (generated by `tools/submissions.py`) and `submissions_manual.md`",
+            "(hand edits, marked \u270b).  Edit the manual file, not this one; rerun the tool to merge again.*"] if blocks else []
+    out = head + note + out[1:]
+    path = os.path.join(ROOT, "submissions.md")
+    open(path, "w").write("\n".join(out) + "\n")
+    print(path, f"({len(blocks)} hand edits, {len(unplaced)} unplaced)")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--who", default="Jeff Sponaugle")
     ap.add_argument("--date", default=datetime.date.today().strftime("%b %d %Y"))
     ap.add_argument("--refresh", action="store_true")
+    ap.add_argument("--merge-only", action="store_true", help="only merge submissions_manual.md into submissions_auto.md")
     a = ap.parse_args()
+    if a.merge_only:
+        merge_manual()
+        return
     who, date = a.who, a.date
     sig = f"_{who}_, {date}"
 
@@ -282,13 +465,17 @@ def main():
         bd = bound_for(b1, b2)
         if not bd or bd[1] == 0:
             continue
-        P, L, lim, hours = bd
-        terms = {}
+        # the prime sequence's bound may go further: even lengths cannot hold primes (prime_bound_for)
+        bdp = prime_bound_for(b1, b2) or bd + ([],)
+        allterms = {}
         for line in open(os.path.join(RES, fn)):
             p = line.rstrip("\n").split("\t")
-            if len(p) >= 2 and p[0].isdigit() and int(p[0]) < lim:
-                terms[int(p[0])] = p[1] == "1"
+            if len(p) >= 2 and p[0].isdigit():
+                allterms[int(p[0])] = p[1] == "1"
         for primes in (False, True):
+            P, L, lim, hours = bdp[:4] if primes else bd
+            skipped = bdp[4] if primes else []
+            terms = {n: isp for n, isp in allterms.items() if n < lim}
             e = fam.get(((b1, b2), primes))
             mine = sorted(n for n, isp in terms.items() if isp or not primes)
             if not e:
@@ -299,6 +486,9 @@ def main():
                 e = oeis.entry(e["anum"], refresh=True)
             info = parse(e["anum"], entry_text(e["anum"], a.refresh))
             state = oeis_state(info, history_html(e["anum"], a.refresh), who)
+            newer = [l for l in state["published_links"] if "Table of n" in l]
+            if newer:  # approved since the entry text was built: the newest b-file line (newest first)
+                info["bfile"] = newer[0]
             # terms in a pending edit count as known: they are submitted already
             published = set(oeis.all_terms(e))
             known = sorted(published | set(state["pending_terms"]))
@@ -308,7 +498,7 @@ def main():
             missing = [n for n in known if n < lim and n not in set(mine)]
             items.append(dict(anum=e["anum"], b1=b1, b2=b2, P=P, L=L, lim=lim, hours=hours, primes=primes,
                               info=info, state=state, known=known, mine=mine, new=new, missing=missing,
-                              pending_new=pending_new))
+                              pending_new=pending_new, skipped=skipped))
 
     out = []
     w = out.append
@@ -319,7 +509,8 @@ def main():
     w("and revision histories. Proposed lines are in OEIS internal format (`%C` comment, `%Y` cross-reference,")
     w(f"`%H` link, `%K` keywords), ready to paste into the edit form; attribution uses _{who}_.")
     w("")
-    w(f"**Legend:** {DONE} published in the OEIS · {PEND} submitted, awaiting review · {TODO} still to do · {OPT} optional")
+    w(f"**Legend:** {DONE} done (published in the OEIS) · {TODO} needed: a result of ours that is not in the OEIS yet · "
+      f"{PEND} not needed now: optional, or submitted and awaiting review (those say \"submitted\")")
     w("")
 
     # ---------------------------------------------------------------- bound comments vs the OEIS
@@ -331,6 +522,12 @@ def main():
         it["core"] = f"a({nxt}) > {btxt}, if it exists."
         existing = inf["bound_comments"] + st["pending_comments"]
         it["bound_done"] = any(c.startswith(it["core"]) for c in existing)
+        # an existing comment that already states an equal or stronger bound for the same term
+        # (e.g. from searches the log cannot certify, like A060792's length 119) also counts
+        it["stated_pub"] = max([b for b in (stated_bound(c, nxt) for c in inf["bound_comments"]) if b] or [0])
+        it["stated_pend"] = max([b for b in (stated_bound(c, nxt) for c in st["pending_comments"]) if b] or [0])
+        if max(it["stated_pub"], it["stated_pend"]) >= it["lim"]:
+            it["bound_done"] = True
         it["own_bound"] = next((c for c in existing if who in c and not c.startswith(it["core"])), None)
         it["nxt"] = nxt
         # sparse sequences get a bound comment: prime sequences, and any entry that already has one
@@ -350,6 +547,13 @@ def main():
     for it in items:
         inf, st, anum = it["info"], it["state"], it["anum"]
         n_new = inf["offset"] + len(it["mine"]) - 1
+        disk = bfile_on_disk(it["anum"]) if not it["primes"] else None
+        if disk and disk["last"] > n_new:  # the b-file goes beyond our search (terms from other sources)
+            n_new = disk["last"]
+        it["n_new"], it["disk"] = n_new, (disk if disk and disk["last"] == n_new else None)
+        pub = re.search(r"for n = (\d+)\.\.(\d+)", inf["bfile"] or "")
+        it["pub_last"] = int(pub.group(2)) if pub else None  # last index of the published b-file
+        it["n_add"] = n_new - (it["pub_last"] if pub else inf["offset"] + len(it["known"]) - 1)
         m = re.search(r"for n = (\d+)\.\.(\d+)", inf["bfile"] or "")
         mine_bfile = bool(m) and (inf["bfile"] or "").startswith(who)
         # new terms (published ones are read from the entry: extensions and a b-file of yours)
@@ -371,10 +575,11 @@ def main():
             it["c_bound"] = "—"
         elif not it["bound_done"]:
             it["c_bound"] = f"{TODO} {short(it['core'])}" + (" (edit your older one)" if it["own_bound"] else "")
-        elif any(c.startswith(it["core"]) for c in inf["bound_comments"]):
-            it["c_bound"] = f"{DONE} {short(it['core'])}"
+        elif any(c.startswith(it["core"]) for c in inf["bound_comments"]) or it["stated_pub"] >= it["lim"]:
+            it["c_bound"] = f"{DONE} {short(it['core'])}" if any(c.startswith(it["core"]) for c in inf["bound_comments"]) \
+                else f"{DONE} " + short(next(c for c in inf["bound_comments"] if stated_bound(c, it["nxt"]) == it["stated_pub"]))
         else:
-            it["c_bound"] = f"{PEND} {short(it['core'])}"
+            it["c_bound"] = f"{PEND} {short(it['core'])} (submitted)"
         # the stronger bound the same search proves once impossible lengths are skipped
         it["pcore"] = None
         if it["sparse"]:
@@ -385,25 +590,28 @@ def main():
                 it["pcore"], it["pwhy"] = f"a({it['nxt']}) > {ptxt}, if it exists.", why
                 pend_by = sorted({r["who"] for r in st["pending_others"]
                                   if any(f"{base}^{k}" in n for o, n in r["secs"].get("COMMENTS", []))})
-                if any(f"{base}^{k}" in c for c in inf["bound_comments"]):
+                if any(f"{base}^{k}" in c for c in inf["bound_comments"]) or it["stated_pub"] >= N:
                     it["pstatus"] = DONE
-                elif any(f"{base}^{k}" in c for c in st["pending_comments"]):
+                elif any(f"{base}^{k}" in c for c in st["pending_comments"]) or it["stated_pend"] >= N:
                     it["pstatus"] = PEND
                 else:
                     it["pstatus"] = OPT
                 it["c_bound"] += f"<br>{it['pstatus']} {short(it['pcore'])} by parity" + (
-                    " (in a pending edit by others)" if it["pstatus"] == PEND and pend_by else "")
+                    ("" if it["pstatus"] != PEND else " (in a pending edit by others)" if pend_by else " (submitted)"))
         # family cross-references / keyword
         if anum in consist:
             lines = consist[anum][1]
-            it["c_family"] = " ".join(f"{s} " + ", ".join(lab for lab, l, x in lines if x == s)
-                                      for s in (TODO, PEND) if any(x == s for lab, l, x in lines))
+            it["c_family"] = " ".join(f"{s} " + ("submitted: " if s == PEND else "") + ", ".join(lab for lab, l, x in lines if x == s)
+                                      for s in (OPT, PEND) if any(x == s for lab, l, x in lines))
         else:
             it["c_family"] = f"{DONE} complete" if anum in fam_members else "—"
         # b-file
-        if it in tier3:
+        if it in tier3 and it["pub_last"] is not None and it["pub_last"] >= n_new:
+            it["c_bfile"] = f"{DONE} {inf['offset']}..{it['pub_last']}"  # already uploaded and approved
+        elif it in tier3:
             pend = any(f"for n = {inf['offset']}..{n_new}" in t for t in st["pending_links"])
-            it["c_bfile"] = f"{PEND if pend else TODO} {inf['offset']}..{n_new} (+{len(it['new'])} terms)"
+            more = " beyond the approved " + f"{inf['offset']}..{it['pub_last']}" if mine_bfile else ""
+            it["c_bfile"] = f"{PEND if pend else TODO} {inf['offset']}..{n_new} (+{it['n_add']} terms{more})" + (" submitted" if pend else "")
         elif mine_bfile:
             it["c_bfile"] = f"{DONE} {m.group(1)}..{m.group(2)}"
         else:
@@ -422,10 +630,11 @@ def main():
     names = lambda its: ", ".join(sorted(x["anum"] for x in its))
     has = lambda it, s: any(s in it[k] for k in ("c_terms", "c_bound", "c_family", "c_bfile"))
     todo_bound = [it for it in items if it["c_bound"].startswith(TODO)]
-    todo_fam = [it for it in items if TODO in it["c_family"]]
+    opt_fam = [it for it in items if OPT in it["c_family"]]
     todo_bf = [it for it in items if it["c_bfile"].startswith(TODO)]
     pend_any = [it for it in items if has(it, PEND) or it["state"]["pending_others"]]
     parity_opt = [it for it in items if it.get("pcore") and it["pstatus"] == OPT]
+    digits_opt = [it for it in items if (odd_length_comment(it) or (None, True))[1] is False]
     done_terms = [it for it in items if it["c_terms"].startswith(DONE)]
     done_bound = [it for it in items if it["c_bound"].startswith(DONE)]
     opt_clean = [it for it in items if it["c_opt"] != "—"]
@@ -437,22 +646,22 @@ def main():
         todo_parts.append(f"new terms for {names(tier1)} (section 1)")
     if todo_bound:
         todo_parts.append(f"{len(todo_bound)} bound comment(s) for {names(todo_bound)} (section 2)")
-    if todo_fam:
-        todo_parts.append(f"family cross-references / keyword for {names(todo_fam)} (section 2b)")
     if todo_bf:
         todo_parts.append(f"{len(todo_bf)} b-files (section 3)")
-    w(f"* {TODO} **Still to do:** " + ("; ".join(todo_parts) if todo_parts else "nothing") + ".")
+    w(f"* {TODO} **Needed:** " + ("; ".join(todo_parts) if todo_parts else "nothing") + ".")
     others = [it for it in items if it["state"]["pending_others"]]
     def pend_label(it):
         by = sorted({r["who"] for r in it["state"]["pending_others"]})
         return it["anum"] + (f" (edit by {' and '.join(by)}; see *Edits by others awaiting review* below)" if by else "")
-    w(f"* {PEND} **Awaiting review:** " + ("; ".join(pend_label(it) for it in sorted(pend_any, key=lambda x: x["anum"]))
-                                         if pend_any else "nothing") + ".")
-    w(f"* {DONE} **Published:** new terms in {names(done_terms) or 'none'}; {len(done_bound)} bound comments"
-      + "; your b-files: " + (names([it for it in items if it["c_bfile"].startswith(DONE) and it["c_bfile"] != f"{DONE} nothing new"]) or "none") + ".")
-    w(f"* {OPT} **Optional:** stronger bounds by parity for {len(parity_opt)} sequences (section 2c, recommended); "
-      + f"{len(newseq)} possible new sequences (section 4)"
+    w(f"* {PEND} **Submitted, awaiting review:** " + ("; ".join(pend_label(it) for it in sorted(pend_any, key=lambda x: x["anum"]))
+                                                    if pend_any else "nothing") + ".")
+    w(f"* {OPT} **Optional:** stronger bounds by parity for {len(parity_opt)} sequences (section 2c, recommended)"
+      + (f"; family cross-references / keyword for {names(opt_fam)} (section 2b)" if opt_fam else "")
+      + (f"; digit-count comments for {len(digits_opt)} sequences (section 2d)" if digits_opt else "")
+      + f"; {len(newseq)} possible new sequences (section 4)"
       + (f"; tidying older bound comments in {names(opt_clean)} (ask the editors)" if opt_clean else "") + ".")
+    w(f"* {DONE} **Done (published):** new terms in {names(done_terms) or 'none'}; {len(done_bound)} bound comments"
+      + "; your b-files: " + (names([it for it in items if it["c_bfile"].startswith(DONE) and it["c_bfile"] != f"{DONE} nothing new"]) or "none") + ".")
     w("")
     w("### Prime sequences, A060792 and A393014")
     w("")
@@ -504,6 +713,8 @@ def main():
     w("* **Completeness.** Every bound below means *all* numbers under it were searched: each length")
     w("  (in the enumerated base) is logged as done only after the whole length finished. Lengths split")
     w("  across two machines count only when all parts used an identical, fingerprinted search plan.")
+    w("  For a prime sequence, an even length that was not searched can still lie below its bound: an")
+    w("  even-length palindrome in base b is a multiple of b+1, so it holds no prime (noted in section 2c).")
     w("* **Verification.** Every reported number was re-checked independently (GMP and a separate")
     w("  pure-Python checker: palindromic in both bases, Baillie-PSW for primality). For each sequence,")
     w("  every term already in the OEIS below the bound was re-found (none missing). The engines are")
@@ -594,6 +805,8 @@ def main():
     else:
         w("Each line is a proposed `%C` comment; where an older bound comment exists it can be replaced.")
         w("\"(yours)\" marks your own earlier comment: edit it in place rather than adding a second one.")
+        w("If you also take the parity step for the same entry (section 2c), submit that stronger bound instead:")
+        w("it includes this one.")
         w("")
         w("| | Sequence | Bases | Terms | Existing bound | Proposed comment |")
         w("|---|---|---|---|---|---|")
@@ -614,7 +827,7 @@ def main():
             w("")
 
     # ---------------------------------------------------------------- family consistency
-    w("## 2b. Family consistency edits (primes palindromic in bases 10 and b)")
+    w("## 2b. Family consistency edits (optional; primes palindromic in bases 10 and b)")
     w("")
     w("Most members of A046472-A046484 list the whole family in a `%Y` line, give the intersection of")
     w("A002385 (palindromic primes) with the primes palindromic in base b, carry the keyword `more`, and")
@@ -629,9 +842,9 @@ def main():
         w(f"{DONE} Nothing left: every member of the family has these lines.")
         w("")
     for anum, (b, lines) in sorted(consist.items()):
-        todo = [l for lab, l, x in lines if x == TODO]
+        todo = [l for lab, l, x in lines if x == OPT]
         pend = [lab for lab, l, x in lines if x == PEND]
-        w(f"### {TODO if todo else PEND} {anum} (bases 10 and {b})")
+        w(f"### {OPT if todo else PEND} {anum} (bases 10 and {b})")
         w("")
         if todo:
             w("```")
@@ -640,7 +853,7 @@ def main():
             w("```")
             w("")
         if pend:
-            w(f"{PEND} Awaiting review: {', '.join(pend)}.")
+            w(f"{PEND} Submitted, awaiting review: {', '.join(pend)}.")
             w("")
 
     # ---------------------------------------------------------------- stronger bounds from parity
@@ -660,14 +873,31 @@ def main():
         w("|---|---|---|---|---|")
         for it in sorted(rows, key=lambda x: x["anum"]):
             pub = next((short(c) for c in it["info"]["bound_comments"] if who in c), "—")
-            searched = nice_bound(it["P"], it["L"])[0]
-            why = f"all numbers below {searched} searched; " + "; ".join(it["pwhy"])
+            why = searched_text(it) + "; " + "; ".join(it["pwhy"])
             w(f"| {it['pstatus']} | {it['anum']} | {pub} | `{it['pcore']} - {sig}` | {why} |")
         w("")
         if any(it["pstatus"] == PEND for it in rows):
             w(f"{PEND} rows are already in someone's pending edit: leave those entries alone until it is resolved")
             w("(the OEIS keeps one open draft per sequence).")
             w("")
+
+    # ---------------------------------------------------------------- digit-count parity comments
+    w("## 2d. Digit counts of the terms (optional comments)")
+    w("")
+    w("The parity rule behind section 2c also says something about every term, which most of these entries do")
+    w("not state. Each line below is a proposed `%C` comment (exceptions are taken from the actual terms).")
+    w("")
+    prows = []
+    for it in sorted(items, key=lambda x: x["anum"]):
+        oc = odd_length_comment(it)
+        if oc:
+            prows.append((it, oc[0], oc[1]))
+    w("| | Sequence | Bases | Proposed comment |")
+    w("|---|---|---|---|")
+    for it, text, stated in prows:  # (not 'done': that name holds the items with edits of yours, section 5)
+        st = DONE if stated else OPT
+        w(f"| {st} | {it['anum']} | {it['b1']}, {it['b2']} | " + ("already stated in the entry" if stated else f"`{text} - {sig}`") + " |")
+    w("")
 
     # ---------------------------------------------------------------- b-files
     w("## 3. Extended b-files (numbers palindromic in two bases)")
@@ -683,9 +913,11 @@ def main():
     for it in sorted(tier3, key=lambda x: x["anum"]):
         inf = it["info"]
         bexact, bround, lim = nice_bound(it["P"], it["L"])
-        n_new = inf["offset"] + len(it["mine"]) - 1
+        n_new = it["n_new"]
+        bnd = it["disk"]["bound"] if it["disk"] and it["disk"]["bound"] else bexact
+        src = " incl. other sources, see the %H credits" if it["disk"] and it["disk"]["credits"] else ""
         old = re.search(r"for n = (\d+\.\.\d+)", inf["bfile"] or "")
-        w(f"| {it['c_bfile'].split()[0]} | {it['anum']} | {it['b1']}, {it['b2']} | {old.group(1) if old else '—'} | {inf['offset']}..{n_new} (all terms < {bexact}) | {len(it['new'])} |")
+        w(f"| {it['c_bfile'].split()[0]} | {it['anum']} | {it['b1']}, {it['b2']} | {old.group(1) if old else '—'} | {inf['offset']}..{n_new} (all terms < {bnd}{src}) | {it['n_add']} |")
     w("")
     w(f"Proposed `%H` lines (the {TODO} ones):")
     w("")
@@ -694,9 +926,11 @@ def main():
         inf, anum = it["info"], it["anum"]
         bexact, bround, lim = nice_bound(it["P"], it["L"])
         n_old = len(it["known"])
-        n_new = inf["offset"] + len(it["mine"]) - 1
+        n_new = it["n_new"]
         cred = credit_suffix(inf["bfile"], n_old, who)
-        parts = [p for p in (cred, f"all terms < {bexact}") if p]
+        extra = it["disk"]["credits"] if it["disk"] else []
+        bnd = it["disk"]["bound"] if it["disk"] and it["disk"]["bound"] else bexact
+        parts = [p for p in (cred, *extra, f"all terms < {bnd}") if p]
         w(f"%H {anum} {who}, <a href=\"/{anum}/b{anum[1:]}.txt\">Table of n, a(n) for n = {inf['offset']}..{n_new}</a> ({'; '.join(parts)})")
     w("```")
     w("")
@@ -716,7 +950,7 @@ def main():
     w("## 4. Possible new sequences (optional)")
     w("")
     w("Primes that are palindromic in two bases where the OEIS has no such sequence. An OEIS search for")
-    w("the first terms of each list returned no match (last checked Oct 10 2026). The (10, b) ones would continue the")
+    w("the first terms of each list returned no match (last checked Oct 31 2026). The (10, b) ones would continue the")
     w("family A046472-A046484 (which stops at b = 16); the others are the primes in an existing")
     w("\"palindromic in bases b1 and b2\" sequence (cross-reference it). Editors may consider some of these")
     w("too sparse or too arbitrary; submit only the ones you find worthwhile.")
@@ -744,9 +978,17 @@ def main():
         for it in sorted(done, key=lambda x: x["anum"]):
             st, inf = it["state"], it["info"]
             edits = "<br>".join(f"{edit_summary(r)} ({r['date']})" for r in reversed(st["mine"]))
+            # a b-file edit of yours that a later edit of yours undid (the published range is the old one)
+            rng = lambda t: (re.search(r"for n = (\d+\.\.\d+)", t or "") or [None, None])[1]
+            bf = [(o, n) for r in st["mine"] for o, n in r["secs"].get("LINKS", []) if "Table of n" in o + n]  # newest first
+            # (not when the published b-file is yours: an upload, a revert and a re-upload end there too)
+            withdrawn = (not (inf["bfile"] or "").startswith(who) and len(bf) >= 2 and rng(bf[0][1]) == rng(inf["bfile"])
+                         and any(rng(n) != rng(inf["bfile"]) for o, n in bf[1:]))
             if st["pending"]:
                 status = PEND + " " + {"proposed": "proposed, awaiting review", "reviewed": "reviewed, awaiting approval",
                                       "editing": "draft (status editing): not yet submitted"}.get(st["status"], st["status"])
+            elif withdrawn:
+                status = f"{TODO} b-file edit withdrawn (reverted by you; the entry, #{inf['rev']}, keeps b-file {rng(inf['bfile'])})"
             else:
                 status = f"{DONE} published {inf['revdate']} (#{inf['rev']})"
             w(f"| {it['anum']} | {edits} | {status} |")
@@ -762,8 +1004,13 @@ def main():
     # ---------------------------------------------------------------- appendix A
     w("## Appendix A. Certified bounds per base pair")
     w("")
-    w("| Bases | Searched below | GPU hours logged |")
-    w("|---|---|---|")
+    w("\"Searched below\" is the bound for all terms (every length up to it searched). \"Also searched\" lists the")
+    w("lengths of the enumerated base searched beyond it: complete ones count for the prime sequence where the")
+    w("lengths between them are even (section 2c), and partly searched ones (finished parts of a split length)")
+    w("count for nothing until the rest is searched with the same plan. GPU hours cover every logged search of the pair.")
+    w("")
+    w("| Bases | Searched below | Also searched | GPU hours logged |")
+    w("|---|---|---|---|")
     seen = set()
     for it in sorted(items, key=lambda x: (x["b1"], x["b2"])):
         k = (it["b1"], it["b2"])
@@ -771,7 +1018,8 @@ def main():
             continue
         seen.add(k)
         bexact, bround, lim = nice_bound(it["P"], it["L"])
-        w(f"| {it['b1']}, {it['b2']} | {bexact} (about {sci(lim)}) | {it['hours']:.2f} |")
+        also, hours = beyond_bound(it["b1"], it["b2"], it["L"])
+        w(f"| {it['b1']}, {it['b2']} | {bexact} (about {sci(lim)}) | {also} | {hours:.2f} |")
     w("")
 
     # ---------------------------------------------------------------- appendix B
@@ -814,9 +1062,10 @@ def main():
                 w(l)
             w("```")
             w("")
-    path = os.path.join(ROOT, "submissions.md")
-    open(path, "w").write("\n".join(out) + "\n")
-    print(path)
+    auto = os.path.join(ROOT, "submissions_auto.md")
+    open(auto, "w").write("\n".join(out).replace(OPT, OPT_SHOWN) + "\n")
+    print(auto)
+    merge_manual()
 
 
 if __name__ == "__main__":

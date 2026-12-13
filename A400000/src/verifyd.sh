@@ -1,0 +1,55 @@
+#!/bin/bash
+# verifyd.sh RUN_DIR [C2_JOBS] [PLAIN_JOBS] [PLAIN_EVERY] -- runs on mathb.
+# For consecutive checkpoints (A, B] with a stored sequence chunk:
+#   * every segment is recomputed by city2 (no memo layer): vstate/<seg>.c2.{ok,fail}
+#   * every PLAIN_EVERY-th segment, and the first 16, also by the fully independent plain
+#     verifier (verify.c): vstate/<seg>.pl.{ok,fail}   (older runs left these as <seg>.ok)
+# Both check the stored terms, the stats and the sight-line state at B.  status.txt sums it up.
+RUN=${1:?run dir}; J2=${2:-24}; JP=${3:-48}; EVERY=${4:-32}
+SRC=$(cd "$(dirname "$0")" && pwd)
+cd "$RUN" || exit 1
+mkdir -p vstate
+rm -f vstate/*.c2.running vstate/*.pl.running
+nrun() { ls vstate/*."$1".running 2>/dev/null | wc -l; }
+job() {   # kind a b chunk seg
+  local kind=$1 a=$2 b=$3 chunk=$4 seg=$5 H=2048 rc
+  while :; do
+    if [ "$kind" = c2 ]; then zstd -q -dc --long=30 "$chunk" | nice -n 5 "$SRC/city2" -a "$a" -b "$b" -H $H -v - > "vstate/$seg.$kind.log" 2>&1
+    else zstd -q -dc --long=30 "$chunk" | nice -n 10 "$SRC/verify" -a "$a" -b "$b" -H $H -s - > "vstate/$seg.$kind.log" 2>&1; fi
+    rc=${PIPESTATUS[1]}
+    if [ "$rc" = 3 ] && [ $H -lt 65535 ]; then H=$((H * 4)); [ $H -gt 65535 ] && H=65535; continue; fi
+    if [ "$kind" = c2 ] && [ "$rc" = 2 ] && grep -q "height cap" "vstate/$seg.$kind.log" && [ $H -lt 65535 ]; then H=$((H * 4)); [ $H -gt 65535 ] && H=65535; continue; fi
+    break
+  done
+  if [ "$rc" = 0 ]; then mv "vstate/$seg.$kind.log" "vstate/$seg.$kind.ok"; else mv "vstate/$seg.$kind.log" "vstate/$seg.$kind.fail"; fi
+  rm -f "vstate/$seg.$kind.running"
+}
+while true; do
+  prev=0; pn=0; idx=0; c2upto=0; gap=0; c2ok=0; c2fail=0; plok=0; plfail=0
+  for c in $(ls ckpt/ck_*.bin 2>/dev/null | sort); do
+    n=$((10#$(basename "$c" .bin | sed 's/^ck_//')))
+    seg=$(printf "%015d" $((pn + 1)))
+    chunk="seq/seq_$seg.u8.zst"
+    [ -e "vstate/$seg.ok" ] && [ ! -e "vstate/$seg.pl.ok" ] && mv "vstate/$seg.ok" "vstate/$seg.pl.ok"
+    [ -e "vstate/$seg.fail" ] && [ ! -e "vstate/$seg.pl.fail" ] && mv "vstate/$seg.fail" "vstate/$seg.pl.fail"
+    if [ -e "vstate/$seg.c2.ok" ]; then c2ok=$((c2ok + 1)); [ $gap = 0 ] && c2upto=$n
+    else
+      gap=1
+      [ -e "vstate/$seg.c2.fail" ] && c2fail=$((c2fail + 1))
+      if [ ! -e "vstate/$seg.c2.fail" ] && [ ! -e "vstate/$seg.c2.running" ] && [ -e "$chunk" ] && [ $(nrun c2) -lt $J2 ]; then
+        touch "vstate/$seg.c2.running"; job c2 "$prev" "$c" "$chunk" "$seg" &
+      fi
+    fi
+    if [ $idx -lt 16 ] || [ $((idx % EVERY)) = 0 ]; then
+      if [ -e "vstate/$seg.pl.ok" ]; then plok=$((plok + 1))
+      elif [ -e "vstate/$seg.pl.fail" ]; then plfail=$((plfail + 1))
+      elif [ ! -e "vstate/$seg.pl.running" ] && [ ! -e "vstate/$seg.running" ] && [ -e "$chunk" ] && [ $(nrun pl) -lt $JP ]; then
+        touch "vstate/$seg.pl.running"; job pl "$prev" "$c" "$chunk" "$seg" &
+      fi
+    fi
+    prev=$c; pn=$n; idx=$((idx + 1))
+  done
+  echo "$(date '+%F %T') city2-recompute verified without gaps through n=$c2upto (ok=$c2ok fail=$c2fail running=$(nrun c2)); plain-verifier sample ok=$plok fail=$plfail running=$(( $(nrun pl) + $(ls vstate/*[0-9].running 2>/dev/null | wc -l) )); checkpoints=$idx" > status.txt
+  [ -e STOP_VERIFYD ] && exit 0
+  sleep 20
+done

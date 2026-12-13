@@ -1,0 +1,26 @@
+PROPOSED EDIT FOR A140485
+1. Add the comment below.
+2. Replace the Example diagram: the old one has 28 -> 32, but f(28) = 28 + 5 = 33.
+   Changes: top row 28--32 -> 28--33; '29--+' -> '29--32--+'; the stray '33--+' and its connector are removed.
+   (Reading the corrected diagram by columns gives A140595.)
+
+%C A140485 Every trajectory of n -> n + A396771(n) joins this sequence after at most 17 steps, so the trajectories of all positive integers form a single tree; see A140595. - _<Your Name>_, Nov 03 2026
+%e A140485 The numbers that do not divide 4 are 3, 5, 6, 7, ..., so a(3) = 4+5 = 9.
+%e A140485 Here are the beginnings of the trajectories of some small numbers (n is drawn in column floor(n/4); the trajectory of 24 joins the top row at 50):
+%e A140485 ...1--4--9---13--16--21--25--28--33--37--40---
+%e A140485 .............|.......................|
+%e A140485 ......5--8---+...............29--32--+
+%e A140485 .....................................|
+%e A140485 ...2--6--11--14--18--23--26--30------+
+%e A140485 .............|...........|
+%e A140485 ...3--7--10--+...........|
+%e A140485 .........................|
+%e A140485 .............12--19--22--+
+%e A140485 .................|.......|
+%e A140485 .............15--+.......|
+%e A140485 .........................|
+%e A140485 .................17--20--+
+%e A140485 ..............................................
+%e A140485 .........................24--31--34--38--42---
+%e A140485 .............................|.......|
+%e A140485 .........................27--+...35--+

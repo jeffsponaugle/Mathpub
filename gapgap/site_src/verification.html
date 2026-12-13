@@ -1,0 +1,106 @@
+title: Verification: Gilbreath's conjecture below {{bound_plain}}
+description: What the Gilbreath search claims, how it was checked, what remains on trust, and files with which the results can be confirmed independently.
+---
+<h1>Verification</h1>
+<p class="lead">A computation of this size is worth as much as the checks around it. This page says exactly what is claimed, what was checked and how, what a reader still has to take on trust, and it offers the files with which the results can be confirmed.</p>
+
+<h2 id="claim">What is claimed</h2>
+<p class="note">Row {{G}} of the triangle of absolute differences of the primes is a 1 followed only by 0s and 2s in columns 2 to {{pi_bound}}. Hence <var>d<sub>k</sub></var>(1) = 1 for every <var>k</var> ≤ {{k_rows}}: Gilbreath&rsquo;s conjecture holds for all primes below {{bound_html}}.</p>
+<ul>
+<li>There are {{pi_bound}} primes below {{bound_html}}.</li>
+<li>The last row with a term above 2 is row {{lastbad}}. That term stands in the column of the prime {{rec_col}}, under the gap of {{rec_gap}} after {{rec_gap_after}}.</li>
+<li>The largest gap between consecutive primes below {{bound_html}} is {{maxgap}}, after {{maxgap_after}}.</li>
+<li>The statement rests on {{n_units}} unit records of 10<sup>11</sup> numbers each, every one certified down to row 2112. {{n_gpu_units}} of them were computed with a GPU.</li>
+</ul>
+<p>The record was closed on {{reached_utc}}.{{?running}} The run continues, and this page is renewed at every further multiple of 10<sup>16</sup>.{{/running}}</p>
+
+<h2 id="checks">Checks inside every unit</h2>
+<ul>
+<li><strong>A parity rule for row 128.</strong> Whether half of a term of row 128 is odd or even is known in advance from the primes alone: it is the parity of half the distance from the prime of its column to the 128th prime after it. Every term of row 128 is tested against this rule, which the code that computes the rows does not use.</li>
+<li><strong>Two widths.</strong> Wherever a value exists both in the 8-bit and in the 16-bit computation, the two must agree, and every cluster that is followed below row 128 must reappear when it is simulated again at the next level.</li>
+<li><strong>Fingerprints.</strong> Each line of the log carries the number of primes of its unit, their sum modulo 2<sup>64</sup>, the sum of row 128 and the number of its terms above 2. These quantities add up over any division into units, so runs with other unit sizes, machines or code paths can be compared exactly.</li>
+<li><strong>Units from a GPU</strong> are checked again on the host: the number of primes, their sum and the last prime as counted from the sieve bitmap must equal the same numbers rebuilt from the row of gaps; row 128 must match its checksum and the parity rule, and 1.6% of it is recomputed. A unit that fails is discarded and computed again by the processor path. In this run no unit has failed.</li>
+</ul>
+
+<h2 id="run">Checks on the whole run</h2>
+<ul>
+<li><strong>Prime counts.</strong> Added up from 0, the prime counts of the units equal π(<var>x</var>) as computed by <a href="https://github.com/kimwalisch/primecount">primecount</a>, a different program with a different method, at {{pi_grid_html}}: {{pi13_n}} values, no difference. The same audit covers the blocks that are still being computed above the bound: {{audit_pieces}} pieces and {{audit_units}} units in all, {{audit_gpu}} of them from a GPU.</li>
+<li><strong>Earlier results.</strong> The run reproduces Odlyzko&rsquo;s table of 1993 in full (the depths for the primes below 10<sup>2</sup> to 10<sup>13</sup>, ending in 635), the later records on Colonna&rsquo;s page (701, 744, 773, 788, 800, 806, 809, 811), his local depths at all 15 maximal gaps that he lists below 2<sup>64</sup>, and the depth 969 for the primes below 10<sup>16</sup> found by Delaveau.</li>
+<li><strong>Units computed twice.</strong> 6,100 consecutive units from 1.089 × 10<sup>16</sup> were computed a second time on another machine, on processor cores; 3,618 of them had come from a GPU the first time. Every recorded value is identical.</li>
+<li><strong>GPU against processor.</strong> Samples of GPU units were recomputed by the processor path after every change to the GPU code: 116 units below 10<sup>16</sup> (110 at random and the six deepest), 44 after the bucket kernel went in, 24 from the Apple GPUs, 8 with overlapping copies, the units with the two deepest places between 4 × 10<sup>16</sup> and 5 × 10<sup>16</sup>{{?recheck}}, and since then the deepest GPU unit of every further stretch of 10<sup>16</sup>, so far up to {{recheck_html}}{{/recheck}}. All are identical in every recorded value.</li>
+<li><strong>The depth records</strong> were each computed three times: by the run, by a separate routine of the same program that builds the triangle around one place, and by <a href="#depth">a small independent program</a> written for this page.</li>
+<li><strong>The program itself</strong> has a test suite that compares it with a plain reference implementation on 300 randomly shaped units, and its fast kernels with simple code{{?has_source}} (<code>make test</code> in the <a href="#source">source archive</a>){{/has_source}}.</li>
+</ul>
+
+<h2 id="trust">What remains on trust</h2>
+<p>The prime counts are confirmed independently everywhere. The depths are not: for most units the statement &ldquo;no term above 2 below row <var>G</var>&rdquo; was computed once, by one program. It is confirmed by other means where it was recomputed (the records, the samples and the doubled units above), and for the range below 10<sup>16</sup> by the agreement with Delaveau&rsquo;s independent run and, below 1.5 × 10<sup>15</sup>, with Colonna&rsquo;s.</p>
+<p>An undetected hardware fault in a single unit is therefore the remaining risk. The parity rule, which tests every term of row 128 of every unit, and the count audit make it small. A second complete run by an independent program would remove it, and the unit lines published here are meant to make that comparison possible unit by unit.</p>
+
+<h2 id="yourself">Confirm it yourself</h2>
+<h3>A prime count</h3>
+<p>Any line of the log can be tested with <a href="https://github.com/kimwalisch/primesieve">primesieve</a>. The unit with the deepest place takes seven seconds on a laptop:</p>
+<pre><code>$ primesieve 43841500000000000 43841600000000000
+Primes: 2609632003</code></pre>
+<p>which is the value of <code>primes=</code> in the line of that unit. The total can be tested with primecount:</p>
+<pre><code>$ primecount {{bound_e}}
+{{pi_bound_raw}}</code></pre>
+
+<h3 id="depth">A depth</h3>
+<p><a href="files/check_depth.py"><code>check_depth.py</code></a> needs only Python 3. It finds the primes around a given number with a primality test, builds their triangle of differences and reports how deep it goes. Every term of such a small triangle is a term of the full triangle, unchanged, so what it finds is really there:</p>
+<pre><code>$ python3 check_depth.py {{rec_gap_after}}
+{{check_depth_out}}</code></pre>
+<p>All lines of the table of records can be tested in one go, in about half a minute:</p>
+<pre><code>$ python3 check_depth.py --table records.txt</code></pre>
+<p>This confirms each record as a lower bound: the triangle is at least that deep at that place. That nothing deeper lies elsewhere is what the complete run shows.</p>
+
+{{?has_source}}<h3 id="unit">A whole unit</h3>
+<p>The <a href="files/{{source_name}}">source of the program</a> needs a C++ compiler and primesieve. Built from it, the program computes any unit again in about a minute on one processor core, and <code>compare_logs.py</code> sets the result beside the published line. For the unit with the deepest place{{?source_unit_gpu}}, which a GPU computed in the run{{/source_unit_gpu}}:</p>
+<pre><code>$ tar xzf {{source_name}} &amp;&amp; cd gapgap
+$ make test
+$ ./gilbreath run --from {{source_lo}} --to {{source_hi}} --log one.log
+$ gzip -dc {{source_chunk}} &gt; published.log
+$ python3 gpu/compare_logs.py one.log published.log
+{{compare_out}}</code></pre>
+<p>Every result of the unit is the same.{{?source_unit_gpu}} Only <code>lastbad_p</code> differs, because the two paths report that place differently (see <a href="#format">the unit lines</a>).{{/source_unit_gpu}} The output shown is from the build of these pages: for every new version of the archive it unpacks it in an empty folder, compiles it and computes this unit, and it stops if anything differs. When it was first published, the same archive was also built on two Linux machines, one with ARM processors (g++ 13) and one with x86-64 processors (g++ 15, the AVX2 code), and gave the same results for this unit there.</p>
+
+{{/has_source}}<h3>The record as a whole</h3>
+<p><a href="files/check_log.py"><code>check_log.py</code></a> reads the published unit lines and checks that they cover everything below the bound without a gap, that every unit is certified, and that the prime counts add up to the table of π(<var>x</var>) at {{pi_grid_html}}:</p>
+<pre><code>$ python3 check_log.py units-*.log.gz --pi pi_1e13.txt
+{{check_log_out}}</code></pre>
+
+<h2 id="files">Files</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>file</th><th>what it is</th><th class="num">size</th></tr></thead>
+<tbody>
+{{files_rows}}
+</tbody>
+<caption>SHA-256 checksums of all files are in <a href="SHA256SUMS">SHA256SUMS</a>. To test a copy, keep the folders <code>data/</code> and <code>files/</code> as they are here and run <code>shasum -a 256 -c SHA256SUMS</code> beside them.</caption>
+</table>
+</div>
+{{?has_source}}<p id="source">The source archive holds the program, its tests and the two GPU paths ({{source_n}} files); <a href="#unit">a whole unit</a> above shows how to use it. The scripts that distributed the work over the machines are not in it. The program is free software: everything outside the folder <code>gpu/</code> is under the MIT licence, and the GPU paths in <code>gpu/</code>, which build on <a href="https://github.com/curtisseizert/CUDASieve">CUDASieve</a>, are under its licence, the GNU General Public License, version 3. Both texts are in the archive.</p>
+<p>The archive is the program as it stood when the run reached 6 × 10<sup>16</sup>. The programs on the four DGX Sparks and on the Xeon machine were built from exactly these files, compared file by file on each machine, together with the patched CUDASieve. The three Macs run a build made two hours earlier, which lacks only two options for the NVIDIA path that were added afterwards. Units logged before these builds, in about the first 16 hours of the run, came from earlier versions of the same program: at first without a GPU path, then with CUDASieve&rsquo;s own kernels in place of the buckets. The count audit, the units computed twice and the samples recomputed after every change (see <a href="#run">above</a>) tie them to the present version.</p>
+{{/has_source}}
+
+<h2 id="format">The unit lines</h2>
+<p>One line per unit of 10<sup>11</sup> numbers, for example the unit with the deepest place:</p>
+<pre><code>{{example_line}}</code></pre>
+<div class="table-wrap">
+<table>
+<thead><tr><th>field</th><th>meaning</th></tr></thead>
+<tbody>
+<tr><td><code>lo</code>, <code>hi</code></td><td>the unit covers the numbers from <code>lo</code> up to, not including, <code>hi</code></td></tr>
+<tr><td><code>primes</code></td><td>number of primes in the unit</td></tr>
+<tr><td><code>first</code>, <code>last</code></td><td>its smallest and largest prime</td></tr>
+<tr><td><code>maxgap</code>, <code>maxgap_p</code></td><td>the largest gap that starts at a prime of the unit, and that prime</td></tr>
+<tr><td><code>lastbad</code></td><td>the last row in which a column of the unit has a term above 2; the depth of the unit is <code>lastbad</code> + 1</td></tr>
+<tr><td><code>lastbad_p</code></td><td>where that term is: the prime of its column for units from a GPU, a prime up to about 40,000 below it for units from the processor path</td></tr>
+<tr><td><code>ok=1</code></td><td>certified: no column of the unit has a term above 2 in any row from <code>lastbad</code> + 1 to <code>kmax</code></td></tr>
+<tr><td><code>psum</code></td><td>sum of the primes of the unit modulo 2<sup>64</sup></td></tr>
+<tr><td><code>sumD</code>, <code>badD</code></td><td>sum of the halved terms of row <code>D</code> = 128 in the columns of the unit, and the number of those terms above 2</td></tr>
+<tr><td><code>exc1</code>, <code>excD</code></td><td>number of gaps of 512 or more, and of terms of row 128 of 512 or more (the values that do not fit a byte when halved)</td></tr>
+<tr><td><code>secs</code>, <code>t</code></td><td>seconds spent on the unit, and the time it was logged (seconds since 1970, UTC)</td></tr>
+<tr><td><code>via=gpu</code></td><td>present if the unit was computed through a GPU path</td></tr>
+</tbody>
+</table>
+</div>

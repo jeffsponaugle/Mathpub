@@ -41,7 +41,7 @@ struct KArgs {
 };
 struct V2Args {
   uint64_t c0;
-  uint32_t ww, nBuckets, nB1, subB, nPieces, subA, hitCap, candCap, nBlocks, nAlo, nReg, regional, ovfCap, pad3;
+  uint32_t ww, nBuckets, nB1, subB, nPieces, subA, hitCap, candCap, nBlocks, nAlo, nReg, regional, ovfCap, bmajor;
 };
 
 struct Kernels {
@@ -119,14 +119,25 @@ void launch(CUfunction f, unsigned blocks, unsigned threads, CUstream s, void** 
 }  // namespace
 
 // Constants of this search baked into the kernel source (same set as the Metal engine).
+// DBPAL_V2PROF >= 3: stage profiling inside the probe kernels (see V2PROF in core.h)
 static std::string spec_prelude(const Params& p) {
-  char buf[768];
+  static const int prof = std::getenv("DBPAL_V2PROF") ? std::atoi(std::getenv("DBPAL_V2PROF")) : 0;
+  // powers of Q at the v2 digit positions (QP_* in core.h), clamped like the CPU build's tables
+  auto qp = [&](u32 j) { return (unsigned long long)p.qpow[j < MAXQP ? j : MAXQP - 1]; };
+  u32 k32 = 0;  // largest k with Q^k < 2^32 (and k <= c)
+  while (k32 < p.c && p.qpow[k32 + 1] <= 0xffffffffull) k32++;
+  char buf[1536];
   snprintf(buf, sizeof buf,
            "#define SPEC_Q %u\n#define SPEC_P %u\n#define SPEC_C %u\n#define SPEC_RHO %lluull\n#define SPEC_QBITS %u\n"
            "#define SPEC_GMODE %u\n#define SPEC_T %u\n#define SPEC_UEFF %u\n#define SPEC_NSEG %u\n#define SPEC_REVR %u\n"
-           "#define SPEC_R %u\n#define SPEC_TP %u\n#define SPEC_V2U %u\n#define SPEC_R0 %u\n#define SPEC_V2CB %u\n",
+           "#define SPEC_R %u\n#define SPEC_TP %u\n#define SPEC_V2U %u\n#define SPEC_R0 %u\n#define SPEC_V2CB %u\n"
+           "#define SPEC_PROF %u\n"
+           "#define SPEC_QP_REVR %lluull\n#define SPEC_QP_R0R %lluull\n#define SPEC_QP_TP %lluull\n"
+           "#define SPEC_QP_V2U %lluull\n#define SPEC_QP_NLOW %lluull\n#define SPEC_QP_V2J %lluull\n"
+           "#define SPEC_K32 %u\n#define SPEC_QP_K32 %lluull\n#define SPEC_QP_RT %lluull\n",
            p.Q, p.P, p.c, (unsigned long long)p.rho, p.qbits, p.gmode, p.t, p.ueff, p.nseg, p.revR, p.r, p.tp, p.v2u,
-           p.r0, p.v2cb);
+           p.r0, p.v2cb, prof >= 3 ? (unsigned)prof : 0u, qp(p.revR), qp(p.r0 + p.r), qp(p.tp), qp(p.v2u),
+           qp(p.r0 + p.r + p.tp + p.v2u), qp(p.v2j), k32, qp(k32), qp(p.r0 + p.r + p.tp));
   return buf;
 }
 
@@ -156,6 +167,12 @@ static std::vector<char> nvrtc_compile(GpuEngine* g, const std::string& src) {
       nvrtcGetCUBINSize(prog, &n);
       out.resize(n);
       nvrtcGetCUBIN(prog, out.data());
+      if (const char* d = std::getenv("DBPAL_CUDA_DUMP")) {  // (debugging: the cubin, for cuobjdump -sass)
+        if (FILE* f = fopen(d, "wb")) {
+          fwrite(out.data(), 1, out.size(), f);
+          fclose(f);
+        }
+      }
     } else {
       nvrtcGetPTXSize(prog, &n);
       out.resize(n);
@@ -212,6 +229,14 @@ static Kernels& kernels_for(GpuEngine* g, const std::string& pre) {
   CK(cuModuleGetGlobal(&k.prm, &sz, k.mod, "c_prm"));
   if (sz != sizeof(Params)) throw std::runtime_error("CUDA: Params size mismatch");
   if (g->verbose) fprintf(stderr, "    compiled specialised CUDA kernels in %.2fs\n", since(t0));
+  if (g->verbose && !pre.empty()) {  // registers and spills of the hot kernels (occupancy)
+    auto attr = [](CUfunction f, CUfunction_attribute a) { int v = 0; cuFuncGetAttribute(&v, a, f); return v; };
+    const std::pair<const char*, CUfunction> hot[] = {{"search_nodes", k.search}, {"check_cands", k.check}, {"v2_agenw", k.v2agenw}, {"v2_bpart", k.v2bpart}, {"v2_bsort_slots", k.v2bsortSlots}};
+    for (const auto& h : hot)
+      fprintf(stderr, "    %s: %d registers, %d B local (spills), max %d threads/block\n", h.first,
+              attr(h.second, CU_FUNC_ATTRIBUTE_NUM_REGS), attr(h.second, CU_FUNC_ATTRIBUTE_LOCAL_SIZE_BYTES),
+              attr(h.second, CU_FUNC_ATTRIBUTE_MAX_THREADS_PER_BLOCK));
+  }
   return g->cache[pre] = k;
 }
 
@@ -491,30 +516,8 @@ RunStats run_gpu2(GpuEngine* g, const Plan2& p2, int threads, std::vector<NumQ>&
   const uint32_t nReg = useReg ? (uint32_t)((nBuckets + p.qpow[p.v2j] - 1) / p.qpow[p.v2j]) : 0;
   // profiling (DBPAL_V2PROF): 2 = count pass / pass 1 only, 1 = build the table but no probes
   const int prof = std::getenv("DBPAL_V2PROF") ? std::atoi(std::getenv("DBPAL_V2PROF")) : 0;
-  // exact size of every batch table (so the entry buffer can never overflow)
-  std::vector<u64> bcount(nm, 0);
-  {
-    std::vector<std::thread> th;
-    int T = std::max(1, threads);
-    for (int t = 0; t < T; t++)
-      th.emplace_back([&, t] {
-        for (u64 j = t; j < nm; j += T) {
-          u64 bi = mine[j];
-          u64 c0 = bi * w, ww = std::min(w, Qr - c0), tot = 0;
-          for (u32 b1 = 0; b1 < p.nB1; b1++) {
-            u64 lo = (c0 + Qr - (p2.b1V[b1] / p.qpow[p.r0]) % Qr) % Qr;
-            if (lo + ww <= Qr)
-              tot += p2.b2Offs[lo + ww] - p2.b2Offs[lo];
-            else
-              tot += (p2.b2Offs[Qr] - p2.b2Offs[lo]) + (p2.b2Offs[lo + ww - Qr] - p2.b2Offs[0]);
-          }
-          bcount[j] = tot;
-        }
-      });
-    for (auto& x : th) x.join();
-  }
-  u64 maxEnts = 1;
-  for (u64 c : bcount) maxEnts = std::max(maxEnts, c);
+  // the largest batch table of this part, exactly (so the entry buffer can never overflow)
+  const u64 maxEnts = v2_max_batch(p2, threads);
   // slot table overflow area: buckets beyond V2_SLOTK entries (~1% of the entries at ~4 per bucket)
   uint32_t ovfCap = (uint32_t)std::min<u64>(0xffffffffull, std::max<u64>(4096, maxEnts / 16));
   if (const char* e = std::getenv("DBPAL_V2OVFCAP")) ovfCap = (uint32_t)std::max(1, std::atoi(e));
@@ -550,7 +553,11 @@ RunStats run_gpu2(GpuEngine* g, const Plan2& p2, int threads, std::vector<NumQ>&
   const uint32_t nPieces = (uint32_t)p2.ahi.size();
   // B-side threads per batch: >= DBPAL_SUBB_THREADS (default 65536) b1 x sub-thread pairs
   static const u64 subBThreads = std::getenv("DBPAL_SUBB_THREADS") ? std::strtoull(std::getenv("DBPAL_SUBB_THREADS"), nullptr, 10) : 65536;
-  const uint32_t subB = (uint32_t)std::max<u64>(1, (subBThreads + p.nB1 - 1) / p.nB1);
+  // pass 1: one thread per b1, or, when a b1's run of B2 entries in a batch is long (base-10 pairs:
+  // ~200), 32 adjacent lanes per b1 so that their reads of the run coalesce (DBPAL_V2BMAJOR=0/1 forces)
+  static const int bmajEnv = std::getenv("DBPAL_V2BMAJOR") ? std::atoi(std::getenv("DBPAL_V2BMAJOR")) : -1;
+  const bool bmajor = bmajEnv >= 0 ? bmajEnv != 0 : (double)p.nB2 * p.w / (double)p.Qr >= 64.0;
+  const uint32_t subB = bmajor ? 32u : (uint32_t)std::max<u64>(1, (subBThreads + p.nB1 - 1) / p.nB1);
   const uint32_t subA = (uint32_t)std::max<u64>(1, (65536 + nPieces - 1) / nPieces);
   const unsigned checkBlocks = (unsigned)std::max(1, 8 * g->sms);
 
@@ -622,6 +629,7 @@ RunStats run_gpu2(GpuEngine* g, const Plan2& p2, int threads, std::vector<NumQ>&
     va.nBuckets = nBuckets;
     va.nB1 = p.nB1;
     va.subB = subB;
+    va.bmajor = bmajor ? 1u : 0u;
     va.nPieces = nPieces;
     va.subA = subA;
     va.hitCap = hitCap;

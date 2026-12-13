@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OEIS sequences related to Gilbreath&#x27;s conjecture, and where they stand</title>
+<meta name="description" content="Every entry of the On-Line Encyclopedia of Integer Sequences that describes the triangle of absolute differences of the primes, with its present state and what this search adds.">
+<meta name="author" content="Jeff Sponaugle">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23257de0'/%3E%3Ctext x='16' y='23.5' font-family='system-ui,sans-serif' font-size='21' font-weight='700' text-anchor='middle' fill='white'%3E1%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Gilbreath&rsquo;s conjecture</a>
+<nav aria-label="Pages"><a href="index.html">The conjecture</a><a href="algorithm.html">How the search works</a><a href="verification.html">Verification</a><a href="oeis.html" aria-current="page">OEIS sequences</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<h1>OEIS sequences</h1>
+<p class="lead">The <a href="https://oeis.org/">On-Line Encyclopedia of Integer Sequences</a> keeps the numbers that describe the triangle of differences: the triangle itself, where its large terms end, and how deep it goes. This page lists every related entry and says where it stands. The state of the entries is as read at oeis.org on 7 December 2026.</p>
+
+<h2 id="core">The triangle of the primes</h2>
+<p>These entries are about the primes themselves. Several of them are limited by how far the triangle has been computed, and four were extended in December 2026 with the results of this search for the primes below 10<sup>16</sup>.</p>
+<div class="table-wrap">
+<table class="wide">
+<colgroup><col style="width:6.4rem"><col style="width:27%"><col><col style="width:29%"></colgroup>
+<thead><tr><th>entry</th><th>what it is</th><th>at OEIS now</th><th>what this search adds</th></tr></thead>
+<tbody>
+<tr><td class="n"><a href="https://oeis.org/A036262">A036262</a></td><td>The triangle itself, with the primes as its top row, read by diagonals.</td><td>A table of the first 5,050 terms. A comment still gives Odlyzko&rsquo;s bound of 10<sup>13</sup> as the extent of the verification.</td><td>No new terms: the entry shows the top of the triangle. The comment on the verified bound can be brought up to date.</td></tr>
+<tr><td class="n"><a href="https://oeis.org/A000232">A000232</a><span class="tag">this search</span></td><td>For each row, how many terms stand before its first term above 2.</td><td>Rows 1 to 968 since 6 December 2026, from this search (the first 274 were known before, from T. D. Noe).</td><td>Rows 969 to 1198, from the primes below 10<sup>17</sup>: prepared, not yet entered. The search has since found terms above 2 down to row 1244.</td></tr>
+<tr><td class="n"><a href="https://oeis.org/A036277">A036277</a><span class="tag">this search</span></td><td>The position of the first term above 2 in each row (A000232 plus 1).</td><td>Rows 0 to 968 since 6 December 2026, from this search (the first 275 from T. D. Noe).</td><td>The same rows as A000232.</td></tr>
+<tr><td class="n"><a href="https://oeis.org/A001549">A001549</a><span class="tag">this search</span></td><td>The numbers of prime gaps at which the depth of the triangle increases.</td><td>220 terms since 6 December 2026, from this search (the first 83 from T. D. Noe), with a new definition in terms of A402424. The last term belongs to the gap of 1132 after 1693182318746371.</td><td>The increases above 10<sup>16</sup>, where the depth has grown to 973, 1073, 1103, 1199 and 1245; those below 10<sup>17</sup> are prepared, not yet entered.</td></tr>
+<tr><td class="n"><a href="https://oeis.org/A393110">A393110</a><span class="tag">this search</span></td><td>The depth for the primes below 10<sup><var>n</var></sup>.</td><td>Terms for <var>n</var> = 2 to 16: 5, 15, 35, 65, 95, 135, 175, 248, 329, 417, 481, 635, 693, 800, 969. The last is credited to L. Delaveau and marked as confirmed by this search (5 December 2026). The entry asks for more terms.</td><td>The term for 10<sup>17</sup>: 1199, prepared, not yet entered. The search ended at 4 × 10<sup>17</sup>, so the term for 10<sup>18</sup> stays open; it is at least 1245.</td></tr>
+<tr><td class="n"><a href="https://oeis.org/A402424">A402424</a><span class="tag">this search</span></td><td>The depth of the triangle of the first <var>n</var> prime gaps (S. Welk, November 2026).</td><td>92 terms are published. Edits are waiting for review: a table of 1,000 terms by the author, and formulas, a comment and a program from this search.</td><td>Exact values for every <var>n</var> up to the number of primes below 10<sup>17</sup>, prepared, not yet entered.</td></tr>
+<tr><td class="n"><a href="https://oeis.org/A036261">A036261</a></td><td>The same triangle without the row of primes.</td><td>The first 100 diagonals.</td><td>Nothing.</td></tr>
+<tr><td class="n"><a href="https://oeis.org/A089582">A089582</a></td><td>The second term of each row, which the conjecture forces to be 0 or 2.</td><td>105 terms, no table.</td><td>Nothing: it concerns the first few rows.</td></tr>
+<tr><td class="n"><a href="https://oeis.org/A213014">A213014</a></td><td>How many zeros follow the 1 at the start of each row.</td><td>A table for rows 1 to 10,000.</td><td>Nothing.</td></tr>
+<tr><td class="n"><a href="https://oeis.org/A212990">A212990</a></td><td>A variant: start the top row with 2 and continue with the primes from the <var>n</var>-th on; how many rows until one begins with 1.</td><td>A table for <var>n</var> = 2 to 1000.</td><td>Nothing.</td></tr>
+</tbody>
+<caption>Entries marked &ldquo;this search&rdquo; carry its results. &ldquo;Depth&rdquo; is used as on the <a href="index.html#why">first page</a>; the entries differ by one in how they count rows.</caption>
+</table>
+</div>
+
+<h2 id="new">Sequences prepared from this search</h2>
+<p>Four further sequences have been worked out from the data and are not in the OEIS. They are drafts: none has been submitted yet.</p>
+<div class="table-wrap">
+<table class="wide">
+<colgroup><col style="width:9.5rem"><col><col style="width:30%"></colgroup>
+<thead><tr><th>draft</th><th>what it is</th><th>terms ready</th></tr></thead>
+<tbody>
+<tr><td>Depth of each diagonal</td><td>For each <var>n</var>, the last row that has a term above 2 on the <var>n</var>-th diagonal, which is the part of the triangle that appending one more prime adds. Gilbreath&rsquo;s conjecture is the statement that this number is always less than <var>n</var>. A402424 is its running maximum.</td><td>10,000</td></tr>
+<tr><td>Depth at the record prime gaps</td><td>The same quantity at the gaps that are larger than all gaps before them.</td><td>67 certain (the record gaps below 10<sup>17</sup>)</td></tr>
+<tr><td>Depth of the first 10<sup><var>n</var></sup> prime gaps</td><td>The companion of A393110, counted by gaps and not by the size of the primes.</td><td>15</td></tr>
+<tr><td>The depth after each increase</td><td>The values that go with A001549: that entry says where the depth increases, this one says to what.</td><td>260</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="other">Gilbreath transforms of other sequences</h2>
+<p>The same operation, rows of absolute differences and the first term of each row, can be applied to any sequence; the OEIS calls the result its Gilbreath transform. These entries are listed in the OEIS index under &ldquo;Gilbreath conjecture and transform&rdquo; or refer to it. This search does not touch them.</p>
+<div class="table-wrap">
+<table class="wide">
+<colgroup><col style="width:9.5rem"><col><col style="width:30%"></colgroup>
+<thead><tr><th>entry</th><th>what it is</th><th>at OEIS now</th></tr></thead>
+<tbody>
+<tr><td class="n"><a href="https://oeis.org/A054978">A054978</a></td><td>Gilbreath transform of the lucky numbers.</td><td>table to 10,000</td></tr>
+<tr><td class="n"><a href="https://oeis.org/A011655">A011655</a></td><td>The sequence 0, 1, 1 repeated, which is the Gilbreath transform of the Fibonacci numbers.</td><td>periodic, complete</td></tr>
+<tr><td class="n"><a href="https://oeis.org/A196251">A196251</a></td><td>Gilbreath transform of the partition numbers.</td><td>table to 10,000</td></tr>
+<tr><td class="n"><a href="https://oeis.org/A358691">A358691</a></td><td>Gilbreath transform of every second prime.</td><td>86 terms</td></tr>
+<tr><td class="n"><a href="https://oeis.org/A117069">A117069</a></td><td>Gilbreath transform of the squares of the primes.</td><td>table to 10,000</td></tr>
+<tr><td class="n"><a href="https://oeis.org/A365939">A365939</a>, <a href="https://oeis.org/A131749">A131749</a></td><td>Gilbreath transform of the semiprimes, and their triangle of differences.</td><td>tables to 10,000 terms each</td></tr>
+<tr><td class="n"><a href="https://oeis.org/A362451">A362451</a>, <a href="https://oeis.org/A362456">A362456</a>, <a href="https://oeis.org/A362457">A362457</a></td><td>Gilbreath transform of the sum-of-divisors function, its record values and where they occur.</td><td>table to 1,000,000; 12 records known, more wanted</td></tr>
+<tr><td class="n"><a href="https://oeis.org/A362452">A362452</a></td><td>Gilbreath transform of the sum of proper divisors.</td><td>table to 1,000,000</td></tr>
+<tr><td class="n"><a href="https://oeis.org/A361897">A361897</a>, <a href="https://oeis.org/A362450">A362450</a></td><td>Gilbreath transform of the number-of-divisors function, and its array. Conjectured to consist of 0s and 1s only.</td><td>table to 10,000; checked there to 10<sup>7</sup></td></tr>
+<tr><td class="n"><a href="https://oeis.org/A080839">A080839</a></td><td>How many increasing sequences of <var>n</var> positive integers have a Gilbreath transform of all 1s.</td><td>14 terms, more wanted</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="next">What happens next</h2>
+<p>The search is complete to 4 × 10<sup>17</sup>, where it ends for now. The tables of A000232, A036277 and A001549 can now be extended to the final depth, and the drafts can be completed with the data up to that bound; A393110 gets no new term, its next being the one for 10<sup>18</sup>.</p>
+
+
+</main>
+<footer class="wrap foot">
+<p>By Jeff Sponaugle. Pages built 13 Dec 2026, 02:19 UTC from the records of the run; the data are under <a href="verification.html#files">Verification</a>.</p>
+</footer>
+</body>
+</html>

@@ -27,15 +27,15 @@ are not yet.
 
 | sequence | OEIS before (Sep 2026) | now (exhaustive search) | OEIS |
 |---|---|---|---|
-| A060792 numbers palindromic in bases 2 & 3 | 17 terms (unchanged since 2014); a(18) > 3⁹³ | **a(18)–a(21)**, e.g. a(21) = 30622032620764000016137033607275848398941862554899405817; complete below 3¹¹⁷ ≈ 6.7·10⁵⁵. Since then base-3 length 121 complete (a(25)) and a new term of length 123; see below | b-file 1..21 installed Oct 08 2026 |
+| A060792 numbers palindromic in bases 2 & 3 | 17 terms (unchanged since 2014); a(18) > 3⁹³ | **a(18)–a(21)**, e.g. a(21) = 30622032620764000016137033607275848398941862554899405817; complete below 3¹¹⁷ ≈ 6.7·10⁵⁵. Since then base-3 lengths 121, 123 and 125 complete (a(25), a(26); no term of length 125); see below | b-file 1..21 installed Oct 08 2026 |
 | A046478 primes, bases 9 & 10 | 8 terms (up to 1.4·10¹²) | **a(9) = 314419338131817706717607718131833914413**; a(10) > 10⁵¹ | a(9) published Oct 06 2026 |
 | A046479 primes, bases 10 & 11 | 9 terms; a(10) > 10³⁶ | **a(10) = 1926434676726841632361486276764346291, a(11) = 333884947479382241444142283974749488333**; a(12) > 11⁵⁰ ≈ 1.2·10⁵² | a(10)–a(11) published Oct 03 2026 |
 | A046480 primes, bases 10 & 12 | 8 terms (up to 7.1·10⁸) | **a(9) = 12306732288267618624875457842681676288223760321**; a(10) > 12⁴⁹ ≈ 7.6·10⁵² | a(9) published Oct 03 2026 |
 
 **A060792 beyond a(21) (Oct 2026).** Base-3 lengths 118 and 120 cannot contain terms: an
 even-length base-3 palindrome is a multiple of 4, so it is even and not a base-2 palindrome. Length
-119 is Richard Jones's search. dbpal searched length 121 completely and is running length 123. Every
-value below was checked with exact integer arithmetic.
+119 is Richard Jones's search. dbpal searched lengths 121, 123 and 125 completely. Every value below was
+checked with exact integer arithmetic.
 
 | n | a(n) | base-3 / base-2 digits | found by | status |
 |---|---|---|---|---|
@@ -43,10 +43,14 @@ value below was checked with exact integer arithmetic.
 | 23 | 417233144121205459955634546662692923134782609824295093265 | 119 / 189 | Richard Jones | 〃 |
 | 24 | 555329168680188445906255991788401788664855929827967038637 | 119 / 189 | Richard Jones | 〃 |
 | 25 | **2909268380017780865678997701176663791674083487423840006839** | 121 / 191 | dbpal (Jeff Sponaugle), Oct 20 2026 | length 121 searched completely: the only term of that length (64 parts, 45 GPU-hours). First posted in the A060792 draft discussion (Oct 21 00:07 EDT, confirmed by Alper Ferudun). Richard Jones reported the same number there 2½ hours later, from a scan not yet finished, and submitted it to World!Of Numbers as [25] |
-| 26? | **34156383459607216065114747984213956294890292947579252769909** | 123 / 195 | dbpal (Jeff Sponaugle), Oct 21 2026 | posted in the A060792 draft discussion (Oct 21 12:09 EDT, confirmed by Alper Ferudun); not on World!Of Numbers (checked Oct 21 afternoon). It is a(26) unless the rest of length 123 (40 of 64 parts done at 14:00 PDT Oct 21) holds a smaller term |
+| 26 | **34156383459607216065114747984213956294890292947579252769909** | 123 / 195 | dbpal (Jeff Sponaugle), Oct 21 2026 | length 123 searched completely: the only term of that length (64 parts, 100 GPU-hours, finished Oct 21 20:56 PDT). First posted in the A060792 draft discussion (Oct 21 12:09 EDT, confirmed by Alper Ferudun); not on World!Of Numbers (checked Oct 21 afternoon) |
 
-The index 25 relies on Jones's length-119 search being complete; an own run of length 119 (about
-6 hours on the five machines below) would make the numbering independent of it.
+Length 125 holds no term: dbpal searched it completely on Oct 30–31 (64 parts, about 99 GPU-hours on
+seven GPUs). Lengths 124 and 126 are even, so the next term has base-3 length 127 or more, which is
+200 to 202 bits; an even-length base-2 palindrome is a multiple of 3, so it needs 201:
+**a(27) > 2²⁰⁰ ≈ 1.6·10⁶⁰**. The indices 25 and 26 and this bound rely on Jones's length-119 search
+being complete; an own run of length 119 (about 3 hours on the seven GPUs below) would make them
+independent of it.
 
 **New search bounds** (no further term below the bound; all published as bound comments, Oct 11–14 2026):
 
@@ -78,16 +82,20 @@ The per-sequence list is in [submissions.md](submissions.md) (section 3) and [RE
 
 ### 1. OEIS submissions
 
-[submissions.md](submissions.md) holds the proposed edits in OEIS format. Regenerate it after
-every search or OEIS change:
+[submissions.md](submissions.md) holds the proposed edits in OEIS format. It is merged from two files:
+`submissions_auto.md`, which the tool writes from the results and the live OEIS entries, and
+`submissions_manual.md`, hand edits as directives (replace or insert a line; marked ✋ in the merged
+file). The b-file section reads each b-file's own header (bound and `# credit:` lines), so b-files extended
+with terms from other sources come out right. Regenerate it after every search or OEIS change:
 
 ```bash
 python3 tools/submissions.py --refresh   # re-fetch entries + revision histories, then regenerate
 ```
 
-`--refresh` reads each entry and its revision history and color-codes every proposed edit:
-🟢 published, 🟡 awaiting review, 🔴 still to do, ⚪ optional. The file opens with a status summary and
-two at-a-glance tables. As of Oct 19 2026:
+`--refresh` reads each entry and its revision history and color-codes every proposed edit by need
+(since Nov 10 2026): 🟢 done (published), 🔴 needed (a result of ours not in the OEIS yet), 🟡 not needed
+now (optional, or submitted and awaiting review, marked "submitted"). The file opens with a status summary
+and two at-a-glance tables. As of Oct 19 2026 (old colours; see submissions.md for the current state):
 
 * 🟢 **Published:** all 8 new terms, all 15 bound comments (Oct 11–14), the A060792 b-file and the
   A046472 credit fix.
@@ -106,8 +114,9 @@ two at-a-glance tables. As of Oct 19 2026:
   first posted by Jeff Sponaugle in this draft's discussion (Oct 21, 00:07 and 12:09 EDT), where
   Alper Ferudun confirmed both. Jones reported the same a(25) there 2½ hours after our post and then
   submitted it to De Geest's site as [25]. dbpal's complete length-121 search shows that a(25) is
-  the only term of that length. Add both terms once length 123 is complete; the discussion posts
-  establish priority.
+  the only term of that length, and the complete length-123 search (finished Oct 21) that a(26) is
+  the only one of its length. Both can now be added; the discussion posts establish priority.
+  Length 125 (finished Oct 31) holds no term, so a(27) > 2^200.
 * ⚪ **19 possible new sequences** (section 4): primes palindromic in two bases that have no OEIS
   entry yet (none existed on Oct 10 2026).
 * ⚪ Publish dbpal (e.g. on GitHub) and add a `%H` link to it, at least in A393014.
@@ -125,20 +134,25 @@ The chances come from `tools/stats.py`'s heuristic, scaled to what the searches 
 | A046477 primes, bases 8 & 10 | 56–57 (to 10⁵⁷) | ~50 | ~9% |
 | A046473 primes, bases 3 & 10 | 50–51 (to 10⁵¹) | ~30 | ~5% |
 | A046476 primes, bases 7 & 10 | 48–51 (to 10⁵¹) | ~31 | ~5% |
-| A060792 bases 2 & 3 | 121 ✅ (a(25)), 123 running (one term so far) | ~42 for 121, ~100 for 123 | ~25–35% per length |
+| A060792 bases 2 & 3 | 121 ✅ (a(25)), 123 ✅ (a(26)), 125 ✅ (no term); next 127 | ~42 for 121, ~98 for 123, ~116 for 125 | ~25–35% per length |
 | A046479 primes, bases 10 & 11 | 51 (to 11⁵¹) | ~130–160 | ~11% |
 | A393014 primes, bases 2 & 9 | 56–57 (to 9⁵⁷) | ~120 | ~3% |
 
 The first five together come to about 160 Spark-hours, roughly 3 days on two Sparks, with a ~36%
 chance of at least one new prime.
 
-**A060792 (Oct 21 2026).** Richard Jones's draft lists a(22)–a(24), all of base-3 length 119, so
+**A060792 (Oct 31 2026).** Richard Jones's draft lists a(22)–a(24), all of base-3 length 119, so
 a(25) has length 121 or more; these lengths need `dbpal4`. Length 121 ran on five machines (the
 M4 Max laptop, an M5 Pro, the M2 Ultra Studio and both Sparks) from Oct 20 14:20 to Oct 21 00:46,
 in 64 parts with `tools/runq.sh` and plan `v2 k=31 khi=14 h1=11 r0=1 r=20 tp=24 w=1 Qr=1048576`
 (`--mem 24`). It found exactly one term, a(25). Length 123 (plan `v2 k=31 khi=15 h1=12 r0=1 r=22
-tp=24 w=1 Qr=4194304`, `--mem 24`) started on each machine as soon as its share of 121 was done.
-It should finish on the evening of Oct 21 and has found one term so far. Before production, the
+tp=24 w=1 Qr=4194304`, `--mem 24`) started on each machine as soon as its share of 121 was done
+and ran from Oct 21 00:04 to 20:56 (100 GPU-hours). It found exactly one term, a(26). Length 125 used plan
+`v2 k=32 khi=16 h1=13 r0=1 r=23 tp=23 w=1 Qr=8388608` (`--mem 24 --k 32 --khi 16 --h1 13 --r 23`),
+the fastest of eleven plans timed on 1/4096 slices (the planner's default was 13–29% slower). It ran
+from Oct 30 10:14 to Oct 31 05:44 PDT on seven GPUs: mathx (two RTX A5500 cards, the first
+separate-memory GPUs dbpal has run on), the Studio, both Sparks (from 14:44), the laptop (from
+17:34) and the M5 Pro (from 21:44). 64 parts, about 99 GPU-hours, no term. Before production, the
 new code re-found a(18) by a full run of length 105 and a(20) in length-113 parts, with every build
 that went into production (Metal and CUDA, 3 and 4 limbs).
 
@@ -439,6 +453,9 @@ the CPU is about 5–15× slower. For example, the log has the CPU v2 engine on 
 * Apple GPUs have no native 64-bit integer multiply. Digit arithmetic for a `Q` that is not a power
   of two (all base-10 pairs) is therefore emulated, and an M2 Ultra is only about 0.35× a Spark
   there. With `Q = 2` everything is shifts and masks, and the Macs are fastest.
+* A 64-bit `x / constant` (or `%`) compiles to a software division: on the M4 Max about 200 ps per
+  operation, against 4.3 ps for a multiply-high by a precomputed reciprocal (`fdiv`) and 0.4 ps for
+  a 32-bit division by a constant. The kernels never use 64-bit `/` or `%`.
 * Probes are bound by random memory reads. `tools/gpu_randread.mm` measures the M4 Max GPU at about
   4.2·10⁹ random 64-byte lines/s in a 256 MB buffer, 2.5·10⁹ at 1 GB, 2.1·10⁹ at 2 GB and 2.0·10⁹ at
   4 GB. An aligned read of 8 to 64 bytes costs the same. A read that spans two 64-byte lines costs
@@ -454,6 +471,9 @@ the CPU is about 5–15× slower. For example, the log has the CPU v2 engine on 
   did not help.
 * A Spark is 1.3–1.6× an M4 Max on base-10 pairs (native 64-bit multiply). On bases 2 & 3 it is
   about 0.7× after the Oct 2026 changes. The slot table plus the pass-1 change gave it 33%.
+* Separate-memory cards work too: the tables are built on the CPU and copied to the card. Two RTX
+  A5500s (Ampere, 24 GB) ran length 125 at about 3,910 s per part, 1.17× the M4 Max. They run at
+  their 230 W power limit with the memory controller only partly busy, so they are compute-bound.
 
 ### Measured
 
@@ -467,7 +487,23 @@ A060792 length 121 (`dbpal4`, plan `v2 k=31 khi=14 h1=11 r=20`), seconds per 1/6
 | Mac Studio, M2 Ultra (60-core GPU, 64 GB) | Metal, no slot table | ~2,850 |
 
 All five together searched length 121 in about 10.5 hours (45 GPU-hours). Length 123 holds 3× as
-many middles and takes 2.3–2.8× as long per part, depending on the machine (M4 Max ~4,050 s).
+many middles and takes 2.3–2.8× as long per part, depending on the machine (M4 Max ~4,060 s,
+Spark ~5,510 s, M5 Pro ~6,380 s, M2 Ultra ~8,120 s); all five searched it in about 21 hours
+(100 GPU-hours).
+
+A060792 length 125 (plan `v2 k=32 khi=16 h1=13 r=23`), seconds per 1/64 of the length:
+
+| machine | GPU | s per part |
+|---|---|---|
+| mathx, RTX A5500 (24 GB), each of two | CUDA | ~3,910 |
+| MacBook Pro, M4 Max | Metal | ~4,580 |
+| DGX Spark (GB10) | CUDA | ~6,520 |
+| MacBook Pro, M5 Pro | Metal | ~7,190 |
+| Mac Studio, M2 Ultra | Metal, no slot table | ~9,700 |
+
+With this plan length 125 costs only 1.0–1.2× length 123 per part, depending on the machine (the
+planner had predicted 2×). For comparison, the CPU engine on 32 Xeon threads of mathx does about
+8.5·10⁷ nodes per second, 1/29 of one A5500.
 
 The same lengths on the M4 Max before and after the Oct 2026 GPU work:
 
@@ -508,15 +544,73 @@ production.
 | pass 1 with 8 appends in flight | issue the atomics of several appends before waiting for any | pass 1 −32% |
 | 16-bit bucket offsets, 16-bit stage-1 table, bucket masks | smaller first lookup; skip buckets without a matching check digit | about 2% each; masks cost 10% on the M2 Ultra |
 | planner and memory model recalibrated, `--mem` with `--part` | the old model chose a plan about 10× slower at length 119 | right plans by default |
+| batch sizes from rotated rows | the exact size of every batch table (it sets the buffer size) as rotated copies of one small per-residue row, instead of `nB1` lookups with three 64-bit divisions for every batch | part start-up at length 125: ~9 min → 9 s on mathx's Xeons, ~2.5 min → 8 s on the M2 Ultra |
 
 Tried and dropped: larger `r` (smaller tables but more batches), an outer kernel driven by `A_lo`,
 more threads per `b1`, managed memory for v2 on GB10, `k = 30` or `32` at lengths 121 and 123, and
 `h1 = 13`. Each of these was slower.
 
+### Base-10 pairs (Oct 31 2026)
+
+A046479–A046484 pair base 10 with bases 11–16:
+- (10,11) and (10,13) use v2 with `Q = 10`.
+- (10,12), (10,14) and (10,15) use v1 with `Q = 10`.
+- (10,16) uses v1 with `Q = 16`.
+
+With `Q = 10` the check digits filter almost nothing (`s` is about `rt`), so digit arithmetic and the stage-1 test dominate. On Apple GPUs that arithmetic is the slow 64-bit kind.
+
+| change | idea |
+|---|---|
+| stage-1 range test (`v2_stage1_w`) | Per probe: the top `rt` digits of `T` and one division. Per entry: only the check digits are reversed, and a range comparison replaces the shared-prefix test. 30× fewer candidates pass. |
+| 32-bit digit reversal (`rev_digits32`) | For `Q` not a power of 2, reverse 32-bit pieces with 32-bit divisions by constants. |
+| constants baked in (`SPEC_QP_*`) | The powers of `Q` at the hot digit positions are `#define`s, so dividing by them is dividing by a constant. |
+| fewer divisions | Shared prefix with one division instead of two, conditional subtractions instead of 64-bit `% Qr`, a probe's digit fields in one pass, 32-bit `b2` in `v2_rebuild`. |
+| b-major pass 1 | 32 adjacent lanes per `b1` when its run of `B2` entries is long (about 200 for base 10), so their reads coalesce (`DBPAL_V2BMAJOR`). |
+
+On 1/1024 of (10,11) length 51 this took the A5500 from 108.65 to 83.74 s, and the M4 Max from 278.69 to 212.24 s.
+
+The new digit reversal first slowed the table method (v1). Two fixes:
+- **Shift loop for power-of-2 `Q`.** There the 64-bit chunk loop is all shifts, and the 32-bit splits only added branches. They had made (10,16) 6% slower on CUDA and 30% slower on Metal. `rev_digits` now takes the 64-bit loop.
+- **Segment loop unrolled (`SEG_UNROLL`).** The bigger reversal code stopped NVRTC from unrolling `node_requests`' segment loop. `search_nodes` shrank from 4,192 to 2,528 instructions and lost 1–6%, depending on the pair. It is now unrolled explicitly; this is neutral on Metal.
+
+v1 seconds of GPU time on an RTX A5500 (kernels cached; the mean of two runs or more):
+
+| pair, length | before the pass | after |
+|---|---|---|
+| (10,12), 41 | 38.3 | 38.0 |
+| (10,14), 39 | 17.5 | 17.2 |
+| (10,15), 47 | 29.9 | 29.9 |
+| (10,16), 47 | 89.3 | 90.1 |
+
+On the M4 Max, (10,16) length 45 runs in 22.4 s before and 22.8 s after, against 29.5 s with the 32-bit splits. (10,12) is unchanged within the laptop's run-to-run noise.
+
+Tried and dropped:
+
+| idea | result |
+|---|---|
+| a per-block shared-memory copy of `Params` on CUDA, so per-thread `qpow[s]` reads avoid constant-cache serialization | no change |
+| the 64-bit reversal for `Q = 10` | v2 12% slower on CUDA, v1 4% slower on Metal |
+| `khi = 7`, `h1 = 6` plans | 3% slower on CUDA, slower on Metal |
+| `r = 5` plans | out of memory on 24 GB cards, 5× slower on the 36 GB laptop |
+| `AGEN_MINB` 4 or 5 | register spills |
+
+Timing pitfalls:
+- The first run of a kernel variant on a machine includes 4–5 s of NVRTC compilation; later runs reuse a cache.
+- Two jobs on mathx's two cards disturb each other by up to ±5%.
+- The laptop's GPU varies by ±10% from run to run.
+
+So compare variants on one card, interleaved, with a warm-up run each.
+
 Test-only switches (`selftest2` runs every path): `DBPAL_V2RCAP` (0 = old build, small values force
 region overflows), `DBPAL_V2OVFCAP` (forces overflow-area overflows), `DBPAL_V2FAST`, `DBPAL_V2WIN`,
 `DBPAL_V2SLOTS` and `DBPAL_V2MASK` (switch the stage-1 table, window path, slot table and bucket
-masks off) and `DBPAL_V2CB` (narrow check field).
+masks off), `DBPAL_V2CB` (narrow check field) and `DBPAL_V2BCOUNT_CHECK` (recomputes every batch
+size the old way and compares).
+
+Kernel switches for measurements:
+- `DBPAL_CUDA_DEFINES` and `DBPAL_METAL_DEFINES` take `NAME=VALUE;...` and add `#define`s to the kernel source. Examples: `REV_CHUNK64=1` (the 64-bit reversal for every `Q`), `SEG_UNROLL=` (no unroll), `NODES_MINB` and `AGEN_MINB` (CUDA occupancy).
+- `DBPAL_CUDA_DUMP=file` writes the NVRTC cubin, for `cuobjdump -sass`.
+- With `-v`, the CUDA engine prints the registers and spills of its hot kernels.
 
 ## Verification
 

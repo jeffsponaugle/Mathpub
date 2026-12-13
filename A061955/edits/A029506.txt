@@ -1,0 +1,23 @@
+# Hand-written additions/replacements, folded into submissions.md by oeis_status.py.
+# One OEIS line per entry; {NAME} and {DATE} are filled in; "##replaces: TEXT" marks a line
+# that replaces the published one beginning with TEXT.  Delete a line to drop it.
+# The %e lines are one example and the %o lines one program (from make_edits.py): each is
+# shown in the proposed edit, and again as plain text for its box (EXAMPLE, PROG) of the
+# OEIS edit form.
+%e A029506 a(4) = 15: written in base 13 (digits A = 10, B = 11, ...) with the most ##replaces: See A029495 for example.
+%e A029506 significant digit on the right, zeros kept, 1..15 are 1, 2, ..., C, 01, 11, 21;
+%e A029506 their concatenation 123456789ABC011121 in base 13 is 10152224238713144160 =
+%e A029506 15*676814949247542944.
+%o A029506 (Python)
+%o A029506 from itertools import count, islice
+%o A029506 def A029506_gen(): # generator of terms
+%o A029506     c = 0
+%o A029506     for n in count(1):
+%o A029506         v, k, l = 0, n, 0
+%o A029506         while k:
+%o A029506             k, r = divmod(k, 13)
+%o A029506             v, l = 13*v+r, l+1 # n in base 13 backwards: value v, l digits
+%o A029506         c = c*13**l+v # append it on the right
+%o A029506         if c % n == 0:
+%o A029506             yield n
+%o A029506 A029506_list = list(islice(A029506_gen(), 21)) # {NAME}, {DATE}

@@ -1,0 +1,23 @@
+# Hand-written additions/replacements, folded into submissions.md by oeis_status.py.
+# One OEIS line per entry; {NAME} and {DATE} are filled in; "##replaces: TEXT" marks a line
+# that replaces the published one beginning with TEXT.  Delete a line to drop it.
+# (Oct 21 size comments are published; this updates them for the [1e11, 1e12) results.)
+%C A029519 The concatenation for a(12) has 23206780450862 binary digits, i.e., 6985937018498 decimal digits (about 2.6 TiB written out in binary). No other terms < 10^12. - {NAME}, {DATE} ##replaces: The concatenation for a(11) has
+%e A029519 a(2) = 3: 1..3 in base 2 are 1, 10, 11. Written with the most significant digit
+%e A029519 on the right, least significant zeros dropped, they are 1, 1, 11; concatenated
+%e A029519 from 3 down to 1 they give 1111 in base 2, which is 15 = 3*5.
+%o A029519 (Python)
+%o A029519 from itertools import count, islice
+%o A029519 def A029519_gen(): # generator of terms
+%o A029519     c, p = 0, 1 # p = 2**(digits so far)
+%o A029519     for n in count(1):
+%o A029519         v, k, l = 0, n, 0
+%o A029519         while k % 2 == 0:
+%o A029519             k //= 2 # drop the least significant zeros
+%o A029519         while k:
+%o A029519             k, r = divmod(k, 2)
+%o A029519             v, l = 2*v+r, l+1 # n in base 2 backwards: value v, l digits
+%o A029519         c, p = c+v*p, p*2**l # put it on the left
+%o A029519         if c % n == 0:
+%o A029519             yield n
+%o A029519 A029519_list = list(islice(A029519_gen(), 6)) # {NAME}, {DATE}

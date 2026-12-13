@@ -1,0 +1,3 @@
+g++ -O3 -std=c++17 -Wall -Wextra -o uk uk.cpp -lpthread
+g++ -O3 -std=c++17 -Wall -Wextra -DWIDE -o uk14 uk.cpp -lpthread
+g++ -O3 -std=c++17 -Wall -Wextra -o brute brute.cpp

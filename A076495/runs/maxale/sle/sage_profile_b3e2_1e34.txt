@@ -1,0 +1,64 @@
+WARNING: setting SAGE_NUM_THREADS = 1.
+sigma_linear_eq.sage ver. 20260707
+	Sage ver. 10.10
+WARNING: using GAP engine for modular roots
+plain 31.10 s, nodes 1357, solutions []
+         361973 function calls in 28.880 seconds
+
+   Ordered by: internal time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      149   28.674    0.192   28.674    0.192 /Users/jeffsponauglejbs/miniforge3/envs/sage/lib/python3.14/site-packages/sage/arith/misc.py:1579(divisors)
+     1357    0.054    0.000    0.154    0.000 <string>:243(succ)
+       77    0.043    0.001    0.043    0.001 /Users/jeffsponauglejbs/miniforge3/envs/sage/lib/python3.14/site-packages/sage/arith/misc.py:2889(prime_divisors)
+    17433    0.038    0.000    0.050    0.000 /Users/jeffsponauglejbs/miniforge3/envs/sage/lib/python3.14/site-packages/sage/rings/infinity.py:1098(_element_constructor_)
+     7844    0.012    0.000    0.025    0.000 <string>:170(reduce_abc)
+   115158    0.011    0.000    0.011    0.000 {built-in method builtins.isinstance}
+    12241    0.007    0.000    0.007    0.000 /Users/jeffsponauglejbs/miniforge3/envs/sage/lib/python3.14/site-packages/sage/arith/misc.py:1290(next_prime)
+    24864    0.007    0.000    0.007    0.000 /Users/jeffsponauglejbs/miniforge3/envs/sage/lib/python3.14/site-packages/sage/arith/misc.py:1808(gcd)
+    13751    0.004    0.000    0.017    0.000 {built-in method builtins.min}
+    13591    0.004    0.000    0.011    0.000 <string>:369(my_prime_gen)
+    16465    0.003    0.000    0.005    0.000 /Users/jeffsponauglejbs/miniforge3/envs/sage/lib/python3.14/site-packages/sage/rings/infinity.py:1661(_richcmp_)
+    17433    0.003    0.000    0.003    0.000 /Users/jeffsponauglejbs/miniforge3/envs/sage/lib/python3.14/site-packages/sage/rings/infinity.py:1273(__init__)
+     1357    0.003    0.000   28.722    0.021 <string>:597(proc)
+        1    0.003    0.003   28.880   28.880 /var/folders/65/wdrf71m556v8wsmtzwbz1dlr0000gn/T/sage_axtdtq2s/profje6nyzgp.sage.py:17(serial_map_reduce)
+    39008    0.003    0.000    0.003    0.000 {built-in method builtins.len}
+    23834    0.002    0.000    0.002    0.000 {method 'get' of 'dict' objects}
+    12234    0.002    0.000    0.012    0.000 {built-in method builtins.next}
+    14629    0.002    0.000    0.002    0.000 {built-in method builtins.max}
+    10877    0.001    0.000    0.001    0.000 {method 'append' of 'collections.deque' objects}
+     6786    0.001    0.000    0.002    0.000 /Users/jeffsponauglejbs/miniforge3/envs/sage/lib/python3.14/site-packages/sage/rings/infinity.py:403(_sub_)
+     4740    0.001    0.000    0.001    0.000 /Users/jeffsponauglejbs/miniforge3/envs/sage/lib/python3.14/site-packages/sage/rings/infinity.py:1289(_richcmp_)
+     3193    0.000    0.000    0.000    0.000 {method 'popleft' of 'collections.deque' objects}
+     1745    0.000    0.000    0.000    0.000 /Users/jeffsponauglejbs/miniforge3/envs/sage/lib/python3.14/site-packages/sage/structure/factorization.py:326(__getitem__)
+     1357    0.000    0.000    0.000    0.000 {method 'union' of 'set' objects}
+     1357    0.000    0.000    0.000    0.000 {method 'append' of 'list' objects}
+        1    0.000    0.000   28.880   28.880 <string>:150(res_solve_sigma_abc)
+      227    0.000    0.000    0.000    0.000 /Users/jeffsponauglejbs/miniforge3/envs/sage/lib/python3.14/site-packages/sage/structure/proof/proof.py:209(get_flag)
+      228    0.000    0.000    0.000    0.000 /Users/jeffsponauglejbs/miniforge3/envs/sage/lib/python3.14/site-packages/sage/structure/factorization_integer.py:30(__init__)
+        1    0.000    0.000    0.000    0.000 /Users/jeffsponauglejbs/miniforge3/envs/sage/lib/python3.14/site-packages/sage/sets/primes.py:124(__classcall__)
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+        1    0.000    0.000    0.000    0.000 <string>:9(robin_bound)
+        2    0.000    0.000    0.000    0.000 /Users/jeffsponauglejbs/miniforge3/envs/sage/lib/python3.14/site-packages/sage/misc/functional.py:1006(log)
+        1    0.000    0.000    0.000    0.000 /Users/jeffsponauglejbs/miniforge3/envs/sage/lib/python3.14/site-packages/sage/categories/unique_factorization_domains.py:241(radical)
+        1    0.000    0.000    0.000    0.000 /Users/jeffsponauglejbs/miniforge3/envs/sage/lib/python3.14/site-packages/sage/structure/factorization.py:1408(radical_value)
+        1    0.000    0.000    0.000    0.000 {built-in method builtins.hasattr}
+        4    0.000    0.000    0.000    0.000 /Users/jeffsponauglejbs/miniforge3/envs/sage/lib/python3.14/site-packages/sage/sets/primes.py:481(next)
+        5    0.000    0.000    0.000    0.000 /Users/jeffsponauglejbs/miniforge3/envs/sage/lib/python3.14/site-packages/sage/categories/enumerated_sets.py:813(_iterator_from_next)
+        1    0.000    0.000    0.000    0.000 /Users/jeffsponauglejbs/miniforge3/envs/sage/lib/python3.14/site-packages/sage/structure/dynamic_class.py:128(dynamic_class)
+        1    0.000    0.000    0.000    0.000 {built-in method builtins.sorted}
+        1    0.000    0.000    0.000    0.000 /Users/jeffsponauglejbs/miniforge3/envs/sage/lib/python3.14/site-packages/sage/sets/primes.py:466(first)
+        1    0.000    0.000    0.000    0.000 /Users/jeffsponauglejbs/miniforge3/envs/sage/lib/python3.14/site-packages/sage/categories/enumerated_sets.py:160(__iter__)
+        2    0.000    0.000    0.000    0.000 {method 'update' of 'set' objects}
+        1    0.000    0.000    0.000    0.000 /Users/jeffsponauglejbs/miniforge3/envs/sage/lib/python3.14/site-packages/sage/categories/sets_cat.py:963(_element_constructor_)
+        1    0.000    0.000    0.000    0.000 /Users/jeffsponauglejbs/miniforge3/envs/sage/lib/python3.14/site-packages/sage/sets/primes.py:602(is_empty)
+        1    0.000    0.000    0.000    0.000 <string>:584(<genexpr>)
+        4    0.000    0.000    0.000    0.000 /Users/jeffsponauglejbs/miniforge3/envs/sage/lib/python3.14/site-packages/sage/structure/factorization.py:1429(<genexpr>)
+        2    0.000    0.000    0.000    0.000 {method 'pop' of 'dict' objects}
+        1    0.000    0.000    0.000    0.000 {method 'items' of 'dict' objects}
+        1    0.000    0.000    0.000    0.000 <string>:742(<genexpr>)
+        1    0.000    0.000    0.000    0.000 {method 'sort' of 'list' objects}
+        1    0.000    0.000    0.000    0.000 /Users/jeffsponauglejbs/miniforge3/envs/sage/lib/python3.14/site-packages/sage/categories/category.py:1858(or_subcategory)
+
+
+

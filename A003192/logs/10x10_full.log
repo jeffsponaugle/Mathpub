@@ -1,0 +1,13 @@
+  row  0:            1 states ->        27019  (leaves 55799, kept 55799)  best so far 4  (0.0s)
+    (table too small, retrying with 5403799 slots)
+  row  1:        27019 states ->      3221222  (leaves 9130124, kept 9130124)  best so far 10  (0.2s)
+    (table too small, retrying with 56693506 slots)
+  row  2:      3221222 states ->     38992052  (leaves 350743924, kept 350743924)  best so far 17  (8.2s)
+  row  3:     38992052 states ->    171215968  (leaves 2849458089, kept 2849458089)  best so far 25  (67.3s)
+  row  4:    171215968 states ->    344402194  (leaves 8652046712, kept 8652046712)  best so far 32  (403.0s)
+  row  5:    344402194 states ->    503603290  (leaves 14579752906, kept 14579752906)  best so far 39  (704.3s)
+  row  6:    503603290 states ->    599278236  (leaves 18482607243, kept 18482607243)  best so far 47  (1041.4s)
+  row  7:    599278236 states ->    649232601  (leaves 20546131856, kept 20546131856)  best so far 55  (1414.2s)
+  row  8:    649232601 states ->        67997  (leaves 84807060, kept 84807060)  best so far 61  (1425.6s)
+  row  9:        67997 states ->            0  (leaves 0, kept 0)  best so far 61  (1425.6s)
+./uk 10 10 open -full  15884.08s user 74.40s system 1119% cpu 23:45.66 total

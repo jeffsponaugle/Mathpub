@@ -445,6 +445,94 @@ void plan2_build(Plan2& p2, int threads) {
   }
 }
 
+// A batch's entries: over all b1, the B2 entries in its classes shifted by off[b1] = (V1 / Q^r0) mod Q^r.
+// When the run's batches start every step = partN * w classes and step divides Q^r (always for bases
+// 2 and 3), batch j's first class for one b1 is rho + step * ((i0 + j) mod M), M = Q^r / step = the
+// number of batches: the counts of b1 are row rho of S[rho][i] = (entries in the w classes from
+// rho + step * i) rotated by i0.  Each thread adds the rotated rows into its own slice of the counts
+// (cache resident, no divisions in the inner loop), instead of nB1 x batches table lookups.
+// DBPAL_V2BCOUNT_CHECK=1 (tests only): recompute every count the direct way and compare.
+u64 v2_max_batch(const Plan2& p2, int threads) {
+  const Params& p = p2.base.prm;
+  const u64 Qr = p.Qr, w = p.w, nb = (Qr + w - 1) / w;
+  const u64 pI = p2.base.partI, pN = std::max<u64>(1, p2.base.partN);
+  if (pI >= nb) return 1;
+  const u64 nm = (nb - pI + pN - 1) / pN;  // batches pI, pI + pN, ...
+  const int T = std::max(1, threads);
+  const u32* o2 = p2.b2Offs.data();
+  auto span = [&](u64 lo, u64 ww) -> u64 {  // B2 entries in the classes lo .. lo + ww - 1 (cyclic)
+    if (lo + ww <= Qr) return o2[lo + ww] - o2[lo];
+    return (u64)(o2[Qr] - o2[lo]) + (o2[lo + ww - Qr] - o2[0]);
+  };
+  auto parallel = [&](auto&& f) {
+    std::vector<std::thread> th;
+    for (int t = 0; t < T; t++) th.emplace_back(f, t);
+    for (auto& x : th) x.join();
+  };
+  auto direct = [&](std::vector<u64>& cnt) {  // one sum over b1 per batch
+    parallel([&](int t) {
+      for (u64 j = t; j < nm; j += T) {
+        u64 c0 = (pI + j * pN) * w, ww = std::min(w, Qr - c0), tot = 0;
+        for (u32 b1 = 0; b1 < p.nB1; b1++) tot += span((c0 + Qr - (p2.b1V[b1] / p.qpow[p.r0]) % Qr) % Qr, ww);
+        cnt[j] = tot;
+      }
+    });
+  };
+  std::vector<u64> cnt(nm, 0);
+  const u64 step = pN * w;
+  if (Qr % step == 0) {
+    const u64 M = Qr / step;  // == nm, and every batch has w classes
+    std::vector<u32> S(Qr);   // S[rho * M + i]; a span is at most |B2| < 2^32
+    parallel([&](int t) {
+      for (u64 rho = t; rho < step; rho += T)
+        for (u64 i = 0; i < M; i++) S[rho * M + i] = (u32)span(rho + step * i, w);
+    });
+    // b1 grouped by rho = lo0 mod step (counting sort), keeping i0 = lo0 / step; lo0: batch 0's first class
+    std::vector<u64> lo0(p.nB1), gs(step + 1, 0);
+    for (u32 b1 = 0; b1 < p.nB1; b1++) {
+      u64 lo = pI * w + Qr - (p2.b1V[b1] / p.qpow[p.r0]) % Qr;
+      lo0[b1] = lo >= Qr ? lo - Qr : lo;
+      gs[lo0[b1] % step + 1]++;
+    }
+    for (u64 x = 0; x < step; x++) gs[x + 1] += gs[x];
+    std::vector<u32> i0s(p.nB1);
+    {
+      std::vector<u64> pos(gs.begin(), gs.end() - 1);
+      for (u32 b1 = 0; b1 < p.nB1; b1++) i0s[pos[lo0[b1] % step]++] = (u32)(lo0[b1] / step);
+    }
+    parallel([&](int t) {
+      const u64 ja = nm * t / T, len = nm * (t + 1) / T - ja;
+      if (!len) return;
+      u64* c = cnt.data() + ja;
+      for (u64 rho = 0; rho < step; rho++) {
+        const u32* row = S.data() + rho * M;
+        for (u64 g = gs[rho]; g < gs[rho + 1]; g++) {
+          const u64 s = (i0s[g] + ja) % M, n1 = std::min(len, M - s);
+          for (u64 x = 0; x < n1; x++) c[x] += row[s + x];
+          for (u64 x = n1; x < len; x++) c[x] += row[x - n1];
+        }
+      }
+    });
+  } else {
+    direct(cnt);
+  }
+  if (const char* e = std::getenv("DBPAL_V2BCOUNT_CHECK"); e && std::atoi(e)) {
+    std::vector<u64> ref(nm, 0);
+    direct(ref);
+    for (u64 j = 0; j < nm; j++)
+      if (ref[j] != cnt[j]) {
+        fprintf(stderr, "v2_max_batch: batch %llu has %llu entries, computed %llu\n", (unsigned long long)(pI + j * pN),
+                (unsigned long long)ref[j], (unsigned long long)cnt[j]);
+        std::abort();
+      }
+    fprintf(stderr, "# v2 batch counts checked: %llu batches (%s)\n", (unsigned long long)nm,
+            Qr % step == 0 ? "rotated rows" : "direct");
+  }
+  u64 mx = 1;
+  for (u64 c : cnt) mx = std::max(mx, c);
+  return mx;
+}
+
 void print_plan2(const Plan2& p2, FILE* f) {
   if (!p2.ok) {
     fprintf(f, "  L=%u: v2 not applicable (%s)\n", p2.base.L, p2.why.c_str());

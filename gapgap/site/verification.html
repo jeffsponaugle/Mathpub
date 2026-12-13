@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verification: Gilbreath&#x27;s conjecture below 4×10^17</title>
+<meta name="description" content="What the Gilbreath search claims, how it was checked, what remains on trust, and files with which the results can be confirmed independently.">
+<meta name="author" content="Jeff Sponaugle">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23257de0'/%3E%3Ctext x='16' y='23.5' font-family='system-ui,sans-serif' font-size='21' font-weight='700' text-anchor='middle' fill='white'%3E1%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Gilbreath&rsquo;s conjecture</a>
+<nav aria-label="Pages"><a href="index.html">The conjecture</a><a href="algorithm.html">How the search works</a><a href="verification.html" aria-current="page">Verification</a><a href="oeis.html">OEIS sequences</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<h1>Verification</h1>
+<p class="lead">A computation of this size is worth as much as the checks around it. This page says exactly what is claimed, what was checked and how, what a reader still has to take on trust, and it offers the files with which the results can be confirmed.</p>
+
+<h2 id="claim">What is claimed</h2>
+<p class="note">Row 1245 of the triangle of absolute differences of the primes is a 1 followed only by 0s and 2s in columns 2 to 10,125,681,208,311,322. Hence <var>d<sub>k</sub></var>(1) = 1 for every <var>k</var> ≤ 10,125,681,208,312,566: Gilbreath&rsquo;s conjecture holds for all primes below 4 × 10<sup>17</sup>.</p>
+<ul>
+<li>There are 10,125,681,208,311,322 primes below 4 × 10<sup>17</sup>.</li>
+<li>The last row with a term above 2 is row 1244. That term stands in the column of the prime 352521223451358109, under the gap of 1328 after 352521223451364323.</li>
+<li>The largest gap between consecutive primes below 4 × 10<sup>17</sup> is 1328, after 352521223451364323.</li>
+<li>The statement rests on 4,000,000 unit records of 10<sup>11</sup> numbers each, every one certified down to row 2112. 2,957,397 of them were computed with a GPU.</li>
+</ul>
+<p>The record was closed on 13 Dec 2026, 00:49 UTC.</p>
+
+<h2 id="checks">Checks inside every unit</h2>
+<ul>
+<li><strong>A parity rule for row 128.</strong> Whether half of a term of row 128 is odd or even is known in advance from the primes alone: it is the parity of half the distance from the prime of its column to the 128th prime after it. Every term of row 128 is tested against this rule, which the code that computes the rows does not use.</li>
+<li><strong>Two widths.</strong> Wherever a value exists both in the 8-bit and in the 16-bit computation, the two must agree, and every cluster that is followed below row 128 must reappear when it is simulated again at the next level.</li>
+<li><strong>Fingerprints.</strong> Each line of the log carries the number of primes of its unit, their sum modulo 2<sup>64</sup>, the sum of row 128 and the number of its terms above 2. These quantities add up over any division into units, so runs with other unit sizes, machines or code paths can be compared exactly.</li>
+<li><strong>Units from a GPU</strong> are checked again on the host: the number of primes, their sum and the last prime as counted from the sieve bitmap must equal the same numbers rebuilt from the row of gaps; row 128 must match its checksum and the parity rule, and 1.6% of it is recomputed. A unit that fails is discarded and computed again by the processor path. In this run no unit has failed.</li>
+</ul>
+
+<h2 id="run">Checks on the whole run</h2>
+<ul>
+<li><strong>Prime counts.</strong> Added up from 0, the prime counts of the units equal π(<var>x</var>) as computed by <a href="https://github.com/kimwalisch/primecount">primecount</a>, a different program with a different method, at every multiple of 10<sup>13</sup> up to 10<sup>17</sup> and of 10<sup>14</sup> from there to 4 × 10<sup>17</sup>: 13,000 values, no difference. The same audit covers what had been computed above the bound by then: 13,011 pieces and 4,004,187 units in all, 2,964,092 of them from a GPU.</li>
+<li><strong>Earlier results.</strong> The run reproduces Odlyzko&rsquo;s table of 1993 in full (the depths for the primes below 10<sup>2</sup> to 10<sup>13</sup>, ending in 635), the later records on Colonna&rsquo;s page (701, 744, 773, 788, 800, 806, 809, 811), his local depths at all 15 maximal gaps that he lists below 2<sup>64</sup>, and the depth 969 for the primes below 10<sup>16</sup> found by Delaveau.</li>
+<li><strong>Units computed twice.</strong> 6,100 consecutive units from 1.089 × 10<sup>16</sup> were computed a second time on another machine, on processor cores; 3,618 of them had come from a GPU the first time. Every recorded value is identical.</li>
+<li><strong>GPU against processor.</strong> Samples of GPU units were recomputed by the processor path after every change to the GPU code: 116 units below 10<sup>16</sup> (110 at random and the six deepest), 44 after the bucket kernel went in, 24 from the Apple GPUs, 8 with overlapping copies, the units with the two deepest places between 4 × 10<sup>16</sup> and 5 × 10<sup>16</sup>, and since then the deepest GPU unit of every further stretch of 10<sup>16</sup>, up to 4 × 10<sup>17</sup>. All are identical in every recorded value.</li>
+<li><strong>The depth records</strong> were each computed three times: by the run, by a separate routine of the same program that builds the triangle around one place, and by <a href="#depth">a small independent program</a> written for this page.</li>
+<li><strong>The program itself</strong> has a test suite that compares it with a plain reference implementation on 300 randomly shaped units, and its fast kernels with simple code (<code>make test</code> in the <a href="#source">source archive</a>).</li>
+</ul>
+
+<h2 id="trust">What remains on trust</h2>
+<p>The prime counts are confirmed independently everywhere. The depths are not: for most units the statement &ldquo;no term above 2 below row <var>G</var>&rdquo; was computed once, by one program. It is confirmed by other means where it was recomputed (the records, the samples and the doubled units above), and for the range below 10<sup>16</sup> by the agreement with Delaveau&rsquo;s independent run and, below 1.5 × 10<sup>15</sup>, with Colonna&rsquo;s.</p>
+<p>An undetected hardware fault in a single unit is therefore the remaining risk. The parity rule, which tests every term of row 128 of every unit, and the count audit make it small. A second complete run by an independent program would remove it, and the unit lines published here are meant to make that comparison possible unit by unit.</p>
+
+<h2 id="yourself">Confirm it yourself</h2>
+<h3>A prime count</h3>
+<p>Any line of the log can be tested with <a href="https://github.com/kimwalisch/primesieve">primesieve</a>. The unit with the deepest place takes seven seconds on a laptop:</p>
+<pre><code>$ primesieve 43841500000000000 43841600000000000
+Primes: 2609632003</code></pre>
+<p>which is the value of <code>primes=</code> in the line of that unit. The total can be tested with primecount:</p>
+<pre><code>$ primecount 4e17
+10125681208311322</code></pre>
+
+<h3 id="depth">A depth</h3>
+<p><a href="files/check_depth.py"><code>check_depth.py</code></a> needs only Python 3. It finds the primes around a given number with a primality test, builds their triangle of differences and reports how deep it goes. Every term of such a small triangle is a term of the full triangle, unchanged, so what it finds is really there:</p>
+<pre><code>$ python3 check_depth.py 352521223451364323
+352521223451364323: 4872 primes within 100000; largest gap 1328 after 352521223451364323; last row with a term above 2: row 1244, in the column of the prime 352521223451358109; G = 1245</code></pre>
+<p>All lines of the table of records can be tested in one go, in about half a minute:</p>
+<pre><code>$ python3 check_depth.py --table records.txt</code></pre>
+<p>This confirms each record as a lower bound: the triangle is at least that deep at that place. That nothing deeper lies elsewhere is what the complete run shows.</p>
+
+<h3 id="unit">A whole unit</h3>
+<p>The <a href="files/gapgap-source.tar.gz">source of the program</a> needs a C++ compiler and primesieve. Built from it, the program computes any unit again in about a minute on one processor core, and <code>compare_logs.py</code> sets the result beside the published line. For the unit with the deepest place:</p>
+<pre><code>$ tar xzf gapgap-source.tar.gz &amp;&amp; cd gapgap
+$ make test
+$ ./gilbreath run --from 352521200000000000 --to 352521300000000000 --log one.log
+$ gzip -dc units-35e16.log.gz &gt; published.log
+$ python3 gpu/compare_logs.py one.log published.log
+one.log: 1 unit in [352521200000000000, 352521300000000000), 0 of them via the GPU path
+  identical in all of primes, first, last, maxgap, maxgap_p, lastbad, ok, psum, sumD, badD, exc1, excD, D, kmax: 1
+  different: 0   not in the reference logs: 0
+  primes in the identical units: 2475003851
+  lastbad_p (GPU path: the column&#x27;s prime, CPU path: a prime shortly before it): this log minus the reference between -3054 and -3054, equal in 0</code></pre>
+<p>Every result of the unit is the same. The output shown is from the build of these pages: for every new version of the archive it unpacks it in an empty folder, compiles it and computes this unit, and it stops if anything differs. When it was first published, the same archive was also built on two Linux machines, one with ARM processors (g++ 13) and one with x86-64 processors (g++ 15, the AVX2 code), and gave the same results for this unit there.</p>
+
+<h3>The record as a whole</h3>
+<p><a href="files/check_log.py"><code>check_log.py</code></a> reads the published unit lines and checks that they cover everything below the bound without a gap, that every unit is certified, and that the prime counts add up to the table of π(<var>x</var>) at every multiple of 10<sup>13</sup> up to 10<sup>17</sup> and of 10<sup>14</sup> from there to 4 × 10<sup>17</sup>:</p>
+<pre><code>$ python3 check_log.py units-*.log.gz --pi pi_1e13.txt
+4000000 units, all certified, contiguous: every prime below 400000000000000000
+number of primes below 400000000000000000: 10125681208311322
+prime counts equal to the table at all 13000 listed values of x up to 400000000000000000
+largest gap: 1328 after the prime 352521223451364323
+depth G = 1245: the last row with a term above 2 is row 1244, near 352521223451342233</code></pre>
+
+<h2 id="files">Files</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>file</th><th>what it is</th><th class="num">size</th></tr></thead>
+<tbody>
+<tr><td class="n"><a href="data/units-00e16.log.gz">units-00e16.log.gz</a></td><td>The unit lines from 0 to 10<sup>16</sup>: 100,000 lines, gzip.</td><td class="num">7.1 MB</td></tr>
+<tr><td class="n"><a href="data/units-01e16.log.gz">units-01e16.log.gz</a></td><td>The unit lines from 10<sup>16</sup> to 2 × 10<sup>16</sup>: 100,000 lines, gzip.</td><td class="num">7.2 MB</td></tr>
+<tr><td class="n"><a href="data/units-02e16.log.gz">units-02e16.log.gz</a></td><td>The unit lines from 2 × 10<sup>16</sup> to 3 × 10<sup>16</sup>: 100,000 lines, gzip.</td><td class="num">7.2 MB</td></tr>
+<tr><td class="n"><a href="data/units-03e16.log.gz">units-03e16.log.gz</a></td><td>The unit lines from 3 × 10<sup>16</sup> to 4 × 10<sup>16</sup>: 100,000 lines, gzip.</td><td class="num">7.2 MB</td></tr>
+<tr><td class="n"><a href="data/units-04e16.log.gz">units-04e16.log.gz</a></td><td>The unit lines from 4 × 10<sup>16</sup> to 5 × 10<sup>16</sup>: 100,000 lines, gzip.</td><td class="num">7.2 MB</td></tr>
+<tr><td class="n"><a href="data/units-05e16.log.gz">units-05e16.log.gz</a></td><td>The unit lines from 5 × 10<sup>16</sup> to 6 × 10<sup>16</sup>: 100,000 lines, gzip.</td><td class="num">7.2 MB</td></tr>
+<tr><td class="n"><a href="data/units-06e16.log.gz">units-06e16.log.gz</a></td><td>The unit lines from 6 × 10<sup>16</sup> to 7 × 10<sup>16</sup>: 100,000 lines, gzip.</td><td class="num">7.2 MB</td></tr>
+<tr><td class="n"><a href="data/units-07e16.log.gz">units-07e16.log.gz</a></td><td>The unit lines from 7 × 10<sup>16</sup> to 8 × 10<sup>16</sup>: 100,000 lines, gzip.</td><td class="num">7.2 MB</td></tr>
+<tr><td class="n"><a href="data/units-08e16.log.gz">units-08e16.log.gz</a></td><td>The unit lines from 8 × 10<sup>16</sup> to 9 × 10<sup>16</sup>: 100,000 lines, gzip.</td><td class="num">7.2 MB</td></tr>
+<tr><td class="n"><a href="data/units-09e16.log.gz">units-09e16.log.gz</a></td><td>The unit lines from 9 × 10<sup>16</sup> to 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.2 MB</td></tr>
+<tr><td class="n"><a href="data/units-10e16.log.gz">units-10e16.log.gz</a></td><td>The unit lines from 10<sup>17</sup> to 1.1 × 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.2 MB</td></tr>
+<tr><td class="n"><a href="data/units-11e16.log.gz">units-11e16.log.gz</a></td><td>The unit lines from 1.1 × 10<sup>17</sup> to 1.2 × 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.3 MB</td></tr>
+<tr><td class="n"><a href="data/units-12e16.log.gz">units-12e16.log.gz</a></td><td>The unit lines from 1.2 × 10<sup>17</sup> to 1.3 × 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.3 MB</td></tr>
+<tr><td class="n"><a href="data/units-13e16.log.gz">units-13e16.log.gz</a></td><td>The unit lines from 1.3 × 10<sup>17</sup> to 1.4 × 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.3 MB</td></tr>
+<tr><td class="n"><a href="data/units-14e16.log.gz">units-14e16.log.gz</a></td><td>The unit lines from 1.4 × 10<sup>17</sup> to 1.5 × 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.3 MB</td></tr>
+<tr><td class="n"><a href="data/units-15e16.log.gz">units-15e16.log.gz</a></td><td>The unit lines from 1.5 × 10<sup>17</sup> to 1.6 × 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.3 MB</td></tr>
+<tr><td class="n"><a href="data/units-16e16.log.gz">units-16e16.log.gz</a></td><td>The unit lines from 1.6 × 10<sup>17</sup> to 1.7 × 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.3 MB</td></tr>
+<tr><td class="n"><a href="data/units-17e16.log.gz">units-17e16.log.gz</a></td><td>The unit lines from 1.7 × 10<sup>17</sup> to 1.8 × 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.3 MB</td></tr>
+<tr><td class="n"><a href="data/units-18e16.log.gz">units-18e16.log.gz</a></td><td>The unit lines from 1.8 × 10<sup>17</sup> to 1.9 × 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.2 MB</td></tr>
+<tr><td class="n"><a href="data/units-19e16.log.gz">units-19e16.log.gz</a></td><td>The unit lines from 1.9 × 10<sup>17</sup> to 2 × 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.3 MB</td></tr>
+<tr><td class="n"><a href="data/units-20e16.log.gz">units-20e16.log.gz</a></td><td>The unit lines from 2 × 10<sup>17</sup> to 2.1 × 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.3 MB</td></tr>
+<tr><td class="n"><a href="data/units-21e16.log.gz">units-21e16.log.gz</a></td><td>The unit lines from 2.1 × 10<sup>17</sup> to 2.2 × 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.3 MB</td></tr>
+<tr><td class="n"><a href="data/units-22e16.log.gz">units-22e16.log.gz</a></td><td>The unit lines from 2.2 × 10<sup>17</sup> to 2.3 × 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.3 MB</td></tr>
+<tr><td class="n"><a href="data/units-23e16.log.gz">units-23e16.log.gz</a></td><td>The unit lines from 2.3 × 10<sup>17</sup> to 2.4 × 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.3 MB</td></tr>
+<tr><td class="n"><a href="data/units-24e16.log.gz">units-24e16.log.gz</a></td><td>The unit lines from 2.4 × 10<sup>17</sup> to 2.5 × 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.3 MB</td></tr>
+<tr><td class="n"><a href="data/units-25e16.log.gz">units-25e16.log.gz</a></td><td>The unit lines from 2.5 × 10<sup>17</sup> to 2.6 × 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.3 MB</td></tr>
+<tr><td class="n"><a href="data/units-26e16.log.gz">units-26e16.log.gz</a></td><td>The unit lines from 2.6 × 10<sup>17</sup> to 2.7 × 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.2 MB</td></tr>
+<tr><td class="n"><a href="data/units-27e16.log.gz">units-27e16.log.gz</a></td><td>The unit lines from 2.7 × 10<sup>17</sup> to 2.8 × 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.3 MB</td></tr>
+<tr><td class="n"><a href="data/units-28e16.log.gz">units-28e16.log.gz</a></td><td>The unit lines from 2.8 × 10<sup>17</sup> to 2.9 × 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.3 MB</td></tr>
+<tr><td class="n"><a href="data/units-29e16.log.gz">units-29e16.log.gz</a></td><td>The unit lines from 2.9 × 10<sup>17</sup> to 3 × 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.3 MB</td></tr>
+<tr><td class="n"><a href="data/units-30e16.log.gz">units-30e16.log.gz</a></td><td>The unit lines from 3 × 10<sup>17</sup> to 3.1 × 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.3 MB</td></tr>
+<tr><td class="n"><a href="data/units-31e16.log.gz">units-31e16.log.gz</a></td><td>The unit lines from 3.1 × 10<sup>17</sup> to 3.2 × 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.3 MB</td></tr>
+<tr><td class="n"><a href="data/units-32e16.log.gz">units-32e16.log.gz</a></td><td>The unit lines from 3.2 × 10<sup>17</sup> to 3.3 × 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.3 MB</td></tr>
+<tr><td class="n"><a href="data/units-33e16.log.gz">units-33e16.log.gz</a></td><td>The unit lines from 3.3 × 10<sup>17</sup> to 3.4 × 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.3 MB</td></tr>
+<tr><td class="n"><a href="data/units-34e16.log.gz">units-34e16.log.gz</a></td><td>The unit lines from 3.4 × 10<sup>17</sup> to 3.5 × 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.3 MB</td></tr>
+<tr><td class="n"><a href="data/units-35e16.log.gz">units-35e16.log.gz</a></td><td>The unit lines from 3.5 × 10<sup>17</sup> to 3.6 × 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.3 MB</td></tr>
+<tr><td class="n"><a href="data/units-36e16.log.gz">units-36e16.log.gz</a></td><td>The unit lines from 3.6 × 10<sup>17</sup> to 3.7 × 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.3 MB</td></tr>
+<tr><td class="n"><a href="data/units-37e16.log.gz">units-37e16.log.gz</a></td><td>The unit lines from 3.7 × 10<sup>17</sup> to 3.8 × 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.3 MB</td></tr>
+<tr><td class="n"><a href="data/units-38e16.log.gz">units-38e16.log.gz</a></td><td>The unit lines from 3.8 × 10<sup>17</sup> to 3.9 × 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.3 MB</td></tr>
+<tr><td class="n"><a href="data/units-39e16.log.gz">units-39e16.log.gz</a></td><td>The unit lines from 3.9 × 10<sup>17</sup> to 4 × 10<sup>17</sup>: 100,000 lines, gzip.</td><td class="num">7.3 MB</td></tr>
+<tr><td class="n"><a href="data/pi_1e13.txt">pi_1e13.txt</a></td><td>π(<var>x</var>) at every multiple of 10<sup>13</sup> up to 10<sup>17</sup> and of 10<sup>14</sup> from there to 4 × 10<sup>17</sup>: 13,000 values, the same from the run and from primecount.</td><td class="num">453 kB</td></tr>
+<tr><td class="n"><a href="data/records.txt">records.txt</a></td><td>The 24 places where the depth grows, from 417 in the first unit to 1245.</td><td class="num">2.0 kB</td></tr>
+<tr><td class="n"><a href="data/summary_1e15.txt">summary_1e15.txt</a></td><td>For every stretch of 10<sup>15</sup> numbers: its number of primes, its largest gap and its deepest place.</td><td class="num">47 kB</td></tr>
+<tr><td class="n"><a href="data/verified-4e17.report.txt">verified-4e17.report.txt</a></td><td>The program&rsquo;s own report on the unit lines: the statement in full, and π(<var>x</var>) and the depth as the range grows.</td><td class="num">7.3 kB</td></tr>
+<tr><td class="n"><a href="data/verified-4e17.audit.txt">verified-4e17.audit.txt</a></td><td>The last count audit: the stretches whose prime counts primecount confirms, including what was done above the bound by then.</td><td class="num">521 bytes</td></tr>
+<tr><td class="n"><a href="files/check_depth.py">check_depth.py</a></td><td>Recomputes the depth near a prime from the primes alone. Python 3, no packages. MIT licence.</td><td class="num">7.6 kB</td></tr>
+<tr><td class="n"><a href="files/check_log.py">check_log.py</a></td><td>Checks the unit lines for completeness and against the table of π(<var>x</var>). Python 3, no packages. MIT licence.</td><td class="num">4.8 kB</td></tr>
+<tr><td class="n"><a href="files/gapgap-source.tar.gz">gapgap-source.tar.gz</a></td><td>The source of the program: the verifier, its tests and the GPU paths (27 files). MIT licence; the folder for GPUs GPL version 3.</td><td class="num">127 kB</td></tr>
+</tbody>
+<caption>SHA-256 checksums of all files are in <a href="SHA256SUMS">SHA256SUMS</a>. To test a copy, keep the folders <code>data/</code> and <code>files/</code> as they are here and run <code>shasum -a 256 -c SHA256SUMS</code> beside them.</caption>
+</table>
+</div>
+<p id="source">The source archive holds the program, its tests and the two GPU paths (27 files); <a href="#unit">a whole unit</a> above shows how to use it. The scripts that distributed the work over the machines are not in it. The program is free software: everything outside the folder <code>gpu/</code> is under the MIT licence, and the GPU paths in <code>gpu/</code>, which build on <a href="https://github.com/curtisseizert/CUDASieve">CUDASieve</a>, are under its licence, the GNU General Public License, version 3. Both texts are in the archive.</p>
+<p>The archive is the program as it stood when the run reached 6 × 10<sup>16</sup>. The programs on the four DGX Sparks and on the Xeon machine were built from exactly these files, compared file by file on each machine, together with the patched CUDASieve. The three Macs run a build made two hours earlier, which lacks only two options for the NVIDIA path that were added afterwards. Units logged before these builds, in about the first 16 hours of the run, came from earlier versions of the same program: at first without a GPU path, then with CUDASieve&rsquo;s own kernels in place of the buckets. The count audit, the units computed twice and the samples recomputed after every change (see <a href="#run">above</a>) tie them to the present version.</p>
+
+
+<h2 id="format">The unit lines</h2>
+<p>One line per unit of 10<sup>11</sup> numbers, for example the unit with the deepest place:</p>
+<pre><code>U lo=352521200000000000 hi=352521300000000000 primes=2475003851 first=352521200000000021 last=352521299999999941 maxgap=1328 maxgap_p=352521223451364323 lastbad=1244 lastbad_p=352521223451342233 ok=1 psum=6443446905499607749 sumD=2062290043 badD=58434656 exc1=2105 excD=114 D=128 kmax=2112 secs=83.89 t=1797045690</code></pre>
+<div class="table-wrap">
+<table>
+<thead><tr><th>field</th><th>meaning</th></tr></thead>
+<tbody>
+<tr><td><code>lo</code>, <code>hi</code></td><td>the unit covers the numbers from <code>lo</code> up to, not including, <code>hi</code></td></tr>
+<tr><td><code>primes</code></td><td>number of primes in the unit</td></tr>
+<tr><td><code>first</code>, <code>last</code></td><td>its smallest and largest prime</td></tr>
+<tr><td><code>maxgap</code>, <code>maxgap_p</code></td><td>the largest gap that starts at a prime of the unit, and that prime</td></tr>
+<tr><td><code>lastbad</code></td><td>the last row in which a column of the unit has a term above 2; the depth of the unit is <code>lastbad</code> + 1</td></tr>
+<tr><td><code>lastbad_p</code></td><td>where that term is: the prime of its column for units from a GPU, a prime up to about 40,000 below it for units from the processor path</td></tr>
+<tr><td><code>ok=1</code></td><td>certified: no column of the unit has a term above 2 in any row from <code>lastbad</code> + 1 to <code>kmax</code></td></tr>
+<tr><td><code>psum</code></td><td>sum of the primes of the unit modulo 2<sup>64</sup></td></tr>
+<tr><td><code>sumD</code>, <code>badD</code></td><td>sum of the halved terms of row <code>D</code> = 128 in the columns of the unit, and the number of those terms above 2</td></tr>
+<tr><td><code>exc1</code>, <code>excD</code></td><td>number of gaps of 512 or more, and of terms of row 128 of 512 or more (the values that do not fit a byte when halved)</td></tr>
+<tr><td><code>secs</code>, <code>t</code></td><td>seconds spent on the unit, and the time it was logged (seconds since 1970, UTC)</td></tr>
+<tr><td><code>via=gpu</code></td><td>present if the unit was computed through a GPU path</td></tr>
+</tbody>
+</table>
+</div>
+
+</main>
+<footer class="wrap foot">
+<p>By Jeff Sponaugle. Pages built 13 Dec 2026, 02:19 UTC from the records of the run; the data are under <a href="verification.html#files">Verification</a>.</p>
+</footer>
+</body>
+</html>

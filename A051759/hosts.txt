@@ -1,0 +1,4 @@
+# Machines dispatch2.py uses; re-read every 20 s, so edit freely.
+# name   ssh target                   slots  remote dir (holds q3d)   "-" = this Mac
+local    -                            0      -   # paused 2026-11-07 at user's request; set back to 14 to resume
+studio   jeffsponauglejbs@10.1.10.6   24     A051759

@@ -1,0 +1,30 @@
+a5 sqsieve: N=1000000000000000000000000, m <= 1000000000000 (x=m^2), m <= 707106781186 (x=2m^2), c in [1,1000], threads=24
+  progress 3.27% elapsed 60s eta 1778s
+  progress 6.53% elapsed 120s eta 1722s
+  progress 9.77% elapsed 180s eta 1665s
+  progress 13.01% elapsed 240s eta 1607s
+  progress 16.25% elapsed 300s eta 1547s
+  progress 19.50% elapsed 361s eta 1488s
+  progress 22.74% elapsed 421s eta 1429s
+  progress 25.98% elapsed 481s eta 1370s
+  progress 29.21% elapsed 541s eta 1311s
+  progress 32.44% elapsed 601s eta 1252s
+  progress 35.67% elapsed 661s eta 1192s
+  progress 38.86% elapsed 721s eta 1135s
+  progress 42.06% elapsed 781s eta 1076s
+  progress 45.27% elapsed 841s eta 1017s
+  progress 48.49% elapsed 901s eta 958s
+  progress 51.71% elapsed 961s eta 898s
+  progress 54.93% elapsed 1022s eta 838s
+  progress 58.14% elapsed 1082s eta 779s
+  progress 61.36% elapsed 1142s eta 719s
+  progress 64.58% elapsed 1202s eta 659s
+  progress 67.80% elapsed 1262s eta 599s
+  progress 71.18% elapsed 1322s eta 535s
+  progress 75.97% elapsed 1382s eta 437s
+  progress 80.76% elapsed 1442s eta 344s
+  progress 85.56% elapsed 1502s eta 254s
+  progress 90.36% elapsed 1562s eta 167s
+  progress 95.16% elapsed 1623s eta 82s
+  progress 99.95% elapsed 1683s eta 1s
+a5 sqsieve: done in 1683.3 s (5.941e+08 m/s)

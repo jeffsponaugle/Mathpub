@@ -1,0 +1,25 @@
+Subject: Re: A398436
+
+I have extended A398436 to n = 2165, a(2165) = 1797379601 = 37573*47837, and every term is a semiprime. The figures above check out against these terms: after 335 terms, 661 distinct primes are used and 2467 is the smallest unused one.
+
+The same argument works at each step. Since P + a(n) is prime (P = product of the earlier terms), a(n) is coprime to P, so every prime factor of a(n) is at least q0(n), the smallest prime dividing no earlier term. So a(n) < q0(n)^3 forces a(n) to be a semiprime, and this holds for every n <= 2165. Over that range:
+
+- The largest value of log a(n) / log q0(n) is 2.639, at n = 7 (a(7) = 871 = 13*67, q0 = 13, 13^3 = 2197). For n >= 50 it is at most 2.270 (n = 484, a(n) = 61112903, q0 = 2689), and for n >= 1000 at most 2.234. Typical values are around 2.2.
+
+- After 2165 terms, 4321 primes have been used and the smallest unused one is 16381, so any later term below 16381^3 = 4395631034341 must be a semiprime. a(2165) is about 1.8e9.
+
+- Prime squares stopped early: a(n) = p^2 only for n = 1, 2, 3, 14, 15, 20, 24, 77 (863^2) and 215 (3079^2).
+
+So a counterexample needs some prime p to stay unused while the terms grow from about p^2.2 past p^3. At the current size that means a(n) growing by a factor of about 2400 while 16381 is skipped. The largest growth seen while a single prime was the smallest unused one is a factor of 3.1 (163, for n = 24..35, until a(35) = 92747 = 163*569).
+
+A heuristic suggests this gets less likely as n grows, even though P + c is prime less and less often. Every coprime composite c above the previous term is tried in turn, and P + c is prime with probability about B/log P, where B = prod_{p | P} p/(p-1) accounts for P + c being coprime to P. For a(n) to pass q0^3 with q0 still unused, every multiple q0*m that gets tried (m an unused prime, up to about q0^2) has to fail. There are about pi(q0^2) of those, while log P only grows like n log a(n), so the expected number of times q0 would be picked on the way up grows, roughly like sqrt(q0), and the chance of skipping it is about exp(-expected count). Extrapolating a(n) as a power of n, the expected count is about 43 from n = 40 (q0 = 283), 116 from n = 335 (q0 = 2467), 180 from n = 1000 (q0 = 6581) and 277 from n = 2165 (q0 = 16381). So the chance that 16381 is skipped all the way to 16381^3 is of order e^-277, roughly 10^-120.
+
+The same model fits the waits seen so far. For the 44 waits that have ended (starting from n >= 10), the expected count accumulated before q0 was used has mean 0.86 and median 0.68, against 1 and 0.69 for the exponential distribution it should follow. The longest wait relative to the model is q0 = 2689 for n = 351..484 (expected count 2.98), which ends at the n >= 50 maximum above. The wait still open at the end, for 16381 since n = 1852, had reached 1.24.
+
+This is only a heuristic: it treats each P + c as a random number of its size. I don't see a way to prove that a non-semiprime never appears; that seems to need control over primes of the form P + c in short ranges.
+
+Method: a multithreaded C/GMP program. For each n it takes the composites c > a(n-1) coprime to P, discards those where P + c has a small prime factor (up to 2^31 at the final size), and runs a base-3 Fermat test on the rest in increasing order of c. The first c that passes is confirmed with BPSW (GMP's mpz_probab_prime_p). So each P + a(n) is a BPSW probable prime, not a proven prime, while every rejected candidate is proven composite (a small factor or a failed Fermat test).
+
+Checks: the program reproduces the 40 terms in the entry; a separate brute-force PARI/GP script agrees for n <= 120; and independent PARI/GP checks of the steps n = 150, 300, 450, 600, 2047 and 2163 confirm that every coprime composite between a(n-1) and a(n) gives a composite P + c and that P + a(n) passes BPSW.
+
+I stopped the computation at n = 2165, where P has about 17900 digits and a new term took about three minutes on two machines. I'm updating the entry with a b-file for n = 1..2165.

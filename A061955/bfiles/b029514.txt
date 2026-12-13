@@ -1,6 +1,6 @@
-# A029514: all terms below 10^11.
-# Every n < 10^11 was tested; terms beyond the previously published ones were
-# each confirmed by direct evaluation of the concatenation mod n. Oct 04 2026.
+# A029514: all terms below 10^12.
+# Every n < 10^12 was tested; terms beyond the previously published ones were
+# each confirmed by direct evaluation of the concatenation mod n. Nov 11 2026.
 1 1
 2 3
 3 5
@@ -63,3 +63,7 @@
 60 17493114925
 61 17687260320
 62 31434108565
+63 264749803473
+64 340857720891
+65 570037792400
+66 927085452304

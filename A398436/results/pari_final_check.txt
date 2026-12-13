@@ -1,0 +1,4 @@
+n=2047 a(n)=1612142333: 13 coprime composites below it all give composite P+c; P+a(n) BPSW-prime (16810 digits): OK
+n=2163 a(n)=1794055481: 16 coprime composites below it all give composite P+c; P+a(n) BPSW-prime (17881 digits): OK
+n=2165 a(n)=1797379601: P+a(n) BPSW-prime (17900 digits): OK
+gp -q -s 2000000000 $S/final_check.gp  280.81s user 0.84s system 99% cpu 4:41.71 total

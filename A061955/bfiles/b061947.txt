@@ -1,6 +1,6 @@
-# A061947: all terms below 10^11.
-# Every n < 10^11 was tested; terms beyond the previously published ones were
-# each confirmed by direct evaluation of the concatenation mod n. Oct 04 2026.
+# A061947: all terms below 10^12.
+# Every n < 10^12 was tested; terms beyond the previously published ones were
+# each confirmed by direct evaluation of the concatenation mod n. Nov 11 2026.
 1 1
 2 2
 3 3
@@ -46,3 +46,5 @@
 43 5620487241
 44 6449947288
 45 20303210075
+46 265119146659
+47 433503362702

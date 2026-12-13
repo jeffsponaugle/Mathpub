@@ -4,7 +4,7 @@
   
   <head>
   
-  <link rel="stylesheet" href="/styles.css?v=20260826">
+  <link rel="stylesheet" href="/styles.css?v=20260927">
   <meta name="format-detection" content="telephone=no">
   <meta http-equiv="content-type" content="text/html; charset=utf-8">
   <meta name=viewport content="width=device-width, initial-scale=1">
@@ -22,7 +22,7 @@
   var myURL = "\/history?seq=A029519"
   function redir() {
       var host = document.location.hostname;
-      if(host != "oeis.org" && host != "127.0.0.1" && !/^([0-9.]+)$/.test(host) && host != "localhost" && host != "localhost.localdomain") {
+      if(host != "oeis.org" && host != "edit.oeis.org" && host != "127.0.0.1" && !/^([0-9.]+)$/.test(host) && host != "localhost" && host != "edit.localhost" && host != "localhost.localdomain") {
           document.location = "https"+":"+"//"+"oeis"+".org/" + myURL;
       }
   }
@@ -53,6 +53,37 @@
     </picture></a>
     </div>
 
+    
+    
+    
+    <div class="motdbox" style="justify-content: center;">
+        
+        <div class="motd">
+            <p>Year-end appeal: Please make a donation to the OEIS Foundation
+            to support ongoing development and maintenance of the OEIS.
+            We are now in our 62nd year, we have over 400,000 sequences,
+            and we’ve reached 13,400 citations (which often say “discovered thanks to the OEIS”).</p>
+        </div>
+        <div class="donate">
+            <div id="donate-button-container">
+                <div id="donate-button"></div>
+                <script src="https://www.paypalobjects.com/donate/sdk/donate-sdk.js" charset="UTF-8"></script>
+                <script>
+                PayPal.Donation.Button({
+                env:'production',
+                hosted_button_id:'SVPGSDDCJ734A',
+                image: {
+                src:'https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif',
+                alt:'Donate with PayPal button',
+                title:'PayPal - The safer, easier way to pay online!',
+                }
+                }).render('#donate-button');
+                </script>
+            </div>
+            <a href="https://oeisf.org/donate/"> <strong>Other ways to Give</strong> </a>
+        </div>
+        
+    </div>
     
     </center>
     </div></div>
@@ -148,6 +179,263 @@
                 
 
                 
+            
+
+            <div class=resultline></div>
+            
+                <div class="revbar">
+                    
+                    
+                        <a rel="nofollow" href="/history/view?seq=A029519&v=50">#50</a> by <a rel="nofollow" href="/history?user=Sean%20A.%20Irvine">Sean A. Irvine</a> at Thu Oct 22 00:15:11 EDT 2026
+                    
+                </div>
+            
+
+            
+    
+    <div>
+        <div class=entry>
+            
+            
+                
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>STATUS</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><del>proposed</del></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>approved</ins></tt></p>
+            
+            
+                </div> 
+                </div> 
+            
+        </div> 
+    </div>
+
+
+            
+            <div class=space4></div>
+        
+            
+            
+
+            <div class=resultline></div>
+            
+                <div class="revbar">
+                    
+                    
+                        <a rel="nofollow" href="/history/view?seq=A029519&v=49">#49</a> by <a rel="nofollow" href="/history?user=Jeff%20Sponaugle">Jeff Sponaugle</a> at Wed Oct 21 19:53:04 EDT 2026
+                    
+                </div>
+            
+
+            
+    
+    <div>
+        <div class=entry>
+            
+            
+                
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>STATUS</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><del>editing</del></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>proposed</ins></tt></p>
+            
+            
+                </div> 
+                </div> 
+            
+        </div> 
+    </div>
+
+
+            
+                <div class="space4"></div>
+                <div class=discussbar>
+                    <div class=discusshead>Discussion</div>
+                        
+                        
+                        
+                        
+                            
+
+                            
+                            
+                            
+                                
+                            
+
+                            <div class=discussnote>
+                                <div class=date>Wed Oct 21</div>
+                                <div class=time>20:38</div>
+                                <pre class=note><span class=user>Alper Ferudun</span>: Confirmed independently: a(9)-a(11) are terms (direct residue and an O(log^2 k) block method), no other terms up to 1.4*10^9, and the size figures for a(11) are right.</pre>
+                            </div>
+                        
+                </div>
+            
+            <div class=space4></div>
+        
+            
+            
+
+            <div class=resultline></div>
+            
+                <div class="revbar">
+                    
+                    
+                        <a rel="nofollow" href="/history/view?seq=A029519&v=48">#48</a> by <a rel="nofollow" href="/history?user=Jeff%20Sponaugle">Jeff Sponaugle</a> at Wed Oct 21 19:51:43 EDT 2026
+                    
+                </div>
+            
+
+            
+    
+    <div>
+        <div class=entry>
+            
+            
+                
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>COMMENTS</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><ins>The</ins><ins> </ins><ins>concatenation</ins><ins> </ins><ins>for</ins><ins> </ins><ins>a</ins><ins>(</ins><ins>11</ins><ins>)</ins><ins> </ins><ins>has</ins><ins> </ins><ins>3161724169504</ins><ins> </ins><ins>binary</ins><ins> </ins><ins>digits</ins><ins>,</ins><ins> </ins><ins>i</ins><ins>.</ins><ins>e</ins><ins>.</ins><ins>,</ins><ins> </ins><ins>951773813037</ins><ins> </ins><ins>decimal</ins><ins> </ins><ins>digits</ins><ins> </ins><ins>(</ins><ins>about</ins><ins> </ins><ins>368</ins><ins> </ins><ins>GiB</ins><ins> </ins><ins>written</ins><ins> </ins><ins>out</ins><ins> </ins><ins>in</ins><ins> </ins><ins>binary</ins><ins>)</ins><ins>.</ins><ins> </ins>No other terms &lt; 10^11. - <a href="/wiki/User:Jeff_Sponaugle">Jeff Sponaugle</a>, Oct 21 2026</tt></p>
+            
+            
+                </div> 
+                </div> 
+            
+        </div> 
+    </div>
+
+
+            
+            <div class=space4></div>
+        
+            
+            
+
+            <div class=resultline></div>
+            
+                <div class="revbar">
+                    
+                    
+                        <a rel="nofollow" href="/history/view?seq=A029519&v=47">#47</a> by <a rel="nofollow" href="/history?user=Jeff%20Sponaugle">Jeff Sponaugle</a> at Wed Oct 21 19:45:03 EDT 2026
+                    
+                </div>
+            
+
+            
+    
+    <div>
+        <div class=entry>
+            
+            
+                
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>DATA</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt>1, 3, 7, 17, 27, 63, 92883, 1556671<ins>, </ins><ins>13956813</ins><ins>, </ins><ins>300064647</ins><ins>, </ins><ins>91643420081</ins></tt></p>
+            
+                
+                    
+                        </div> 
+                        </div> 
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>COMMENTS</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><ins>No other terms &lt; 10^11. - <a href="/wiki/User:Jeff_Sponaugle">Jeff Sponaugle</a>, Oct 21 2026</ins></tt></p>
+            
+                
+                    
+                        </div> 
+                        </div> 
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>EXTENSIONS</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><ins>a(9)-a(11) from <a href="/wiki/User:Jeff_Sponaugle">Jeff Sponaugle</a>, Oct 21 2026</ins></tt></p>
+            
+                
+                    
+                        </div> 
+                        </div> 
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>STATUS</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><del>approved</del></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>editing</ins></tt></p>
+            
+            
+                </div> 
+                </div> 
+            
+        </div> 
+    </div>
+
+
+            
+                <div class="space4"></div>
+                <div class=discussbar>
+                    <div class=discusshead>Discussion</div>
+                        
+                        
+                        
+                        
+                            
+
+                            
+                            
+                            
+                                
+                            
+
+                            <div class=discussnote>
+                                <div class=date>Wed Oct 21</div>
+                                <div class=time>19:46</div>
+                                <pre class=note><span class=user>Jeff Sponaugle</span>: Three new terms and a search bound.</pre>
+                            </div>
+                        
+                </div>
+            
+            <div class=space4></div>
+        
+            
             
 
             <div class=resultline></div>
@@ -454,195 +742,6 @@
             
             <div class=space4></div>
         
-            
-            
-
-            <div class=resultline></div>
-            
-                <div class="revbar">
-                    
-                    
-                        <a rel="nofollow" href="/history/view?seq=A029519&v=40">#40</a> by <a rel="nofollow" href="/history?user=Susanna%20Cuyler">Susanna Cuyler</a> at Mon Jul 26 01:45:34 EDT 2021
-                    
-                </div>
-            
-
-            
-    
-    <div>
-        <div class=entry>
-            
-            
-                
-                    
-                    
-                    <div class=section>
-                        <div class=sectname>STATUS</div>
-                        <div class=sectbody>
-                
-
-                <p class="diffs"><tt><del>reviewed</del></tt></p>
-            
-                
-
-                <p class="diffs"><tt><ins>approved</ins></tt></p>
-            
-            
-                </div> 
-                </div> 
-            
-        </div> 
-    </div>
-
-
-            
-            <div class=space4></div>
-        
-            
-            
-
-            <div class=resultline></div>
-            
-                <div class="revbar">
-                    
-                    
-                        <a rel="nofollow" href="/history/view?seq=A029519&v=39">#39</a> by <a rel="nofollow" href="/history?user=Joerg%20Arndt">Joerg Arndt</a> at Mon Jul 26 01:30:42 EDT 2021
-                    
-                </div>
-            
-
-            
-    
-    <div>
-        <div class=entry>
-            
-            
-                
-                    
-                    
-                    <div class=section>
-                        <div class=sectname>STATUS</div>
-                        <div class=sectbody>
-                
-
-                <p class="diffs"><tt><del>proposed</del></tt></p>
-            
-                
-
-                <p class="diffs"><tt><ins>reviewed</ins></tt></p>
-            
-            
-                </div> 
-                </div> 
-            
-        </div> 
-    </div>
-
-
-            
-            <div class=space4></div>
-        
-            
-            
-
-            <div class=resultline></div>
-            
-                <div class="revbar">
-                    
-                    
-                        <a rel="nofollow" href="/history/view?seq=A029519&v=38">#38</a> by <a rel="nofollow" href="/history?user=Jon%20E.%20Schoenfield">Jon E. Schoenfield</a> at Sun Jul 25 23:08:28 EDT 2021
-                    
-                </div>
-            
-
-            
-    
-    <div>
-        <div class=entry>
-            
-            
-                
-                    
-                    
-                    <div class=section>
-                        <div class=sectname>STATUS</div>
-                        <div class=sectbody>
-                
-
-                <p class="diffs"><tt><del>editing</del></tt></p>
-            
-                
-
-                <p class="diffs"><tt><ins>proposed</ins></tt></p>
-            
-            
-                </div> 
-                </div> 
-            
-        </div> 
-    </div>
-
-
-            
-            <div class=space4></div>
-        
-            
-            
-
-            <div class=resultline></div>
-            
-                <div class="revbar">
-                    
-                    
-                        <a rel="nofollow" href="/history/view?seq=A029519&v=37">#37</a> by <a rel="nofollow" href="/history?user=Jon%20E.%20Schoenfield">Jon E. Schoenfield</a> at Sun Jul 25 23:08:26 EDT 2021
-                    
-                </div>
-            
-
-            
-    
-    <div>
-        <div class=entry>
-            
-            
-                
-                    
-                    
-                    <div class=section>
-                        <div class=sectname>NAME</div>
-                        <div class=sectbody>
-                
-
-                <p class="diffs"><tt>Numbers <del>n</del><del> </del><ins>k</ins><ins> </ins>such that <del>n</del><del> </del><ins>k</ins><ins> </ins>divides the (left) concatenation of all numbers &lt;= <del>n</del><del> </del><ins>k</ins><ins> </ins>written in base 2 (most significant digit on right).</tt></p>
-            
-                
-                    
-                        </div> 
-                        </div> 
-                    
-                    
-                    <div class=section>
-                        <div class=sectname>STATUS</div>
-                        <div class=sectbody>
-                
-
-                <p class="diffs"><tt><del>approved</del></tt></p>
-            
-                
-
-                <p class="diffs"><tt><ins>editing</ins></tt></p>
-            
-            
-                </div> 
-                </div> 
-            
-        </div> 
-    </div>
-
-
-            
-            <div class=space4></div>
-        
 
         <div class=space10></div>
     </div>
@@ -692,7 +791,7 @@
       Maintained by <a href="http://oeisf.org">The OEIS Foundation Inc.</a>
     </div>
 
-    <div class=dbinfo>Last modified October 19 16:52 EDT 2026.  Contains 400478 sequences.</div>
+    <div class=dbinfo>Last modified December  7 11:30 EST 2026.  Contains 402483 sequences.</div>
     <div class=legal>
     <a href="/wiki/Legal_Documents">License Agreements, Terms of Use, Privacy Policy</a>
     </div>
@@ -700,6 +799,6 @@
     </div>
     </center>
     </div>
-  <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a4d2ad7c39b44973',t:'MTc5MjQ0MzI2Mw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"781e3e2683624a28a850394a171c1b83","r":1,"spa":2}' crossorigin="anonymous"></script>
+  <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a664f38cfee83416',t:'MTc5NjY2MTQwOA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a664f38cfee83416',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"781e3e2683624a28a850394a171c1b83","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

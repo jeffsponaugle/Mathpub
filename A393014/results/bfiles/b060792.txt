@@ -1,6 +1,6 @@
 # A060792: Numbers that are palindromic in bases 2 and 3.
-# Complete for all terms < 3^121 (base-3 length at most 121; even base-3 lengths have no terms).
-# a(1)-a(21) and a(25): dbpal exhaustive search of base-3 lengths up to 117 and 121.
+# Complete for all terms < 2^200 (all base-3 lengths up to 126; even base-3 and base-2 lengths have no terms).
+# a(1)-a(21), a(25), a(26): dbpal exhaustive search of base-3 lengths up to 117 and 121, 123, 125.
 # a(22)-a(24) (base-3 length 119): Richard Jones, as listed on Patrick De Geest's World!Of Numbers.
 1 0
 2 1
@@ -27,3 +27,4 @@
 23 417233144121205459955634546662692923134782609824295093265
 24 555329168680188445906255991788401788664855929827967038637
 25 2909268380017780865678997701176663791674083487423840006839
+26 34156383459607216065114747984213956294890292947579252769909

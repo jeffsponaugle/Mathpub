@@ -1,0 +1,25 @@
+# Hand-written additions/replacements, folded into submissions.md by oeis_status.py.
+# One OEIS line per entry; {NAME} and {DATE} are filled in; "##replaces: TEXT" marks a line
+# that replaces the published one beginning with TEXT.  Delete a line to drop it.
+# The %e lines are one example and the %o lines one program (from make_edits.py): each is
+# shown in the proposed edit, and again as plain text for its box (EXAMPLE, PROG) of the
+# OEIS edit form.
+%e A061936 a(3) = 12: 1..12 in base 7 are 1, 2, 3, 4, 5, 6, 10, 11, 12, 13, 14, 15. Written ##replaces: See A061931 for example.
+%e A061936 with the most significant digit on the right, least significant zeros dropped,
+%e A061936 they are 1, 2, 3, 4, 5, 6, 1, 11, 21, 31, 41, 51, and their concatenation
+%e A061936 12345611121314151 in base 7 is 45231679658796 = 12*3769306638233.
+%o A061936 (Python)
+%o A061936 from itertools import count, islice
+%o A061936 def A061936_gen(): # generator of terms
+%o A061936     c = 0
+%o A061936     for n in count(1):
+%o A061936         v, k, l = 0, n, 0
+%o A061936         while k % 7 == 0:
+%o A061936             k //= 7 # drop the least significant zeros
+%o A061936         while k:
+%o A061936             k, r = divmod(k, 7)
+%o A061936             v, l = 7*v+r, l+1 # n in base 7 backwards: value v, l digits
+%o A061936         c = c*7**l+v # append it on the right
+%o A061936         if c % n == 0:
+%o A061936             yield n
+%o A061936 A061936_list = list(islice(A061936_gen(), 14)) # {NAME}, {DATE}

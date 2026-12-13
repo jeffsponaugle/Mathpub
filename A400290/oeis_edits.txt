@@ -1,0 +1,35 @@
+Suggested edits for the drafts (replace <name> with the contributor's name; Nov 05 2026)
+=====================================================================================
+
+A400290
+-------
+LINKS
+  <name>, <a href="/A400290/b400290.txt">Table of n, a(n) for n = 1..519</a> (all b = A400289(n) <= 2*10^5)
+  <name>, <a href="/A400290/a400290.txt">Table of n, b = A400289(n), a(n), x, y, b*y+x, prime(b*x+y), prime(b*y+x) and the base-b digits of prime(b*x+y)</a>, for n = 1..519   [optional; file a400290_table.txt]
+
+COMMENTS
+  For all terms with b = A400289(n) <= 2*10^5, the pair (x, y) is unique.
+  As prime(n) < b^3 for n < b^2, both primes have 2 or 3 digits in base b. For b <= 2*10^5 they have 3 digits only for b = 17, 78, 170, 1441, 7422, 56923, 135098, 166054 (n = 2, 3, 5, 19, 50, 197, 372, 437); for all other terms they have 2 digits, so b*y + x <= A000720(b^2).
+
+PROG (fix: the present version returns b*y+x, e.g., 21 instead of a(1) = 12)
+  (PARI) A400290(n, b=A400289[n])=[b, 1]*is_A400289(b) \\ where A400289 must be precomputed or the base b given "by hand" as 2nd argument; the function is_A400289 (cf. A400289) is expected to return [x, y]~.
+
+EXTENSIONS
+  a(42)-a(47) and b-file from <name>, Nov 05 2026
+
+(The DATA field already has 293 characters, above the usual ~260, so a(42)-a(47) are best left to the b-file:
+ a(42..47) = 299330, 141842, 499352, 738534, 1009113, 367066 for b = 5541, 5909, 6012, 6101, 6151, 6436.)
+
+A400289
+-------
+LINKS
+  <name>, <a href="/A400289/b400289.txt">Table of n, a(n) for n = 1..519</a> (all terms <= 2*10^5)
+
+PROG (fix: the present forvec lets y run up to b, so it also returns 5, from x = 1, y = 5: prime(26) = 101 = 401_5, prime(10) = 29 = 104_5)
+  (PARI) select( {is_A400289(b, t=[1, b], r=[1, b-1])=forvec(xy=[r, r]~, Vecrev(digits(prime(t*xy), b))==digits(prime([b, 1]*xy), b)&& return(xy), 2)}, [2..200])
+
+COMMENTS
+  For b <= 2*10^5 there is never more than one pair (x, y); see A400290.
+
+KEYWORD
+  "more" can be dropped once the b-file is attached (editors' call).

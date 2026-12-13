@@ -1,0 +1,2 @@
+bfsieve: x in [140000000000000, 140000999999999], nmax=1000, threads=2, chunks=60 x 2^24, primes<=11832199: 777749
+bfsieve: done, 3.3 s, 2.999e+08 numbers/s

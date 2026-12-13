@@ -1,0 +1,218 @@
+Subject: Re: Proposed A39966 (sum-free edge saturated graphs): closed form
+
+Hello SeqFans,
+
+A follow-up to my post about the proposed sequence
+
+   a(n) = minimum number of edges of a sum-free edge saturated graph
+          with n vertices.
+
+It turns out to have a closed form.  Let
+
+   s(r) = min{ c >= 0 : 2^(c+1) + c - 1 >= r }
+        = 0, 1, 1, 1, 2, 2, 2, 2, 2, 3 (9 times), 4 (17 times), ...
+
+(for c >= 1 the value c is taken 2^c + 1 times; s(r) = A284248(r+1)).
+Then
+
+   a(n) = s(1) + s(2) + ... + s(n)
+        = c*n - 2^(c+1) - c*(c-3)/2 + 2,
+
+where c is the largest integer with 2^c + c <= n + 1.  So
+
+   0, 1, 2, 3, 5, 7, 9, 11, 13, 16, 19, 22, 25, 28, 31, 34, 37, 40,
+   44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 84, 88, 92, 96, 100, 104,
+   108, 113, 118, 123, 128, 133, ...
+
+In particular a(n) = 2n - 5 only for 4 <= n <= 9; after that
+a(n) = 3n - 14 up to n = 18, 4n - 32 up to n = 35, 5n - 67 up to
+n = 68, and in general a(n) = n*log2(n) - Theta(n).
+
+(PARI)
+   a(n) = { my(c=0); while(2^(c+1)+c-1 < n, c++);
+            c*n - 2^(c+1) - c*(c-3)/2 + 2 }
+
+The proof is short, so here it is.  I would be grateful if someone
+would check it, Lemma 3 in particular.
+
+
+DEFINITION (as I am using it)
+
+Every vertex v has a positive integer label l(v); labels may repeat.
+For a set S of vertices, l(S) is the sum of the labels in S.
+ (a) "sum-free": there is no vertex v and no set S of at least two
+     neighbours of v with l(v) = l(S);
+ (b) "saturated": adding any missing edge destroys (a).
+
+For a vertex u let N-(u) be the set of neighbours of u whose label is
+smaller than l(u), and let P(u) be the set of all sums l(T), T a
+nonempty subset of N-(u).
+
+
+LEMMA 1.  A labeled graph is sum-free edge saturated if and only if
+every vertex u satisfies
+ (S1) l(u) != l(T) for every subset T of N-(u) with |T| >= 2;
+ (S2) every other vertex with the same label as u is adjacent to u;
+ (S3) if l(w) < l(u) and w is not adjacent to u, then l(u) - l(w)
+      is in P(u).
+
+Proof.  A set of at least two neighbours of u whose labels sum to
+l(u) consists of vertices with smaller labels, so (a) is the same as
+(S1) for all u.  Now let G be sum-free and u, w non-adjacent.  A
+violation of (a) in G + uw must use the new edge: one endpoint, say u,
+has l(u) = l(w) + l(T) for a nonempty set T of neighbours of u in G.
+Then l(u) > l(w), and all labels in T are smaller than l(u), so T is
+a subset of N-(u).  Conversely, if l(u) - l(w) = l(T) for a nonempty
+subset T of N-(u), then T together with w is a set of at least two
+neighbours of u in G + uw whose labels sum to l(u).  Hence G + uw
+violates (a) iff the two labels are different and the endpoint u with
+the larger label has l(u) - l(w) in P(u).  That is (S2) and (S3).  QED
+
+
+COUNTING.  Fix a sum-free edge saturated graph on n vertices and list
+the vertices so that the labels are nondecreasing.  For a vertex u put
+
+   b(u) = number of neighbours of u that come before u in the list,
+   d(u) = |N-(u)|,
+   e(u) = number of vertices before u with the same label as u.
+
+Each edge is counted once, at its later endpoint, so the number of
+edges is the sum of the b(u); and b(u) = d(u) + e(u) by (S2).
+
+LEMMA 2.  For t >= 0, at most 2^t + t labels L have a vertex u with
+l(u) = L and d(u) <= t.
+
+Proof.  Let L* be the largest such label, u* a vertex with label L*
+and d(u*) <= t, and f = d(u*).  Any other such label L is the label
+of a vertex w with l(w) < L*.  By (S3), w is in N-(u*) or L = L* - p
+with p in P(u*).  At most f labels occur in N-(u*), and
+|P(u*)| <= 2^f - 1.  Total: at most 1 + f + 2^f - 1 <= 2^t + t.  QED
+
+LEMMA 3.  For t >= 0, at most 2^t labels L have both properties:
+at least two vertices carry the label L, and some vertex u with
+l(u) = L has d(u) <= t.
+
+Proof.  Call such labels good.  Let L* be the largest good label, u*
+a vertex with label L* and d(u*) <= t, and f = d(u*).  Let m_1, ...,
+m_q be the distinct labels occurring in N-(u*), the label m_i
+occurring c_i times, so c_1 + ... + c_q = f.  Each element of P(u*)
+has the form x_1 m_1 + ... + x_q m_q with 0 <= x_i <= c_i, not all
+zero, so
+
+   |P(u*)| <= (c_1 + 1)(c_2 + 1)...(c_q + 1) - 1.
+
+Let L < L* be good.  If some vertex labeled L is not in N-(u*), then
+L = L* - p with p in P(u*), by (S3).  Otherwise all the (at least two)
+vertices labeled L are in N-(u*), so L = m_i with c_i >= 2; let k be
+the number of good labels of this second kind.  They use disjoint
+sets of at least two vertices of N-(u*), so 2k <= f, and since
+j + 1 <= 2^j for j >= 1 and j + 1 <= (3/4) 2^j for j >= 2,
+
+   |P(u*)| <= (3/4)^k 2^f - 1.
+
+So the number of good labels (L* itself, the k labels of the second
+kind, and at most |P(u*)| others) is at most
+
+   1 + k + (3/4)^k 2^f - 1  <=  2^f  <=  2^t,
+
+because 2^f (1 - (3/4)^k) >= 4^k (1 - (3/4)^k) = 4^k - 3^k >= k.  QED
+
+LEMMA 4.  For c >= 0, at most M(c) = 2^(c+1) + c - 1 vertices have
+b(u) <= c.
+
+Proof.  For i >= 1 let Q_i be the set of vertices u with b(u) <= c
+and e(u) = i - 1.  Among the vertices with one given label, e takes
+each of the values 0, 1, 2, ... exactly once, so the vertices in Q_i
+have pairwise distinct labels.  For u in Q_i we have
+d(u) = b(u) - e(u) <= c + 1 - i, so Q_i is empty for i > c + 1.
+By Lemma 2, |Q_1| <= 2^c + c.  For 2 <= i <= c + 1 the label of each
+vertex in Q_i is carried by at least two vertices, so
+|Q_i| <= 2^(c+1-i) by Lemma 3.  Adding up:
+(2^c + c) + (2^(c-1) + ... + 2 + 1) = 2^(c+1) + c - 1.  QED
+
+LOWER BOUND.  Sort the numbers b(u): b_1 <= b_2 <= ... <= b_n.  At
+least r vertices have b(u) <= b_r, so r <= M(b_r) by Lemma 4, that is
+b_r >= s(r).  Hence the number of edges is at least s(1) + ... + s(n).
+
+
+UPPER BOUND.  One infinite labeled graph works for all n at once.
+Its vertices are
+
+   o(x,i), with label x, for every odd x >= 1 and every i >= 1;
+   p(j),   with label 2^j, for every j >= 1.
+
+Write t(x) = floor(log2(x)).  The edges are
+
+   o(x,i) -- o(x,i')   for i != i'          (equal labels),
+   o(x,i) -- p(j)      for 1 <= j <= t(x)   (x to 2, 4, ..., 2^t(x)),
+   p(j)   -- p(j')     for j != j',
+   p(j)   -- o(1,1)    for all j.
+
+Give o(x,i) the level t(x) + i - 1 and p(j) the level j.  Level 0
+contains only o(1,1).  Level c >= 1 contains o(x, c+1-t(x)) for the
+2^c odd numbers x < 2^(c+1), and p(c): 2^c + 1 vertices.  So M(c)
+vertices have level <= c.  List the vertices by level, and inside
+level c put first the o(x, c+1-t(x)) with x < 2^c, then p(c), then
+o(x,1) for the odd x between 2^c and 2^(c+1), each group by
+increasing x.  The labels read
+
+   1 | 1 2 3 | 1 3 4 5 7 | 1 3 5 7 8 9 11 13 15 | ...
+
+Let G_n be the graph induced by the first n vertices.
+
+A vertex of level c has exactly c neighbours before it in the list:
+for o(x,i) these are p(1), ..., p(t(x)) and o(x,1), ..., o(x,i-1);
+for p(j) they are o(1,1) and p(1), ..., p(j-1).  As M(c) vertices
+have level <= c, the r-th vertex has level min{c : M(c) >= r} = s(r),
+so G_n has s(1) + ... + s(n) edges.
+
+G_n is sum-free edge saturated, by Lemma 1.  (The remaining
+neighbours of a vertex do not have smaller labels: they are further
+copies of its label, for o(1,1) the powers of two, and for p(j) the
+larger powers of two and the odd x > 2^j.  So all neighbours with
+smaller labels come earlier in the list, N-(u) is complete in G_n,
+and it is enough to check (S1)-(S3) in the infinite graph.)
+
+ - u = o(x,i), x >= 3, t = t(x).  N-(u) has the labels 2, 4, ..., 2^t,
+   so P(u) = {2, 4, 6, ..., 2^(t+1) - 2}.  (S1) holds because x is
+   odd.  A vertex with a smaller label that is not adjacent to u is an
+   o(y,i') with y odd, y < x, and x - y is even with
+   2 <= x - y <= 2^(t+1) - 2: (S3).
+ - u = o(1,i): there are no smaller labels.
+ - u = p(j).  N-(u) has the labels 1, 2, 4, ..., 2^(j-1), so
+   P(u) = {1, 2, ..., 2^j - 1}; this does not contain 2^j (S1) and it
+   contains 2^j - y for every smaller label y (S3).
+ - (S2) holds by the first kind of edge; p(j) is the only vertex
+   labeled 2^j.
+
+So a(n) <= s(1) + ... + s(n), and the formula follows.  The 11-edge
+graph on 8 vertices in my first post is exactly G_8 (labels
+1,1,1,2,3,3,4,5); G_9 adds a vertex 7 joined to 2 and 4 (13 edges),
+and G_10 adds a fourth vertex labeled 1 (16 edges).  Lemma 4 with
+c = 2 is the reason 2n - 5 stops: at most 9 vertices can have two or
+fewer earlier neighbours, so a tenth vertex costs at least 3 edges.
+
+
+CHECKS BY COMPUTER
+
+ - Brute force straight from the definition (all labeled graphs,
+   n <= 7, small labels) gives 0, 1, 2, 3, 5, 7, 9.
+ - An exhaustive branch-and-bound over all label multisets, with no
+   bound on the size of the labels (it uses Lemmas 1 and 2 but not
+   Lemma 3), agrees with the formula for every n <= 71.
+ - G_n was tested against (a) and (b) directly for all n <= 700.
+ - Lemmas 2, 3, 4 were tested on about 2.7 * 10^9 label multisets.
+ - A second, independently written implementation re-tested Lemma 1
+   on all 4.1 * 10^11 labeled graphs with n <= 8 and small labels,
+   and Lemmas 2-4 on 10^8 saturated graphs with 10 to 24 vertices.
+
+Related entries: breakpoints A052944 (2^c + c - 1) and A083706
+(2^(c+1) + c - 1); first differences a(n) - a(n-1) = A284248(n+1)
+for n >= 2.
+
+[Optional, keep or delete: The formula and proof were worked out with
+the help of an AI assistant (Claude).  Programs and a b-file are
+available on request.]
+
+Best regards,
+[name]

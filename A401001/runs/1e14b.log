@@ -1,0 +1,38 @@
+tables: 5.7 MB, BM=256, threads=14, odd-skip=on, setup 0.24s
+    0.83%  k~2.959e+13  2.56e+10 k/s  max w 564  eta 1205s
+    1.65%  k~2.985e+13  2.54e+10 k/s  max w 564  eta 1201s
+    2.44%  k~3.009e+13  2.51e+10 k/s  max w 578  eta 1206s
+    3.20%  k~3.033e+13  2.47e+10 k/s  max w 578  eta 1215s
+    3.96%  k~3.057e+13  2.46e+10 k/s  max w 578  eta 1215s
+    4.72%  k~3.08e+13  2.44e+10 k/s  max w 602  eta 1214s
+    5.52%  k~3.105e+13  2.44e+10 k/s  max w 614  eta 1201s
+    6.33%  k~3.13e+13  2.45e+10 k/s  max w 614  eta 1187s
+    7.14%  k~3.155e+13  2.46e+10 k/s  max w 614  eta 1175s
+    7.94%  k~3.18e+13  2.46e+10 k/s  max w 614  eta 1164s
+    8.75%  k~3.205e+13  2.46e+10 k/s  max w 614  eta 1152s
+    9.56%  k~3.23e+13  2.47e+10 k/s  max w 614  eta 1139s
+   10.38%  k~3.256e+13  2.47e+10 k/s  max w 642  eta 1127s
+   11.20%  k~3.281e+13  2.48e+10 k/s  max w 642  eta 1114s
+   12.03%  k~3.307e+13  2.48e+10 k/s  max w 642  eta 1101s
+   12.86%  k~3.333e+13  2.49e+10 k/s  max w 642  eta 1089s
+   13.67%  k~3.358e+13  2.49e+10 k/s  max w 642  eta 1077s
+   14.50%  k~3.384e+13  2.49e+10 k/s  max w 642  eta 1066s
+   15.32%  k~3.409e+13  2.5e+10 k/s  max w 642  eta 1054s
+   16.14%  k~3.435e+13  2.5e+10 k/s  max w 642  eta 1043s
+   16.96%  k~3.46e+13  2.5e+10 k/s  max w 642  eta 1032s
+   17.79%  k~3.486e+13  2.5e+10 k/s  max w 642  eta 1021s
+   18.61%  k~3.512e+13  2.5e+10 k/s  max w 660  eta 1010s
+   19.47%  k~3.538e+13  2.51e+10 k/s  max w 660  eta 997s
+   20.31%  k~3.564e+13  2.51e+10 k/s  max w 672  eta 985s
+   21.15%  k~3.591e+13  2.52e+10 k/s  max w 672  eta 973s
+   21.98%  k~3.616e+13  2.52e+10 k/s  max w 672  eta 962s
+   22.83%  k~3.643e+13  2.52e+10 k/s  max w 672  eta 951s
+   23.66%  k~3.669e+13  2.52e+10 k/s  max w 672  eta 939s
+   24.51%  k~3.695e+13  2.53e+10 k/s  max w 672  eta 928s
+   25.34%  k~3.721e+13  2.53e+10 k/s  max w 672  eta 917s
+   26.15%  k~3.746e+13  2.53e+10 k/s  max w 672  eta 908s
+   26.99%  k~3.772e+13  2.53e+10 k/s  max w 672  eta 897s
+   27.80%  k~3.797e+13  2.53e+10 k/s  max w 672  eta 887s
+   28.61%  k~3.822e+13  2.53e+10 k/s  max w 672  eta 877s
+bitmask stage: 3.11e+13 integers in 356.89s = 2.528e+10 k/s
+interrupted; finished below 38357671346176

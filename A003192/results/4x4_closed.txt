@@ -1,0 +1,6 @@
+4 x 4 closed: max = 4   [relaxed bound 4, 0.0s]
+WITNESS 4 4 closed 4 : 0,3 1,1 3,0 2,2
+      .   .   .   1
+      .   2   .   .
+      .   .   4   .
+      3   .   .   .

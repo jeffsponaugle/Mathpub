@@ -1,0 +1,388 @@
+  top half row  0 ->  1:       227800 patterns  (495418.0 leaves/pattern, 0.1s)
+  top half row  1 ->  2:     41778826 patterns  (1136.4 leaves/pattern, 3.5s)
+  top half row  2 ->  3:    267761377 patterns  (462.9 leaves/pattern, 198.6s)
+  top half row  3 ->  4:    587169347 patterns  (561.8 leaves/pattern, 739.9s)
+  top half row  4 ->  5:    681449051 patterns  (562.6 leaves/pattern, 2042.6s)
+  projections built  (2046.6s)
+  target 34: deep row  3:          2 candidates  (0.9s)
+  target 33: deep row  3:         28 candidates  (1.4s)
+  target 32: deep row  3:        284 candidates  (2.0s)
+  target 32: deep row  4:          5 candidates  (2.0s)
+  target 32: middle row  2:        107 candidates
+  target 31: deep row  3:       2834 candidates  (2.9s)
+  target 31: deep row  4:         40 candidates  (2.9s)
+  target 31: middle row  2:       2759 candidates
+  target 31: bound row  0:        1 useful patterns, Hmax=31
+  target 31: bound row  1:        3 useful patterns, Hmax=23
+  target 31: bound row  2:        3 useful patterns, Hmax=14
+  target 31: bound row  3:        3 useful patterns, Hmax=5
+  target 31: bound row  4:        3 useful patterns, Hmax=0
+  row  0:            1 states ->            3  (leaves 267579, kept 6)  best so far 4  (0.0s)
+  row  1:            3 states ->            3  (leaves 2019, kept 3)  best so far 4  (0.0s)
+  row  2:            3 states ->            3  (leaves 262, kept 3)  best so far 4  (0.0s)
+  row  3:            3 states ->            0  (leaves 0, kept 0)  best so far 31  (0.0s)
+  row  4:            0 states ->            0  (leaves 0, kept 0)  best so far 31  (0.0s)
+  target 31: FOUND (peak 3 states)
+  target 43: deep row  3:          2 candidates  (0.9s)
+  target 43: deep row  4:          3 candidates  (0.9s)
+  target 42: deep row  3:         16 candidates  (1.4s)
+  target 42: deep row  4:         31 candidates  (1.4s)
+  target 41: deep row  3:        141 candidates  (2.1s)
+  target 41: deep row  4:        193 candidates  (2.1s)
+  target 41: deep row  5:          7 candidates  (2.1s)
+  target 40: deep row  3:       1210 candidates  (3.0s)
+  target 40: deep row  4:       1553 candidates  (3.0s)
+  target 40: deep row  5:         44 candidates  (3.0s)
+  target 40: bound row  0:        1 useful patterns, Hmax=40
+  target 40: bound row  1:        2 useful patterns, Hmax=32
+  target 40: bound row  2:        2 useful patterns, Hmax=24
+  target 40: bound row  3:        2 useful patterns, Hmax=14
+  target 40: bound row  4:        2 useful patterns, Hmax=4
+  target 40: bound row  5:        2 useful patterns, Hmax=0
+  row  0:            1 states ->            2  (leaves 267579, kept 4)  best so far 4  (0.0s)
+  row  1:            2 states ->            2  (leaves 4268, kept 2)  best so far 4  (0.0s)
+  row  2:            2 states ->            0  (leaves 81, kept 0)  best so far 4  (0.0s)
+  row  3:            0 states ->            0  (leaves 0, kept 0)  best so far 4  (0.0s)
+  row  4:            0 states ->            0  (leaves 0, kept 0)  best so far 4  (0.0s)
+  row  5:            0 states ->            0  (leaves 0, kept 0)  best so far 4  (0.0s)
+  target 40: none (peak 2 states)
+  target 39: deep row  3:      10214 candidates  (4.5s)
+  target 39: deep row  4:      10754 candidates  (4.5s)
+  target 39: deep row  5:        515 candidates  (4.5s)
+  target 39: bound row  0:        1 useful patterns, Hmax=40
+  target 39: bound row  1:       20 useful patterns, Hmax=32
+  target 39: bound row  2:       19 useful patterns, Hmax=24
+  target 39: bound row  3:       19 useful patterns, Hmax=14
+  target 39: bound row  4:       20 useful patterns, Hmax=5
+  target 39: bound row  5:       18 useful patterns, Hmax=0
+  row  0:            1 states ->           20  (leaves 321931, kept 40)  best so far 4  (0.0s)
+  row  1:           20 states ->           20  (leaves 40855, kept 22)  best so far 4  (0.0s)
+  row  2:           20 states ->           15  (leaves 2319, kept 16)  best so far 4  (0.0s)
+  row  3:           15 states ->           12  (leaves 3825, kept 13)  best so far 4  (0.0s)
+  row  4:           12 states ->            0  (leaves 2, kept 0)  best so far 39  (0.0s)
+  row  5:            0 states ->            0  (leaves 0, kept 0)  best so far 39  (0.0s)
+  target 39: FOUND (peak 20 states)
+  target 52: deep row  4:          2 candidates  (2.9s)
+  target 51: deep row  4:         26 candidates  (4.5s)
+  target 51: deep row  5:         15 candidates  (4.5s)
+  target 50: deep row  4:        251 candidates  (7.1s)
+  target 50: deep row  5:        297 candidates  (7.1s)
+  target 50: deep row  6:          4 candidates  (7.1s)
+  target 50: middle row  3:        127 candidates
+  target 49: deep row  4:       1933 candidates  (11.2s)
+  target 49: deep row  5:       2001 candidates  (11.2s)
+  target 49: deep row  6:         82 candidates  (11.2s)
+  target 49: middle row  3:       1240 candidates
+  target 49: bound row  0:        1 useful patterns, Hmax=49
+  target 49: bound row  1:       14 useful patterns, Hmax=42
+  target 49: bound row  2:       14 useful patterns, Hmax=35
+  target 49: bound row  3:       12 useful patterns, Hmax=25
+  target 49: bound row  4:       12 useful patterns, Hmax=15
+  target 49: bound row  5:       13 useful patterns, Hmax=5
+  target 49: bound row  6:       12 useful patterns, Hmax=0
+  row  0:            1 states ->           14  (leaves 321931, kept 28)  best so far 4  (0.0s)
+  row  1:           14 states ->           13  (leaves 38884, kept 15)  best so far 4  (0.0s)
+  row  2:           13 states ->            7  (leaves 3753, kept 7)  best so far 21  (0.0s)
+  row  3:            7 states ->            2  (leaves 733, kept 2)  best so far 21  (0.0s)
+  row  4:            2 states ->            2  (leaves 155, kept 2)  best so far 21  (0.0s)
+  row  5:            2 states ->            0  (leaves 2, kept 0)  best so far 49  (0.0s)
+  row  6:            0 states ->            0  (leaves 0, kept 0)  best so far 49  (0.0s)
+  target 49: FOUND (peak 14 states)
+  target 61: deep row  4:          8 candidates  (3.6s)
+  target 60: deep row  4:         79 candidates  (5.5s)
+  target 60: deep row  5:         29 candidates  (5.5s)
+  target 60: deep row  6:         31 candidates  (5.5s)
+  target 59: deep row  4:        443 candidates  (8.2s)
+  target 59: deep row  5:        251 candidates  (8.2s)
+  target 59: deep row  6:        457 candidates  (8.2s)
+  target 59: deep row  7:         16 candidates  (8.2s)
+  target 59: bound row  0:        1 useful patterns, Hmax=59
+  target 59: bound row  1:        3 useful patterns, Hmax=50
+  target 59: bound row  2:        3 useful patterns, Hmax=42
+  target 59: bound row  3:        4 useful patterns, Hmax=34
+  target 59: bound row  4:        4 useful patterns, Hmax=24
+  target 59: bound row  5:        3 useful patterns, Hmax=15
+  target 59: bound row  6:        3 useful patterns, Hmax=5
+  target 59: bound row  7:        3 useful patterns, Hmax=0
+  row  0:            1 states ->            3  (leaves 76718, kept 6)  best so far 4  (0.0s)
+  row  1:            3 states ->            3  (leaves 2492, kept 3)  best so far 4  (0.0s)
+  row  2:            3 states ->            4  (leaves 854, kept 4)  best so far 4  (0.0s)
+  row  3:            4 states ->            3  (leaves 577, kept 3)  best so far 4  (0.0s)
+  row  4:            3 states ->            3  (leaves 215, kept 3)  best so far 4  (0.0s)
+  row  5:            3 states ->            3  (leaves 296, kept 3)  best so far 4  (0.0s)
+  row  6:            3 states ->            1  (leaves 3, kept 1)  best so far 59  (0.0s)
+  row  7:            1 states ->            0  (leaves 0, kept 0)  best so far 59  (0.0s)
+  target 59: FOUND (peak 4 states)
+  target 70: deep row  5:         10 candidates  (4.8s)
+  target 70: deep row  6:          2 candidates  (4.8s)
+  target 70: deep row  7:          2 candidates  (4.8s)
+  target 69: deep row  5:         71 candidates  (7.5s)
+  target 69: deep row  6:         61 candidates  (7.5s)
+  target 69: deep row  7:        107 candidates  (7.5s)
+  target 69: deep row  8:          9 candidates  (7.5s)
+  target 69: middle row  4:        103 candidates
+  target 69: bound row  0:        1 useful patterns, Hmax=69
+  target 69: bound row  1:        4 useful patterns, Hmax=61
+  target 69: bound row  2:        4 useful patterns, Hmax=53
+  target 69: bound row  3:        4 useful patterns, Hmax=43
+  target 69: bound row  4:        8 useful patterns, Hmax=33
+  target 69: bound row  5:        4 useful patterns, Hmax=24
+  target 69: bound row  6:        4 useful patterns, Hmax=14
+  target 69: bound row  7:        4 useful patterns, Hmax=4
+  target 69: bound row  8:        4 useful patterns, Hmax=0
+  row  0:            1 states ->            4  (leaves 267579, kept 8)  best so far 4  (0.0s)
+  row  1:            4 states ->            4  (leaves 10623, kept 4)  best so far 4  (0.0s)
+  row  2:            4 states ->            2  (leaves 419, kept 2)  best so far 4  (0.0s)
+  row  3:            2 states ->            4  (leaves 353, kept 4)  best so far 4  (0.0s)
+  row  4:            4 states ->            3  (leaves 1323, kept 3)  best so far 4  (0.0s)
+  row  5:            3 states ->            3  (leaves 248, kept 3)  best so far 4  (0.0s)
+  row  6:            3 states ->            2  (leaves 281, kept 2)  best so far 4  (0.0s)
+  row  7:            2 states ->            0  (leaves 0, kept 0)  best so far 4  (0.0s)
+  row  8:            0 states ->            0  (leaves 0, kept 0)  best so far 4  (0.0s)
+  target 69: none (peak 4 states)
+  target 68: deep row  5:        426 candidates  (11.2s)
+  target 68: deep row  6:        587 candidates  (11.2s)
+  target 68: deep row  7:       1130 candidates  (11.2s)
+  target 68: deep row  8:         24 candidates  (11.2s)
+  target 68: middle row  4:        798 candidates
+  target 68: bound row  0:        1 useful patterns, Hmax=69
+  target 68: bound row  1:        4 useful patterns, Hmax=61
+  target 68: bound row  2:        5 useful patterns, Hmax=53
+  target 68: bound row  3:        7 useful patterns, Hmax=43
+  target 68: bound row  4:       14 useful patterns, Hmax=33
+  target 68: bound row  5:        8 useful patterns, Hmax=24
+  target 68: bound row  6:        7 useful patterns, Hmax=14
+  target 68: bound row  7:        5 useful patterns, Hmax=4
+  target 68: bound row  8:        4 useful patterns, Hmax=0
+  row  0:            1 states ->            4  (leaves 321931, kept 8)  best so far 4  (0.0s)
+  row  1:            4 states ->            5  (leaves 14541, kept 5)  best so far 4  (0.0s)
+  row  2:            5 states ->            3  (leaves 993, kept 4)  best so far 4  (0.0s)
+  row  3:            3 states ->            7  (leaves 718, kept 7)  best so far 4  (0.0s)
+  row  4:            7 states ->            4  (leaves 2387, kept 7)  best so far 4  (0.0s)
+  row  5:            4 states ->            4  (leaves 290, kept 4)  best so far 4  (0.0s)
+  row  6:            4 states ->            2  (leaves 321, kept 3)  best so far 4  (0.0s)
+  row  7:            2 states ->            0  (leaves 0, kept 0)  best so far 4  (0.0s)
+  row  8:            0 states ->            0  (leaves 0, kept 0)  best so far 4  (0.0s)
+  target 68: none (peak 7 states)
+  target 67: deep row  5:       2572 candidates  (17.0s)
+  target 67: deep row  6:       3578 candidates  (17.0s)
+  target 67: deep row  7:       7598 candidates  (17.0s)
+  target 67: deep row  8:        323 candidates  (17.0s)
+  target 67: middle row  4:       5000 candidates
+  target 67: bound row  0:        1 useful patterns, Hmax=69
+  target 67: bound row  1:       39 useful patterns, Hmax=61
+  target 67: bound row  2:       45 useful patterns, Hmax=53
+  target 67: bound row  3:       43 useful patterns, Hmax=44
+  target 67: bound row  4:       56 useful patterns, Hmax=34
+  target 67: bound row  5:       43 useful patterns, Hmax=24
+  target 67: bound row  6:       46 useful patterns, Hmax=14
+  target 67: bound row  7:       44 useful patterns, Hmax=5
+  target 67: bound row  8:       29 useful patterns, Hmax=0
+  row  0:            1 states ->           39  (leaves 451023, kept 78)  best so far 4  (0.0s)
+  row  1:           39 states ->           45  (leaves 188255, kept 45)  best so far 12  (0.0s)
+  row  2:           45 states ->           29  (leaves 26957, kept 37)  best so far 12  (0.0s)
+  row  3:           29 states ->           34  (leaves 14161, kept 37)  best so far 12  (0.1s)
+  row  4:           34 states ->           34  (leaves 9960, kept 43)  best so far 12  (0.1s)
+  row  5:           34 states ->           24  (leaves 4708, kept 29)  best so far 12  (0.1s)
+  row  6:           24 states ->           22  (leaves 3159, kept 23)  best so far 12  (0.1s)
+  row  7:           22 states ->            1  (leaves 1, kept 1)  best so far 67  (0.1s)
+  row  8:            1 states ->            0  (leaves 0, kept 0)  best so far 67  (0.1s)
+  target 67: FOUND (peak 45 states)
+  target 81: deep row  5:          1 candidates  (2.6s)
+  target 80: deep row  5:          4 candidates  (3.9s)
+  target 79: deep row  5:         19 candidates  (6.0s)
+  target 79: deep row  6:          5 candidates  (6.0s)
+  target 79: deep row  7:          1 candidates  (6.0s)
+  target 78: deep row  5:        128 candidates  (9.2s)
+  target 78: deep row  6:         46 candidates  (9.2s)
+  target 78: deep row  7:         73 candidates  (9.2s)
+  target 78: deep row  8:         35 candidates  (9.2s)
+  target 78: deep row  9:          2 candidates  (9.2s)
+  target 77: deep row  5:        837 candidates  (14.1s)
+  target 77: deep row  6:        356 candidates  (14.1s)
+  target 77: deep row  7:        686 candidates  (14.1s)
+  target 77: deep row  8:        455 candidates  (14.1s)
+  target 77: deep row  9:         22 candidates  (14.1s)
+  target 77: bound row  0:        1 useful patterns, Hmax=77
+  target 77: bound row  1:        8 useful patterns, Hmax=69
+  target 77: bound row  2:        8 useful patterns, Hmax=60
+  target 77: bound row  3:        8 useful patterns, Hmax=51
+  target 77: bound row  4:        8 useful patterns, Hmax=42
+  target 77: bound row  5:        8 useful patterns, Hmax=34
+  target 77: bound row  6:        8 useful patterns, Hmax=24
+  target 77: bound row  7:        8 useful patterns, Hmax=14
+  target 77: bound row  8:        8 useful patterns, Hmax=5
+  target 77: bound row  9:        7 useful patterns, Hmax=0
+  row  0:            1 states ->            8  (leaves 267579, kept 16)  best so far 4  (0.0s)
+  row  1:            8 states ->            8  (leaves 5533, kept 8)  best so far 4  (0.0s)
+  row  2:            8 states ->            4  (leaves 789, kept 4)  best so far 4  (0.0s)
+  row  3:            4 states ->            2  (leaves 240, kept 2)  best so far 4  (0.0s)
+  row  4:            2 states ->            2  (leaves 353, kept 2)  best so far 4  (0.0s)
+  row  5:            2 states ->            1  (leaves 186, kept 1)  best so far 4  (0.0s)
+  row  6:            1 states ->            1  (leaves 33, kept 1)  best so far 4  (0.0s)
+  row  7:            1 states ->            1  (leaves 24, kept 1)  best so far 4  (0.0s)
+  row  8:            1 states ->            0  (leaves 0, kept 0)  best so far 4  (0.0s)
+  row  9:            0 states ->            0  (leaves 0, kept 0)  best so far 4  (0.0s)
+  target 77: none (peak 8 states)
+  target 76: deep row  5:       4683 candidates  (20.7s)
+  target 76: deep row  6:       2996 candidates  (20.7s)
+  target 76: deep row  7:       7039 candidates  (20.8s)
+  target 76: deep row  8:       7473 candidates  (20.8s)
+  target 76: deep row  9:        314 candidates  (20.8s)
+  target 76: bound row  0:        1 useful patterns, Hmax=77
+  target 76: bound row  1:       30 useful patterns, Hmax=69
+  target 76: bound row  2:       29 useful patterns, Hmax=61
+  target 76: bound row  3:       31 useful patterns, Hmax=51
+  target 76: bound row  4:       34 useful patterns, Hmax=43
+  target 76: bound row  5:       34 useful patterns, Hmax=34
+  target 76: bound row  6:       33 useful patterns, Hmax=24
+  target 76: bound row  7:       33 useful patterns, Hmax=15
+  target 76: bound row  8:       28 useful patterns, Hmax=5
+  target 76: bound row  9:       25 useful patterns, Hmax=0
+  row  0:            1 states ->           30  (leaves 321931, kept 60)  best so far 4  (0.0s)
+  row  1:           30 states ->           29  (leaves 55478, kept 33)  best so far 4  (0.0s)
+  row  2:           29 states ->           20  (leaves 5124, kept 22)  best so far 4  (0.0s)
+  row  3:           20 states ->           12  (leaves 6562, kept 12)  best so far 4  (0.0s)
+  row  4:           12 states ->           13  (leaves 3401, kept 14)  best so far 4  (0.0s)
+  row  5:           13 states ->            9  (leaves 2668, kept 9)  best so far 4  (0.0s)
+  row  6:            9 states ->            7  (leaves 1854, kept 8)  best so far 4  (0.0s)
+  row  7:            7 states ->            6  (leaves 755, kept 6)  best so far 4  (0.0s)
+  row  8:            6 states ->            2  (leaves 2, kept 2)  best so far 76  (0.0s)
+  row  9:            2 states ->            0  (leaves 0, kept 0)  best so far 76  (0.0s)
+  target 76: FOUND (peak 30 states)
+  target 90: deep row  6:          1 candidates  (2.3s)
+  target 89: deep row  6:          9 candidates  (3.7s)
+  target 88: deep row  6:         60 candidates  (5.7s)
+  target 88: deep row  7:          9 candidates  (5.7s)
+  target 88: deep row  8:         20 candidates  (5.7s)
+  target 88: deep row  9:         25 candidates  (5.7s)
+  target 87: deep row  6:        346 candidates  (8.7s)
+  target 87: deep row  7:        115 candidates  (8.7s)
+  target 87: deep row  8:        158 candidates  (8.7s)
+  target 87: deep row  9:        248 candidates  (8.7s)
+  target 87: deep row 10:          3 candidates  (8.7s)
+  target 87: middle row  5:         78 candidates
+  target 87: bound row  0:        1 useful patterns, Hmax=87
+  target 87: bound row  1:        2 useful patterns, Hmax=79
+  target 87: bound row  2:        2 useful patterns, Hmax=71
+  target 87: bound row  3:        2 useful patterns, Hmax=61
+  target 87: bound row  4:        2 useful patterns, Hmax=50
+  target 87: bound row  5:        1 useful patterns, Hmax=41
+  target 87: bound row  6:        2 useful patterns, Hmax=31
+  target 87: bound row  7:        2 useful patterns, Hmax=21
+  target 87: bound row  8:        2 useful patterns, Hmax=12
+  target 87: bound row  9:        2 useful patterns, Hmax=4
+  target 87: bound row 10:        2 useful patterns, Hmax=0
+  row  0:            1 states ->            2  (leaves 267579, kept 4)  best so far 4  (0.0s)
+  row  1:            2 states ->            2  (leaves 6559, kept 2)  best so far 4  (0.0s)
+  row  2:            2 states ->            2  (leaves 100, kept 2)  best so far 4  (0.0s)
+  row  3:            2 states ->            2  (leaves 7, kept 2)  best so far 4  (0.0s)
+  row  4:            2 states ->            2  (leaves 9, kept 2)  best so far 4  (0.0s)
+  row  5:            2 states ->            4  (leaves 8, kept 4)  best so far 4  (0.0s)
+  row  6:            4 states ->            4  (leaves 72, kept 4)  best so far 4  (0.0s)
+  row  7:            4 states ->            4  (leaves 43, kept 4)  best so far 4  (0.0s)
+  row  8:            4 states ->            3  (leaves 320, kept 3)  best so far 4  (0.0s)
+  row  9:            3 states ->            0  (leaves 0, kept 0)  best so far 87  (0.0s)
+  row 10:            0 states ->            0  (leaves 0, kept 0)  best so far 87  (0.0s)
+  target 87: FOUND (peak 4 states)
+  target 98: deep row  6:          3 candidates  (3.7s)
+  target 98: deep row  7:          2 candidates  (3.7s)
+  target 98: deep row  8:          1 candidates  (3.7s)
+  target 97: deep row  6:         21 candidates  (5.8s)
+  target 97: deep row  7:         18 candidates  (5.8s)
+  target 97: deep row  8:         14 candidates  (5.8s)
+  target 97: deep row  9:         45 candidates  (5.8s)
+  target 97: deep row 10:         41 candidates  (5.8s)
+  target 96: deep row  6:        196 candidates  (8.9s)
+  target 96: deep row  7:        210 candidates  (8.9s)
+  target 96: deep row  8:        126 candidates  (8.9s)
+  target 96: deep row  9:        409 candidates  (8.9s)
+  target 96: deep row 10:        662 candidates  (8.9s)
+  target 96: deep row 11:         43 candidates  (8.9s)
+  target 96: bound row  0:        1 useful patterns, Hmax=96
+  target 96: bound row  1:       15 useful patterns, Hmax=88
+  target 96: bound row  2:       17 useful patterns, Hmax=80
+  target 96: bound row  3:       17 useful patterns, Hmax=71
+  target 96: bound row  4:       15 useful patterns, Hmax=62
+  target 96: bound row  5:        8 useful patterns, Hmax=53
+  target 96: bound row  6:        8 useful patterns, Hmax=43
+  target 96: bound row  7:       15 useful patterns, Hmax=34
+  target 96: bound row  8:       17 useful patterns, Hmax=24
+  target 96: bound row  9:       17 useful patterns, Hmax=14
+  target 96: bound row 10:       17 useful patterns, Hmax=5
+  target 96: bound row 11:       15 useful patterns, Hmax=0
+  row  0:            1 states ->           15  (leaves 267579, kept 30)  best so far 4  (0.0s)
+  row  1:           15 states ->           17  (leaves 29305, kept 17)  best so far 4  (0.0s)
+  row  2:           17 states ->            8  (leaves 3355, kept 8)  best so far 4  (0.0s)
+  row  3:            8 states ->            6  (leaves 2330, kept 8)  best so far 4  (0.0s)
+  row  4:            6 states ->            7  (leaves 2695, kept 7)  best so far 4  (0.0s)
+  row  5:            7 states ->            2  (leaves 782, kept 2)  best so far 4  (0.0s)
+  row  6:            2 states ->            4  (leaves 436, kept 4)  best so far 4  (0.0s)
+  row  7:            4 states ->            6  (leaves 781, kept 6)  best so far 4  (0.0s)
+  row  8:            6 states ->            6  (leaves 556, kept 6)  best so far 4  (0.0s)
+  row  9:            6 states ->            4  (leaves 961, kept 4)  best so far 4  (0.0s)
+  row 10:            4 states ->            0  (leaves 0, kept 0)  best so far 4  (0.0s)
+  row 11:            0 states ->            0  (leaves 0, kept 0)  best so far 4  (0.0s)
+  target 96: none (peak 17 states)
+  target 95: deep row  6:       1308 candidates  (13.2s)
+  target 95: deep row  7:       1537 candidates  (13.2s)
+  target 95: deep row  8:       1009 candidates  (13.2s)
+  target 95: deep row  9:       3412 candidates  (13.2s)
+  target 95: deep row 10:       5664 candidates  (13.2s)
+  target 95: deep row 11:        186 candidates  (13.2s)
+  target 95: bound row  0:        1 useful patterns, Hmax=96
+  target 95: bound row  1:       23 useful patterns, Hmax=88
+  target 95: bound row  2:       33 useful patterns, Hmax=80
+  target 95: bound row  3:       34 useful patterns, Hmax=71
+  target 95: bound row  4:       38 useful patterns, Hmax=62
+  target 95: bound row  5:       29 useful patterns, Hmax=53
+  target 95: bound row  6:       30 useful patterns, Hmax=43
+  target 95: bound row  7:       37 useful patterns, Hmax=34
+  target 95: bound row  8:       39 useful patterns, Hmax=24
+  target 95: bound row  9:       35 useful patterns, Hmax=14
+  target 95: bound row 10:       30 useful patterns, Hmax=5
+  target 95: bound row 11:       20 useful patterns, Hmax=0
+  row  0:            1 states ->           23  (leaves 321931, kept 46)  best so far 4  (0.0s)
+  row  1:           23 states ->           33  (leaves 63575, kept 35)  best so far 4  (0.0s)
+  row  2:           33 states ->           20  (leaves 13764, kept 22)  best so far 4  (0.0s)
+  row  3:           20 states ->           20  (leaves 8167, kept 23)  best so far 4  (0.0s)
+  row  4:           20 states ->           13  (leaves 7393, kept 17)  best so far 4  (0.0s)
+  row  5:           13 states ->            9  (leaves 2444, kept 9)  best so far 4  (0.0s)
+  row  6:            9 states ->           15  (leaves 2684, kept 17)  best so far 4  (0.0s)
+  row  7:           15 states ->           17  (leaves 3072, kept 19)  best so far 4  (0.0s)
+  row  8:           17 states ->           17  (leaves 1717, kept 18)  best so far 4  (0.0s)
+  row  9:           17 states ->            4  (leaves 2284, kept 6)  best so far 4  (0.0s)
+  row 10:            4 states ->            0  (leaves 0, kept 0)  best so far 4  (0.0s)
+  row 11:            0 states ->            0  (leaves 0, kept 0)  best so far 4  (0.0s)
+  target 95: none (peak 33 states)
+  target 94: deep row  6:       7215 candidates  (19.6s)
+  target 94: deep row  7:       9315 candidates  (19.6s)
+  target 94: deep row  8:       6971 candidates  (19.6s)
+  target 94: deep row  9:      20276 candidates  (19.6s)
+  target 94: deep row 10:      32811 candidates  (19.6s)
+  target 94: deep row 11:        999 candidates  (19.6s)
+  target 94: bound row  0:        1 useful patterns, Hmax=96
+  target 94: bound row  1:       98 useful patterns, Hmax=88
+  target 94: bound row  2:      161 useful patterns, Hmax=80
+  target 94: bound row  3:      173 useful patterns, Hmax=71
+  target 94: bound row  4:      192 useful patterns, Hmax=63
+  target 94: bound row  5:      129 useful patterns, Hmax=53
+  target 94: bound row  6:      141 useful patterns, Hmax=43
+  target 94: bound row  7:      187 useful patterns, Hmax=34
+  target 94: bound row  8:      179 useful patterns, Hmax=24
+  target 94: bound row  9:      197 useful patterns, Hmax=14
+  target 94: bound row 10:      149 useful patterns, Hmax=5
+  target 94: bound row 11:       63 useful patterns, Hmax=0
+  row  0:            1 states ->           98  (leaves 451023, kept 196)  best so far 4  (0.0s)
+  row  1:           98 states ->          164  (leaves 526639, kept 170)  best so far 12  (0.1s)
+  row  2:          164 states ->          134  (leaves 105517, kept 164)  best so far 19  (0.1s)
+  row  3:          134 states ->          133  (leaves 104950, kept 149)  best so far 19  (0.1s)
+  row  4:          133 states ->           98  (leaves 62676, kept 122)  best so far 19  (0.1s)
+  row  5:           98 states ->           73  (leaves 21462, kept 81)  best so far 19  (0.1s)
+  row  6:           73 states ->          114  (leaves 20552, kept 136)  best so far 19  (0.1s)
+  row  7:          114 states ->          112  (leaves 26583, kept 130)  best so far 19  (0.1s)
+  row  8:          112 states ->           81  (leaves 12536, kept 91)  best so far 19  (0.1s)
+  row  9:           81 states ->           39  (leaves 10104, kept 43)  best so far 19  (0.1s)
+  row 10:           39 states ->            0  (leaves 0, kept 0)  best so far 94  (0.1s)
+  row 11:            0 states ->            0  (leaves 0, kept 0)  best so far 94  (0.1s)
+  target 94: FOUND (peak 164 states)

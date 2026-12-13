@@ -1,0 +1,12 @@
+[1] brute force (geometric DFS) vs DP, small boards
+    done, 144 checks so far, 1s
+[2] OEIS example tables (Knuth), both orientations, with witnesses
+    done, 337 checks so far, 4s
+[3] exhaustive (-full) vs pruned (fast and -slow bounds), symmetry on/off, -T decisions, bound tables
+    done, 2774 checks so far, 356s
+[4] Kisman's M x N values (cols = M)
+    done, 3222 checks so far, 380s
+[5] Kisman's values with the long side as DP width (cols = N <= 9, rows = M)
+    done, 3271 checks so far, 381s
+
+ALL 3271 CHECKS PASSED  (long level, 381s)

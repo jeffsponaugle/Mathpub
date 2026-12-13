@@ -1,0 +1,310 @@
+<title>The Million-Building City</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+/* Layout: the city fills the screen; a title card top-left, controls bottom-left, the hover readout bottom-centre */
+:root {
+  --night: #0d0c18;
+  --glass: rgba(20, 18, 42, 0.82);
+  --ink: #ece7f5;
+  --mute: #a49dbd;
+  --faint: rgba(236, 231, 245, 0.16);
+  --lamp: #f6b15c;
+  --rose: #ec5b7e;
+  --display: "Big Shoulders Display", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--night); color: var(--ink); font-family: var(--body); overflow: hidden; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#view:active { cursor: grabbing; }
+.card { position: fixed; background: var(--glass); border: 1px solid var(--faint); border-radius: 6px; backdrop-filter: blur(6px); }
+#title { top: calc(14px + env(safe-area-inset-top, 0px)); left: 14px; padding: 12px 14px 12px; max-width: min(420px, calc(100vw - 28px)); display: grid; gap: 6px; }
+.eyebrow { margin: 0; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lamp); }
+h1 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem, 4.6vw, 2.6rem); line-height: 0.95; text-transform: uppercase; letter-spacing: 0.01em; }
+#title p.note { margin: 0; font-size: 0.82rem; line-height: 1.45; color: var(--mute); }
+.legend { display: grid; gap: 3px; margin-top: 2px; }
+.ramp { height: 9px; border-radius: 2px; background: linear-gradient(90deg, #2a0f4c 0%, #7b1f8f 15%, #c42f7a 30%, #f05a4f 42%, #fb9a3c 54%, #f8d548 64%, #8fdc4b 74%, #2ec98f 83%, #22b2e0 91%, #6e8cff 100%); }
+.ticks { position: relative; height: 14px; font-family: var(--mono); font-size: 0.68rem; color: var(--mute); }
+.ticks span { position: absolute; transform: translateX(-50%); }
+.ticks span.l { transform: none; }
+.ticks span.r { transform: translateX(-100%); }
+#controls { left: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); padding: 10px 12px; display: grid; gap: 8px; font-size: 0.8rem; max-width: calc(100vw - 28px); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+label { color: var(--mute); font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; }
+select, button { font: inherit; font-size: 0.8rem; color: var(--ink); background: rgba(236, 231, 245, 0.06); border: 1px solid var(--faint); border-radius: 4px; padding: 4px 8px; }
+button { cursor: pointer; }
+button:hover, select:hover { border-color: var(--lamp); }
+input[type="range"] { width: 130px; accent-color: var(--lamp); }
+input[type="checkbox"] { accent-color: var(--lamp); }
+:focus-visible { outline: 2px solid var(--lamp); outline-offset: 2px; }
+#readout { left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); padding: 7px 12px; font-family: var(--mono); font-size: 0.8rem; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+#readout b { color: var(--lamp); font-weight: 500; }
+.tag { position: fixed; pointer-events: none; font-family: var(--mono); font-size: 0.72rem; color: var(--ink); background: rgba(13, 12, 24, 0.78); border: 1px solid var(--faint); border-radius: 3px; padding: 2px 6px; transform: translate(-50%, calc(-100% - 8px)); white-space: nowrap; }
+.tag.top { border-color: var(--lamp); color: var(--lamp); }
+#nogl { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--mute); }
+@media (max-width: 640px) {
+  #title { padding: 10px 12px; }
+  #title p.note { display: none; }
+  #readout { bottom: auto; top: calc(14px + env(safe-area-inset-top, 0px)); left: auto; right: 14px; transform: none; font-size: 0.72rem; }
+  #title { max-width: calc(100vw - 28px); top: calc(56px + env(safe-area-inset-top, 0px)); }
+}
+</style>
+
+<canvas id="view" aria-label="3D view of the first million terms of A400000 as buildings on a 1000 by 1000 grid"></canvas>
+<div id="nogl" hidden>This view needs WebGL, which this browser has turned off.</div>
+
+<section class="card" id="title">
+  <p class="eyebrow">OEIS A400000 &middot; terms 1 to 1,000,000</p>
+  <h1>The Million-Building City</h1>
+  <p class="note">The first million terms on a 1000&thinsp;&times;&thinsp;1000 grid. Row 1 runs left to right from the near-left corner, row 2 comes back, and so on, so consecutive terms are always neighbours. Each building is a(n) storeys tall. Tallest: 372 storeys at n = 827,154.</p>
+  <div class="legend" aria-hidden="true">
+    <div class="ramp"></div>
+    <div class="ticks" id="ticks"></div>
+  </div>
+</section>
+
+<section class="card" id="controls" aria-label="View controls">
+  <div class="row">
+    <label for="scale">Storey height</label>
+    <input type="range" id="scale" min="0.04" max="1.5" step="0.01" value="0.35">
+    <label for="mode">Heights</label>
+    <select id="mode"><option value="0">as is</option><option value="1">square root</option><option value="2">logarithmic</option></select>
+  </div>
+  <div class="row">
+    <button type="button" id="cam-over">Overview</button>
+    <button type="button" id="cam-street">Street level</button>
+    <button type="button" id="cam-top">From above</button>
+    <label for="spin"><input type="checkbox" id="spin"> Turn</label>
+  </div>
+</section>
+
+<div class="card" id="readout">Hover a building to read its term</div>
+<div class="tag top" id="tag-top" hidden></div>
+<div class="tag" id="tag-start" hidden>n = 1</div>
+<div class="tag" id="tag-end" hidden>n = 1,000,000</div>
+
+<script id="seq" type="application/octet-stream">__SEQ__</script>
+<script id="big" type="application/json">__BIG__</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(() => {
+const SIDE = 1000, N = SIDE * SIDE;
+// ---- the sequence: one byte per term, terms >= 255 listed separately
+const bin = atob(document.getElementById("seq").textContent.trim());
+const A = new Uint16Array(N);
+for (let k = 0; k < N; k++) A[k] = bin.charCodeAt(k);
+for (const [k, v] of JSON.parse(document.getElementById("big").textContent)) A[k] = v;
+let MAXH = 0, MAXK = 0; for (let k = 0; k < N; k++) if (A[k] > MAXH) { MAXH = A[k]; MAXK = k; }
+// serpentine: term k (n = k+1) sits in row r, column c
+const cell = k => { const r = Math.floor(k / SIDE), p = k % SIDE; return [r, r % 2 === 0 ? p : SIDE - 1 - p]; };
+const term = (r, c) => r * SIDE + (r % 2 === 0 ? c : SIDE - 1 - c);
+const wx = c => c - (SIDE - 1) / 2, wz = r => (SIDE - 1) / 2 - r;
+const fmt = x => x.toLocaleString("en-US");
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("view"), antialias: true, powerPreference: "high-performance" });
+} catch (e) { document.getElementById("nogl").hidden = false; return; }
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+const BG = new THREE.Color(0x0d0c18);
+renderer.setClearColor(BG);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(42, 1, 0.5, 8000);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.08; controls.maxPolarAngle = 1.53; controls.minDistance = 3; controls.maxDistance = 3000;
+controls.autoRotateSpeed = 0.6;
+
+// ---- one box per term: 5 faces (no floor), unit height, instanced
+function boxGeometry(w) {
+  const P = [], Nn = [], I = [];
+  const face = (vs, n) => { const b = P.length / 3; for (const v of vs) { P.push(...v); Nn.push(...n); } I.push(b, b + 1, b + 2, b, b + 2, b + 3); };
+  face([[-w, 1, w], [w, 1, w], [w, 1, -w], [-w, 1, -w]], [0, 1, 0]);
+  face([[w, 0, w], [w, 0, -w], [w, 1, -w], [w, 1, w]], [1, 0, 0]);
+  face([[-w, 0, -w], [-w, 0, w], [-w, 1, w], [-w, 1, -w]], [-1, 0, 0]);
+  face([[-w, 0, w], [w, 0, w], [w, 1, w], [-w, 1, w]], [0, 0, 1]);
+  face([[w, 0, -w], [-w, 0, -w], [-w, 1, -w], [w, 1, -w]], [0, 0, -1]);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3));
+  g.setAttribute("normal", new THREE.Float32BufferAttribute(Nn, 3));
+  g.setIndex(I);
+  return g;
+}
+const base = boxGeometry(0.44);
+const geo = new THREE.InstancedBufferGeometry();
+geo.setIndex(base.index); geo.setAttribute("position", base.attributes.position); geo.setAttribute("normal", base.attributes.normal);
+geo.instanceCount = N;
+const data = new Float32Array(N * 3), col = new Uint8Array(N * 3);
+// indigo -> magenta -> orange -> yellow -> green -> cyan -> blue (shortest to tallest)
+const STOPS = [[0, [42, 15, 76]], [.15, [123, 31, 143]], [.30, [196, 47, 122]], [.42, [240, 90, 79]], [.54, [251, 154, 60]], [.64, [248, 213, 72]], [.74, [143, 220, 75]], [.83, [46, 201, 143]], [.91, [34, 178, 224]], [1, [110, 140, 255]]];
+const magma = t => { for (let k = 1; k < STOPS.length; k++) if (t <= STOPS[k][0]) { const [a, ca] = STOPS[k - 1], [b, cb] = STOPS[k], u = (t - a) / (b - a); return ca.map((c, j) => Math.round(c + u * (cb[j] - c))); } return STOPS[STOPS.length - 1][1]; };
+const lut = []; for (let h = 0; h <= MAXH; h++) lut.push(magma(Math.log1p(h) / Math.log1p(MAXH)));
+for (let k = 0; k < N; k++) {
+  const [r, c] = cell(k);
+  data[3 * k] = wx(c); data[3 * k + 1] = wz(r); data[3 * k + 2] = A[k];
+  const rgb = lut[A[k]]; col[3 * k] = rgb[0]; col[3 * k + 1] = rgb[1]; col[3 * k + 2] = rgb[2];
+}
+geo.setAttribute("aData", new THREE.InstancedBufferAttribute(data, 3));
+geo.setAttribute("aColor", new THREE.InstancedBufferAttribute(col, 3, true));
+
+const uniforms = {
+  uScale: { value: 0.35 }, uMode: { value: 0 }, uMaxH: { value: MAXH },
+  uLight: { value: new THREE.Vector3(-0.45, 0.75, 0.5).normalize() },
+  uFog: { value: new THREE.Vector3(BG.r, BG.g, BG.b) }, uFogDensity: { value: 0.00042 },
+  uHover: { value: new THREE.Vector2(1e9, 1e9) },
+};
+const mat = new THREE.ShaderMaterial({
+  uniforms, extensions: { derivatives: true },
+  vertexShader: `
+    attribute vec3 aData; attribute vec3 aColor;
+    uniform float uScale, uMaxH; uniform int uMode; uniform vec2 uHover;
+    varying vec3 vColor; varying vec3 vN; varying float vDepth, vStorey, vH, vHi;
+    float shape(float h) {
+      if (uMode == 1) return sqrt(h) * sqrt(uMaxH);
+      if (uMode == 2) return log(1.0 + h) / log(1.0 + uMaxH) * uMaxH;
+      return h;
+    }
+    void main() {
+      float h = aData.z;
+      float H = max(shape(h) * uScale, 0.03);
+      vec3 p = vec3(position.x + aData.x, position.y * H, position.z + aData.y);
+      vec4 mv = modelViewMatrix * vec4(p, 1.0);
+      gl_Position = projectionMatrix * mv;
+      vColor = aColor; vN = normal; vDepth = -mv.z; vStorey = position.y * h; vH = h;
+      vHi = (abs(aData.x - uHover.x) < 0.1 && abs(aData.y - uHover.y) < 0.1) ? 1.0 : 0.0;
+    }`,
+  fragmentShader: `
+    uniform vec3 uLight, uFog; uniform float uFogDensity;
+    varying vec3 vColor; varying vec3 vN; varying float vDepth, vStorey, vH, vHi;
+    void main() {
+      vec3 n = normalize(vN);
+      float diff = max(dot(n, uLight), 0.0);
+      vec3 c = vColor * (0.30 + 0.62 * diff + 0.22 * (0.5 + 0.5 * n.y));
+      if (abs(n.y) < 0.5 && vH >= 2.0) {               // a thin line between storeys, fading out when too dense to see
+        float w = fwidth(vStorey), f = fract(vStorey);
+        float line = 1.0 - smoothstep(0.0, max(1.5 * w, 0.05), min(f, 1.0 - f));
+        c *= 1.0 - 0.38 * line * (1.0 - smoothstep(0.2, 0.5, w));
+      }
+      c = mix(c, vec3(1.0, 0.95, 0.85), 0.55 * vHi);
+      float fog = 1.0 - exp(-pow(uFogDensity * vDepth, 2.0));
+      gl_FragColor = vec4(mix(c, uFog, fog), 1.0);
+    }`,
+});
+const city = new THREE.Mesh(geo, mat);
+city.frustumCulled = false;
+scene.add(city);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(SIDE + 40, SIDE + 40), new THREE.MeshBasicMaterial({ color: 0x15132a }));
+ground.rotation.x = -Math.PI / 2; ground.position.y = -0.02; scene.add(ground);
+
+// ---- heights as drawn (must match the shader)
+const shape = h => { const m = uniforms.uMode.value; return m === 1 ? Math.sqrt(h) * Math.sqrt(MAXH) : m === 2 ? Math.log1p(h) / Math.log1p(MAXH) * MAXH : h; };
+const drawnH = h => Math.max(shape(h) * uniforms.uScale.value, 0.03);
+
+// ---- picking: walk the grid cells along the view ray (2D DDA) and stop at the first building it hits
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+function pick(px, py) {
+  const rect = renderer.domElement.getBoundingClientRect();
+  mouse.set(((px - rect.left) / rect.width) * 2 - 1, -((py - rect.top) / rect.height) * 2 + 1);
+  ray.setFromCamera(mouse, camera);
+  const o = ray.ray.origin, d = ray.ray.direction;
+  // grid coordinates: u = column + 0.5 at a cell centre, v = row + 0.5
+  const ou = o.x + SIDE / 2, ov = SIDE / 2 - o.z, du = d.x, dv = -d.z;
+  let t0 = 0, t1 = 1e7;
+  for (const [oo, dd] of [[ou, du], [ov, dv]]) {
+    if (Math.abs(dd) < 1e-12) { if (oo < 0 || oo >= SIDE) return null; continue; }
+    let a = (0 - oo) / dd, b = (SIDE - oo) / dd; if (a > b) [a, b] = [b, a];
+    t0 = Math.max(t0, a); t1 = Math.min(t1, b);
+  }
+  if (t0 > t1) return null;
+  let t = t0 + 1e-7, cu = Math.floor(ou + du * t), cv = Math.floor(ov + dv * t);
+  const su = du > 0 ? 1 : -1, sv = dv > 0 ? 1 : -1;
+  for (let steps = 0; steps < 4 * SIDE && cu >= 0 && cu < SIDE && cv >= 0 && cv < SIDE; steps++) {
+    const tu = Math.abs(du) < 1e-12 ? Infinity : ((su > 0 ? cu + 1 : cu) - ou) / du;
+    const tv = Math.abs(dv) < 1e-12 ? Infinity : ((sv > 0 ? cv + 1 : cv) - ov) / dv;
+    const tn = Math.min(tu, tv, t1);
+    const k = term(cv, cu), H = drawnH(A[k]);
+    if (Math.min(o.y + d.y * t, o.y + d.y * tn) <= H) return k;
+    if (tn >= t1) break;
+    t = tn; if (tu < tv) cu += su; else cv += sv;
+  }
+  return null;
+}
+const readout = document.getElementById("readout");
+let hoverK = -1, pending = null;
+function showPick() {
+  pending = null;
+  const k = lastPt ? pick(lastPt[0], lastPt[1]) : null;
+  if (k === null) { uniforms.uHover.value.set(1e9, 1e9); readout.textContent = "Hover a building to read its term"; }
+  else if (k !== hoverK) {
+    const [r, c] = cell(k);
+    uniforms.uHover.value.set(wx(c), wz(r));
+    readout.innerHTML = `n = <b>${fmt(k + 1)}</b> &nbsp; a(n) = <b>${A[k]}</b> &nbsp; row ${r + 1}, column ${c + 1}`;
+  }
+  hoverK = k === null ? -1 : k; needRender = true;
+}
+let lastPt = null;
+renderer.domElement.addEventListener("pointermove", e => { lastPt = [e.clientX, e.clientY]; if (!pending) pending = requestAnimationFrame(showPick); });
+renderer.domElement.addEventListener("pointerleave", () => { lastPt = null; if (!pending) pending = requestAnimationFrame(showPick); });
+
+// ---- cameras
+const views = {
+  over: { pos: [-760, 600, 1080], target: [0, 0, 20] },
+  street: { pos: [-532, 12, 535], target: [-200, 18, 200] },
+  top: { pos: [0, 1500, 0.01], target: [0, 0, 0] },
+};
+function go(v) { camera.position.set(...views[v].pos); controls.target.set(...views[v].target); controls.update(); needRender = true; }
+document.getElementById("cam-over").onclick = () => go("over");
+document.getElementById("cam-street").onclick = () => go("street");
+document.getElementById("cam-top").onclick = () => go("top");
+const spin = document.getElementById("spin");
+spin.onchange = () => { controls.autoRotate = spin.checked; needRender = true; };
+const scaleEl = document.getElementById("scale"), modeEl = document.getElementById("mode");
+const applyHeights = () => { uniforms.uScale.value = +scaleEl.value; uniforms.uMode.value = +modeEl.value; hoverK = -1; needRender = true; };
+scaleEl.oninput = applyHeights; modeEl.onchange = applyHeights;
+
+// ---- labels that follow three places in the city
+const tags = [
+  { el: document.getElementById("tag-top"), k: MAXK, top: true },
+  { el: document.getElementById("tag-start"), k: 0 },
+  { el: document.getElementById("tag-end"), k: N - 1 },
+];
+tags[0].el.textContent = `${MAXH} storeys \u00b7 n = ${fmt(MAXK + 1)}`;
+{ const tk = document.getElementById("ticks"), pos = v => 100 * Math.log1p(v) / Math.log1p(MAXH);
+  tk.innerHTML = [1, 10, 100, MAXH].map(v => `<span class="${pos(v) > 97 ? "r" : pos(v) < 3 ? "l" : ""}" style="left:${pos(v).toFixed(1)}%">${fmt(v)}${v === MAXH ? " storeys" : ""}</span>`).join(""); }
+const v3 = new THREE.Vector3();
+function placeTags() {
+  const w = renderer.domElement.clientWidth, h = renderer.domElement.clientHeight;
+  for (const t of tags) {
+    const [r, c] = cell(t.k);
+    v3.set(wx(c), t.top ? drawnH(A[t.k]) : 0, wz(r)).project(camera);
+    const vis = v3.z < 1 && Math.abs(v3.x) < 1.05 && Math.abs(v3.y) < 1.05;
+    t.el.hidden = !vis;
+    if (vis) { t.el.style.left = ((v3.x + 1) / 2 * w) + "px"; t.el.style.top = ((1 - v3.y) / 2 * h) + "px"; }
+  }
+}
+
+// ---- render on demand
+let needRender = true;
+function resize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); needRender = true;
+}
+window.addEventListener("resize", resize);
+controls.addEventListener("change", () => { needRender = true; });
+resize(); go("over");
+(function loop() {
+  requestAnimationFrame(loop);
+  if (controls.update()) needRender = true;
+  if (!needRender) return;
+  needRender = false;
+  renderer.render(scene, camera);
+  placeTags();
+})();
+})();
+</script>

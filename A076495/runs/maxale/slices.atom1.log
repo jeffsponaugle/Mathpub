@@ -1,0 +1,16 @@
+2026-12-01 16:17:40 start test_c24: c=24 U=1000000, 140 jobs on 4 cores
+2026-12-01 16:18:20 end   test_c24: 140/140 jobs, 7 solutions, least 112, 0 failed, 0 skipped families, wall 40 s
+2026-12-01 17:10:25 start settle_5826: c=5826 U=590295710251607916544, 483 jobs on 20 cores
+2026-12-01 17:31:42 settle5 stopped and restarted: the odd slice of k = 2 now runs on all cores (finished slices are kept)
+2026-12-01 17:31:42 start settle_5826: c=5826 U=590295710251607916544, 1 of 483 jobs to do, on 20 cores
+2026-12-01 17:40:52 end   settle_5826: 483/483 jobs, 1 solutions, least 590295710251607916544, 0 failed, 0 skipped families, wall 550 s
+2026-12-01 17:40:52 start settle_6546: c=6546 U=590295697882102104064, 483 of 483 jobs to do, on 20 cores
+2026-12-01 17:52:45 end   settle_6546: 483/483 jobs, 1 solutions, least 590295697882102104064, 0 failed, 0 skipped families, wall 713 s
+2026-12-01 17:52:46 start settle_4258: c=4258 U=2361183095096696897536, 497 of 497 jobs to do, on 20 cores
+2026-12-01 17:55:50 end   settle_4258: 497/497 jobs, 1 solutions, least 2361183095096696897536, 0 failed, 0 skipped families, wall 184 s
+2026-12-01 17:55:50 start settle_5722: c=5722 U=2361183044794039926784, 497 of 497 jobs to do, on 20 cores
+2026-12-01 17:58:55 end   settle_5722: 497/497 jobs, 1 solutions, least 2361183044794039926784, 0 failed, 0 skipped families, wall 185 s
+2026-12-01 17:58:56 start settle_7018: c=7018 U=2361183000263819001856, 497 of 497 jobs to do, on 20 cores
+2026-12-01 18:01:38 end   settle_7018: 497/497 jobs, 1 solutions, least 2361183000263819001856, 0 failed, 0 skipped families, wall 162 s
+2026-12-01 18:01:38 settle5 finished
+2026-12-01 18:09:58 start settle_6982: c=6982 U=604462905968369738973184, 553 of 553 jobs to do, on 20 cores

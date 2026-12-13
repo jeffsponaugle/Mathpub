@@ -1,0 +1,28 @@
+reference layers:
+    w10 open sym F1  n=26284  check=b31bd1879f15d093
+    w10 open sym F2  n=1792591  check=cd7324dcdea162da
+    w10 open sym F3  n=7514219  check=2e2ec05588289454
+    w10 open sym F4  n=14167466  check=4dfd2bbee78d629f
+    w10 closed sym F1  n=1162  check=182df410fe806107
+    w10 closed sym F2  n=103723  check=08ea8911140eac41
+    w10 closed sym F3  n=1004658  check=7e2a542cb76d0482
+    w10 closed sym F4  n=2812729  check=06c31d36c23f9807
+    w11 open sym F1  n=77954  check=4e8a64984000e99e
+    w11 open sym F2  n=8681315  check=91db0160ff0615e6
+    w11 open sym F3  n=44919165  check=09140684329ec2a5
+    w11 open sym F4  n=91346163  check=94b66cc32dbf874b
+    w11 open sym F5  n=104804147  check=cbde0c4e4651a5f9
+ok    uk   w10 open  F3->F4 split, whole
+ok    uk   w10 open  F3->F4 plain, whole
+ok    uk14 w11 open  F4->F5 plain, whole
+ok    uk   w10 open  F3->F4 plain, 2 parts
+ok    uk   w10 open  F3->F4 split, 3 parts
+ok    uk   w10 closed F3->F4 plain, 2 parts
+ok    uk   w10 open  F1->F2 plain, 2 parts
+ok    uk14 w11 open  F4->F5 plain, 2 parts
+ok    uk14 w11 open  F4->F5 split, 2 parts
+ok    a missing part is noticed
+the two parts of test 6:
+    w11 open sym F5 part 0/2  n=52399520  check=e00cade99257b427   [plain step, 339.3 leaves/pattern, 72.9s]
+    w11 open sym F5 part 1/2  n=52404627  check=ebd15e64b3f9f1d2   [plain step, 339.3 leaves/pattern, 73.2s]
+ALL STEP TESTS PASSED

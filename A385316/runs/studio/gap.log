@@ -1,0 +1,117 @@
+p3g: Apple M2 Ultra  [557542555235909632, 557549152305676288) np=65652 W=2^41 buckets=2^15 (cap 6931) windows=3 (start 0) k=[46878,65652) state=0.91 GB bdata=0.91 GB/slot x2
+  state init 1.27s
+done: 384085303 triples in 0.18s (2.17 Gtrip/s); gpu busy 0.3s; overflow buckets 3, spilled 1419
+p3g: Apple M2 Ultra  [557678894677753856, 557689889794031616) np=65653 W=2^41 buckets=2^15 (cap 6931) windows=5 (start 0) k=[46882,65653) state=0.91 GB bdata=0.91 GB/slot x2
+  state init 1.27s
+done: 637037662 triples in 0.27s (2.34 Gtrip/s); gpu busy 0.4s; overflow buckets 2, spilled 1038
+p3g: Apple M2 Ultra  [557806438026575872, 557830627282386944) np=65659 W=2^41 buckets=2^15 (cap 6931) windows=11 (start 0) k=[46886,65659) state=0.91 GB bdata=0.91 GB/slot x2
+  state init 1.27s
+done: 1404826574 triples in 0.53s (2.65 Gtrip/s); gpu busy 0.8s; overflow buckets 2, spilled 1759
+p3g: Apple M2 Ultra  [557944976491675648, 557971364770742272) np=65666 W=2^41 buckets=2^15 (cap 6930) windows=12 (start 0) k=[46887,65665) state=0.91 GB bdata=0.91 GB/slot x2
+  state init 1.27s
+done: 1532660826 triples in 0.53s (2.89 Gtrip/s); gpu busy 0.8s; overflow buckets 0, spilled 0
+p3g: Apple M2 Ultra  [558076917887008768, 558112102259097600) np=65669 W=2^41 buckets=2^15 (cap 6930) windows=16 (start 0) k=[46892,65669) state=0.91 GB bdata=0.91 GB/slot x2
+  state init 1.27s
+done: 2036543522 triples in 0.70s (2.93 Gtrip/s); gpu busy 1.0s; overflow buckets 0, spilled 0
+p3g: Apple M2 Ultra  [558215456352108544, 558252839747452928) np=65675 W=2^41 buckets=2^15 (cap 6930) windows=17 (start 0) k=[46896,65674) state=0.91 GB bdata=0.91 GB/slot x2
+  state init 1.27s
+done: 2164815183 triples in 0.73s (2.95 Gtrip/s); gpu busy 1.1s; overflow buckets 0, spilled 0
+p3g: Apple M2 Ultra  [558358392863719424, 558393577235808256) np=65679 W=2^41 buckets=2^15 (cap 6930) windows=16 (start 0) k=[46899,65679) state=0.91 GB bdata=0.91 GB/slot x2
+  state init 1.27s
+done: 2041181903 triples in 0.72s (2.83 Gtrip/s); gpu busy 1.0s; overflow buckets 4, spilled 2286
+p3g: Apple M2 Ultra  [558503528398585856, 558534314724163584) np=65684 W=2^41 buckets=2^15 (cap 6930) windows=14 (start 0) k=[46904,65684) state=0.91 GB bdata=0.91 GB/slot x2
+  state init 1.27s
+done: 1782793922 triples in 0.63s (2.84 Gtrip/s); gpu busy 0.9s; overflow buckets 0, spilled 0
+p3g: Apple M2 Ultra  [558626673700896768, 558675052212518912) np=65690 W=2^41 buckets=2^15 (cap 6930) windows=22 (start 0) k=[46908,65690) state=0.91 GB bdata=0.91 GB/slot x2
+  state init 1.27s
+done: 2805240073 triples in 0.96s (2.93 Gtrip/s); gpu busy 1.4s; overflow buckets 5, spilled 2713
+p3g: Apple M2 Ultra  [558765212165996544, 558815789700874240) np=65696 W=2^41 buckets=2^15 (cap 6930) windows=23 (start 0) k=[46910,65696) state=0.91 GB bdata=0.91 GB/slot x2
+  state init 1.27s
+done: 2938854615 triples in 1.03s (2.84 Gtrip/s); gpu busy 1.5s; overflow buckets 4, spilled 3516
+p3g: Apple M2 Ultra  [558903750631096320, 558956527189229568) np=65705 W=2^41 buckets=2^15 (cap 6930) windows=24 (start 0) k=[46914,65705) state=0.91 GB bdata=0.91 GB/slot x2
+  state init 1.27s
+done: 3084743523 triples in 1.07s (2.87 Gtrip/s); gpu busy 1.5s; overflow buckets 10, spilled 7582
+p3g: Apple M2 Ultra  [559035692026429440, 559097264677584896) np=65711 W=2^41 buckets=2^15 (cap 6930) windows=28 (start 0) k=[46917,65711) state=0.91 GB bdata=0.91 GB/slot x2
+  state init 1.28s
+done: 3592195127 triples in 1.24s (2.91 Gtrip/s); gpu busy 1.7s; overflow buckets 8, spilled 3892
+p3g: Apple M2 Ultra  [559101662724096000, 600000000000000000) np=67141 W=2^41 buckets=2^15 (cap 6930) windows=18599 (start 0) k=[46919,67141) state=1.02 GB bdata=0.91 GB/slot x2
+  state init 1.28s
+  236/18599 windows  3.0181e+10 triples  10s  3.01 Gtrip/s  (gpu busy 143%, ovf 43, spill 29892)
+  476/18599 windows  6.0822e+10 triples  20s  3.03 Gtrip/s  (gpu busy 143%, ovf 80, spill 56670)
+  710/18599 windows  9.0608e+10 triples  30s  3.01 Gtrip/s  (gpu busy 143%, ovf 120, spill 82533)
+  951/18599 windows  1.2131e+11 triples  40s  3.02 Gtrip/s  (gpu busy 144%, ovf 171, spill 114563)
+  1204/18599 windows  1.5361e+11 triples  50s  3.06 Gtrip/s  (gpu busy 144%, ovf 229, spill 154283)
+  1445/18599 windows  1.8441e+11 triples  60s  3.07 Gtrip/s  (gpu busy 144%, ovf 278, spill 188273)
+  1679/18599 windows  2.1437e+11 triples  70s  3.05 Gtrip/s  (gpu busy 144%, ovf 327, spill 222624)
+  1914/18599 windows  2.4442e+11 triples  80s  3.05 Gtrip/s  (gpu busy 144%, ovf 370, spill 252581)
+  2154/18599 windows  2.7508e+11 triples  90s  3.05 Gtrip/s  (gpu busy 144%, ovf 418, spill 283953)
+  2396/18599 windows  3.0598e+11 triples  100s  3.05 Gtrip/s  (gpu busy 144%, ovf 470, spill 314858)
+  2637/18599 windows  3.3674e+11 triples  110s  3.05 Gtrip/s  (gpu busy 144%, ovf 509, spill 341137)
+  2877/18599 windows  3.6746e+11 triples  120s  3.06 Gtrip/s  (gpu busy 144%, ovf 570, spill 375548)
+  3109/18599 windows  3.9712e+11 triples  130s  3.05 Gtrip/s  (gpu busy 144%, ovf 612, spill 405463)
+  3344/18599 windows  4.2704e+11 triples  140s  3.04 Gtrip/s  (gpu busy 144%, ovf 642, spill 424576)
+  3585/18599 windows  4.5770e+11 triples  150s  3.04 Gtrip/s  (gpu busy 144%, ovf 684, spill 450978)
+  3834/18599 windows  4.8943e+11 triples  160s  3.05 Gtrip/s  (gpu busy 144%, ovf 744, spill 490689)
+  4085/18599 windows  5.2149e+11 triples  170s  3.06 Gtrip/s  (gpu busy 144%, ovf 797, spill 523632)
+  4331/18599 windows  5.5275e+11 triples  180s  3.06 Gtrip/s  (gpu busy 144%, ovf 832, spill 545975)
+  4584/18599 windows  5.8482e+11 triples  190s  3.07 Gtrip/s  (gpu busy 144%, ovf 874, spill 578005)
+  4821/18599 windows  6.1500e+11 triples  200s  3.07 Gtrip/s  (gpu busy 144%, ovf 929, spill 610746)
+  5052/18599 windows  6.4439e+11 triples  210s  3.06 Gtrip/s  (gpu busy 144%, ovf 978, spill 637941)
+  5287/18599 windows  6.7421e+11 triples  220s  3.06 Gtrip/s  (gpu busy 144%, ovf 1009, spill 658207)
+  5524/18599 windows  7.0425e+11 triples  230s  3.06 Gtrip/s  (gpu busy 144%, ovf 1062, spill 691629)
+  5760/18599 windows  7.3421e+11 triples  240s  3.05 Gtrip/s  (gpu busy 144%, ovf 1100, spill 716923)
+  5994/18599 windows  7.6387e+11 triples  251s  3.05 Gtrip/s  (gpu busy 144%, ovf 1138, spill 742685)
+  6227/18599 windows  7.9349e+11 triples  261s  3.05 Gtrip/s  (gpu busy 144%, ovf 1192, spill 779768)
+  6462/18599 windows  8.2339e+11 triples  271s  3.04 Gtrip/s  (gpu busy 144%, ovf 1236, spill 808529)
+  6694/18599 windows  8.5289e+11 triples  281s  3.04 Gtrip/s  (gpu busy 144%, ovf 1282, spill 840604)
+  6931/18599 windows  8.8301e+11 triples  291s  3.04 Gtrip/s  (gpu busy 144%, ovf 1322, spill 865844)
+  7167/18599 windows  9.1295e+11 triples  301s  3.04 Gtrip/s  (gpu busy 144%, ovf 1362, spill 893653)
+  7403/18599 windows  9.4299e+11 triples  311s  3.04 Gtrip/s  (gpu busy 144%, ovf 1427, spill 933627)
+  7656/18599 windows  9.7530e+11 triples  321s  3.04 Gtrip/s  (gpu busy 144%, ovf 1485, spill 967756)
+  7910/18599 windows  1.0076e+12 triples  331s  3.05 Gtrip/s  (gpu busy 144%, ovf 1524, spill 993111)
+  8146/18599 windows  1.0377e+12 triples  341s  3.05 Gtrip/s  (gpu busy 144%, ovf 1579, spill 1030467)
+  8379/18599 windows  1.0674e+12 triples  351s  3.04 Gtrip/s  (gpu busy 144%, ovf 1635, spill 1068580)
+  8614/18599 windows  1.0975e+12 triples  361s  3.04 Gtrip/s  (gpu busy 144%, ovf 1681, spill 1100564)
+  8851/18599 windows  1.1277e+12 triples  371s  3.04 Gtrip/s  (gpu busy 144%, ovf 1720, spill 1125899)
+  9103/18599 windows  1.1598e+12 triples  381s  3.05 Gtrip/s  (gpu busy 144%, ovf 1768, spill 1156852)
+  9357/18599 windows  1.1921e+12 triples  391s  3.05 Gtrip/s  (gpu busy 144%, ovf 1811, spill 1186185)
+  9612/18599 windows  1.2245e+12 triples  401s  3.05 Gtrip/s  (gpu busy 144%, ovf 1856, spill 1216499)
+  9867/18599 windows  1.2569e+12 triples  411s  3.06 Gtrip/s  (gpu busy 144%, ovf 1902, spill 1244233)
+  10104/18599 windows  1.2869e+12 triples  421s  3.06 Gtrip/s  (gpu busy 144%, ovf 1933, spill 1265247)
+  10338/18599 windows  1.3166e+12 triples  431s  3.06 Gtrip/s  (gpu busy 144%, ovf 1985, spill 1300372)
+  10582/18599 windows  1.3476e+12 triples  441s  3.06 Gtrip/s  (gpu busy 144%, ovf 2027, spill 1326862)
+  10827/18599 windows  1.3786e+12 triples  451s  3.06 Gtrip/s  (gpu busy 144%, ovf 2066, spill 1351246)
+  11070/18599 windows  1.4093e+12 triples  461s  3.06 Gtrip/s  (gpu busy 144%, ovf 2108, spill 1379584)
+  11311/18599 windows  1.4399e+12 triples  471s  3.06 Gtrip/s  (gpu busy 144%, ovf 2161, spill 1417255)
+  11556/18599 windows  1.4709e+12 triples  481s  3.06 Gtrip/s  (gpu busy 144%, ovf 2201, spill 1444807)
+  11789/18599 windows  1.5005e+12 triples  491s  3.06 Gtrip/s  (gpu busy 144%, ovf 2258, spill 1478196)
+  12024/18599 windows  1.5303e+12 triples  501s  3.05 Gtrip/s  (gpu busy 144%, ovf 2289, spill 1500465)
+  12257/18599 windows  1.5599e+12 triples  511s  3.05 Gtrip/s  (gpu busy 144%, ovf 2342, spill 1532189)
+  12491/18599 windows  1.5895e+12 triples  521s  3.05 Gtrip/s  (gpu busy 144%, ovf 2386, spill 1561582)
+  12730/18599 windows  1.6198e+12 triples  531s  3.05 Gtrip/s  (gpu busy 144%, ovf 2421, spill 1581972)
+  12967/18599 windows  1.6498e+12 triples  541s  3.05 Gtrip/s  (gpu busy 144%, ovf 2467, spill 1608523)
+  13202/18599 windows  1.6795e+12 triples  551s  3.05 Gtrip/s  (gpu busy 144%, ovf 2517, spill 1635200)
+  13437/18599 windows  1.7091e+12 triples  561s  3.05 Gtrip/s  (gpu busy 144%, ovf 2554, spill 1661971)
+  13672/18599 windows  1.7388e+12 triples  571s  3.04 Gtrip/s  (gpu busy 144%, ovf 2589, spill 1684669)
+  13906/18599 windows  1.7684e+12 triples  581s  3.04 Gtrip/s  (gpu busy 144%, ovf 2641, spill 1718370)
+  14138/18599 windows  1.7978e+12 triples  591s  3.04 Gtrip/s  (gpu busy 144%, ovf 2693, spill 1751300)
+  14373/18599 windows  1.8276e+12 triples  601s  3.04 Gtrip/s  (gpu busy 144%, ovf 2741, spill 1783355)
+  14611/18599 windows  1.8576e+12 triples  611s  3.04 Gtrip/s  (gpu busy 144%, ovf 2771, spill 1800779)
+  14856/18599 windows  1.8886e+12 triples  621s  3.04 Gtrip/s  (gpu busy 144%, ovf 2823, spill 1833560)
+  15099/18599 windows  1.9193e+12 triples  631s  3.04 Gtrip/s  (gpu busy 144%, ovf 2873, spill 1864356)
+  15337/18599 windows  1.9494e+12 triples  641s  3.04 Gtrip/s  (gpu busy 144%, ovf 2915, spill 1893942)
+  15584/18599 windows  1.9806e+12 triples  651s  3.04 Gtrip/s  (gpu busy 144%, ovf 2963, spill 1925211)
+  15825/18599 windows  2.0111e+12 triples  661s  3.04 Gtrip/s  (gpu busy 144%, ovf 3004, spill 1948747)
+  16059/18599 windows  2.0406e+12 triples  671s  3.04 Gtrip/s  (gpu busy 144%, ovf 3048, spill 1975916)
+  16304/18599 windows  2.0716e+12 triples  681s  3.04 Gtrip/s  (gpu busy 144%, ovf 3102, spill 2011477)
+  16555/18599 windows  2.1034e+12 triples  691s  3.04 Gtrip/s  (gpu busy 144%, ovf 3169, spill 2050620)
+  16806/18599 windows  2.1352e+12 triples  701s  3.04 Gtrip/s  (gpu busy 144%, ovf 3209, spill 2074458)
+  17040/18599 windows  2.1647e+12 triples  711s  3.04 Gtrip/s  (gpu busy 144%, ovf 3243, spill 2095039)
+  17278/18599 windows  2.1946e+12 triples  721s  3.04 Gtrip/s  (gpu busy 144%, ovf 3283, spill 2124063)
+  17513/18599 windows  2.2244e+12 triples  732s  3.04 Gtrip/s  (gpu busy 144%, ovf 3338, spill 2161536)
+  17764/18599 windows  2.2563e+12 triples  742s  3.04 Gtrip/s  (gpu busy 144%, ovf 3402, spill 2201685)
+  18010/18599 windows  2.2874e+12 triples  752s  3.04 Gtrip/s  (gpu busy 144%, ovf 3445, spill 2229711)
+  18252/18599 windows  2.3180e+12 triples  762s  3.04 Gtrip/s  (gpu busy 144%, ovf 3484, spill 2253739)
+  18487/18599 windows  2.3477e+12 triples  772s  3.04 Gtrip/s  (gpu busy 144%, ovf 3535, spill 2283866)
+done: 2361836225649 triples in 776.36s (3.04 Gtrip/s); gpu busy 1116.1s; overflow buckets 3552, spilled 2297892
+GAPDONE

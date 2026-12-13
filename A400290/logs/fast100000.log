@@ -1,0 +1,53 @@
+sieved to 2.8e+11 (9.3 GB bitset) in 5.4s
+table of 455052511 primes < 10000000000 built, 6.1s
+  2000 bases done, 7.8s
+  4000 bases done, 8.8s
+  6000 bases done, 9.6s
+  8000 bases done, 9.9s
+  10000 bases done, 10.9s
+  12000 bases done, 13.8s
+  14000 bases done, 16.5s
+  16000 bases done, 18.9s
+  18000 bases done, 21.2s
+  20000 bases done, 23.4s
+  22000 bases done, 25.3s
+  24000 bases done, 28.2s
+  26000 bases done, 32.3s
+  28000 bases done, 36.3s
+  30000 bases done, 40.3s
+  32000 bases done, 44.2s
+  34000 bases done, 47.7s
+  36000 bases done, 51.3s
+  38000 bases done, 56.3s
+  40000 bases done, 61.8s
+  42000 bases done, 67.2s
+  44000 bases done, 72.7s
+  46000 bases done, 78.1s
+  48000 bases done, 83.6s
+  50000 bases done, 89.1s
+  52000 bases done, 94.9s
+  54000 bases done, 100.1s
+  56000 bases done, 105.4s
+  58000 bases done, 110.7s
+  60000 bases done, 115.9s
+  62000 bases done, 120.6s
+  64000 bases done, 125.3s
+  66000 bases done, 130.1s
+  68000 bases done, 135.2s
+  70000 bases done, 142.0s
+  72000 bases done, 148.9s
+  74000 bases done, 156.2s
+  76000 bases done, 163.8s
+  78000 bases done, 171.3s
+  80000 bases done, 178.8s
+  82000 bases done, 186.2s
+  84000 bases done, 193.7s
+  86000 bases done, 201.8s
+  88000 bases done, 209.5s
+  90000 bases done, 217.1s
+  92000 bases done, 224.5s
+  94000 bases done, 231.5s
+  96000 bases done, 238.8s
+  98000 bases done, 245.2s
+279 bases with a solution in [3, 100000]; 5464479683 both-prime 3-digit pairs tested; total 251.2s
+./a400290 3 100000 > fast100000.txt  3199.87s user 20.74s system 1281% cpu 4:11.34 total

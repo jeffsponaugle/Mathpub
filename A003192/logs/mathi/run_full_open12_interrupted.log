@@ -1,0 +1,4 @@
+start Wed Nov 25 05:55:57 PM UTC 2026
+Wed Nov 25 05:55:57 PM UTC 2026  9x9_open_full (must give 47)
+  exit code 0: 9 x 9 open: max = 47   [exhaustive, peak 53212416 states, 46.0s]
+Wed Nov 25 05:56:43 PM UTC 2026  12x12_open_full (must give 94)

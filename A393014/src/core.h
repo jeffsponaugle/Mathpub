@@ -188,6 +188,41 @@ FN u64 fdiv(u64 n, FastDiv d) { return d.kind ? (MULHI64(n, d.m) >> d.sh) : (n >
 #define QMUL(x, j) (PRM_QBITS ? ((x) << ((j) * PRM_QBITS)) : (x) * p.qpow[(j)])
 #define QMOD(x, j) (PRM_QBITS ? ((x) & ((((u64)1) << ((j) * PRM_QBITS)) - 1)) : (x) - fdiv((x), p.qdiv[(j)]) * p.qpow[(j)])
 
+// Powers of Q at the digit positions of the v2 hot paths.  The GPU build bakes them in (SPEC_QP_*),
+// so a division by one of them is a division by a constant (compiled to a multiply-high, and to a
+// 32-bit one when the operand is 32-bit); the CPU build reads the tables.  QDIVK(x, j, QPJ) = x / Q^j
+// with QPJ = Q^j such a constant.
+#ifdef SPEC_Q
+#define QP_REVR ((u64)SPEC_QP_REVR)  // Q^revR (reversal chunk)
+#define QP_R0R ((u64)SPEC_QP_R0R)    // Q^(r0 + r)
+#define QP_TP ((u64)SPEC_QP_TP)      // Q^tp
+#define QP_V2U ((u64)SPEC_QP_V2U)    // Q^v2u
+#define QP_RT ((u64)SPEC_QP_RT)      // Q^(r0 + r + tp)
+#define QP_NLOW ((u64)SPEC_QP_NLOW)  // Q^(r0 + r + tp + v2u)
+#define QP_V2J ((u64)SPEC_QP_V2J)    // Q^v2j (region size)
+#define PRM_K32 ((u32)SPEC_K32)        // largest k with Q^k < 2^32
+#define QP_K32 ((u64)SPEC_QP_K32)      // Q^K32
+// A 64-bit division by a constant stays a multiply-high by the precomputed reciprocal: Apple's GPU
+// compiler turns a 64-bit x / constant into a software division (~50x slower).  32-bit divisions by a
+// constant are cheap on both GPUs (one 32-bit multiply-high), hence the 32-bit variants.
+#define QDIVK(x, j, QPJ) QDIV(x, j)
+#define QDIV32K(x, j, QPJ) ((u32)(x) / (u32)(QPJ))  // x < 2^32
+// x / Q^j with 32-bit arithmetic whenever x and Q^j fit (for operands that are small for every thread)
+#define QDIVKS(x, j, QPJ) (PRM_QBITS ? ((x) >> ((j) * PRM_QBITS)) \
+    : (((x) <= 0xffffffffull && (QPJ) <= 0xffffffffull) ? (u64)((u32)(x) / (u32)(QPJ)) : fdiv((x), p.qdiv[(j)])))
+#else
+#define QP_REVR (p.qpow[p.revR])
+#define QP_R0R (p.qpow[p.r0 + p.r])
+#define QP_TP (p.qpow[p.tp])
+#define QP_V2U (p.qpow[p.v2u])
+#define QP_RT (p.qpow[p.r0 + p.r + p.tp])
+#define QP_NLOW (p.qpow[UMIN(p.r0 + p.r + p.tp + p.v2u, (u32)(MAXQP - 1))])
+#define QP_V2J (p.qpow[p.v2j])
+#define QDIVK(x, j, QPJ) QDIV(x, j)
+#define QDIV32K(x, j, QPJ) ((u32)QDIV((u64)(x), j))
+#define QDIVKS(x, j, QPJ) QDIV(x, j)
+#endif
+
 #if NLIMB == 3
 FN u64 limb(NumQ x, u32 i) { return i == 0 ? x.l[0] : (i == 1 ? x.l[1] : x.l[2]); }
 #else
@@ -281,8 +316,9 @@ FN u32 shared_prefix(u64 x, u64 y, u32 S, PCONST const Params& p, TH u64& T) {
   }
   u32 j = ndigits(y - x, p);
   for (;;) {
-    u64 qx = fdiv(x, p.qdiv[j]), qy = fdiv(y, p.qdiv[j]);
-    if (qx == qy) {
+    // floor(y / Q^j) == qx  <=>  y - qx * Q^j < Q^j  (as qx * Q^j <= x <= y): one division, not two
+    u64 qx = fdiv(x, p.qdiv[j]);
+    if (y - qx * p.qpow[j] < p.qpow[j]) {
       T = qx;
       return S - j;
     }
@@ -291,20 +327,78 @@ FN u32 shared_prefix(u64 x, u64 y, u32 S, PCONST const Params& p, TH u64& T) {
 }
 
 // rev_s(T): the s-digit reversal of T (T < Q^s).
-FN u64 rev_digits(u64 T, u32 s, PCONST const Params& p, PDEV const u32* revtab) {
-  if (s == 0) return 0;
-  if (PRM_Q == 2) return RBIT64(T) >> (64 - s);
+// rev_s(T) in 64-bit chunks of revR digits: for Q = 2^b every step is a shift or a mask
+FN u64 rev_digits64(u64 T, u32 s, PCONST const Params& p, PDEV const u32* revtab) {
   u64 R = 0;
-  u32 r = PRM_REVR;
+  const u32 r = PRM_REVR;
   while (s >= r) {
     u64 q = QDIV(T, r);
-    u64 ch = T - QMUL(q, r);
-    R = QMUL(R, r) + revtab[ch];
+    R = QMUL(R, r) + revtab[T - QMUL(q, r)];
     T = q;
     s -= r;
   }
   if (s) R = QMUL(R, s) + QDIV((u64)revtab[T], r - s);
   return R;
+}
+
+// rev_s(t) of a 32-bit t (32-bit divisions by the constant Q^revR in the GPU build)
+FN u64 rev_digits32(u32 t, u32 s, PCONST const Params& p, PDEV const u32* revtab) {
+  u64 R = 0;
+  const u32 r = PRM_REVR;
+  while (s >= r) {
+    u32 q = QDIV32K(t, r, QP_REVR);
+    R = R * QP_REVR + revtab[t - q * (u32)QP_REVR];
+    t = q;
+    s -= r;
+  }
+  if (s) {  // revtab[t] = rev_r(t) = rev_s(t) * Q^(r - s)
+    u32 x = revtab[t];
+    for (u32 i = s; i < r; i++) x = QDIV32K(x, 1, PRM_Q);
+    R = QMUL(R, s) + x;
+  }
+  return R;
+}
+
+// REV_CHUNK64 (kernel define, for measurements): the 64-bit chunk loop for every Q
+#ifndef REV_CHUNK64
+#define REV_CHUNK64 0
+#endif
+
+FN u64 rev_digits(u64 T, u32 s, PCONST const Params& p, PDEV const u32* revtab) {
+  if (s == 0) return 0;
+  if (PRM_Q == 2) return RBIT64(T) >> (64 - s);
+#ifdef SPEC_Q
+  // Q = 2^b: the 64-bit loop is all shifts, and the 32-bit splits only add branches and a
+  // reciprocal multiply ((10,16) v1, Q = 16: 6% slower on CUDA, 30% on Metal with the splits)
+  if (PRM_QBITS || REV_CHUNK64) return rev_digits64(T, s, p, revtab);
+  // otherwise 32-bit divisions by constants where T fits (Metal divides 64-bit numbers in software)
+  if (T <= 0xffffffffull) return rev_digits32((u32)T, s, p, revtab);
+  if (s <= 2 * PRM_K32) {  // T = hi * Q^k + lo, hi and lo 32-bit (k = K32): rev_k(lo) * Q^(s-k) + rev_(s-k)(hi)
+    u64 hi = fdiv(T, p.qdiv[PRM_K32]);
+    u32 lo = (u32)(T - hi * QP_K32);
+    return rev_digits32(lo, PRM_K32, p, revtab) * p.qpow[s - PRM_K32] + rev_digits32((u32)hi, s - PRM_K32, p, revtab);
+  }
+  u64 R = 0;
+  u32 r = PRM_REVR;
+  while (s >= r && T > 0xffffffffull) {  // 64-bit chunks while T is wide
+    u64 q = QDIVK(T, r, QP_REVR);
+    u64 ch = T - q * QP_REVR;
+    R = R * QP_REVR + revtab[ch];
+    T = q;
+    s -= r;
+  }
+  u32 t = (u32)T;  // then 32-bit divisions by the constant Q^revR
+  while (s >= r) {
+    u32 q = QDIV32K(t, r, QP_REVR);
+    R = R * QP_REVR + revtab[t - q * (u32)QP_REVR];
+    t = q;
+    s -= r;
+  }
+  if (s) R = QMUL(R, s) + QDIV((u64)revtab[t], r - s);
+  return R;
+#else
+  return rev_digits64(T, s, p, revtab);
+#endif
 }
 
 FN bool nq_is_pal(NumQ N, PCONST const Params& p, PDEV const u32* revtab) {
@@ -387,7 +481,7 @@ FN void scan_bucket(ProbeReq rq, u32 beg, u32 end, NumQ C, PCONST const Params& 
   for (u32 i = beg; i < end; i++) {
     u64 e = ents[i];
     u64 chk = e & 0xffffffffull;
-    if (QMOD(chk, rq.uu) != rq.dh) continue;
+    if (QMOD(chk, rq.uu) != rq.dh) continue;  // (a uu == 0 / uu == ueff shortcut here was 1.5% slower)
     sink.cands += 1;
     sink.candidate(C, (u32)(e >> 32));
   }
@@ -401,9 +495,21 @@ FN void run_probe(ProbeReq rq, NumQ C, PCONST const Params& p, PDEV const u32* o
 
 // Enumerate the pieces of node C (split at base-Q length and level-t block boundaries)
 // and hand each prepared probe to out.add(rq).
+// The segment loop of node_requests, fully unrolled on the GPUs (PRM_NSEG is a constant there): each
+// segment's fields become constants.  The compilers stopped unrolling it by themselves when the
+// probe code grew (CUDA, (10,12) v1: 3.6% slower).  SEG_UNROLL= (empty) turns it off.
+#ifndef SEG_UNROLL
+#if defined(__METAL_VERSION__) || defined(__CUDACC_RTC__) || defined(__CUDACC__)
+#define SEG_UNROLL _Pragma("unroll")
+#else
+#define SEG_UNROLL
+#endif
+#endif
+
 template <typename Out>
 FN void node_requests(NumQ C, PCONST const Params& p, PDEV const u32* revtab, TH Out& out) {
   NumQ lo = C, hi = nq_add(C, p.Wmax, PRM_RHO);
+  SEG_UNROLL
   for (u32 si = 0; si < PRM_NSEG; si++) {
     PCONST const SegInfo& sg = p.seg[si];
     if (nq_cmp(hi, sg.lo) < 0) break;
@@ -479,7 +585,8 @@ FN bool v2_prefilter(NumQ C, u64 idxB, u64 Vlow, u32 nlow, PCONST const SegInfo&
 // Ct = floor(C / Q^a) and recB1t[b1] = floor(B1part / Q^a), the window values of X = C + B1part and
 // Y = X + Zb2 - 1 lie in [lo, lo + zt2] with lo = Ct + recB1t[b1] (zt2 covers both carries), so
 // the digits shared by lo and lo + zt2 are top digits of N: never stricter than v2_prefilter.
-FN bool v2_prefilter_fast(u64 Ct, u64 C0, u64 idxB, u64 Vlow, u32 nlow, PCONST const SegInfo& sg, u32 segi,
+// c0n = C mod Q^nlow (once per probe) and Vlow = V mod Q^nlow (both < Q^nlow, nlow = r0 + r + tp + v2u).
+FN bool v2_prefilter_fast(u64 Ct, u64 c0n, u64 idxB, u64 Vlow, u32 nlow, PCONST const SegInfo& sg, u32 segi,
                           PCONST const Params& p, PDEV const u32* revtab, PDEV const u32* recB1t, u32 slack = 0) {
   u64 b1 = fdiv(idxB, p.nB2div);
   u64 i = (u64)segi * p.nB1 + b1;
@@ -488,27 +595,58 @@ FN bool v2_prefilter_fast(u64 Ct, u64 C0, u64 idxB, u64 Vlow, u32 nlow, PCONST c
   if (lo < p.qpow[sg.S - 1] || hi >= p.qpow[sg.S]) return true;  // may leave the base-Q length
   u64 T;
   u32 s = shared_prefix(lo, hi, sg.S, p, T);
-  u64 R = rev_digits(T, s, p, revtab);
-  u32 n = UMIN(s, nlow);
-  u64 Nlow = QMOD(C0, nlow) + QMOD(Vlow, nlow);
-  return QMOD(Nlow, n) == QMOD(R, n);
+  u64 Nlow = c0n + Vlow;  // (C + V) mod Q^nlow
+  if (Nlow >= QP_NLOW) Nlow -= QP_NLOW;
+  if (s >= nlow) {  // the low nlow digits of rev_s(T) are the reversal of T's top nlow digits
+    if (s > nlow) T = QDIV(T, s - nlow);
+    return rev_digits(T, nlow, p, revtab) == Nlow;
+  }
+  return rev_digits(T, s, p, revtab) == QMOD(Nlow, s);
+}
+
+// Stage-1 test of the window path, as a range test.  N's top S digits (its window value W) lie in
+// [lo, hi] with lo = Ct + recB1t[b1] and hi = lo + zt2 + 1 (as in v2_prefilter_fast, slack 1).  For N
+// to be a palindrome its top n = min(S, nlow) digits must equal target = rev_n((C + V) mod Q^n), i.e.
+// floor(W / Q^(S - n)) = target, which needs target * Q^d <= hi and (target + 1) * Q^d > lo (d = S - n).
+// Only impossible candidates fail, and the test is at least as strict as comparing the shared prefix.
+// With A = (C mod Q^nlow) + (V mod Q^rt) per probe, (C + V) mod Q^nlow = A_lo + ((Ah + chk) mod Q^v2u) * Q^rt
+// (A_lo = A mod Q^rt, Ah = A / Q^rt < 2 Q^v2u), so target = rev_rt(A_lo) * Q^k + rev_k(...) with
+// k = n - rt: RL = rev_rt(A_lo) once per probe, and only the k check digits are reversed per entry.
+FN bool v2_stage1_w(u64 Ct, u64 RL, u64 Ah, u64 idxB, u64 chk, PCONST const SegInfo& sg, u32 segi,
+                    PCONST const Params& p, PDEV const u32* revtab, PDEV const u32* recB1t) {
+  const u32 rt = PRM_R0 + PRM_R + PRM_TP;
+  u64 b1 = fdiv(idxB, p.nB2div);
+  u64 i = (u64)segi * p.nB1 + b1;
+  // (DBPAL_V2PROF=8, profiling: the same test without the B1 table read)
+  u64 lo = Ct + (V2PROF == 8 ? (u64)(b1 & 1) : p.v2fast == 2 ? (u64)((PDEV const u16*)recB1t)[i] : (u64)recB1t[i]);
+  u64 hi = lo + sg.zt2 + 1;
+  if (lo < p.qpow[sg.S - 1] || hi >= p.qpow[sg.S]) return true;  // may leave the base-Q length
+  const u32 n = UMIN(sg.S, rt + PRM_V2U);
+  if (n < rt) return true;  // (the window always holds the key digits; stay conservative)
+  const u32 k = n - rt;
+  u64 Y = Ah + chk;  // < 3 Q^v2u
+  while (Y >= QP_V2U) Y -= QP_V2U;
+  if (k < PRM_V2U) Y = QMOD(Y, k);
+  const u64 target = RL * p.qpow[k] + rev_digits(Y, k, p, revtab);
+  const u64 qd = p.qpow[sg.S - n];
+  return target * qd <= hi && (target + 1) * qd > lo;
 }
 
 // N = C + M * P^k for middle index idxB = b1 * nB2 + b2 (B2 part rebuilt from its digits).
 FN NumQ v2_rebuild(NumQ C, u64 idxB, PCONST const Params& p, PDEV const NumQ* recB1, PDEV const NumQ* midW,
                    PDEV const NumQ* cenW) {
   u64 b1 = fdiv(idxB, p.nB2div);
-  u64 b2 = idxB - b1 * p.nB2;
+  u32 b2 = (u32)(idxB - b1 * p.nB2);  // nB2 < 2^32: 32-bit digit arithmetic (64-bit / is slow on GPUs)
   NumQ N = nq_add(C, recB1[b1], PRM_RHO);
   if (p.hasCenter) {
-    u64 q = b2 / p.NC;
-    u32 cd = p.centerDig[(u32)(b2 - q * p.NC)];
+    u32 q = b2 / p.NC;
+    u32 cd = p.centerDig[b2 - q * p.NC];
     b2 = q;
     if (cd) N = nq_add(N, cenW[cd], PRM_RHO);
   }
   for (int j = (int)p.hm - 1; j >= (int)p.h1; j--) {
-    u64 q = b2 / PRM_P;
-    u32 e = (u32)(b2 - q * PRM_P);
+    u32 q = b2 / PRM_P;
+    u32 e = b2 - q * PRM_P;
     b2 = q;
     if (e) N = nq_add(N, midW[(u32)j * PRM_P + e], PRM_RHO);
   }
@@ -559,13 +697,13 @@ template <typename Sink>
 FN void v2_entry(u64 e, u64 dh, u32 uu, u64 dlow, u32 rt, NumQ C, u64 Ct, u64 c0l, PCONST const SegInfo& sg, u32 segi,
                  PCONST const Params& p, PDEV const u32* revtab, TH Sink& sink) {
   u64 chk = V2_CHK(e);
-  if (QMOD(chk, uu) != dh) return;
+  if (uu && (uu >= PRM_V2U ? chk : QMOD(chk, uu)) != dh) return;  // chk < Q^v2u
   sink.cands += 1;
   if (V2PROF == 4) return;  // profiling: table access, no stage-1 test
   // stage 1: the leading middle digits (B1) fix more top digits of N than the node did;
   // compare them with the low digits of N = C + V known from the entry
   u64 Vlow = dlow + QMUL(chk, rt);
-  if (p.v2fast ? !v2_prefilter_fast(Ct, c0l, V2_IDX(e), Vlow, rt + PRM_V2U, sg, segi, p, revtab, sink.recB1t)
+  if (p.v2fast ? !v2_prefilter_fast(Ct, QMOD(c0l, rt + PRM_V2U), V2_IDX(e), Vlow, rt + PRM_V2U, sg, segi, p, revtab, sink.recB1t)
                : !v2_prefilter(C, V2_IDX(e), Vlow, rt + PRM_V2U, sg, p, revtab, sink.recB1))
     return;
   sink.pre += 1;
@@ -587,15 +725,20 @@ FN void v2_piece(NumQ C, NumQ a, NumQ b, PCONST const SegInfo& sg, u32 segi, u64
   u64 R = rev_digits(T, s, p, revtab);
   u64 c0l = C.l[0];
   u64 diff = (R >= c0l) ? (R - c0l) : (R + (PRM_RHO - c0l));
-  u64 cls = QMOD(QDIV(diff, PRM_R0), PRM_R) - c0;  // in [0, w) by construction of the batch
-  if (cls >= (u64)p.w) {               // cannot happen; never index outside the batch table
+  // digit fields of diff: class [r0, r0 + r), key [r0 + r, rt), check [rt, rt + uu)
+  u64 q1 = QDIVK(diff, PRM_R0 + PRM_R, QP_R0R);
+  u64 la = diff - q1 * QP_R0R;
+  u64 cls = QDIV(la, PRM_R0) - c0;  // in [0, w) by construction of the batch
+  if (cls >= (u64)p.w) {           // cannot happen; never index outside the batch table
     sink.overflow();
     return;
   }
-  u64 key = QMUL(cls, PRM_TP) + QMOD(QDIV(diff, PRM_R0 + PRM_R), PRM_TP);
+  u64 q2 = QDIVK(q1, PRM_TP, QP_TP);  // diff / Q^rt
+  u64 kd = q1 - q2 * QP_TP;
+  u64 key = QMUL(cls, PRM_TP) + kd;
   u32 uu = UMIN(s - rt, PRM_V2U);
-  u64 dh = QMOD(QDIV(diff, rt), uu);
-  u64 dlow = QMOD(diff, rt);  // V mod Q^(r+tp) for every entry of this bucket
+  u64 dh = uu ? QMOD(q2, uu) : 0;
+  u64 dlow = la + kd * QP_R0R;  // V mod Q^(r+tp) for every entry of this bucket
   if (V2PROF == 3) {  // profiling: node arithmetic only, no table access
     sink.probes += 1;
     sink.cands += (u32)((key ^ dh ^ dlow) == 0x123456789ull);
@@ -664,14 +807,13 @@ struct AhiWin {
 
 // one bucket entry against a window-path probe: check digits, stage-1 test, candidate
 template <typename Sink>
-FN void v2_entry_w(u64 e, u64 dh, u32 uu, u64 dlow, u32 rt, u64 Ct, u64 Clow, PCONST const SegInfo& sg, u32 segi,
+FN void v2_entry_w(u64 e, u64 dh, u32 uu, u64 Ct, u64 RL, u64 Ah, PCONST const SegInfo& sg, u32 segi,
                    PCONST const Params& p, PDEV const u32* revtab, TH Sink& sink) {
   u64 chk = V2_CHK(e);
-  if (QMOD(chk, uu) != dh) return;
+  if (uu && (uu >= PRM_V2U ? chk : QMOD(chk, uu)) != dh) return;  // chk < Q^v2u
   sink.cands += 1;
   if (V2PROF == 4 || V2PROF == 7) return;  // profiling: table access, no stage-1 test
-  if (!v2_prefilter_fast(Ct, Clow, V2_IDX(e), dlow + QMUL(chk, rt), rt + PRM_V2U, sg, segi, p, revtab, sink.recB1t, 1))
-    return;
+  if (!v2_stage1_w(Ct, RL, Ah, V2_IDX(e), chk, sg, segi, p, revtab, sink.recB1t)) return;
   sink.pre += 1;
   sink.candidate_w(V2_IDX(e));
 }
@@ -688,21 +830,32 @@ FN void v2_piece_w(u64 Ct, u64 Clow, u64 x, u64 y, PCONST const SegInfo& sg, u32
   }
   u64 R = rev_digits(T, s, p, revtab);
   u64 diff = (R >= Clow) ? (R - Clow) : (R + (PRM_RHO - Clow));
-  u64 cls = QMOD(QDIV(diff, PRM_R0), PRM_R) - c0;  // in [0, w) by construction of the batch
+  // digit fields of diff: class [r0, r0 + r), key [r0 + r, rt), check [rt, rt + uu)
+  u64 q1 = QDIVK(diff, PRM_R0 + PRM_R, QP_R0R);
+  u64 la = diff - q1 * QP_R0R;
+  u64 cls = QDIV(la, PRM_R0) - c0;  // in [0, w) by construction of the batch
   if (cls >= (u64)p.w) {
     sink.overflow();
     return;
   }
-  u64 key = QMUL(cls, PRM_TP) + QMOD(QDIV(diff, PRM_R0 + PRM_R), PRM_TP);
+  u64 q2 = QDIVK(q1, PRM_TP, QP_TP);  // diff / Q^rt
+  u64 kd = q1 - q2 * QP_TP;
+  u64 key = QMUL(cls, PRM_TP) + kd;
   u32 uu = UMIN(s - rt, PRM_V2U);
-  u64 dh = QMOD(QDIV(diff, rt), uu);
-  u64 dlow = QMOD(diff, rt);
+  u64 dh = uu ? QMOD(q2, uu) : 0;
+  u64 dlow = la + kd * QP_R0R;
   if (V2PROF == 3) {  // profiling: node arithmetic only, no table access
     sink.probes += 1;
     sink.cands += (u32)((key ^ dh ^ dlow) == 0x123456789ull);
     return;
   }
   sink.probes += 1;
+  const u64 c0n = Clow - QDIVK(Clow, rt + PRM_V2U, QP_NLOW) * QP_NLOW;  // C mod Q^nlow
+  // stage-1 targets (v2_stage1_w): (C + V) mod Q^nlow = A_lo + ((A_hi + chk) mod Q^v2u) * Q^rt, A = c0n + dlow
+  const u64 A = c0n + dlow;
+  const u64 Ah = QDIVK(A, rt, QP_RT);
+  // A mod Q^rt = R mod Q^rt (R = rev_s(T)), so rev_rt(A mod Q^rt) is just T's top rt digits
+  const u64 RL = QDIV(T, s - rt);
   if (tab.useSlots) {
     PDEV const u64* sl = tab.slots + key * V2_SLOTK;
     for (u32 i = 0; i < V2_SLOTK; i++) {
@@ -712,11 +865,11 @@ FN void v2_piece_w(u64 Ct, u64 Clow, u64 x, u64 y, PCONST const SegInfo& sg, u32
           u64 st = (e >> 16) & ((((u64)1) << 47) - 1);
           u32 cnt = (u32)(e & 0xffffu);
           if (st + cnt <= tab.ovfCap)
-            for (u32 j = 0; j < cnt; j++) v2_entry_w(tab.ovf[st + j], dh, uu, dlow, rt, Ct, Clow, sg, segi, p, revtab, sink);
+            for (u32 j = 0; j < cnt; j++) v2_entry_w(tab.ovf[st + j], dh, uu, Ct, RL, Ah, sg, segi, p, revtab, sink);
         }
         break;
       }
-      v2_entry_w(e, dh, uu, dlow, rt, Ct, Clow, sg, segi, p, revtab, sink);
+      v2_entry_w(e, dh, uu, Ct, RL, Ah, sg, segi, p, revtab, sink);
     }
     return;
   }
@@ -727,7 +880,7 @@ FN void v2_piece_w(u64 Ct, u64 Clow, u64 x, u64 y, PCONST const SegInfo& sg, u32
     sink.cands += (u32)(beg == 0x7fffffffu);
     return;
   }
-  for (u32 i = beg; i < end; i++) v2_entry_w(bents[i], dh, uu, dlow, rt, Ct, Clow, sg, segi, p, revtab, sink);
+  for (u32 i = beg; i < end; i++) v2_entry_w(bents[i], dh, uu, Ct, RL, Ah, sg, segi, p, revtab, sink);
 }
 
 template <typename Sink>
@@ -754,4 +907,13 @@ FN u64 v2_key(u64 V, u64 c0, PCONST const Params& p) {
 }
 FN u64 v2_entry(u64 V, u64 idxB, PCONST const Params& p) {
   return (idxB << PRM_V2CB) | QMOD(QDIV(V, PRM_R0 + PRM_R + PRM_TP), PRM_V2U);
+}
+// Both at once (the GPU table build): one pass over V's digit fields, the same values as v2_key and
+// v2_entry.  V / Q^rt < Q^(c - rt), so the check digits take a 32-bit division when that fits.
+FN u64 v2_key_entry(u64 V, u64 c0, u64 idxB, PCONST const Params& p, TH u64& key) {
+  u64 q1 = QDIVK(V, PRM_R0 + PRM_R, QP_R0R);
+  u64 la = V - q1 * QP_R0R;
+  u64 q2 = QDIVK(q1, PRM_TP, QP_TP);  // V / Q^rt
+  key = QMUL(QDIV(la, PRM_R0) - c0, PRM_TP) + (q1 - q2 * QP_TP);
+  return (idxB << PRM_V2CB) | (q2 - QDIVKS(q2, PRM_V2U, QP_V2U) * QP_V2U);
 }

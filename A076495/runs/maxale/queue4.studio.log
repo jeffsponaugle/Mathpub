@@ -1,0 +1,11 @@
+2026-12-01 16:15:22 start bench c=2518 U=10^16
+2026-12-01 16:15:29 end   bench c=2518 U=10^16: 8 k done, BENCH c=2518 k=8 U=10^16 ncpu=24: [] (0.0 s)
+2026-12-01 16:15:29 start bench c=2518 U=10^18
+2026-12-01 16:15:46 end   bench c=2518 U=10^18: 8 k done, BENCH c=2518 k=8 U=10^18 ncpu=24: [] (0.0 s)
+2026-12-01 16:15:46 start validation:     1514 values of n in 24 shards
+2026-12-01 16:16:27 end   validation: 1513 OK, 1 mismatch,     1514 expected
+2026-12-01 16:16:27 start bench c=2518 U=10^20
+2026-12-01 16:17:33 end   bench c=2518 U=10^20: 8 k done
+2026-12-01 16:17:33 start validation of the large values: 1510 147573939610285244416 2050 2251730993545216 2262 144114580606418944 
+2026-12-01 16:18:32 end   validation of the large values: 3 OK, 0 mismatch
+2026-12-01 16:18:32 queue4 finished

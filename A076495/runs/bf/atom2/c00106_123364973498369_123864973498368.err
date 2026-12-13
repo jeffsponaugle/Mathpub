@@ -1,0 +1,11 @@
+bfsieve: x in [123364973498369, 123864973498368], nmax=1000, threads=18, chunks=29803 x 2^24, primes<=11129449: 734489
+  progress 9.92%  elapsed 30s  eta 273s
+  progress 20.50%  elapsed 60s  eta 233s
+  progress 31.19%  elapsed 90s  eta 199s
+  progress 41.92%  elapsed 120s  eta 166s
+  progress 52.63%  elapsed 150s  eta 135s
+  progress 63.28%  elapsed 180s  eta 105s
+  progress 73.94%  elapsed 210s  eta 74s
+  progress 84.59%  elapsed 240s  eta 44s
+  progress 95.27%  elapsed 270s  eta 13s
+bfsieve: done, 283.8 s, 1.762e+09 numbers/s
